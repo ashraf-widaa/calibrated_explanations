@@ -23,9 +23,8 @@ Quick Start
 
 :::{container} ce-hero-hint
 
-**Quick Start:** learn the CE workflow and read your first explanation. No
-installation needed. The full path, from the definition to your own data, is
-in {doc}`Get started <get-started/index>`.
+Read your first explanation in the browser or run the Python tutorial.
+You can also {doc}`follow a worked prediction without running code <get-started/ce-by-example>`.
 
 :::
 

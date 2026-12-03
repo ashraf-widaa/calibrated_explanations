@@ -207,7 +207,8 @@ html_theme_options = {
 # Show the Beta notice only on the independent Beta RTD project, or in a local
 # preview with CE_DOCS_BETA=true. Official documentation builds are unaffected.
 if (
-    os.environ.get("READTHEDOCS_PROJECT") == "calibrated-explanations-beta"
+    os.environ.get("READTHEDOCS_PROJECT")
+    in {"ce-doc-beta", "calibrated-explanations-beta"}
     or os.environ.get("CE_DOCS_BETA", "").lower() == "true"
 ):
     html_theme_options["announcement"] = (
