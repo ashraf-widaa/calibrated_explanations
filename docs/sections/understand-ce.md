@@ -70,6 +70,12 @@ separates the assumptions from what they do and do not give you.
 6. {doc}`Factual and alternative explanations <../foundations/concepts/alternatives>`:
    the "why" and "what if" explanations, and ensured filters.
 
+To compare those outputs side by side, run the {doc}`classification example
+<../get-started/quickstart_classification>` and the {doc}`regression example
+<../get-started/quickstart_regression>`. For optional operations, use the
+{doc}`capability map <../tasks/capabilities>` to see which modes support
+each operation and where it fits in the workflow.
+
 ## Context and foundations
 
 7. {doc}`Comparison with other methods <../compare>`: what CE answers that

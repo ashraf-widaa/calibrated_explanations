@@ -47,6 +47,8 @@ Use CE's public interfaces from your own software.
 | Task | Page |
 |---|---|
 | Install CE in your environment | {doc}`Installation <../get-started/installation>` |
+| Run a complete example and inspect the outputs | {doc}`Your first CE explanation in Python <../get-started/first-explanation-python>` |
+| Fit, calibrate and evaluate using your data | {doc}`Apply CE to your own data <../get-started/apply-to-your-data>` |
 | Pass CE output to another application as JSON | {doc}`Consume CE output from an application <../integrate/consume-output>` |
 | See the main calls on one page | {doc}`Quick API <../get-started/quick_api>` |
 | Look up a class, method or exception | {doc}`API Reference <../api/index>` |
