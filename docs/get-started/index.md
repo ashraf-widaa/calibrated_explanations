@@ -127,9 +127,12 @@ semantics are mode-specific, so a bound means something different in each mode.
 *Example:* Is this patient predicted to have diabetes?
 
 **Output:** the predicted class and a calibrated probability with lower and upper
-values, between 0 and 1.
+values. In binary classification those values are between 0 and 1. In multiclass
+classification, default normalization can rescale an upper bound above 1. See
+{doc}`how to read multiclass bounds <../foundations/concepts/calibrated_interval_semantics>`.
 
-**Explanations:** factual and alternatives, in probability points.
+**Explanations:** factual weights are differences on the probability scale.
+Alternative rules report a probability estimate for the changed condition.
 
 **Try it:** Expert Hub (Diabetes) · Decision Lab (Mission Control)
 :::
@@ -144,7 +147,8 @@ values, between 0 and 1.
 **Output:** a predicted value and a **prediction interval in the target's units**
 (by default the 5th to 95th percentile).
 
-**Explanations:** factual and alternatives, in the target's units.
+**Explanations:** factual weights are differences in the target's units. Alternative
+rules report an estimate in the target's units for the changed condition.
 
 **Try it:** Expert Hub (California Housing) · Decision Lab (Precision Works, FORECAST)
 :::
@@ -160,7 +164,9 @@ most a threshold?
 **Output:** the probability of the event with lower and upper values, between 0 and 1.
 **This is not an interval for the value.**
 
-**Explanations:** factual and alternatives, in probability points for the event.
+**Explanations:** factual weights are differences on the event-probability scale.
+Alternative rules report a probability estimate for the same event under the
+changed condition.
 
 **Try it:** Expert Hub (California Housing, *Use Threshold*) · Decision Lab (Precision
 Works, LIMIT)
@@ -453,10 +459,10 @@ Whichever path you took, read your result with five questions.
 | Question | Where to look |
 |---|---|
 | **What was predicted?** | The class (with its probability) or the value |
-| **What does the reported uncertainty mean?** | For classification and threshold events: lower and upper values of a **probability**, between 0 and 1. For interval regression: a **prediction interval in the target's units**. They are not interchangeable |
-| **Which feature conditions contribute?** | The factual explanation: conditions true for this instance, each with a weight and the range CE reports for that weight. A range that crosses 0 means the direction is uncertain |
+| **What does the reported uncertainty mean?** | For binary classification and threshold events, read the lower and upper values on the **probability scale**. For multiclass classification, check the normalization. For interval regression, read the **prediction interval in the target's units** |
+| **Which feature conditions contribute?** | The factual explanation: conditions true for this instance, each with a weight and the range CE reports for that weight. A range that crosses 0 includes both positive and negative weights |
 | **What alternatives are available?** | The prediction the model would give if one condition were different. It describes the model, not an intervention in the world |
-| **Which assumptions and limits apply?** | The ranges assume that new instances resemble the calibration data (*exchangeability*) and that the model was fixed before calibration. They are not guarantees for an individual case and need not hold under distribution shift |
+| **Which assumptions and limits apply?** | The assumptions depend on the calibration method. They include a fixed fitted model and *exchangeability* of calibration and new cases. Check the mode-specific limits below before interpreting any range as a statistical guarantee |
 
 The precise statements for each mode are in
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
@@ -516,7 +522,8 @@ effect of changing the instance in the real world.
 {doc}`Quick API <quick_api>` the main calls on one page;
 {doc}`Troubleshooting <troubleshooting>` covers installation and runtime problems.
 
-**Next:** {doc}`Install CE <installation>`, step 3 of 5.
+**Next after a browser or captured example:** {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`.
+**Next for Python:** {doc}`Your first explanation in Python <first-explanation-python>` includes installation.
 
 ```{toctree}
 :hidden:

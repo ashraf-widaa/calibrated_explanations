@@ -100,13 +100,15 @@ say, blood pressure means *not measured*.
 
 ## Step 5. Split the data into training, calibration and test sets
 
-CE needs **three** separate parts of the labelled data, each with one job:
+For this tutorial, split the labelled data into **three** disjoint sets. The
+wrapper uses the training and calibration sets to prepare CE. Keep the test
+set separate so you can evaluate predictions on fresh cases.
 
 | Part | Job |
 |---|---|
 | **Training set** | Teaches the model how to make predictions |
 | **Calibration set** | Labelled cases the model never sees during training. CE compares the model's outputs on them with the known outcomes to calibrate the predictions |
-| **Test set** | Plays the role of new cases, which we predict and explain |
+| **Test set** | Supplies new cases to predict and explain. Their labels are held back for evaluation |
 
 ```python
 Xc_rest, Xc_test, yc_rest, yc_test = train_test_split(
@@ -543,6 +545,8 @@ the ranges to behave differently for defined groups, see
 
 **Continue:**
 
+- {doc}`Quick API <quick_api>` for the wrapper calls and {doc}`API reference <../api/index>`
+  for full signatures and returned objects.
 - {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`:
   every field of the records and plots.
 - {doc}`Apply CE to your own data <apply-to-your-data>`, then

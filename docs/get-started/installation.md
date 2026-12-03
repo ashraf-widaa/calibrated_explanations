@@ -58,6 +58,10 @@ python -c "import calibrated_explanations; print(calibrated_explanations.__versi
 
 This prints the version selected by your package manager (`1.0.0` or later).
 
+To run a full worked example after installing, continue with
+{doc}`Your first CE explanation in Python <first-explanation-python>` (start at Step 3
+if you have already installed the visualization extra in this environment).
+
 **Next in Get started (step 4 of 5):**
 {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`.
 To run a first example in Python now, follow
