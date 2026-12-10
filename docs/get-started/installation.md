@@ -18,19 +18,19 @@ Python 3.10 to 3.13.
 ## PyPI
 
 ```bash
-pip install calibrated-explanations
+pip install calibrated-explanations==1.1.2
 ```
 
 Extras are opt-in so you only pull the dependencies you need:
 
 | Extra | Purpose | Install command |
 | ----- | ------- | --------------- |
-| `viz` | Matplotlib-based plotting and PlotSpec adapters. | `pip install "calibrated-explanations[viz]"` |
-| `narrative` | PyYAML for YAML narrative templates used by `to_narrative()`. | `pip install "calibrated-explanations[narrative]"` |
-| `perf` | `cachetools` backend for the opt-in calibrator cache; without it an in-package fallback is used (see {doc}`../foundations/how-to/tune_runtime_performance`). | `pip install "calibrated-explanations[perf]"` |
-| `notebooks` | Jupyter notebook tutorials with pinned dependencies. | `pip install "calibrated-explanations[notebooks]"` |
-| `dev` | Full development toolchain (linters, docs, tests). | `pip install "calibrated-explanations[dev]"` |
-| `external-plugins` | In-tree optional FAST explanation and interval dependencies. | `pip install "calibrated-explanations[external-plugins]"` |
+| `viz` | Matplotlib-based plotting and PlotSpec adapters. | `pip install "calibrated-explanations[viz]==1.1.2"` |
+| `narrative` | PyYAML for YAML narrative templates used by `to_narrative()`. | `pip install "calibrated-explanations[narrative]==1.1.2"` |
+| `perf` | `cachetools` backend for the opt-in calibrator cache; without it an in-package fallback is used (see {doc}`../foundations/how-to/tune_runtime_performance`). | `pip install "calibrated-explanations[perf]==1.1.2"` |
+| `notebooks` | Jupyter notebook tutorials with pinned dependencies. | `pip install "calibrated-explanations[notebooks]==1.1.2"` |
+| `dev` | Full development toolchain (linters, docs, tests). | `pip install "calibrated-explanations[dev]==1.1.2"` |
+| `external-plugins` | In-tree optional FAST explanation and interval dependencies. | `pip install "calibrated-explanations[external-plugins]==1.1.2"` |
 
 The {doc}`Python tutorials <../tutorials/index>` draw explanation plots, so
 install the `viz` extra before running them; without Matplotlib, CE raises an

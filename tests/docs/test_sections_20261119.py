@@ -22,7 +22,7 @@ def _flat(rel: str) -> str:
 def test_open_author_questions_stay_listed_on_the_canonical_page() -> None:
     text = _flat("foundations/concepts/calibrated_interval_semantics.md")
     assert "(open-author-questions)=" in text
-    for item in ("SR-01", "SR-02", "SR-03 / SR-13", "SR-15", "SR-08 / SR-10 / SR-14", "SR-07 / SR-09", "SR-16", "SR-06", "Legal", "Versions"):
+    for item in ("SR-01", "SR-02", "SR-03 / SR-13", "SR-15", "SR-08 / SR-10 / SR-14", "SR-07 / SR-09", "SR-16", "SR-06", "Legal"):
         assert f"| {item} |" in text, item
     assert "none of them is resolved by this documentation" in text
 

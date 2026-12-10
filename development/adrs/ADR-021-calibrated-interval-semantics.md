@@ -1,15 +1,17 @@
-> **Active scope:** Governing architectural decision for prediction interval semantic definitions (`low`, `high`, `predict`, coverage semantics). Remains active as long as these semantics govern calibration output interpretation; superseded when interval semantics are revised.
-
-> **Status note (2026-10-19):** Last edited 2026-10-19 (amended §4/§4b: percentile-scoped median containment, #247; 2026-10-15 amended §3: instance-wise threshold scorer) · Archive after: Retain indefinitely as architectural record · Implementation window: Per ADR status (see Decision).
+---
+id: "ADR-021"
+title: "Calibrated Interval Semantics"
+status: "accepted"
+description: "Governing architectural decision for prediction interval semantic definitions (`low`, `high`, `predict`, coverage semantics). Remains active as long as these semantics govern calibration output interpretation; superseded when interval semantics are revised."
+superseded_by: []
+---
+> **Status note (2026-12-02):** §3 amended with scalar event semantics and the absence of a cross-threshold coherence guarantee (#252, documentation only). Earlier: amended §2/§4/§4b for unbounded one-sided CPS endpoints and percentile-scoped checks (#237), following the #247 amendment; §3 instance-wise threshold scorer amended 2026-10-15 · Archive after: Retain indefinitely as architectural record · Implementation window: Per ADR status (see Decision).
 
 # ADR-021: Calibrated Interval Semantics
 
-Status: Accepted (with documented un-contracted constraints)
 Date: 2026-03-16
 Deciders: Core maintainers
 Reviewers: TBD
-Supersedes: None
-Superseded-by: None
 Related: ADR-006, ADR-008, ADR-013, ADR-015
 
 ## Context
@@ -71,6 +73,9 @@ between the three paths.
   `IntervalRegressor.predict_uncertainty`. That method calls the CPS to produce
   `(median, low, high)` triples and returns them in the format expected by the
   explanation pipeline.【F:src/calibrated_explanations/core/calibrated_explainer.py†L1402-L1455】【F:src/calibrated_explanations/core/interval_regressor.py†L121-L166】
+  Infinite requested percentiles produce open `-inf`/`inf` endpoints, not
+  calibration-target extrema; the endpoint values do not change the CPS
+  calibration or finite quantile bounds.
 * `prediction_helpers.initialize_explanation` records the active percentile
   pair on each `CalibratedExplanations` container so downstream consumers know
   the bounds are conformal percentiles rather than probability events. If no
@@ -118,6 +123,36 @@ between the three paths.
   percentile metadata, differentiating the payload from standard regression
   intervals. Downstream utilities therefore know to interpret the interval as a
   calibrated probability mass rather than a percentile band.【F:src/calibrated_explanations/explanations/explanations.py†L24-L74】
+* **Scalar event semantics (amended 2026-12-02, #252).** Each threshold query
+  is a separate event: a scalar `t` asks for `P(y <= t | x)`, a tuple `(a, b)`
+  for `P(a < y <= b | x)`, and a per-instance sequence asks one such event per
+  instance. `compute_proba_cal` fits one Venn-Abers calibrator per event (per
+  distinct threshold, and per instance for a per-instance sequence) on that
+  event's binary labels. Nothing couples the calibrators of different events.
+  Consequently:
+  - Guarantees are per event. Under exchangeability, the Venn-Abers pair
+    `(low, high)` for one event is valid in the multiprobability sense. The
+    point probability (by default the regularised summary of the pair) is an
+    estimate whose calibration is an empirical matter, not a guarantee. No
+    guarantee is given that estimates for different events are jointly
+    coherent.
+  - The split CPS is monotone in `t` for each object, but the separately
+    calibrated estimates need not be: for `t1 < t2`, the estimate (or an
+    interval endpoint) for `y <= t1` may exceed that for `y <= t2`. This does
+    not by itself show that any single threshold calibrator is incorrect.
+  - A tuple threshold is calibrated directly on the interval event, with the
+    split-CPS difference `F(b) - F(a)` as its score. It is not, and must not be
+    described as, the difference of two separately calibrated scalar
+    probabilities.
+  - Scalar, tuple and per-instance threshold queries return event
+    probabilities, not a distribution-valued result. CE exposes no CDF API.
+  - Implementations MUST NOT sort, clip or isotonically post-process
+    probabilities across thresholds. Such a change alters the outputs, and
+    which single-event or joint calibration properties survive it is unknown;
+    it requires a separate analysis and a new decision.
+
+  The user-facing description is
+  `docs/foundations/concepts/probabilistic_regression.md`.
 
 ### 4. Shared guarantees across modes
 
@@ -147,12 +182,11 @@ between the three paths.
 
   For example `(5, 95)`, `(40, 60)`, `(-inf, 90)` and `(10, inf)` contain the
   median, while `(-inf, 40)` and `(60, inf)` legitimately exclude it. An
-  infinite percentile is currently reported as `min(y_cal)` or `max(y_cal)`.
-  That value is a placeholder, not a calibrated bound, and MUST NOT be used in
-  a containment check; #237 replaces it with an unbounded representation in
-  v1.1.0. `low <= high` is checked for every interval, so a placeholder that
-  crosses the finite bound is still reported. Classification and thresholded
-  regression keep the full check.
+  infinite percentile is reported as `-inf` or `inf`, respectively; it is an
+  open endpoint, not a calibrated finite bound. `low <= high` is checked for
+  every interval. Classification and thresholded regression keep the full
+  check. JSON payloads encode these open endpoints as the strings `"-inf"` and
+  `"inf"` and restore them to infinities when loaded.
 
 ## Terminology: "Probabilistic Regression" vs. "Thresholded Regression"
 
@@ -217,6 +251,13 @@ The invariant `low <= predict <= high` applies uniformly:
 At the prediction and alternative scenario levels, percentile-driven regression
 applies the percentile scope defined in §4.
 
+For percentile-driven regression, open endpoints are represented in memory by
+`-inf` and `inf`, never by calibration-target extrema. Factual rule-weight
+intervals mirror the corresponding open prediction side; alternative
+rule-prediction intervals preserve it. JSON export uses the explicit strings
+`"-inf"` and `"inf"` at open endpoints, while plots may clip those endpoints to
+the calibration-target range for display without changing the interval values.
+
 Enforcement (amended 2026-10-19, #247): a violation detected in plugin batch
 output (`validate_explanation_batch`) raises `ValidationError`. The prediction
 orchestrator and explanation containers emit a `UserWarning` instead, as they
@@ -256,7 +297,7 @@ ADR constrains *how* those plugins behave when implementing the protocols.
 
 - `CE-CAP-PRED-001` — calibrated_explanations returns calibrated uncertainty intervals for predictions   via WrapCalibratedExplainer.predict with uq_interval=True (or predict_proba with   uq_interval=True for classification). The returned low and high bounds represent   calibrated uncertainty around the point prediction.
 - `CE-CAP-PRED-CLASS-001` — calibrated_explanations produces Venn-Abers calibrated class probabilities for   binary and multiclass classification tasks via WrapCalibratedExplainer.predict_proba,   returning a probability array bounded in [0, 1] with shape matching the input, and   class label arrays via WrapCalibratedExplainer.predict.
-- `CE-CAP-PRED-PROB-001` — calibrated_explanations supports probabilistic regression queries: given a scalar   threshold, WrapCalibratedExplainer.predict_proba(X, threshold=y_threshold) returns   the empirical probability that the regression target exceeds the threshold,   P(Y > threshold | X), as an array bounded in [0, 1] with shape matching the input.
+- `CE-CAP-PRED-PROB-001` — calibrated_explanations supports probabilistic regression queries: given a scalar   threshold, WrapCalibratedExplainer.predict_proba(X, threshold=y_threshold) returns   the calibrated probability that the regression target is at or below the threshold,   P(Y <= threshold | X), as an array bounded in [0, 1] with shape matching the input.
 
 ## Consequences
 
@@ -285,6 +326,7 @@ While CE manages the structural formatting above, CE expressly **does not contra
 2. **Absolute Parity/Monotonicity Checking**: CE trusts `venn-abers` vector generation and `crepes` conformal arrays. CE does not constantly test whether normalization or monotonicity math formulas successfully hold within third-party code.
 3. **Epsilon Soft Coercion**: Small floating-point differences (e.g. drift < `1e-8`) outside the `low <= predict <= high` interval are coercively bounded to preserve system structural validity rather than fatally failing the pipeline. Hard validation (`ValidationError`) only occurs on stark logical breaches.
 4. **Feature-Level Interval Propagation limits**: The rule weights and alternative scenario explanations inherit boundary formats, but the theoretical mathematical coverage bounds of those *derived* properties are not formally and empirically tested.
+5. **Cross-threshold coherence**: Probabilities for different threshold events are calibrated separately and are not guaranteed to be monotone in the threshold or to form a predictive distribution (§3, scalar event semantics).
 
 ## Status & Follow-up
 
@@ -318,3 +360,9 @@ While CE manages the structural formatting above, CE expressly **does not contra
   0.08105 and from 0.10802 to 0.10502 respectively. Mean interval widths
   changed from 0.12168 to 0.10228 and from 0.11555 to 0.10086. These are
   descriptive checks, not statistical calibration or coverage guarantees.
+* 2026-12-02 amendment (§3, scalar event semantics; #252): documentation only;
+  no algorithm, output or API change. Diagnostic runs on selected seeds
+  showed adjacent-threshold estimates that decrease while the split-CPS
+  scores increase. Those seeds were chosen as extreme cases, so their rates
+  do not estimate prevalence. The amendment states what is and is not
+  guaranteed; it does not change behaviour and opens no research gate.

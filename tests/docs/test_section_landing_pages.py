@@ -58,7 +58,7 @@ def test_api_overview_links_rendered_signatures_instead_of_broken_autodoc() -> N
 
 def test_software_versions_page_states_release_and_python() -> None:
     text = (SECTIONS / "software-overview-versions.md").read_text(encoding="utf-8")
-    assert "**Latest release:** 1.0.2" in text
+    assert "**Latest release:** 1.1.2" in text
     assert "**Python:** 3.10 or later" in text
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'requires-python = ">=3.10"' in pyproject
@@ -69,7 +69,7 @@ def test_v1_stability_statement_is_restored_as_version_specific() -> None:
     text = " ".join((SECTIONS / "software-overview-versions.md").read_text(encoding="utf-8").split())
     assert "stable as of `1.0.0`" in text
     assert "historical, version-specific statement about the 1.0.x release line" in text
-    assert "does not establish that development revisions" in text
+    assert "does not by itself establish the compatibility guarantees" in text
     assert "../upgrade/v1.0.0-upgrade-checklist" in text
     assert "../schema_v1" in text
 

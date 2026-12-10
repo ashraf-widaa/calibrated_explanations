@@ -20,7 +20,7 @@ qualifications; see {doc}`../foundations/concepts/calibrated_interval_semantics`
 
 1. **Library presence**: If `calibrated_explanations` is missing, **fail fast** and instruct:
    ```bash
-   pip install calibrated-explanations
+   pip install calibrated-explanations==1.1.2
    ```
 2. **Wrapper**: Use **`WrapCalibratedExplainer`** (or a subclass). Never invent a new wrapper.
 3. **Fit**: `explainer.fit(...)` → verify `explainer.fitted is True`.
@@ -230,7 +230,7 @@ try:
 except ImportError as exc:
     raise RuntimeError(
         "calibrated_explanations is required. Install with: "
-        "pip install calibrated-explanations"
+        "pip install calibrated-explanations==1.1.2"
     ) from exc
 
 # 2. Construct wrapper using the public API

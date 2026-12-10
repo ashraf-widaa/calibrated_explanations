@@ -21,7 +21,7 @@ data; each step says what to change for your problem.
 Install the package with the `viz` extra, which the plotting step needs:
 
 ```bash
-pip install "calibrated-explanations[viz]" scikit-learn
+pip install "calibrated-explanations[viz]==1.1.2" scikit-learn
 ```
 
 ## Before you start: four checks

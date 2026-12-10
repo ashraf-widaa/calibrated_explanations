@@ -47,7 +47,7 @@ except ModuleNotFoundError:  # pragma: no cover - fallback for <3.11
 
 # Core imports (no cross-sibling dependencies)
 from ..calibration.interval_wrappers import is_fast_interval_collection
-from ..utils import assert_threshold, check_is_fitted, convert_targets_to_numeric, safe_isinstance
+from ..utils import assert_threshold, check_is_fitted, convert_targets_to_numeric
 
 from ..utils.exceptions import (
     ConfigurationError,
@@ -62,6 +62,7 @@ from .validation import (
     validate_features_to_ignore,
     validate_inputs_matrix,
     validate_low_high_percentiles,
+    validate_oob_calibration_predictions,
 )
 from .prediction.interval_summary import IntervalSummary, coerce_interval_summary
 from .prediction_helpers import resolve_conditional_bins
@@ -172,8 +173,13 @@ _PREDICT_PROBA_KWARGS: frozenset[str] = frozenset(
 )
 
 # used by: explain_factual() and explore_alternatives() (identical surface).
-# guarded_options/reject_policy/_use_plugin are already explicit named
-# parameters and never reach **kwargs; listed here only for readers.
+# guarded_options/multi_labels_enabled/interval_summary/_use_plugin are explicit
+# keyword-only parameters on CalibratedExplainer and never reach **kwargs; they
+# stay listed because WrapCalibratedExplainer derives its explain gate from this
+# set (ADR-038 D3 rule 2, single source of truth) and the cross-surface check
+# needs them as "known on the explain surface". multi_labels_enabled and
+# interval_summary graduated from the ADR-038 §3 experimental **kwargs route
+# in v1.1.0 (T12, #206).
 _EXPLAIN_KWARGS: frozenset[str] = frozenset(
     {
         "threshold",
@@ -183,8 +189,8 @@ _EXPLAIN_KWARGS: frozenset[str] = frozenset(
         "guarded_options",
         "reject_policy",
         "reject_confidence",  # active only when reject_policy is set
-        "multi_labels_enabled",  # EXPERIMENTAL, ADR-038 §3
-        "interval_summary",  # EXPERIMENTAL, ADR-038 §3
+        "multi_labels_enabled",  # explicit keyword-only parameter (T12)
+        "interval_summary",  # explicit keyword-only parameter (T12)
         "verbose",
     }
 )
@@ -208,6 +214,36 @@ _CLOSED_SURFACE_KWARGS: frozenset[str] = (
         "calibrated",
     }
 )
+
+
+def _warn_guarded_ignores_explain_controls(
+    surface: str,
+    *,
+    multi_labels_enabled: bool,
+    interval_summary: IntervalSummary | str | None,
+) -> None:
+    """Make guarded-path non-support of the promoted controls visible.
+
+    Guarded explanations (ADR-032) build a single explanation per instance and
+    predict with the explainer-level ``interval_summary``. They have never
+    consumed ``multi_labels_enabled`` or a call-time ``interval_summary``; now
+    that both are explicit public parameters (ADR-038 graduation gate, T12) the
+    non-support must not be silent.
+    """
+    ignored: list[str] = []
+    if multi_labels_enabled:
+        ignored.append("multi_labels_enabled")
+    if interval_summary is not None:
+        ignored.append("interval_summary")
+    if not ignored:
+        return
+    message = (
+        f"{surface}: {', '.join(ignored)} is not supported together with guarded_options "
+        "and is ignored; guarded explanations produce one explanation per instance using "
+        "the explainer-level interval_summary."
+    )
+    warnings.warn(message, UserWarning, stacklevel=3)
+    logging.getLogger(__name__).info(message)
 
 
 def _log_forwarded_explain_kwargs(
@@ -276,7 +312,14 @@ class CalibratedExplainer:
             Optional crepes ``DifficultyEstimator`` instance for regression tasks.
         **kwargs : Any
             Advanced configuration flags preserved for backward compatibility.
-            Includes `condition_source` ("observed" or "prediction", default="prediction").
+            Includes `condition_source` ("observed" or "prediction", default="prediction")
+            and `oob` (bool, default=False). With ``oob=True``, ``x_cal``/``y_cal`` must be
+            the learner's training rows in their original order; the calibrators are fitted
+            on the learner's out-of-bag predictions and the observed ``y_cal``. OOB
+            calibration has no exact finite-sample validity guarantee, and FAST
+            explanations, difficulty estimators, custom ``predict_function`` values,
+            non-built-in interval plugins, appended calibration data and reject
+            policies are rejected with it.
 
         Notes
         -----
@@ -320,43 +363,32 @@ class CalibratedExplainer:
         # Caller can pass suppress_crepes_errors=True via kwargs to avoid raising on
         # crepes broadcasting/shape errors (useful for synthetic tiny datasets).
         self.suppress_crepes_errors = kwargs.get("suppress_crepes_errors", False)
-        self.oob = kwargs.get("oob", False)
+        # Out-of-bag calibration (issue #272): the calibration rows are the
+        # learner's training rows. The observed targets are kept as given; the
+        # calibrators score the rows with the learner's OOB predictions (see
+        # predict_calibration). Never substitute predictions for targets.
+        self.oob = bool(kwargs.get("oob", False))
+        if self.oob and kwargs.get("predict_function") is not None:
+            raise ConfigurationError(
+                "oob=True cannot be combined with a custom predict_function: the out-of-bag "
+                "calibration scores come from the learner and would not match the scores of "
+                "the custom function used for new instances.",
+                details={"param": "oob", "conflict": "predict_function"},
+            )
         self._categorical_value_counts_cache: Dict[int, Dict[Any, int]] | None = None
         self._numeric_sorted_cache: Dict[int, np.ndarray] | None = None
         self._calibration_summary_shape: Tuple[int, int] | None = None
-        if self.oob:
-            if mode == "classification":
-                y_oob_proba = self.learner.oob_decision_function_
-                if (
-                    len(y_oob_proba.shape) == 1 or y_oob_proba.shape[1] == 1
-                ):  # Binary classification
-                    y_oob_idx = (np.ravel(y_oob_proba) > 0.5).astype(int)
-                else:  # Multiclass classification
-                    y_oob_idx = np.argmax(y_oob_proba, axis=1)
-                if safe_isinstance(y_cal, "pandas.core.arrays.categorical.Categorical"):
-                    y_oob = y_cal.categories[y_oob_idx]
-                else:
-                    classes_ = np.asarray(getattr(self.learner, "classes_", None))
-                    if classes_.ndim == 1 and classes_.size >= 2:
-                        # Map OOB class indices back through the fitted
-                        # learner's class labels instead of casting the raw
-                        # integer index to y_cal's dtype, which silently
-                        # produced wrong labels (e.g. "0"/"1" digit strings)
-                        # for non-contiguous-numeric or string class spaces.
-                        y_oob = classes_[y_oob_idx]
-                    else:
-                        y_oob = y_oob_idx.astype(np.dtype(y_cal.dtype))
-            else:
-                y_oob = self.learner.oob_prediction_
-            if len(x_cal) != len(y_oob):
-                raise DataShapeError(
-                    "The length of the out-of-bag predictions does not match the length of x_cal."
-                )
-            y_cal = y_oob
         self.x_cal = x_cal
         self.y_cal = y_cal
         if mode == "classification":
             validate_classification_calibration_targets(self.y_cal, learner=self.learner)
+        if self.oob:
+            validate_oob_calibration_predictions(
+                self.learner,
+                mode=mode,
+                n_calibration=len(self.x_cal),
+                class_values=np.unique(np.asarray(y_cal)) if mode == "classification" else None,
+            )
 
         # Initialize RNG with seed
         from ..utils import set_rng_seed  # pylint: disable=import-outside-toplevel
@@ -731,7 +763,8 @@ class CalibratedExplainer:
         Raises
         ------
         ConfigurationError
-            If a numeric ``CE_CACHE`` directive does not carry a number.
+            If ``CE_CACHE`` contains an unrecognised token or a numeric
+            directive that does not carry a number.
         """
         from ..cache import CacheConfig, CalibratorCache
 
@@ -755,8 +788,9 @@ class CalibratedExplainer:
         Raises
         ------
         ConfigurationError
-            If ``CE_PARALLEL`` enables parallel execution without naming an
-            explicit strategy (ADR-004 forbids the removed ``auto`` strategy).
+            If ``CE_PARALLEL`` contains an unrecognised token, or enables
+            parallel execution without naming an explicit strategy (ADR-004
+            forbids the removed ``auto`` strategy).
         """
         from ..parallel import ParallelConfig, ParallelExecutor
         from ..parallel.parallel import _require_explicit_strategy
@@ -834,6 +868,7 @@ class CalibratedExplainer:
                     "x_cal": getattr(self, "x_cal", None),
                     "y_cal": getattr(self, "y_cal", None),
                     "mode": getattr(self, "mode", None),
+                    "oob": getattr(self, "oob", False) is True,
                     "num_features": getattr(self, "num_features", None),
                     "bins": getattr(self, "bins", None),
                     "sample_percentiles": getattr(self, "sample_percentiles", None),
@@ -1610,6 +1645,13 @@ class CalibratedExplainer:
                     "without xs/ys to rebuild on the current calibration set.",
                     details={"fast": True},
                 )
+            if self.oob:
+                raise ConfigurationError(
+                    "Appending calibration data is not supported with oob=True: out-of-bag "
+                    "predictions exist only for the learner's training rows. Calibrate afresh "
+                    "instead, or call reinitialize(learner) without xs/ys.",
+                    details={"param": "oob", "operation": "append_calibration"},
+                )
 
         from ..calibration.interval_learner import (  # pylint: disable=import-outside-toplevel
             discard_interval_calibrator,
@@ -1705,6 +1747,34 @@ class CalibratedExplainer:
         """Return the interval calibrator from the prediction orchestrator."""
         return self.prediction_orchestrator.obtain_interval_calibrator(fast=fast, metadata=metadata)
 
+    def _resolve_explain_controls(
+        self,
+        multi_labels_enabled: Any,
+        interval_summary: Any,
+    ) -> tuple[bool, IntervalSummary]:
+        """Validate the explicit explain controls and resolve the effective summary.
+
+        This is the single public-boundary validation point for
+        ``multi_labels_enabled`` and ``interval_summary`` (ADR-038 graduation gate,
+        ADR-002 CE-owned errors). ``interval_summary=None`` means "no call-time
+        override": the explainer-level strategy configured at construction wins.
+        Downstream orchestration receives only the canonical values.
+        """
+        enabled = validate_bool_parameter(multi_labels_enabled, param="multi_labels_enabled")
+        if enabled and "regression" in self.mode:
+            # Per-class explanations have no meaning for a continuous target: the
+            # multi-label loop would treat every distinct calibration target as a
+            # "class". Fail fast instead of returning a misleading collection.
+            raise ValidationError(
+                "multi_labels_enabled=True is only supported for classification; "
+                f"this explainer is in {self.mode!r} mode.",
+                details={"param": "multi_labels_enabled", "value": True, "mode": self.mode},
+            )
+        effective = coerce_interval_summary(
+            self.interval_summary if interval_summary is None else interval_summary
+        )
+        return enabled, effective
+
     def explain_factual(
         self,
         x,
@@ -1714,6 +1784,8 @@ class CalibratedExplainer:
         features_to_ignore=None,
         *,
         guarded_options=None,
+        multi_labels_enabled: bool = False,
+        interval_summary: IntervalSummary | str | None = None,
         _use_plugin: bool = True,
         **kwargs,
     ) -> CalibratedExplanations:
@@ -1750,19 +1822,32 @@ class CalibratedExplainer:
             type is :class:`~calibrated_explanations.explanations.reject.RejectCalibratedExplanations`
             rather than :class:`.CalibratedExplanations`.
         multi_labels_enabled : bool, default=False
-            **[EXPERIMENTAL]** When ``True``, generates one explanation per class for
-            multi-class problems (3+ classes). Passed via ``**kwargs``. This parameter
-            surface is under active development; its signature will be promoted to an
-            explicit typed argument before graduation out of experimental status.
-            Unknown additional kwargs are forwarded to the explanation plugin and
-            silently ignored if not recognised (ADR-038 §3 experimental exception).
-        interval_summary : str or None, default=None
-            **[EXPERIMENTAL]** Controls the interval summary mode forwarded to the
-            explanation plugin. Passed via ``**kwargs``. Subject to the same
-            experimental-graduation constraint as ``multi_labels_enabled``.
+            Keyword-only. When ``True`` (classification), generate one factual
+            explanation per class and return a
+            :class:`~calibrated_explanations.explanations.explanations.MultiClassCalibratedExplanations`
+            collection indexed as ``[instance, class]``. Intended for problems with
+            three or more classes; a ``UserWarning`` is emitted when the calibration
+            targets look binary. Must be a real ``bool``; any other type raises
+            :class:`~calibrated_explanations.utils.exceptions.ValidationError`. Not
+            supported together with ``guarded_options`` (ignored with a
+            ``UserWarning``).
+        interval_summary : IntervalSummary, str or None, default=None
+            Keyword-only. How each calibrated probability interval is summarised into
+            the point estimate used by the explanation: an
+            :class:`~calibrated_explanations.core.prediction.IntervalSummary` member or
+            one of its string values (``"regularized_mean"``, ``"mean"``, ``"lower"``,
+            ``"upper"``). ``None`` keeps the explainer-level setting (the
+            ``interval_summary`` passed at construction, default
+            ``IntervalSummary.REGULARIZED_MEAN``). Invalid values raise
+            :class:`~calibrated_explanations.utils.exceptions.ValidationError`. Not
+            supported together with ``guarded_options`` (ignored with a
+            ``UserWarning``).
         **kwargs : dict
-            **[EXPERIMENTAL]** Additional keyword arguments forwarded to the explanation plugin.
-            Silently ignored if not recognised (ADR-038 §3 experimental exception).
+            Remaining recognised explanation options (``reject_policy``,
+            ``reject_confidence``, ``verbose``). Names recognised on another
+            ``CalibratedExplainer`` surface raise ``ConfigurationError``; any other
+            name is forwarded to the explanation plugin, which must declare it in
+            ``plugin_meta['explain_kwargs_schema']`` (ADR-038).
 
         Returns
         -------
@@ -1772,6 +1857,16 @@ class CalibratedExplainer:
             :class:`~calibrated_explanations.explanations.guarded_explanation.GuardedFactualExplanation`.
             When ``reject_policy`` is non-``None``, returns
             :class:`~calibrated_explanations.explanations.reject.RejectCalibratedExplanations`.
+            When ``multi_labels_enabled=True`` (without ``guarded_options``), returns
+            :class:`~calibrated_explanations.explanations.explanations.MultiClassCalibratedExplanations`.
+
+        Raises
+        ------
+        ValidationError
+            If ``multi_labels_enabled`` is not a ``bool`` or ``interval_summary`` is
+            not a recognised strategy.
+        ConfigurationError
+            If a keyword argument recognised on another surface is passed.
         """
         reject_removed_aliases(kwargs)
         reject_removed_guarded_kwargs(kwargs)
@@ -1789,11 +1884,9 @@ class CalibratedExplainer:
             kwargs,
             allowed=_EXPLAIN_KWARGS,
         )
-        if "multi_labels_enabled" in kwargs:
-            kwargs["multi_labels_enabled"] = validate_bool_parameter(
-                kwargs["multi_labels_enabled"],
-                param="multi_labels_enabled",
-            )
+        multi_labels_enabled, effective_summary = self._resolve_explain_controls(
+            multi_labels_enabled, interval_summary
+        )
         if features_to_ignore is not None:
             features_to_ignore = validate_features_to_ignore(
                 features_to_ignore,
@@ -1811,6 +1904,11 @@ class CalibratedExplainer:
                     UserWarning,
                     stacklevel=2,
                 )
+            _warn_guarded_ignores_explain_controls(
+                "CalibratedExplainer.explain_factual",
+                multi_labels_enabled=multi_labels_enabled,
+                interval_summary=interval_summary,
+            )
             ctx = (
                 self._perf_parallel if self._perf_parallel is not None else contextlib.nullcontext()
             )
@@ -1839,6 +1937,8 @@ class CalibratedExplainer:
                 "features_to_ignore": features_to_ignore,
                 "discretizer": discretizer,
                 "_use_plugin": _use_plugin,
+                "multi_labels_enabled": multi_labels_enabled,
+                "interval_summary": effective_summary,
                 **kwargs,
             }
             if reject_policy is not None:
@@ -1854,6 +1954,8 @@ class CalibratedExplainer:
         features_to_ignore=None,
         *,
         guarded_options=None,
+        multi_labels_enabled: bool = False,
+        interval_summary: IntervalSummary | str | None = None,
         _use_plugin: bool = True,
         **kwargs,
     ) -> AlternativeExplanations:
@@ -1889,25 +1991,32 @@ class CalibratedExplainer:
             type is :class:`~calibrated_explanations.explanations.reject.RejectAlternativeExplanations`
             rather than :class:`.AlternativeExplanations`.
         multi_labels_enabled : bool, default=False
-            **[EXPERIMENTAL]** When ``True``, generates one explanation per class for
-            multi-class problems (3+ classes). Passed via ``**kwargs``. This parameter
-            surface is under active development; its signature will be promoted to an
-            explicit typed argument before graduation out of experimental status.
-            Unknown additional kwargs are forwarded to the explanation plugin and
-            silently ignored if not recognised (ADR-038 §3 experimental exception).
-        interval_summary : str or None, default=None
-            **[EXPERIMENTAL]** Controls the interval summary mode forwarded to the
-            explanation plugin. Passed via ``**kwargs``. Subject to the same
-            experimental-graduation constraint as ``multi_labels_enabled``.
+            Keyword-only. When ``True`` (classification), generate one alternative
+            explanation per class and return a
+            :class:`~calibrated_explanations.explanations.explanations.MultiClassCalibratedExplanations`
+            collection indexed as ``[instance, class]``. Same value contract as
+            :meth:`explain_factual`.
+        interval_summary : IntervalSummary, str or None, default=None
+            Keyword-only. Interval-summary strategy for this call; ``None`` keeps the
+            explainer-level setting. Same value contract as :meth:`explain_factual`.
         **kwargs : dict
-            **[EXPERIMENTAL]** Additional keyword arguments forwarded to the explanation plugin.
-            Silently ignored if not recognised (ADR-038 §3 experimental exception).
+            Remaining recognised explanation options; see :meth:`explain_factual`.
 
         Returns
         -------
         AlternativeExplanations : :class:`.AlternativeExplanations`
             When ``reject_policy`` is non-``None``, returns
             :class:`~calibrated_explanations.explanations.reject.RejectAlternativeExplanations`.
+            When ``multi_labels_enabled=True`` (without ``guarded_options``), returns
+            :class:`~calibrated_explanations.explanations.explanations.MultiClassCalibratedExplanations`.
+
+        Raises
+        ------
+        ValidationError
+            If ``multi_labels_enabled`` is not a ``bool`` or ``interval_summary`` is
+            not a recognised strategy.
+        ConfigurationError
+            If a keyword argument recognised on another surface is passed.
 
         Notes
         -----
@@ -1931,11 +2040,9 @@ class CalibratedExplainer:
             kwargs,
             allowed=_EXPLAIN_KWARGS,
         )
-        if "multi_labels_enabled" in kwargs:
-            kwargs["multi_labels_enabled"] = validate_bool_parameter(
-                kwargs["multi_labels_enabled"],
-                param="multi_labels_enabled",
-            )
+        multi_labels_enabled, effective_summary = self._resolve_explain_controls(
+            multi_labels_enabled, interval_summary
+        )
         if features_to_ignore is not None:
             features_to_ignore = validate_features_to_ignore(
                 features_to_ignore,
@@ -1953,6 +2060,11 @@ class CalibratedExplainer:
                     UserWarning,
                     stacklevel=2,
                 )
+            _warn_guarded_ignores_explain_controls(
+                "CalibratedExplainer.explore_alternatives",
+                multi_labels_enabled=multi_labels_enabled,
+                interval_summary=interval_summary,
+            )
             ctx = (
                 self._perf_parallel if self._perf_parallel is not None else contextlib.nullcontext()
             )
@@ -1981,6 +2093,8 @@ class CalibratedExplainer:
                 "features_to_ignore": features_to_ignore,
                 "discretizer": discretizer,
                 "_use_plugin": _use_plugin,
+                "multi_labels_enabled": multi_labels_enabled,
+                "interval_summary": effective_summary,
                 **kwargs,
             }
             if reject_policy is not None:
@@ -2252,6 +2366,12 @@ class CalibratedExplainer:
             validate_difficulty_estimator,
         )
 
+        if difficulty_estimator is not None and getattr(self, "oob", False) is True:
+            raise ConfigurationError(
+                "oob=True does not support a difficulty_estimator: the difficulty of the "
+                "calibration rows would be estimated in-sample on the training rows.",
+                details={"param": "oob", "conflict": "difficulty_estimator"},
+            )
         validate_difficulty_estimator(difficulty_estimator)
         if initialize:
             self._initialized = False
@@ -2393,7 +2513,8 @@ class CalibratedExplainer:
             - threshold : float, int, or array-like of shape (n_samples,), optional, default=None
                 Specifies the threshold for probabilistic regression. Returns calibrated probabilities
                 P(y <= threshold) for regression tasks. Classification calls with this
-                parameter raise ``ValidationError``.
+                parameter raise ``ValidationError``. Each threshold event is calibrated
+                separately; see ``predict_proba`` for what that implies.
 
             - low_high_percentiles : tuple of two floats, optional, default=(5, 95)
                 The lower and upper percentiles used to calculate the prediction interval for regression tasks.
@@ -2640,7 +2761,11 @@ class CalibratedExplainer:
         threshold : float, int or array-like of shape (n_samples,), optional, default=None
             Threshold values used with regression to get probability of being below the
             threshold. Classification calls with this parameter raise
-            ``ValidationError``.
+            ``ValidationError``. A scalar ``t`` gives ``P(y <= t)``, a tuple
+            ``(low, high)`` gives ``P(low < y <= high)``, and a sequence gives one
+            such event per instance. Each threshold is calibrated separately, so
+            probabilities for different thresholds need not be monotone and do not
+            form a distribution; a tuple is not the difference of two scalar results.
 
         Raises
         ------
@@ -2891,6 +3016,12 @@ class CalibratedExplainer:
             raise ValidationError(
                 "The confusion matrix is only available for classification tasks."
             )
+        if self.oob:
+            raise ConfigurationError(
+                "The calibrated confusion matrix is not available with oob=True: it would "
+                "score the calibration rows, which are the training rows, in-sample.",
+                details={"param": "oob", "operation": "calibrated_confusion_matrix"},
+            )
         from .calibration_metrics import (  # pylint: disable=import-outside-toplevel
             compute_calibrated_confusion_matrix,
         )
@@ -2907,8 +3038,18 @@ class CalibratedExplainer:
         array-like
             Predicted values for the calibration data. For models that expose a hat matrix,
             this returns updated predictions using that matrix; otherwise it uses the
-            predict_function on the calibration data.
+            predict_function on the calibration data. With ``oob=True`` this returns
+            the learner's out-of-bag predictions for the calibration rows instead
+            (class probabilities for classification), so the calibration rows,
+            which are the training rows, are never scored in-sample.
         """
+        if self.oob:
+            return validate_oob_calibration_predictions(
+                self.learner,
+                mode=self.mode,
+                n_calibration=len(self.x_cal),
+                class_values=self.original_class_values,
+            )
         return self.predict_function(self.x_cal)
 
     # Public alias for testing purposes (to avoid private member access in tests)

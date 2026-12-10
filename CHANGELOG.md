@@ -3,53 +3,349 @@
 
 ## [Unreleased]
 
-[Full changelog](https://github.com/Moffran/calibrated_explanations/compare/v1.0.2...main)
+[Full changelog](https://github.com/Moffran/calibrated_explanations/compare/v1.1.2...main)
 
-### Documentation
+## [v1.1.2](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.2) - 2026-12-04
 
-- Clarify pipeline compatibility, labelled data requirements and prediction return shapes; pin tutorial inputs, update alternative plotting calls and label the Quick Start figure’s calibrated prediction.
+[Full changelog](https://github.com/Moffran/calibrated_explanations/compare/v1.1.1...v1.1.2)
 
-- Enable the Beta banner on the current Read the Docs project, clarify the scales of Quick Start outputs, and link installation and integration to the first Python example.
+### Fixed
 
-- Label the instance in the "What CE adds" figure as test data or a new case, and correct its range note for alternatives; align task, mode and capability definitions with the beginner tutorial; add a capability map showing where each core and optional capability applies.
+- **Out-of-bag calibration calibrated against the model instead of the
+  observed targets (#272):** **Who is affected:** only users who explicitly
+  passed `oob=True` to `calibrate()` or `CalibratedExplainer`. The default has
+  always been `oob=False`, and calibration with `oob=False` on a separate
+  calibration set is not affected and behaves exactly as before.
+
+  With `oob=True`, the explainer replaced the
+  observed calibration targets with the learner's own out-of-bag (OOB)
+  predictions: hard class decisions from `oob_decision_function_` for
+  classification, and `oob_prediction_` for regression. The calibrators then
+  scored the calibration rows, which are the training rows, with ordinary
+  in-sample predictions. Calibration therefore measured how well the model
+  agreed with itself, not with the observed outcomes. Now the observed targets
+  are kept unchanged. Venn-Abers is fitted on the OOB probabilities and the
+  observed labels. The conformal predictive system is fitted on
+  `y - oob_prediction_`, and thresholded regression derives its events from
+  the observed targets. New instances are still predicted with the full
+  fitted learner.
+
+  OOB predictions are now validated: the learner must expose them, with one
+  finite prediction per calibration row and, for classification, valid
+  probability vectors whose columns match the calibration labels. Rows that
+  were never out of bag are rejected instead of being calibrated on. The
+  combinations below would have scored the training rows in-sample, or have
+  no OOB predictions to use. They now raise `ConfigurationError` together with
+  `oob=True`: FAST explanations, a `difficulty_estimator`, a custom
+  `predict_function`, interval plugins other than `core.interval.legacy`,
+  appending calibration data with `reinitialize(learner, xs, ys)`, reject
+  policies, `calibrated_confusion_matrix()` and
+  `filter_by_target_confidence()`. `save_state()` now records `oob`, and
+  `load_state()` then requires a learner that still exposes its OOB
+  predictions. The new how-to page *Calibrate on Out-of-Bag Predictions*
+  documents the requirements and the statistical limitations: OOB calibration
+  has no exact finite-sample validity guarantee.
+
+  **Impact on earlier results:** if you never passed `oob=True`, no action is
+  needed. Otherwise, every release from v0.5.1, where `oob=True` was
+  introduced, to v1.1.1 is affected: all predictions, probabilities,
+  uncertainty intervals and explanations produced with `oob=True` may be
+  wrong. This includes stored `to_json()` payloads, plots and narratives.
+  After upgrading, calibrate again and regenerate them. Do not reuse states
+  saved with `oob=True` by an earlier release: they contain the substituted
+  targets, and loading them does not correct them.
+
+## [v1.1.1](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.1) - 2026-12-02
+
+[Full changelog](https://github.com/Moffran/calibrated_explanations/compare/v1.1.0...v1.1.1)
+
+### Fixed
+
+- **Categorical alternatives carried another category's prediction (#270):**
+  `explore_alternatives` removed the factual category from the list of
+  candidate values and then looked up predictions and intervals by the
+  shortened list's positions. The predictions themselves are stored by
+  position in the full category list, so every category after the factual
+  one received the prediction and interval of its neighbour. The last
+  category was dropped or replaced, and binary features whose factual value
+  was the first category could lose their only alternative. The factual
+  category is now skipped in place. Every categorical alternative now carries
+  the calibrated prediction and interval of the instance perturbed to the
+  category it names. Categories whose interval differs from the factual one
+  are no longer missing. Conjunction candidates, ranking and serialized
+  payloads follow from those corrected values. Alternatives whose interval
+  equals the factual interval are still filtered on purpose. Numerical
+  features, factual explanations and guarded alternatives are unchanged.
+  The public API is unchanged.
+
+  **Impact on earlier results:** the same lookup has existed since the first
+  public release and was reproduced on v1.1.0. Earlier releases may therefore
+  have produced misleading categorical alternatives whenever the factual
+  value was not the last category of a categorical feature. Regenerate
+  categorical alternative explanations, including stored `to_json()`
+  payloads, plots and narratives, that were produced with an affected
+  version and are still in use.
+
+## [v1.1.0](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.0) - 2026-12-02
+
+[Full changelog](https://github.com/Moffran/calibrated_explanations/compare/v1.0.2...v1.1.0)
 
 ### Added
 
-- **Narrative semantic contract (ADR-041, #227-#230):** `to_json()` and
-  `to_json_stream()` now add `metadata.narrative_context` to each explanation
-  (problem type, the class a probability refers to, threshold, requested
-  percentiles and reject/defer state, each only when CE has established it).
-  The extension is additive: no existing key changes, and payloads without it
-  still load. New `calibrated_explanations.explanations.build_narrative_spec`
-  returns an immutable, versioned `NarrativeSpec` with the prediction, every
-  rule's intervals, source references and qualifiers, in ADR-042 order. It
-  copies values without rounding, marks open one-sided interval endpoints as
-  unbounded (ADR-021), raises `ValidationError` on invalid or contradictory
-  data, and gives identical canonical JSON for identical input. It adds no
-  dependency and makes no network calls.
+- **Narrative context in explanation payloads (ADR-041, #227, #228):**
+  `to_json()` and `to_json_stream()` now add `metadata.narrative_context` to
+  each explanation (problem type, the class a probability refers to, threshold,
+  requested percentiles and reject/defer state, each only when CE has
+  established it). The extension is additive: no existing key changes, and
+  payloads without it still load. Together with the payload's prediction and
+  rule values and `canonical_rule_indices` (below), it is what custom narration
+  of a stored explanation starts from; CE adds no separate narrative record. It
+  adds no dependency and makes no network calls.
+- **Public canonical rule selection (ADR-042 D17, #204):**
+  `calibrated_explanations.explanations.canonical_rule_indices(payload, *,
+  rnk_metric=None, rnk_weight=0.5, filter_top=None)` returns the rules that the
+  single-explanation `plot()` and `to_narrative()` select for one stored
+  explanation payload (an entry of `to_json()["explanations"]`, also after a JSON
+  round trip), as strongest-first indices into its `rules` array. It needs no
+  model, explainer or calibration data, delegates to the same ranking as the
+  plots and narratives, and returns a plain `list[int]` (no scores or ranking
+  schema); the payload keeps its native rule order. Invalid arguments, missing
+  or non-numeric rule values and the `ensured` ranking of a regression
+  alternative without `metadata.narrative_context` raise `ValidationError`.
+  Payloads written before v1.1.0 can carry misaligned rule values (#262), so for
+  them the selection need not match the original plot.
 
 ### Changed
 
-- Added a no-installation browser Quick Start with parallel classification and
-  regression examples and Decision Lab exercises. Clarified the reading order
-  in each of the four documentation sections.
-
-- **Experimental source-faithful documentation refinement:** correct binary and
-  threshold-bound indexing, opt-in difficulty estimation and unsupported payload
-  calls. Reconcile regulatory references and review questions, shorten ML
-  prerequisites, and clarify the roles of existing learning and reference pages.
-  Public URLs, navigation and previously published candidates are preserved.
-
-- **Experimental documentation:** distinguish prediction calibration, interval
-  coverage and explanation ranges; correct API descriptions and regulatory
-  references while retaining unresolved scientific and legal review questions.
-  Shorten peripheral ML background and connect the existing worked case from
-  substituted feature values to factual weights and alternative predictions.
-
+- **Behaviour change: serialize per-rule weights and predictions from the rule
+  table (#262, v1.1.0):** `to_json()`, `to_json_stream()` and multiclass
+  `to_json()` now read each rule's `rule_weight` and `rule_prediction` from the
+  matching entry in the explanation's rule table (`conjunctive_rules` when
+  present, otherwise `rules` / `get_rules()`) rather than indexing the
+  feature-aligned `feature_weights` and `feature_predict` arrays by rule
+  position. Payloads written by v1.0.x carry misaligned `rule_weight` and
+  `rule_prediction` values for factual rules (when features are ignored or have
+  zero weight), alternative rules, and conjunctive rules; v1.1.0 payloads match
+  the live rule table. Schema fields, rule order, rule count and
+  `metadata.narrative_context` are unchanged. A rule table whose per-rule
+  value arrays do not hold exactly one value per rule now raises
+  `ValidationError` instead of reusing the last value; legacy payloads without
+  per-rule values keep the feature-array fallback.
+- **Self-maintaining instruction indexes (#263, v1.1.0):** ADRs, engineering
+  standards and canonical skills now carry minimal machine-readable metadata and
+  generate their discovery indexes through
+  `scripts/quality/sync_instruction_indexes.py --write/--check`. The read-only
+  check runs in the quick and PR profiles and pre-commit, while
+  `make instruction-index-sync` performs local regeneration. Contributor and
+  platform instructions now delegate to generated catalogs, `ce-skill-registry-sync`
+  is retired, and focused tests cover source additions/changes/removals, malformed
+  metadata, stale indexes, supersession links, determinism and non-mutating checks.
+  The canonical skill catalogue moved from `.claude/skills/` to the
+  platform-neutral `skills/`. `.claude/skills/` (Claude Code) and
+  `.agents/skills/` (Codex, GitHub Copilot, Gemini CLI) are now complete
+  generated packages, reconciled by `scripts/quality/sync_skill_packages.py`
+  (`make skills-sync` / `make skills-check`; configured in
+  `[tool.skill-packages]`), which leaves unmanaged directories untouched. The
+  reference-only `.codex/skills/` and
+  `.github/skills/` shim trees, the manual `ce-doc-navigator` inventory and
+  externally owned skill copies (including two that described private
+  workspaces) were removed. No runtime behavior changes.
+- **Safer, simpler instruction and skill tooling (#266, v1.1.0):**
+  - `make skills-sync` checks all targets before writing anything and refuses
+    unsafe paths, symbolic links and junctions. A generated skill folder is
+    recognized by the notice in its `SKILL.md`; the tool replaces or removes
+    only those folders and leaves everything else alone.
+  - Binary files are copied exactly; text files always use LF line endings
+    (pinned in `.gitattributes`).
+  - ADRs and standards record supersession only as `superseded_by` on the
+    older record; the `supersedes` field was removed.
+  - `CONTRIBUTOR_INSTRUCTIONS.md` states which sources are binding: accepted
+    ADRs and active standards. Plans, issues and skills cannot override them.
+- **`multi_labels_enabled` and `interval_summary` are explicit keyword-only
+  parameters (ADR-038 graduation gate, #206, v1.1.0):**
+  `CalibratedExplainer.explain_factual`/`explore_alternatives` and the
+  `WrapCalibratedExplainer` methods of the same names now declare
+  `multi_labels_enabled: bool = False` and
+  `interval_summary: IntervalSummary | str | None = None` instead of reading
+  them from `**kwargs`. Both are no longer experimental. Existing keyword calls
+  such as `explain_factual(x, multi_labels_enabled=True, interval_summary="lower")`
+  keep working. `interval_summary` is now validated at the public boundary
+  (`ValidationError`, `details["param"] == "interval_summary"`), and `None` keeps
+  the explainer-level strategy. The plugin receives the canonical
+  `IntervalSummary` only through `ExplanationRequest.interval_summary`. The two
+  names no longer appear in `ExplanationRequest.extras`. Other plugin extension
+  kwargs are unchanged.
+  - *Behaviour change:* `multi_labels_enabled=True` on a regression explainer
+    now raises `ValidationError`. Previously it returned a multiclass collection
+    with one entry per distinct calibration target.
+  - *Behaviour change:* passing `multi_labels_enabled=True` or an
+    `interval_summary` together with `guarded_options` now emits a `UserWarning`
+    (and an INFO log) saying that the guarded path ignores it. Previously it was
+    ignored silently.
+  - *Fix:* with the FAST feature filter enabled (`CE_FEATURE_FILTER=on`), a
+    call-time `interval_summary` was dropped when the filtered request was
+    rebuilt, so explanation probabilities did not match
+    `predict_proba(..., interval_summary=...)`. It is now preserved.
+- **Fix: platform-dependent conjunction candidates:** batched conjunction
+  predictions averaged with `np.mean` (pairwise summation) and could differ by
+  one ULP from the per-combination accumulation of the legacy path. Because
+  ADR-042 ranks on exact scores, that drift reordered near-tied rules and, on
+  some CI runners, changed which size-3 conjunctions `add_conjunctions` built.
+  The batched path now accumulates in the same order, so both paths are
+  bit-identical. Values change by at most one ULP.
+- **Behaviour change: unrecognised `CE_CACHE` / `CE_PARALLEL` tokens raise
+  `ConfigurationError` (#225):** the v1.0.2 warning-and-ignore behaviour
+  announced in #219 is now fail-fast. A typo (`CE_PARALLEL=enable,thread`), a
+  directive for the other variable (`CE_CACHE=on,threads`), an unknown
+  `granularity=` value or a non-boolean `force_serial=` value raises
+  `ConfigurationError` with `details["env_var"]` and `details["token"]`; builder
+  errors also expose both alongside `capability`/`source`/`cause`. Valid tokens,
+  opt-in defaults and precedence are unchanged, and unknown `CE_*` variable names
+  still only warn (ADR-034). *Migration:* fix or remove the token named in the
+  error.
+- **Behaviour change: canonical rule ranking (ADR-042, #204, v1.1.0):** one
+  internal ranking now orders rules for `__repr__`, plots (single, collection
+  and multiclass), `to_narrative()` and its fallback, conjunction candidates
+  (batched and legacy) and `canonical_rule_indices`. Order is strongest first and
+  deterministic; serialized payloads keep native rule order.
+  - *Factual:* still ranked by `abs(weight)`. Exact ties now go to the
+    **narrower** weight interval (was: wider), then the lower rule index (was:
+    rule text or highest index). `NaN` weights rank last; `NaN` or infinite
+    widths count as maximally uncertain.
+  - *Alternatives:* `__repr__`, narratives and `add_conjunctions()` now use the
+    plot's `ensured` ranking (`rnk_weight=0.5`) instead of
+    `abs(prediction - base prediction)`, so their order and the generated
+    conjunctions can change. `rnk_metric="feature_weight"` reproduces the v1.0.x
+    order in plots and narratives and the v1.0.x candidate sets in
+    `add_conjunctions()`.
+  - *`rnk_metric="uncertainty"`* now means `ensured` with `rnk_weight=0`, so the
+    most certain (narrowest-interval) alternatives rank first. It used
+    `rnk_weight=1`, which ignored the interval width entirely. Factual plots
+    keep their old handling, with a deprecation warning (below).
+  - *Narratives follow plots:* `to_narrative()` accepts `rnk_metric`,
+    `rnk_weight` and `filter_top` with the plot defaults, and describes the same
+    rules in the same order as the plot. A single explanation describes all
+    rules; **a collection now describes at most 10 rules per instance**, as
+    `CalibratedExplanations.plot` does (pass `filter_top=None` for all). The
+    former "top features (min 3)" cut kept every rule and is gone. Alternatives
+    identical to the current prediction are dropped, as in the plot.
+    `plot(style="narrative")` forwards its ranking arguments.
+  - *`add_conjunctions()`* accepts `rnk_metric` and `rnk_weight` and takes the
+    canonical top `n_top_features` candidates of the current rules. It no longer
+    forces at least two candidates. Candidates are fixed when it runs, so pass
+    the ranking arguments you will later plot or narrate with.
+  - *Validation:* invalid ranking arguments raise `ValidationError` before any
+    change on `add_conjunctions()`, `to_narrative()` and alternative plots,
+    including a negative or non-integer `filter_top`/`n_top_features`; factual
+    `to_narrative()`/`add_conjunctions()` reject any `rnk_metric` other than
+    `"feature_weight"`.
+  - Rankings are deterministic functions of point estimates and intervals; they
+    carry no statistical guarantee and do not measure global feature importance.
+    For plain regression, `ensured` mixes predictions and widths in target units
+    without normalisation; choose `rnk_weight` for your task.
+  - FAST explanations are ranked, narrated and deprecated exactly as factual
+    ones throughout.
+  - *Multiclass multi-label alternative plot:* each class now shows the
+    selection of its own single-explanation plot, as `to_narrative()` already
+    describes it: the canonical `filter_top` prefix (default 10, previously
+    ignored, so every rule was shown) and then the removal of alternatives
+    identical to that class's prediction. The multi-label factual plot, which
+    groups rules by text across classes, is unchanged (ADR-042 D17.7).
+- **One-sided CPS intervals now expose unbounded endpoints (#237, v1.1.0):**
+  percentile requests with an open end return `-inf` or `inf` instead of a
+  finite calibration-target minimum or maximum. Existing interval keys and
+  finite-end behavior are unchanged; consumers that treated the former
+  placeholders as bounds should handle unbounded values explicitly. JSON
+  payloads encode these values as `"-inf"`/`"inf"` strings so they remain
+  standards-compliant and round-trip. Plot rendering continues to clip open
+  endpoints to the observed target range for display only. Median checks remain
+  scoped to the requested percentiles (ADR-021).
 - **Narrative provider plans withdrawn (#231, #233, #234):** the narrative
   provider plugin family, provider API and provider verification chain are not
   planned. `to_narrative()`, `to_dataframe()`, `narrate()` and
-  `plot(style="narrative")` are unchanged and keep working offline (#232).
+  `plot(style="narrative")` keep working offline (#232); their rule selection
+  and order now follow ADR-042 (see the canonical ranking entry above).
+
+### Deprecated
+
+- **`rank_features(num_to_show <= 0)` (ADR-042 D10, #204):** emits
+  `DeprecationWarning` and keeps the legacy result (`0` returns every index, a
+  negative value drops the weakest). From v1.3.0, `0` returns no indices and a
+  negative value raises `ValidationError`. `rank_features` keeps returning
+  indices strongest **last**.
+- **Factual plot `rnk_metric` other than `"feature_weight"` (ADR-042 D11,
+  #204):** `"ensured"` and `"uncertainty"` emit `DeprecationWarning` and
+  keep their legacy factual ranking until v2.0.0. Use the default
+  `rnk_metric="feature_weight"`.
+- **`calibrated_explanations.ce_agent_utils` (ADR-011, #263):** importing the
+  module emits `DeprecationWarning` (an error under `CE_DEPRECATIONS=error`);
+  importing `calibrated_explanations` does not. All 20 helpers keep working
+  until removal in v1.3.0. Use `WrapCalibratedExplainer` and the documented
+  public API directly; per-helper migration paths are in
+  `docs/migration/deprecations.md`. Agent instructions, skills, the CE-first
+  agent guide and `notebooks/quickstart_guarded.ipynb` no longer use or mention
+  the module.
+
+### Security
+
+- **Sensitive values in governance events and config diagnostics (#207,
+  ADR-034, ADR-028, STD-005):** one internal key-based redaction policy
+  (`calibrated_explanations.utils.redaction`) now serves the effective-config
+  export, plugin governance event `details` and feature-filter governance
+  records. Values under secret-like keys are replaced by `"<redacted>"`
+  case-insensitively at any depth of nested mappings and lists, before the
+  event is validated, returned or logged; secrets are never hashed and the
+  input is not modified. Schema-marked plugin config keys are now also
+  redacted in the raw `env.CE_PLUGIN_CONFIG_JSON` and `pyproject.plugin_configs`
+  export snapshots, not only in the effective plugin config, and secret-like
+  keys in every exported pyproject section (unknown keys kept by
+  `strict=False`) are redacted too. Checksum-failure
+  and feature-filter governance events no longer copy exception messages into
+  `reason`: they carry a fixed reason with the existing reason code and
+  structured details (`error_type`, `param`, expected and computed digests).
+  A declared checksum that is not a well-formed SHA-256 hex digest is
+  reported as `"<redacted>"`, so a value supplied as a checksum cannot leak
+  through the event.
+  Event schemas are unchanged. Limits: redaction is key-based and does not
+  detect secrets or personal data in free text; operational debug logs and
+  exceptions raised to the caller are unchanged.
+
+### Documentation / Governance
+
+- **Resumable, fail-fast release preflight (maintainer tooling only; no
+  library change).** `make release-preflight` now runs an ordered catalog of
+  atomic checks: static gates first, then packaging and linkcheck, one full
+  pytest run with coverage (previously up to six pytest runs), one execution
+  per release notebook (previously up to four, including Sphinx re-execution),
+  and a single strict docs build from the saved notebook outputs. Each check's
+  result is stored with a fingerprint of its inputs, environment, dependencies
+  and output artifacts; re-running the command reuses every still-valid result,
+  so a late failure no longer restarts the whole gate (`DRY_RUN=1` previews,
+  `FORCE=1` re-runs everything). `make release-finalize` re-validates every
+  stored result and always compares file content, not only git status. The
+  wheel smoke and editable-install smoke assert the exact release version, the
+  wheel smoke imports outside the source tree, and notebooks execute on a
+  kernel bound to the preflight interpreter. Over-testing and redundant-test
+  analysis and the historical pre-v1.0 deprecation-closure lane are no longer
+  release gates (they stay in `make local-checks-full`, the scheduled workflow
+  and `make deprecation-closure`). Verification profiles are now selections of
+  atomic checks instead of inheriting each other, which also removes a
+  duplicate test run from `make local-checks-pr` and a second coverage run
+  from `make local-checks-full`.
+- **Probabilistic regression: one calibrated event per threshold (#252,
+  ADR-021 §3).** Documentation only; no algorithm, output or API change. Each
+  threshold (scalar, tuple or per-instance) is calibrated by its own
+  Venn-Abers calibrator, so probabilities for different thresholds are not
+  guaranteed to be monotone in the threshold and do not form a predictive
+  distribution, even though the underlying CPS is monotone. A tuple
+  `(a, b)` is calibrated directly on `a < y <= b`, not as the difference of
+  two scalar probabilities. The docs separate Venn-Abers multiprobability
+  validity, the point estimate, empirical calibration and joint coherence,
+  and state that sorting, clipping or isotonic smoothing across thresholds is
+  not applied and is not justified without separate analysis. See
+  `docs/foundations/concepts/probabilistic_regression.md`. The capability
+  claim `CE-CAP-PRED-PROB-001` and its requirements and TIF now name the event
+  `P(Y <= t)`, matching the API (they said `P(Y > t)`).
 
 ## [v1.0.2](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.0.2) - 2026-10-20
 

@@ -39,6 +39,8 @@ class Step:
     name: str
     command: list[str]
     optional: bool = False
+    env: tuple[tuple[str, str], ...] = ()
+    cwd: str | None = None
 
 
 @dataclass(frozen=True)
@@ -134,7 +136,7 @@ def _local_checks_coverage_file() -> str:
 
 _COVERAGE_WRITER_STEPS = {
     "Core tests with coverage",
-    "Over-testing coverage contexts",
+    "Full test suite with coverage",
 }
 _COVERAGE_READER_STEPS = {
     "Redundant tests report",
@@ -151,16 +153,20 @@ def _run_step(step: Step) -> int:
         if len(command) == 3:
             command.append(str(repo_root))
         run_cwd = Path(tempfile.mkdtemp(prefix="ce-local-check-build-"))
+    if step.cwd is not None:
+        run_cwd = Path(step.cwd)
     cmd_text = " ".join(command)
     print(f"\n[{step.name}]")
     print(f"$ {cmd_text}")
     env = dict(os.environ)
     env.setdefault("PRE_COMMIT_HOME", str(Path(".cache/pre-commit").resolve()))
+    env.update(dict(step.env))
     if step.name in _COVERAGE_WRITER_STEPS or step.name in _COVERAGE_READER_STEPS:
         env.setdefault("COVERAGE_FILE", _local_checks_coverage_file())
     if step.name in {
         "Core tests (no viz/no cov)",
         "Core tests with coverage",
+        "Full test suite with coverage",
         "Unit tests (fast/no viz/no slow/no cov)",
         "All non-viz tests (no coverage)",
     }:
@@ -454,28 +460,97 @@ def _active_deprecation_rows(ledger_path: Path) -> list[dict[str, str]]:
     return rows
 
 
-def _write_active_deprecations_report(rows: list[dict[str, str]], output_path: Path) -> int:
+def _ledger_version(text: str) -> tuple[int, ...] | None:
+    """Return the numeric release tuple of a ledger cell such as ``v1.3.0``."""
+    try:
+        from packaging.version import InvalidVersion, Version  # noqa: PLC0415
+    except ImportError:  # pragma: no cover - packaging ships with pip/setuptools
+        return None
+    try:
+        return Version(text.strip().strip("`").lstrip("vV")).release
+    except InvalidVersion:
+        return None
+
+
+def _current_package_version() -> tuple[int, ...] | None:
+    """Return the release tuple of the working tree, or of the installed package."""
+    raw: str | None = None
+    if Path("pyproject.toml").is_file():
+        raw = _pyproject_release_version()
+    else:
+        try:
+            from importlib.metadata import PackageNotFoundError, version  # noqa: PLC0415
+
+            raw = version("calibrated-explanations")
+        except PackageNotFoundError:
+            return None
+    return _ledger_version(raw)
+
+
+def _deprecation_blocking_reason(
+    row: dict[str, str], current: tuple[int, ...] | None
+) -> str | None:
+    """Return why an Active ledger row blocks under ADR-011, or ``None``.
+
+    v1.0.0 shipped with zero active deprecations (ADR-011 finalization
+    exception). After it the default policy applies: a row needs a parseable
+    ``Deprecated since`` and ``Removal ETA``; the ETA must leave at least two
+    minor releases (or be a later major); and the ETA must not be overdue for
+    the current version.
+    """
+    since = _ledger_version(row["deprecated_since"])
+    eta = _ledger_version(row["removal_eta"])
+    if since is None or eta is None:
+        return "unparsable 'Deprecated since' or 'Removal ETA' version"
+    since_major, since_minor = (since + (0, 0))[:2]
+    eta_major, eta_minor = (eta + (0, 0))[:2]
+    if eta_major == since_major and eta_minor < since_minor + 2:
+        return "removal ETA is inside the two-minor deprecation window"
+    if eta_major < since_major:
+        return "removal ETA precedes the deprecation"
+    if current is None:
+        return "current package version is unknown"
+    if current >= eta:
+        return "removal ETA has been reached; remove the deprecated surface"
+    return None
+
+
+def _write_active_deprecations_report(
+    rows: list[dict[str, str]],
+    output_path: Path,
+    current_version: tuple[int, ...] | None = None,
+) -> int:
     """Write the active-deprecation ledger artifact and return its gate code.
 
-    Any row present in the Active deprecations section is blocking for 1.0.0rc1.
-    The Active deprecations section must be empty before the RC gate passes.
+    Active rows are reported. A row blocks only when it breaks the ADR-011
+    lifecycle (see :func:`_deprecation_blocking_reason`), so deprecations
+    introduced after v1.0.0 can stay active until their removal ETA.
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    reasons = {
+        row["deprecated_symbol"]: reason
+        for row in rows
+        if (reason := _deprecation_blocking_reason(row, current_version)) is not None
+    }
     payload = {
         "schema_version": 1,
         "generated_at": _utc_now_iso(),
-        "status": "pass" if not rows else "fail",
+        "status": "pass" if not reasons else "fail",
         "active_rows_count": len(rows),
-        "blocking_rows_count": len(rows),
-        "blocking_symbols": [r["deprecated_symbol"] for r in rows],
+        "active_symbols": [r["deprecated_symbol"] for r in rows],
+        "blocking_rows_count": len(reasons),
+        "blocking_symbols": list(reasons),
+        "blocking_reasons": reasons,
     }
     output_path.write_text(
         json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
-    if rows:
-        print("ERROR: Active deprecations remain in docs/migration/deprecations.md:")
-        for row in rows:
-            print(f"  {row['deprecated_symbol']} (ETA: {row['removal_eta']})")
+    for row in rows:
+        print(f"Active deprecation: {row['deprecated_symbol']} (ETA: {row['removal_eta']})")
+    if reasons:
+        print("ERROR: Active deprecations break the ADR-011 lifecycle:")
+        for symbol, reason in reasons.items():
+            print(f"  {symbol}: {reason}")
         return 1
     return 0
 
@@ -523,13 +598,13 @@ def deprecation_closure_steps() -> list[Step]:
 
 
 def run_deprecation_ledger_gate() -> int:
-    """Fail when any active deprecation remains in the ledger.
+    """Fail when an active deprecation breaks the ADR-011 lifecycle.
 
-    This is the v1 zero-active-deprecation enforcement folded into the PR
-    profile by v0.11.6 Task 60 (it replaces the removed
-    ``deprecation-check.yml`` workflow, which re-ran the full unit suite on
-    every PR). The heavier focused-test lane remains available via
-    ``--deprecation-closure``.
+    Folded into the PR profile by v0.11.6 Task 60 (it replaces the removed
+    ``deprecation-check.yml`` workflow). Until v1.0.0 it enforced zero active
+    deprecations; from v1.1.0 active rows are allowed while they keep a valid
+    two-minor removal ETA that has not been reached. The heavier focused-test
+    lane remains available via ``--deprecation-closure``.
     """
     try:
         rows = _active_deprecation_rows(Path("docs/migration/deprecations.md"))
@@ -537,7 +612,9 @@ def run_deprecation_ledger_gate() -> int:
         print(f"ERROR: {exc}")
         return 1
     return _write_active_deprecations_report(
-        rows, Path("reports/deprecations/active_deprecations_check.json")
+        rows,
+        Path("reports/deprecations/active_deprecations_check.json"),
+        _current_package_version(),
     )
 
 
@@ -551,7 +628,7 @@ def run_deprecation_closure() -> int:
     step_started_at = time.monotonic()
     try:
         rows = _active_deprecation_rows(Path("docs/migration/deprecations.md"))
-        rc = _write_active_deprecations_report(rows, ledger_report)
+        rc = _write_active_deprecations_report(rows, ledger_report, _current_package_version())
     except RuntimeError as exc:
         print(f"ERROR: {exc}")
         rc = 1
@@ -635,11 +712,13 @@ def _is_network_fetch_failure(stderr: str) -> bool:
 
 
 def _pytest_supports_no_cov() -> bool:
-    """Return True if pytest supports the --no-cov option."""
-    result = subprocess.run(
-        [sys.executable, "-m", "pytest", "--help"], check=False, capture_output=True, text=True
-    )
-    return "--no-cov" in (result.stdout or "")
+    """Return True if pytest supports the --no-cov option.
+
+    ``--no-cov`` is registered only by the pytest-cov plugin, so checking that
+    the plugin is importable is equivalent to probing ``pytest --help``, which
+    costs several seconds per call before the first check can start.
+    """
+    return importlib.util.find_spec("pytest_cov") is not None
 
 
 def _changed_python_targets() -> list[str]:
@@ -654,7 +733,18 @@ def _changed_python_targets() -> list[str]:
         return default_targets
 
     commands = [
-        [git, "diff", "--name-only", "--relative", "HEAD", "--", "src", "tests", "scripts"],
+        [
+            git,
+            "diff",
+            "--name-only",
+            "--relative",
+            "--diff-filter=d",
+            "HEAD",
+            "--",
+            "src",
+            "tests",
+            "scripts",
+        ],
         [git, "ls-files", "--others", "--exclude-standard", "--", "src", "tests", "scripts"],
     ]
     changed: list[str] = []
@@ -714,66 +804,131 @@ def _all_non_viz_pytest_command() -> list[str]:
 
 
 def _quick_steps(mypy_targets: list[str], lint_targets: list[str]) -> list[Step]:
-    """Return the inner-loop verification steps."""
-    steps: list[Step] = []
-    if lint_targets:
-        steps.extend(
-            [
-                Step("Ruff check", _ruff_check_command(*lint_targets)),
-                Step("Ruff format check", _ruff_format_check_command(*lint_targets)),
-            ]
-        )
-    if mypy_targets:
-        steps.append(
+    """Return the inner-loop verification steps: fast static checks, then fast unit tests."""
+    return [
+        *_static_steps(mypy_targets, lint_targets, profile="quick"),
+        Step("Unit tests (fast/no viz/no slow/no cov)", _quick_pytest_command()),
+    ]
+
+
+# pre-commit hooks whose command is identical to a direct static check run in
+# the same environment (same interpreter, same script, same arguments), so
+# running the hook again adds no verification. The ruff hooks are *not* listed:
+# pre-commit pins its own ruff version (also used by pre-commit.ci), which can
+# lint and format differently from the environment's ruff used by the direct
+# checks. The other hooks (bandit, codespell, whitespace/EOF/line-ending
+# fixers, large files) have no direct counterpart.
+PRE_COMMIT_DUPLICATE_HOOKS = (
+    "ci-policy-full-inventory",
+    "instruction-index-check",
+    "skills-check",
+)
+
+
+def _pre_commit_step() -> Step:
+    """Return the pre-commit step that runs only hooks without a direct check.
+
+    The fixer hooks fail when they modify a file, so a mutation stops the run
+    instead of silently invalidating checks that already passed.
+    """
+    return Step(
+        "Pre-commit (hooks without a direct check)",
+        ["pre-commit", "run", "--all-files"],
+        env=(("SKIP", ",".join(PRE_COMMIT_DUPLICATE_HOOKS)),),
+    )
+
+
+_QUICK = frozenset({"quick", "pr", "release"})
+_PR = frozenset({"pr", "release"})
+_PR_ONLY = frozenset({"pr"})
+_RELEASE_ONLY = frozenset({"release"})
+
+
+def _static_steps(mypy_targets: list[str], lint_targets: list[str], *, profile: str) -> list[Step]:
+    """Return the shared static checks selected by ``profile``, in fail-fast order.
+
+    Every profile selects from this one ordered catalog, so a check runs at
+    the same relative position in ``quick``, ``task``, ``pr``, ``full``,
+    ``local-checks-release`` and ``release-preflight`` (#274). The order
+    follows measured cost and real dependencies:
+
+    1. cheap lint, format, marker-hygiene and policy checks (< 1 s each);
+    2. the remaining governance and quality gates, cheapest first; the
+       capability-evidence refresh (release only) precedes the two checks
+       that read the evidence it writes;
+    3. the generated-report local-path guard, after every report-writing
+       static check (release runs it last instead);
+    4. expensive static analysis: Mypy, then pydocstyle.
+
+    ``profile`` is ``"quick"`` (also ``task``), ``"pr"`` (also ``full``) or
+    ``"release"``. ``quick`` lints the changed ``lint_targets``; the other
+    profiles lint the whole repository.
+    """
+    repository_wide = profile != "quick"
+    if repository_wide:
+        lint = [
+            Step(
+                "Ruff check (full repository)",
+                _python_cmd("-m", "ruff", "check", "--extend-exclude", "*.ipynb,*.md", "."),
+            ),
+            Step(
+                "Ruff format check (full repository)",
+                _python_cmd(
+                    "-m", "ruff", "format", "--check", "--extend-exclude", "*.ipynb,*.md", "."
+                ),
+            ),
+        ]
+    elif lint_targets:
+        lint = [
+            Step("Ruff check", _ruff_check_command(*lint_targets)),
+            Step("Ruff format check", _ruff_format_check_command(*lint_targets)),
+        ]
+    else:
+        lint = []
+    mypy = (
+        [
             Step(
                 "Mypy (Phase 1B scope)",
                 _python_cmd("-m", "mypy", *mypy_targets, "--config-file", "pyproject.toml"),
             )
-        )
-    steps.extend(
-        [
-            Step("ADR-001 boundary check", _python_cmd("scripts/quality/check_import_graph.py")),
-            Step(
-                "ADR-002 compliance check",
-                _python_cmd("scripts/quality/check_adr002_compliance.py"),
-            ),
-            Step("Unit tests (fast/no viz/no slow/no cov)", _quick_pytest_command()),
         ]
+        if mypy_targets
+        else []
     )
-    return steps
-
-
-def _pr_steps(
-    mypy_targets: list[str], lint_targets: list[str], *, pre_commit_available: bool
-) -> list[Step]:
-    """Return the PR-scope verification steps."""
-    steps = list(_quick_steps(mypy_targets, lint_targets))
-    steps.extend(
-        [
+    src_root = "src/calibrated_explanations"
+    catalog: list[tuple[frozenset[str], Step]] = [
+        # 1. Cheap lint, format, marker hygiene and policy checks.
+        *((_QUICK, step) for step in lint),
+        (
+            _PR,
+            Step(
+                "Ruff naming enforcement (STD-001)",
+                _python_cmd("-m", "ruff", "check", "--select", "N"),
+            ),
+        ),
+        (
+            _QUICK,
+            Step(
+                "ADR-030 marker hygiene",
+                _python_cmd(
+                    "scripts/quality/check_marker_hygiene.py",
+                    "--check",
+                    "--report",
+                    "reports/marker-hygiene/marker_hygiene_report.json",
+                    "--baseline",
+                    ".github/marker-hygiene-baseline.json",
+                ),
+            ),
+        ),
+        (
+            _PR,
             Step(
                 "CI policy (full inventory)",
                 _python_cmd("scripts/quality/validate_ci_policy.py", "--full-inventory"),
             ),
-            Step(
-                "Ruff naming enforcement (ADR-017)",
-                _python_cmd("-m", "ruff", "check", "--select", "N"),
-            ),
-            Step(
-                "Notebook naming lint (ADR-018 notebooks)",
-                _python_cmd("-m", "nbqa", "ruff", "notebooks", "--select", "N"),
-            ),
-            Step(
-                "pydocstyle (ADR-018 baseline)",
-                _python_cmd("-m", "pydocstyle", "src", "tests"),
-            ),
-            Step(
-                "Agent instruction consistency",
-                _python_cmd("scripts/quality/check_agent_instruction_consistency.py"),
-            ),
-            Step(
-                "Zero-active-deprecation ledger gate (v1)",
-                _python_cmd("scripts/local_checks.py", "--deprecation-ledger"),
-            ),
+        ),
+        (
+            _PR,
             Step(
                 "evaluation/ freeze guard (tracked files)",
                 _python_cmd(
@@ -788,54 +943,167 @@ def _pr_steps(
                     ),
                 ),
             ),
+        ),
+        (
+            _PR,
+            Step(
+                "Deprecation ledger gate (ADR-011)",
+                _python_cmd("scripts/local_checks.py", "--deprecation-ledger"),
+            ),
+        ),
+        (
+            _PR,
+            Step(
+                "Agent instruction consistency",
+                _python_cmd("scripts/quality/check_agent_instruction_consistency.py"),
+            ),
+        ),
+        # 2. Remaining governance and quality gates, cheapest first.
+        (
+            _PR,
             Step(
                 "Docstring coverage",
                 _python_cmd("scripts/quality/check_docstring_coverage.py", "--fail-under", "94.0"),
             ),
+        ),
+        (
+            _QUICK,
+            Step(
+                "ADR-002 compliance check",
+                _python_cmd("scripts/quality/check_adr002_compliance.py"),
+            ),
+        ),
+        (
+            _PR,
+            Step(
+                "Parameter naming CI guard (removed aliases)",
+                _python_cmd(
+                    "scripts/quality/check_parameter_naming.py", "--root", src_root, "--check"
+                ),
+            ),
+        ),
+        (
+            _RELEASE_ONLY,
+            Step(
+                "Notebook audit",
+                _python_cmd(
+                    "scripts/quality/audit_notebook_api.py",
+                    "notebooks",
+                    "--json",
+                    "artifacts/notebook_audit.json",
+                ),
+            ),
+        ),
+        (
+            _PR,
+            Step(
+                "Release-profile meta-test guard",
+                _python_cmd(
+                    "scripts/quality/check_no_release_profile_meta_tests.py",
+                    "--report",
+                    "reports/quality/meta_test_guard.json",
+                ),
+            ),
+        ),
+        (
+            _PR,
             Step(
                 "STD-005 logger domain enforcement",
                 _python_cmd(
                     "scripts/quality/check_logging_domains.py",
                     "--root",
-                    "src/calibrated_explanations",
+                    src_root,
                     "--report",
                     "reports/quality/logging_domain_report.json",
                 ),
             ),
+        ),
+        (
+            _PR,
+            Step(
+                "ADR-030 test-helper export guard",
+                _python_cmd(
+                    "scripts/quality/check_no_test_helper_exports.py",
+                    "--root",
+                    src_root,
+                    "--report",
+                    "reports/anti-pattern-analysis/test_helper_wrapper_report.json",
+                ),
+            ),
+        ),
+        (
+            _PR,
+            Step(
+                "ADR-006 trust-mutation primitive guard",
+                _python_cmd(
+                    "scripts/quality/check_trust_mutation_primitive.py",
+                    "--root",
+                    src_root,
+                    "--report",
+                    "reports/trust_mutation_inventory.json",
+                    "--check",
+                ),
+            ),
+        ),
+        (
+            _QUICK,
+            Step("ADR-001 boundary check", _python_cmd("scripts/quality/check_import_graph.py")),
+        ),
+        (
+            _PR,
             Step(
                 "STD-001 nomenclature enforcement",
                 _python_cmd(
                     "scripts/quality/check_std001_nomenclature.py",
                     "--root",
-                    "src/calibrated_explanations",
+                    src_root,
                     "--report",
                     "reports/nomenclature_violation_inventory.json",
                     "--check",
                 ),
             ),
+        ),
+        (
+            _PR,
             Step(
-                "Parameter naming CI guard (removed aliases)",
+                "ADR-034 ConfigManager usage guard",
                 _python_cmd(
-                    "scripts/quality/check_parameter_naming.py",
+                    "scripts/quality/check_config_manager_usage.py",
                     "--root",
-                    "src/calibrated_explanations",
+                    src_root,
+                    "--scope",
+                    "runtime",
+                    "--report",
+                    "reports/quality/config_manager_usage_report.json",
                     "--check",
                 ),
             ),
-            Step(
-                "Capability-chain validator",
-                _python_cmd("scripts/quality/validate_capability_chain.py", "--check"),
-            ),
-            Step(
-                "Raw evidence structural validation",
-                _python_cmd("scripts/generate_tif_evidence.py", "--validate-existing"),
-            ),
+        ),
+        (
+            _PR,
             Step(
                 "Private-member scan",
                 _python_cmd(
                     "scripts/anti-pattern-analysis/scan_private_usage.py", "tests", "--check"
                 ),
             ),
+        ),
+        (
+            _QUICK,
+            Step(
+                "Instruction index consistency",
+                _python_cmd("scripts/quality/sync_instruction_indexes.py", "--check"),
+            ),
+        ),
+        (
+            _QUICK,
+            Step(
+                "Skill package consistency",
+                _python_cmd("scripts/quality/sync_skill_packages.py", "--check"),
+            ),
+        ),
+        (
+            _PR,
             Step(
                 "ADR-030 anti-pattern detector",
                 _python_cmd(
@@ -851,16 +1119,50 @@ def _pr_steps(
                     ".github/test-quality-baseline.json",
                 ),
             ),
+        ),
+        (
+            _RELEASE_ONLY,
             Step(
-                "ADR-030 test-helper export guard",
+                "Warning policy",
                 _python_cmd(
-                    "scripts/quality/check_no_test_helper_exports.py",
-                    "--root",
-                    "src/calibrated_explanations",
+                    "scripts/quality/check_warning_policy.py",
+                    "--check",
                     "--report",
-                    "reports/anti-pattern-analysis/test_helper_wrapper_report.json",
+                    "reports/quality/warning_policy.json",
                 ),
             ),
+        ),
+        (
+            _PR,
+            Step(
+                "Notebook naming lint (STD-002 notebooks)",
+                _python_cmd("-m", "nbqa", "ruff", "notebooks", "--select", "N"),
+            ),
+        ),
+        # Writes reports/verification/, which the next two checks read.
+        (
+            _RELEASE_ONLY,
+            Step(
+                "Capability evidence refresh",
+                _python_cmd("scripts/generate_tif_evidence.py", "--check-current"),
+            ),
+        ),
+        (
+            _PR,
+            Step(
+                "Capability-chain validator",
+                _python_cmd("scripts/quality/validate_capability_chain.py", "--check"),
+            ),
+        ),
+        (
+            _PR,
+            Step(
+                "Raw evidence structural validation",
+                _python_cmd("scripts/generate_tif_evidence.py", "--validate-existing"),
+            ),
+        ),
+        (
+            _PR,
             Step(
                 "Class-surface allowlist gate",
                 _python_cmd(
@@ -870,41 +1172,17 @@ def _pr_steps(
                     "reports/quality/class_surface_allowlist_report.json",
                 ),
             ),
+        ),
+        (
+            _PR,
             Step(
-                "ADR-006 trust-mutation primitive guard",
-                _python_cmd(
-                    "scripts/quality/check_trust_mutation_primitive.py",
-                    "--root",
-                    "src/calibrated_explanations",
-                    "--report",
-                    "reports/trust_mutation_inventory.json",
-                    "--check",
-                ),
+                "Forbidden doc-pattern gates",
+                _python_cmd("scripts/quality/check_forbidden_doc_patterns.py", "--all-checks"),
             ),
-            Step(
-                "ADR-034 ConfigManager usage guard",
-                _python_cmd(
-                    "scripts/quality/check_config_manager_usage.py",
-                    "--root",
-                    "src/calibrated_explanations",
-                    "--scope",
-                    "runtime",
-                    "--report",
-                    "reports/quality/config_manager_usage_report.json",
-                    "--check",
-                ),
-            ),
-            Step(
-                "ADR-030 marker hygiene",
-                _python_cmd(
-                    "scripts/quality/check_marker_hygiene.py",
-                    "--check",
-                    "--report",
-                    "reports/marker-hygiene/marker_hygiene_report.json",
-                    "--baseline",
-                    ".github/marker-hygiene-baseline.json",
-                ),
-            ),
+        ),
+        # 3. Reads the reports written above; release runs it as its last check.
+        (
+            _PR_ONLY,
             Step(
                 "Generated report local-path guard",
                 _python_cmd(
@@ -914,40 +1192,50 @@ def _pr_steps(
                     "reports/quality/no_local_paths_report.json",
                 ),
             ),
-            Step(
-                "Forbidden doc-pattern gates",
-                _python_cmd(
-                    "scripts/quality/check_forbidden_doc_patterns.py",
-                    "--all-checks",
-                ),
-            ),
-            Step(
-                "Release-profile meta-test guard",
-                _python_cmd(
-                    "scripts/quality/check_no_release_profile_meta_tests.py",
-                    "--report",
-                    "reports/quality/meta_test_guard.json",
-                ),
-            ),
-            Step("All non-viz tests (no coverage)", _all_non_viz_pytest_command()),
-        ]
-    )
+        ),
+        # 4. Expensive static analysis.
+        *((_QUICK, step) for step in mypy),
+        (
+            _PR,
+            Step("pydocstyle (STD-002 baseline)", _python_cmd("-m", "pydocstyle", "src", "tests")),
+        ),
+    ]
+    selected = "pr" if profile == "full" else profile
+    return [step for profiles, step in catalog if selected in profiles]
+
+
+def _pr_steps(
+    mypy_targets: list[str], lint_targets: list[str], *, pre_commit_available: bool
+) -> list[Step]:
+    """Return the PR-scope verification steps.
+
+    Profiles are selections of atomic checks rather than chains of other
+    profiles: every static gate runs before any test execution, and the
+    non-viz suite subsumes the quick profile's fast unit-test subset, so that
+    subset is not run a second time.
+    """
+    steps = _static_steps(mypy_targets, lint_targets, profile="pr")
     if pre_commit_available:
-        steps.append(Step("Pre-commit", ["pre-commit", "run", "--all-files"]))
+        steps.append(_pre_commit_step())
+    steps.append(Step("All non-viz tests (no coverage)", _all_non_viz_pytest_command()))
     return steps
 
 
 def _full_steps(
     mypy_targets: list[str], lint_targets: list[str], *, pre_commit_available: bool
 ) -> list[Step]:
-    """Return the heavier main/full verification steps."""
-    steps = list(_pr_steps(mypy_targets, lint_targets, pre_commit_available=pre_commit_available))
+    """Return the heavier main/full verification steps.
+
+    One pytest run collects functional results, whole-library coverage,
+    per-module coverage input (``coverage.xml``) and per-test coverage
+    contexts. The over-testing and redundant-test analyses read that same
+    coverage data file instead of re-running the suite.
+    """
+    steps = _static_steps(mypy_targets, lint_targets, profile="full")
+    if pre_commit_available:
+        steps.append(_pre_commit_step())
     steps.extend(
         [
-            Step(
-                "Docs build (HTML)",
-                [sys.executable, "-m", "sphinx", "-b", "html", "docs", "docs/_build/html"],
-            ),
             Step(
                 "Core tests with coverage",
                 [
@@ -967,30 +1255,6 @@ def _full_steps(
             Step(
                 "Per-module coverage gates",
                 _python_cmd("scripts/quality/check_coverage_gates.py", "coverage.xml"),
-            ),
-            Step("Micro benchmark", _python_cmd("scripts/perf/micro_bench_perf.py")),
-            Step(
-                "Perf thresholds",
-                _python_cmd(
-                    "scripts/perf/check_perf_micro.py",
-                    "tests/benchmarks/micro_current.json",
-                    "tests/benchmarks/perf_thresholds.json",
-                ),
-            ),
-            Step(
-                "Over-testing coverage contexts",
-                [
-                    sys.executable,
-                    "-m",
-                    "pytest",
-                    "-q",
-                    "-o",
-                    "addopts=",
-                    "--cov=src/calibrated_explanations",
-                    "--cov-config=pyproject.toml",
-                    "--cov-context=test",
-                    "--no-cov-on-fail",
-                ],
             ),
             Step(
                 "Over-testing report",
@@ -1013,95 +1277,19 @@ def _full_steps(
                 "Redundant tests report",
                 _python_cmd("scripts/over_testing/detect_redundant_tests.py"),
             ),
-        ]
-    )
-    return steps
-
-
-def _release_steps(
-    mypy_targets: list[str], lint_targets: list[str], *, pre_commit_available: bool
-) -> list[Step]:
-    """Return the release-oriented verification steps."""
-    steps = list(_full_steps(mypy_targets, lint_targets, pre_commit_available=pre_commit_available))
-    steps.extend(
-        [
+            Step("Micro benchmark", _python_cmd("scripts/perf/micro_bench_perf.py")),
             Step(
-                "Dependency audit",
-                _dependency_audit_command(),
-            ),
-            Step(
-                "Notebook audit",
+                "Perf thresholds",
                 _python_cmd(
-                    "scripts/quality/audit_notebook_api.py",
-                    "notebooks",
-                    "--json",
-                    "artifacts/notebook_audit.json",
+                    "scripts/perf/check_perf_micro.py",
+                    "tests/benchmarks/micro_current.json",
+                    "tests/benchmarks/perf_thresholds.json",
                 ),
             ),
             Step(
-                "Notebook execution report",
-                _python_cmd(
-                    "scripts/docs/run_notebooks.py",
-                    "--mode",
-                    "advisory",
-                    "--output",
-                    "reports/docs/notebook_execution_report.json",
-                ),
+                "Docs build (HTML)",
+                [sys.executable, "-m", "sphinx", "-b", "html", "docs", "docs/_build/html"],
             ),
-            Step(
-                "Strict docs build",
-                [sys.executable, "-m", "sphinx", "-W", "--keep-going", "docs", "docs/_build/html"],
-            ),
-            Step(
-                "Docs linkcheck",
-                [
-                    sys.executable,
-                    "-m",
-                    "sphinx",
-                    "-b",
-                    "linkcheck",
-                    "-D",
-                    "nbsphinx_execute=never",
-                    "docs",
-                    "docs/_build/linkcheck",
-                ],
-            ),
-            Step(
-                "Warning policy",
-                _python_cmd(
-                    "scripts/quality/check_warning_policy.py",
-                    "--check",
-                    "--report",
-                    "reports/quality/warning_policy.json",
-                ),
-            ),
-            Step(
-                "Deprecation closure",
-                _python_cmd("scripts/local_checks.py", "--deprecation-closure"),
-            ),
-            Step(
-                "Version alignment",
-                _python_cmd(
-                    "scripts/quality/check_version_alignment.py",
-                    "--check",
-                    "--allow-normalized",
-                ),
-            ),
-            Step("Release packaging build", _python_cmd("-m", "build")),
-            Step(
-                "Release packaging artifact smoke",
-                _python_cmd(
-                    "scripts/quality/check_packaging_artifacts.py",
-                    "--clean-dist",
-                    "--report",
-                    "reports/packaging/license_artifact_check.json",
-                ),
-            ),
-            Step(
-                "Capability evidence refresh",
-                _python_cmd("scripts/generate_tif_evidence.py", "--check-current"),
-            ),
-            Step("Public API snapshot", _python_cmd("scripts/quality/snapshot_public_api.py")),
         ]
     )
     return steps
@@ -1177,44 +1365,852 @@ def _purge_release_transient_async_logs() -> None:
             print(f"Sanitized stale transient release log: {path.as_posix()}")
 
 
-def _release_notebook_steps() -> list[Step]:
-    """Return the strict in-place notebook execution steps for releases."""
-    standard_paths = _resolve_release_notebook_paths(RELEASE_STANDARD_NOTEBOOK_PATTERNS)
-    slow_paths = _resolve_release_notebook_paths(RELEASE_SLOW_NOTEBOOK_PATTERNS)
-    steps = [
-        Step(
-            "Release notebooks (saved in-place)",
-            _python_cmd(
-                "-m",
-                "jupyter",
-                "nbconvert",
-                "--to",
-                "notebook",
-                "--execute",
-                "--inplace",
-                "--ExecutePreprocessor.timeout=600",
-                *standard_paths,
-            ),
+# ---------------------------------------------------------------------------
+# Release verification catalog and resumable release-preflight engine
+# ---------------------------------------------------------------------------
+#
+# Design principle: one check, one execution, one reusable verification
+# result. Every release check is atomic, has a stable id, and declares the
+# (deliberately coarse) inputs it depends on. Release-preflight records a
+# fingerprint of those inputs per check and reuses a passed result while the
+# fingerprint, its dependencies and its declared output artifacts are
+# unchanged. ``make release-preflight FORCE=1`` discards all stored results.
+
+PHASE_PREPARATION = "0-preparation"
+PHASE_STATIC = "1-static"
+PHASE_PACKAGE = "2-package-and-docs-precheck"
+PHASE_BEHAVIORAL = "3-behavioral"
+PHASE_EXAMPLES = "4-examples-and-assurance"
+PHASE_DOCS = "5-final-documentation"
+PHASE_FINAL = "6-release-readiness"
+
+PREFLIGHT_REPORT_SCHEMA_VERSION = 2
+PREFLIGHT_MAX_PASSES = 3
+NETWORK_RESULT_MAX_AGE_SECONDS = 24 * 3600
+ROOT_FILES = ":root"
+_GENERATED_PREFIXES = ("reports/", "artifacts/")
+_UNIVERSE_SKIP_PREFIXES = ("docs/_build/", "dist/", "build/")
+NOTEBOOK_REPORT_DIR = Path("reports/docs/notebooks")
+NOTEBOOK_CELL_TIMEOUT_SECONDS = 600
+NOTEBOOK_TIMEOUT_SECONDS = 3600
+SLOW_NOTEBOOK_CELL_TIMEOUT_SECONDS = 5400
+SLOW_NOTEBOOK_TIMEOUT_SECONDS = 7200
+
+
+@dataclass(frozen=True)
+class InputScope:
+    """Coarse, conservative description of the files a release check depends on.
+
+    ``include`` entries are directory prefixes ending in ``/``, exact file
+    paths, ``""`` (every non-generated file) or :data:`ROOT_FILES` (top-level
+    files). Generated trees (``reports/``, ``artifacts/``) are only included
+    when named explicitly. Notebooks are hashed by cell source only unless
+    ``notebook_outputs`` is set, so executing a notebook in place does not
+    invalidate checks that only depend on its code; the same flag controls
+    whether non-notebook files under ``notebooks/`` (rendered plots) count.
+    ``environment`` is ``"full"`` (interpreter and installed distributions),
+    ``"interpreter"`` or ``"none"``.
+    """
+
+    include: tuple[str, ...] = ("",)
+    exclude: tuple[str, ...] = ()
+    notebook_outputs: bool = False
+    environment: str = "full"
+    git_head: bool = False
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the JSON form stored in the release-preflight report."""
+        return {
+            "include": list(self.include),
+            "exclude": list(self.exclude),
+            "notebook_outputs": self.notebook_outputs,
+            "environment": self.environment,
+            "git_head": self.git_head,
+        }
+
+    @classmethod
+    def from_dict(cls, payload: dict[str, object]) -> InputScope:
+        """Rebuild a scope from its stored JSON form."""
+        return cls(
+            include=tuple(str(item) for item in payload.get("include", [""])),  # type: ignore[union-attr]
+            exclude=tuple(str(item) for item in payload.get("exclude", [])),  # type: ignore[union-attr]
+            notebook_outputs=bool(payload.get("notebook_outputs", False)),
+            environment=str(payload.get("environment", "full")),
+            git_head=bool(payload.get("git_head", False)),
         )
-    ]
-    if slow_paths:
-        steps.append(
-            Step(
-                "Release slow notebook (saved in-place)",
-                _python_cmd(
-                    "-m",
-                    "jupyter",
-                    "nbconvert",
-                    "--to",
-                    "notebook",
-                    "--execute",
-                    "--inplace",
-                    "--ExecutePreprocessor.timeout=5400",
-                    *slow_paths,
-                ),
+
+    def matches(self, path: str) -> bool:
+        """Return whether ``path`` (repo-relative, posix) is an input of this scope."""
+        if any(path == item or path.startswith(item) for item in self.exclude if item):
+            return False
+        if (
+            path.startswith("notebooks/")
+            and not path.endswith((".ipynb", ".md"))
+            and not self.notebook_outputs
+        ):
+            return False
+        generated = path.startswith(_GENERATED_PREFIXES)
+        for item in self.include:
+            if item == "":
+                if not generated:
+                    return True
+            elif item == ROOT_FILES:
+                if "/" not in path:
+                    return True
+            elif item.endswith("/"):
+                if path.startswith(item):
+                    return True
+            elif path == item:
+                return True
+        return False
+
+
+SCOPE_ALL = InputScope()
+SCOPE_ALL_WITH_EVIDENCE = InputScope(include=("", "reports/verification/"))
+SCOPE_TESTS = InputScope(include=("", "reports/verification/"), exclude=("notebooks/",))
+SCOPE_DOCS = InputScope(exclude=("tests/",), notebook_outputs=True)
+SCOPE_DOC_LINKS = InputScope(exclude=("tests/",), environment="none")
+SCOPE_PACKAGE = InputScope(include=(ROOT_FILES, "src/"))
+SCOPE_INSTALL = InputScope(
+    include=("pyproject.toml", "setup.py", "requirements.txt", "constraints.txt"),
+    environment="interpreter",
+)
+SCOPE_DEPENDENCY_AUDIT = InputScope(
+    include=("requirements.txt", "docs/requirements-doc.txt", "constraints.txt", "pyproject.toml"),
+    environment="none",
+)
+SCOPE_PERF = InputScope(include=("src/", "scripts/perf/", "tests/benchmarks/", "pyproject.toml"))
+SCOPE_REPORT_PATH_GUARD = InputScope(
+    include=("", "reports/", "artifacts/"),
+    exclude=("reports/quality/no_local_paths_report.json", "reports/local_checks/"),
+)
+_NOTEBOOK_SHARED_INPUTS = (
+    "src/",
+    "pyproject.toml",
+    "setup.py",
+    "requirements.txt",
+    "constraints.txt",
+    "scripts/docs/run_notebooks.py",
+    "data/",
+)
+
+
+@dataclass(frozen=True)
+class ReleaseCheck:
+    """One atomic release verification check."""
+
+    id: str
+    phase: str
+    step: Step
+    scope: InputScope = SCOPE_ALL
+    outputs: tuple[str, ...] = ()
+    depends_on: tuple[str, ...] = ()
+    max_age_seconds: int | None = None
+    mutates_environment: bool = False
+
+    @property
+    def name(self) -> str:
+        """Return the human-readable check name."""
+        return self.step.name
+
+    def spec(self) -> dict[str, object]:
+        """Return the definition fields that participate in the fingerprint."""
+        command = _command_text(self.step.command)
+        if self.step.env:
+            command = " ".join(f"{key}={value}" for key, value in self.step.env) + " " + command
+        return {
+            "id": self.id,
+            "name": self.name,
+            "phase": self.phase,
+            "command": command,
+            "scope": self.scope.to_dict(),
+            "outputs_patterns": list(self.outputs),
+            "depends_on": list(self.depends_on),
+            "max_age_seconds": self.max_age_seconds,
+        }
+
+
+def _check_id(name: str) -> str:
+    """Return a stable kebab-case id for a check name."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def _notebook_source_bytes(data: bytes) -> bytes:
+    """Return a canonical encoding of a notebook's cell types and sources only."""
+    try:
+        payload = json.loads(data.decode("utf-8"))
+        cells = [
+            [
+                cell.get("cell_type", ""),
+                "".join(cell.get("source", []))
+                if isinstance(cell.get("source"), list)
+                else str(cell.get("source", "")),
+            ]
+            for cell in payload.get("cells", [])
+        ]
+    except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+        return data
+    return json.dumps(cells, sort_keys=True).encode("utf-8")
+
+
+class _FileDigests:
+    """Content digests with a (size, mtime) cache so repeated snapshots stay cheap."""
+
+    def __init__(self) -> None:
+        self._cache: dict[tuple[str, bool], tuple[int, int, str]] = {}
+
+    def digest(self, path: str, *, raw: bool) -> str | None:
+        """Return the sha256 of ``path`` (notebook sources only unless ``raw``)."""
+        raw = raw or not path.endswith(".ipynb")
+        file_path = Path(path)
+        try:
+            stat = file_path.stat()
+        except OSError:
+            return None
+        if not file_path.is_file():
+            return None
+        key = (os.path.abspath(path), raw)
+        cached = self._cache.get(key)
+        if cached is not None and cached[0] == stat.st_size and cached[1] == stat.st_mtime_ns:
+            return cached[2]
+        try:
+            data = file_path.read_bytes()
+        except OSError:
+            return None
+        if not raw:
+            data = _notebook_source_bytes(data)
+        value = hashlib.sha256(data).hexdigest()
+        self._cache[key] = (stat.st_size, stat.st_mtime_ns, value)
+        return value
+
+
+_SHARED_FILE_DIGESTS = _FileDigests()
+
+
+def _input_universe() -> list[str]:
+    """Return every tracked or untracked-but-not-ignored file (repo-relative posix)."""
+    listing = _git_text(
+        "-c", "core.quotepath=false", "ls-files", "--cached", "--others", "--exclude-standard"
+    )
+    paths: set[str] = set()
+    if listing is not None:
+        paths = {line.strip() for line in listing.splitlines() if line.strip()}
+    else:
+        for root, dirs, files in os.walk("."):
+            dirs[:] = [d for d in dirs if not d.startswith(".") and d != "__pycache__"]
+            for file_name in files:
+                paths.add(Path(root, file_name).as_posix().removeprefix("./"))
+    return sorted(
+        path
+        for path in paths
+        if not path.startswith(_UNIVERSE_SKIP_PREFIXES) and path not in _FINGERPRINT_EXCLUDED_PATHS
+    )
+
+
+def _environment_fingerprint(level: str) -> str | None:
+    """Return a digest of the interpreter (and installed distributions for ``full``)."""
+    if level == "none":
+        return None
+    payload: dict[str, object] = {
+        "python": sys.version,
+        "executable": os.path.normcase(os.path.realpath(sys.executable)),
+        "platform": platform.platform(),
+    }
+    if level == "full":
+        import importlib.metadata as importlib_metadata  # noqa: PLC0415
+
+        payload["distributions"] = sorted(
+            f"{dist.metadata['Name']}=={dist.version}"
+            for dist in importlib_metadata.distributions()
+            if dist.metadata["Name"]
+        )
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+class _WorkspaceSnapshot:
+    """Point-in-time view of the inputs used to fingerprint release checks."""
+
+    def __init__(self, digests: _FileDigests, environment_cache: dict[str, str | None]) -> None:
+        self._digests = digests
+        self._environment_cache = environment_cache
+        self._universe = _input_universe()
+        self._head: str | None = None
+        self._path_digests: dict[tuple[str, bool], str | None] = {}
+
+    def scope_digest(self, scope: InputScope) -> str:
+        hasher = hashlib.sha256()
+        for path in self._universe:
+            if scope.matches(path):
+                key = (path, scope.notebook_outputs)
+                if key not in self._path_digests:
+                    self._path_digests[key] = self._digests.digest(path, raw=scope.notebook_outputs)
+                digest = self._path_digests[key]
+                hasher.update(f"{path}\0{digest}\n".encode())
+        return hasher.hexdigest()
+
+    def environment(self, level: str) -> str | None:
+        if level not in self._environment_cache:
+            self._environment_cache[level] = _environment_fingerprint(level)
+        return self._environment_cache[level]
+
+    def head(self) -> str | None:
+        if self._head is None:
+            self._head = _git_text("rev-parse", "HEAD")
+        return self._head
+
+    def output_digests(self, patterns: list[str]) -> dict[str, str | None]:
+        paths = sorted(
+            {path.as_posix() for pattern in patterns for path in Path().glob(pattern)}
+            if patterns
+            else set()
+        )
+        return {
+            path: self._digests.digest(path, raw=True) for path in paths if Path(path).is_file()
+        }
+
+
+def _check_fingerprint(
+    spec: dict[str, object],
+    *,
+    release_version: str,
+    snapshot: _WorkspaceSnapshot,
+    records: dict[str, dict[str, object]],
+) -> str:
+    """Return the fingerprint of a check's definition, inputs, environment and dependencies."""
+    scope = InputScope.from_dict(spec["scope"])  # type: ignore[arg-type]
+    dependencies = {
+        str(dep): [
+            records.get(str(dep), {}).get("fingerprint"),
+            records.get(str(dep), {}).get("outputs"),
+        ]
+        for dep in spec.get("depends_on", [])  # type: ignore[union-attr]
+    }
+    payload = {
+        "id": spec["id"],
+        "command": spec["command"],
+        "release_version": release_version,
+        "inputs": snapshot.scope_digest(scope),
+        "environment": snapshot.environment(scope.environment),
+        "head": snapshot.head() if scope.git_head else None,
+        "dependencies": dependencies,
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _reuse_blocker(
+    record: dict[str, object] | None,
+    fingerprint: str,
+    snapshot: _WorkspaceSnapshot,
+    *,
+    enforce_max_age: bool = True,
+) -> str | None:
+    """Return why a stored result cannot be reused, or ``None`` when it is still valid."""
+    if not record:
+        return "no stored result"
+    if record.get("status") != "passed":
+        return f"previous result was {record.get('status')!r}"
+    if record.get("fingerprint") != fingerprint:
+        return "inputs, environment or dependencies changed"
+    patterns = [str(item) for item in record.get("outputs_patterns", [])]  # type: ignore[union-attr]
+    if patterns:
+        current_outputs = snapshot.output_digests(patterns)
+        if not current_outputs or current_outputs != record.get("outputs"):
+            return "output artifacts changed or are missing"
+    max_age = record.get("max_age_seconds")
+    if enforce_max_age and isinstance(max_age, int):
+        completed = record.get("completed_epoch")
+        if not isinstance(completed, (int, float)) or time.time() - completed > max_age:
+            return f"result is older than {max_age} seconds"
+    return None
+
+
+def _notebook_command(
+    path: str, *, cell_timeout: int, notebook_timeout: int, inplace: bool
+) -> list[str]:
+    """Return the single-notebook execution command used by release verification."""
+    command = _python_cmd(
+        "scripts/docs/run_notebooks.py",
+        "--mode",
+        "blocking",
+        "--notebook",
+        path,
+        "--include-slow",
+        "--bind-current-python",
+        "--cell-timeout",
+        str(cell_timeout),
+        "--notebook-timeout",
+        str(notebook_timeout),
+        "--output",
+        (
+            NOTEBOOK_REPORT_DIR / f"{_check_id(Path(path).with_suffix('').as_posix())}.json"
+        ).as_posix(),
+    )
+    if inplace:
+        command.append("--inplace")
+    return command
+
+
+def _release_notebook_checks(*, inplace: bool) -> list[ReleaseCheck]:
+    """Return one independent check per governed release notebook."""
+    checks: list[ReleaseCheck] = []
+    groups = (
+        (
+            RELEASE_STANDARD_NOTEBOOK_PATTERNS,
+            NOTEBOOK_CELL_TIMEOUT_SECONDS,
+            NOTEBOOK_TIMEOUT_SECONDS,
+        ),
+        (
+            RELEASE_SLOW_NOTEBOOK_PATTERNS,
+            SLOW_NOTEBOOK_CELL_TIMEOUT_SECONDS,
+            SLOW_NOTEBOOK_TIMEOUT_SECONDS,
+        ),
+    )
+    for patterns, cell_timeout, notebook_timeout in groups:
+        for path in _resolve_release_notebook_paths(patterns):
+            checks.append(
+                ReleaseCheck(
+                    id=f"notebook-{_check_id(Path(path).with_suffix('').as_posix())}",
+                    phase=PHASE_EXAMPLES,
+                    step=Step(
+                        f"Notebook: {path}",
+                        _notebook_command(
+                            path,
+                            cell_timeout=cell_timeout,
+                            notebook_timeout=notebook_timeout,
+                            inplace=inplace,
+                        ),
+                    ),
+                    scope=InputScope(include=(path, *_NOTEBOOK_SHARED_INPUTS)),
+                    outputs=(path,) if inplace else (),
+                )
             )
+    return checks
+
+
+_STATIC_SCOPE_OVERRIDES: dict[str, InputScope] = {
+    "Capability evidence refresh": InputScope(exclude=("notebooks/",), git_head=True),
+    "Capability-chain validator": SCOPE_ALL_WITH_EVIDENCE,
+    "Raw evidence structural validation": SCOPE_ALL_WITH_EVIDENCE,
+}
+
+
+def _release_checks(
+    release_version: str,
+    *,
+    include_preparation: bool = True,
+    inplace_notebooks: bool = True,
+    pre_commit_available: bool | None = None,
+) -> list[ReleaseCheck]:
+    """Return the ordered, atomic release verification catalog.
+
+    Order is fail-fast: cheap static checks first, then packaging and early
+    documentation checks, one full test run, examples and assurance, the
+    final strict documentation build, and finally the report path guard.
+    """
+    if pre_commit_available is None:
+        pre_commit_available = shutil.which("pre-commit") is not None
+    checks: list[ReleaseCheck] = []
+
+    def add(phase: str, step: Step, **kwargs: object) -> None:
+        check_id = str(kwargs.pop("check_id", _check_id(step.name)))
+        checks.append(ReleaseCheck(id=check_id, phase=phase, step=step, **kwargs))  # type: ignore[arg-type]
+
+    if include_preparation:
+        add(
+            PHASE_PREPARATION,
+            Step(
+                "Editable install (release tree)",
+                _python_cmd("-m", "pip", "install", "-e", ".[dev]"),
+            ),
+            scope=SCOPE_INSTALL,
+            mutates_environment=True,
         )
-    return steps
+        add(
+            PHASE_PREPARATION,
+            Step(
+                "Editable install version smoke",
+                _python_cmd("-c", _exact_version_script(release_version)),
+            ),
+            scope=InputScope(include=("pyproject.toml", "src/calibrated_explanations/__init__.py")),
+            depends_on=("editable-install-release-tree",),
+        )
+    add(
+        PHASE_PREPARATION,
+        Step(
+            "Version alignment",
+            _python_cmd(
+                "scripts/quality/check_version_alignment.py", "--check", "--allow-normalized"
+            ),
+        ),
+    )
+
+    for step in _static_steps(_mypy_targets(), [], profile="release"):
+        add(PHASE_STATIC, step, scope=_STATIC_SCOPE_OVERRIDES.get(step.name, SCOPE_ALL))
+    if pre_commit_available:
+        add(PHASE_STATIC, _pre_commit_step())
+    else:
+        print("WARNING: pre-commit not found; skipping the pre-commit-only hooks.")
+    add(
+        PHASE_STATIC,
+        Step("Dependency audit", _dependency_audit_command()),
+        scope=SCOPE_DEPENDENCY_AUDIT,
+        max_age_seconds=NETWORK_RESULT_MAX_AGE_SECONDS,
+    )
+
+    add(
+        PHASE_PACKAGE,
+        Step(
+            "Release packaging build",
+            _python_cmd("scripts/local_checks.py", "--release-action", "build"),
+        ),
+        scope=SCOPE_PACKAGE,
+        outputs=("dist/*.whl", "dist/*.tar.gz"),
+    )
+    build_dependency = ("release-packaging-build",)
+    add(
+        PHASE_PACKAGE,
+        Step(
+            "Release packaging artifact smoke",
+            _python_cmd(
+                "scripts/quality/check_packaging_artifacts.py",
+                "--clean-dist",
+                "--report",
+                "reports/packaging/license_artifact_check.json",
+            ),
+        ),
+        scope=InputScope(include=("scripts/quality/check_packaging_artifacts.py",)),
+        depends_on=build_dependency,
+    )
+    add(
+        PHASE_PACKAGE,
+        Step(
+            "Release artifact validation",
+            _python_cmd("scripts/local_checks.py", "--release-action", "twine-check"),
+        ),
+        scope=InputScope(include=()),
+        depends_on=build_dependency,
+    )
+    add(
+        PHASE_PACKAGE,
+        Step(
+            "Release wheel smoke",
+            _python_cmd(
+                "scripts/local_checks.py",
+                "--release-action",
+                "wheel-smoke",
+                "--release-version",
+                release_version,
+            ),
+        ),
+        scope=InputScope(include=(), environment="interpreter"),
+        depends_on=build_dependency,
+    )
+    add(
+        PHASE_PACKAGE,
+        Step(
+            "Docs linkcheck",
+            [
+                sys.executable,
+                "-m",
+                "sphinx",
+                "-b",
+                "linkcheck",
+                "-D",
+                "nbsphinx_execute=never",
+                "docs",
+                "docs/_build/linkcheck",
+            ],
+        ),
+        scope=SCOPE_DOC_LINKS,
+        max_age_seconds=NETWORK_RESULT_MAX_AGE_SECONDS,
+    )
+
+    add(
+        PHASE_BEHAVIORAL,
+        Step(
+            "Full test suite with coverage",
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "-o",
+                "addopts=",
+                "--cov=src/calibrated_explanations",
+                "--cov-config=pyproject.toml",
+                "--cov-report=xml:coverage.xml",
+                "--cov-fail-under=90",
+            ],
+        ),
+        scope=SCOPE_TESTS,
+        outputs=("coverage.xml",),
+    )
+    add(
+        PHASE_BEHAVIORAL,
+        Step(
+            "Per-module coverage gates",
+            _python_cmd("scripts/quality/check_coverage_gates.py", "coverage.xml"),
+        ),
+        scope=InputScope(include=("scripts/quality/check_coverage_gates.py", "pyproject.toml")),
+        depends_on=("full-test-suite-with-coverage",),
+    )
+
+    checks.extend(_release_notebook_checks(inplace=inplace_notebooks))
+    add(
+        PHASE_EXAMPLES,
+        Step("Micro benchmark", _python_cmd("scripts/perf/micro_bench_perf.py")),
+        scope=SCOPE_PERF,
+        outputs=("tests/benchmarks/micro_current.json",),
+    )
+    add(
+        PHASE_EXAMPLES,
+        Step(
+            "Perf thresholds",
+            _python_cmd(
+                "scripts/perf/check_perf_micro.py",
+                "tests/benchmarks/micro_current.json",
+                "tests/benchmarks/perf_thresholds.json",
+            ),
+        ),
+        scope=InputScope(
+            include=("scripts/perf/check_perf_micro.py", "tests/benchmarks/perf_thresholds.json")
+        ),
+        depends_on=("micro-benchmark",),
+    )
+    add(
+        PHASE_EXAMPLES,
+        Step(
+            "Public API snapshot",
+            _python_cmd("scripts/quality/snapshot_public_api.py", "--output-dir", "reports/api"),
+        ),
+    )
+
+    add(
+        PHASE_DOCS,
+        Step(
+            "Strict docs build",
+            [
+                sys.executable,
+                "-m",
+                "sphinx",
+                "-W",
+                "--keep-going",
+                "-E",
+                "-b",
+                "html",
+                "-D",
+                "nbsphinx_execute=never",
+                "docs",
+                "docs/_build/html",
+            ],
+        ),
+        scope=SCOPE_DOCS,
+    )
+
+    add(
+        PHASE_FINAL,
+        Step(
+            "Generated report local-path guard",
+            _python_cmd(
+                "scripts/quality/check_no_local_paths_in_reports.py",
+                "--check",
+                "--report",
+                "reports/quality/no_local_paths_report.json",
+            ),
+        ),
+        scope=SCOPE_REPORT_PATH_GUARD,
+    )
+
+    ids = [check.id for check in checks]
+    duplicates = sorted({check_id for check_id in ids if ids.count(check_id) > 1})
+    if duplicates:
+        raise RuntimeError(f"Duplicate release check ids: {', '.join(duplicates)}")
+    return checks
+
+
+def _exact_version_script(expected_version: str, *, require_isolated: bool = False) -> str:
+    """Return a ``python -c`` script asserting the exact imported and installed version."""
+    script = (
+        "import sys, importlib.metadata as md; from pathlib import Path; "
+        "import calibrated_explanations as ce; "
+        f"expected = {expected_version!r}; "
+        "actual = ce.__version__; installed = md.version('calibrated-explanations'); "
+        "assert actual == expected, f'Imported version mismatch: {actual!r} != {expected!r}'; "
+        "assert installed == expected, "
+        "f'Installed distribution version mismatch: {installed!r} != {expected!r}'; "
+    )
+    if require_isolated:
+        script += (
+            "module_path = Path(ce.__file__).resolve(); prefix = Path(sys.prefix).resolve(); "
+            "assert prefix in module_path.parents, "
+            "'calibrated_explanations was not imported from the isolated smoke environment'; "
+        )
+    return script + "print(actual)"
+
+
+def _run_release_checks(
+    checks: list[ReleaseCheck],
+    *,
+    records: dict[str, dict[str, object]],
+    release_version: str,
+    on_update: object = None,
+    dry_run: bool = False,
+) -> tuple[int, list[dict[str, object]]]:
+    """Run ``checks`` in order, reusing every still-valid stored result.
+
+    After each pass every check is re-validated against the final workspace
+    state; checks whose inputs changed during the run (for example because a
+    later check rewrote a file they depend on) are re-run in a further pass.
+    Returns the exit status and this invocation's step log.
+    """
+    executed: list[dict[str, object]] = []
+    digests = _SHARED_FILE_DIGESTS
+    environment_cache: dict[str, str | None] = {}
+    will_run: set[str] = set()
+
+    for pass_index in range(1, PREFLIGHT_MAX_PASSES + 1):
+        # Files only change when a check runs, so one snapshot is shared by
+        # consecutive reused checks and refreshed after every executed check.
+        snapshot = _WorkspaceSnapshot(digests, environment_cache)
+        for check in checks:
+            spec = check.spec()
+            fingerprint = _check_fingerprint(
+                spec, release_version=release_version, snapshot=snapshot, records=records
+            )
+            blocker = _reuse_blocker(records.get(check.id), fingerprint, snapshot)
+            if blocker is None and dry_run and set(check.depends_on) & will_run:
+                blocker = "a dependency will re-run"
+            if blocker is None:
+                if pass_index == 1:
+                    previous = records[check.id]
+                    print(
+                        f"[reuse] {check.phase} | {check.name} "
+                        f"(verified {previous.get('completed_at')}, "
+                        f"{previous.get('elapsed_seconds')} s)"
+                    )
+                    executed.append(
+                        {
+                            "id": check.id,
+                            "name": check.name,
+                            "phase": check.phase,
+                            "command": spec["command"],
+                            "exit_code": 0,
+                            "elapsed_seconds": 0.0,
+                            "reused": True,
+                        }
+                    )
+                continue
+            if dry_run:
+                will_run.add(check.id)
+                print(f"[run]   {check.phase} | {check.name} ({blocker})")
+                continue
+
+            print(f"\n=== {check.phase} | {check.name} - running ({blocker})")
+            started_at = time.monotonic()
+            rc = _run_step(check.step)
+            elapsed = round(time.monotonic() - started_at, 3)
+            if check.mutates_environment:
+                environment_cache.clear()
+            snapshot = _WorkspaceSnapshot(digests, environment_cache)
+            outputs = (
+                snapshot.output_digests(list(check.outputs)) if rc == 0 and check.outputs else {}
+            )
+            records[check.id] = {
+                **spec,
+                "status": "passed" if rc == 0 else "failed",
+                "exit_code": rc,
+                "elapsed_seconds": elapsed,
+                "fingerprint": fingerprint,
+                "outputs": outputs,
+                "completed_at": _utc_now_iso(),
+                "completed_epoch": time.time(),
+                "pass": pass_index,
+            }
+            executed.append(
+                {
+                    "id": check.id,
+                    "name": check.name,
+                    "phase": check.phase,
+                    "command": spec["command"],
+                    "exit_code": rc,
+                    "elapsed_seconds": elapsed,
+                    "reused": False,
+                }
+            )
+            if callable(on_update):
+                on_update(executed)
+            if rc != 0:
+                print(
+                    f"\nRelease check failed: {check.name} (exit {rc}). Fix it and re-run "
+                    "`make release-preflight`; every still-valid result is reused."
+                )
+                return rc, executed
+        if dry_run:
+            return 0, executed
+
+        stale = _stale_release_checks(
+            [check.spec() | records.get(check.id, {}) for check in checks],
+            records=records,
+            release_version=release_version,
+            digests=digests,
+            environment_cache=environment_cache,
+            enforce_max_age=True,
+        )
+        if not stale:
+            return 0, executed
+        print(f"\nRe-validation after pass {pass_index} found results invalidated during the run:")
+        for name, reason in stale:
+            print(f"- {name}: {reason}")
+
+    print(
+        f"ERROR: Release checks did not reach a stable state after {PREFLIGHT_MAX_PASSES} passes; "
+        "a check keeps changing inputs of another check."
+    )
+    return 1, executed
+
+
+def _stale_release_checks(
+    stored: list[dict[str, object]],
+    *,
+    records: dict[str, dict[str, object]],
+    release_version: str,
+    digests: _FileDigests | None = None,
+    environment_cache: dict[str, str | None] | None = None,
+    enforce_max_age: bool,
+) -> list[tuple[str, str]]:
+    """Return ``(name, reason)`` for every stored check result that is no longer valid."""
+    digests = digests or _SHARED_FILE_DIGESTS
+    environment_cache = {} if environment_cache is None else environment_cache
+    snapshot = _WorkspaceSnapshot(digests, environment_cache)
+    stale: list[tuple[str, str]] = []
+    for record in stored:
+        fingerprint = _check_fingerprint(
+            record, release_version=release_version, snapshot=snapshot, records=records
+        )
+        blocker = _reuse_blocker(
+            records.get(str(record["id"])), fingerprint, snapshot, enforce_max_age=enforce_max_age
+        )
+        if blocker is not None:
+            stale.append((str(record.get("name", record["id"])), blocker))
+    return stale
+
+
+def _load_previous_check_records(release_version: str) -> dict[str, dict[str, object]]:
+    """Return stored per-check results from the previous preflight for the same release."""
+    try:
+        payload = json.loads(RELEASE_PREFLIGHT_REPORT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    if payload.get("schema_version") != PREFLIGHT_REPORT_SCHEMA_VERSION:
+        return {}
+    if payload.get("release_version") != release_version:
+        return {}
+    checks = payload.get("checks")
+    if not isinstance(checks, dict):
+        return {}
+    return {str(key): value for key, value in checks.items() if isinstance(value, dict)}
 
 
 def _git_text(*args: str) -> str | None:
@@ -1246,7 +2242,15 @@ def _current_git_status_porcelain() -> str | None:
 # The release-preflight report records its own change set inside itself, so
 # its own path must be excluded from that change set or recording the
 # fingerprint would change the file whose fingerprint was just recorded.
-_FINGERPRINT_EXCLUDED_PATHS = frozenset({"reports/local_checks/release_preflight_report.json"})
+_FINGERPRINT_EXCLUDED_PATHS = frozenset(
+    {
+        "reports/local_checks/release_preflight_report.json",
+        # Ad hoc capture logs of a backgrounded preflight are still being
+        # written when the snapshot is taken and are purged by finalize.
+        "reports/local_checks/release_preflight_async.log",
+        "reports/local_checks/release_preflight_async.err.log",
+    }
+)
 
 
 def _parse_git_status_paths(status_text: str) -> set[str]:
@@ -1254,13 +2258,14 @@ def _parse_git_status_paths(status_text: str) -> set[str]:
 
     Rename entries (``old -> new``) resolve to the new path. The
     release-preflight report's own path is dropped (see
-    ``_FINGERPRINT_EXCLUDED_PATHS``).
+    ``_FINGERPRINT_EXCLUDED_PATHS``). The status code is split off at the
+    first space rather than by position, because ``_git_text`` trims the
+    output and so removes the leading space of a first ``" M path"`` line.
     """
     paths: set[str] = set()
     for line in status_text.splitlines():
-        if len(line) < 4:
-            continue
-        raw_path = line[3:].strip()
+        _status, _, raw_path = line.lstrip().partition(" ")
+        raw_path = raw_path.strip()
         if " -> " in raw_path:
             raw_path = raw_path.split(" -> ", 1)[1]
         raw_path = raw_path.strip('"')
@@ -1271,13 +2276,7 @@ def _parse_git_status_paths(status_text: str) -> set[str]:
 
 def _file_content_hash(path: str) -> str | None:
     """Return the sha256 hex digest of ``path``'s current bytes, or ``None`` if absent."""
-    file_path = Path(path)
-    if not file_path.is_file():
-        return None
-    try:
-        return hashlib.sha256(file_path.read_bytes()).hexdigest()
-    except OSError:
-        return None
+    return _SHARED_FILE_DIGESTS.digest(path, raw=True)
 
 
 def _worktree_changed_file_hashes() -> dict[str, str | None]:
@@ -1290,6 +2289,19 @@ def _worktree_changed_file_hashes() -> dict[str, str | None]:
     """
     status_text = _git_text("status", "--porcelain", "--untracked-files=all") or ""
     return {path: _file_content_hash(path) for path in sorted(_parse_git_status_paths(status_text))}
+
+
+def _worktree_source_hashes() -> dict[str, str | None]:
+    """Return ``{path: content_hash}`` for changed/untracked non-generated files.
+
+    A file absent from the result is unchanged against ``HEAD``, so comparing
+    two snapshots detects every source file written between them.
+    """
+    return {
+        path: digest
+        for path, digest in _worktree_changed_file_hashes().items()
+        if SCOPE_ALL.matches(path)
+    }
 
 
 def _changed_paths_since(recorded_head_sha: str | None) -> set[str]:
@@ -1828,12 +2840,20 @@ def _write_release_preflight_report(
     git_status_porcelain: str | None,
     prepared_release_files: list[str] | None = None,
     completed: bool = False,
+    checks: dict[str, dict[str, object]] | None = None,
+    required_checks: list[str] | None = None,
+    forced: bool = False,
 ) -> None:
-    """Write the strict release-preflight report consumed by release-finalize."""
+    """Write the strict release-preflight report consumed by release-finalize.
+
+    Besides the step log of this invocation, the report stores one result
+    record per release check (``checks``). Those records are what makes
+    ``make release-preflight`` resumable and what release-finalize re-validates.
+    """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     final_exit_status = exit_status if completed or exit_status != 0 else None
     payload = {
-        "schema_version": 1,
+        "schema_version": PREFLIGHT_REPORT_SCHEMA_VERSION,
         "generated_at": _utc_now_iso(),
         "python_version": platform.python_version(),
         "platform": platform.system(),
@@ -1844,6 +2864,9 @@ def _write_release_preflight_report(
         "included_work": observed.get("included_work", []),
         "parse_errors": observed.get("parse_errors", []),
         "steps": records,
+        "checks": checks or {},
+        "required_checks": required_checks or [],
+        "forced": forced,
         "exit_status": final_exit_status,
         "preflight_passed": completed and exit_status == 0,
         "git_status_porcelain": git_status_porcelain,
@@ -1868,6 +2891,18 @@ def _write_release_preflight_report(
     )
 
 
+def _run_release_build() -> int:
+    """Remove stale distribution artifacts, then build the wheel and sdist."""
+    dist_dir = Path("dist")
+    if dist_dir.exists():
+        try:
+            shutil.rmtree(dist_dir)
+        except OSError as exc:
+            print(f"ERROR: Could not remove stale distribution artifacts under dist/: {exc}")
+            return 1
+    return _run_step(Step("Release packaging build", _python_cmd("-m", "build")))
+
+
 def _run_release_twine_check() -> int:
     """Validate built release artifacts with twine."""
     artifacts = sorted(path.as_posix() for path in Path("dist").glob("*"))
@@ -1879,8 +2914,12 @@ def _run_release_twine_check() -> int:
     )
 
 
-def _run_release_wheel_smoke() -> int:
-    """Smoke-test the built wheel in an isolated temporary virtual environment."""
+def _run_release_wheel_smoke(*, expected_version: str) -> int:
+    """Install the built wheel in an isolated venv and assert the exact release version.
+
+    The import runs with a temporary working directory outside the repository
+    so that the source tree can never shadow the installed artifact.
+    """
     wheel_paths = sorted(
         Path("dist").glob("*.whl"),
         key=lambda path: path.stat().st_mtime,
@@ -1903,21 +2942,16 @@ def _run_release_wheel_smoke() -> int:
         ),
         Step(
             "Wheel smoke: install release artifact",
-            [
-                str(venv_python),
-                "-m",
-                "pip",
-                "install",
-                str(wheel_path),
-            ],
+            [str(venv_python), "-m", "pip", "install", str(wheel_path)],
         ),
         Step(
             "Wheel smoke: import release artifact",
             [
                 str(venv_python),
                 "-c",
-                "import calibrated_explanations as ce; print(ce.__version__)",
+                _exact_version_script(expected_version, require_isolated=True),
             ],
+            cwd=str(run_dir),
         ),
     ]
     for step in smoke_steps:
@@ -1927,21 +2961,78 @@ def _run_release_wheel_smoke() -> int:
     return 0
 
 
+def run_release_action(action: str, *, release_version: str | None = None) -> int:
+    """Run one packaging action used as an atomic release check."""
+    if action == "build":
+        return _run_release_build()
+    if action == "twine-check":
+        return _run_release_twine_check()
+    if action == "wheel-smoke":
+        if not release_version:
+            print("ERROR: --release-action wheel-smoke requires --release-version.")
+            return 2
+        return _run_release_wheel_smoke(expected_version=_canonical_version(release_version))
+    print(f"ERROR: Unknown release action {action!r}.")
+    return 2
+
+
+def _print_release_check_summary(
+    executed: list[dict[str, object]], *, title: str = "Release check timing"
+) -> None:
+    """Print per-check timing, the failed check and the total for this invocation."""
+    if not executed:
+        return
+    print(f"\n{title} (this invocation):")
+    for entry in executed:
+        marker = "reused" if entry.get("reused") else f"{entry.get('elapsed_seconds')} s"
+        if entry.get("exit_code"):
+            marker += f"  FAILED (exit {entry.get('exit_code')})"
+        print(f"  {entry.get('phase')} | {entry.get('name')}: {marker}")
+    ran = [entry for entry in executed if not entry.get("reused")]
+    total = round(sum(float(entry.get("elapsed_seconds", 0.0)) for entry in ran), 1)  # type: ignore[arg-type]
+    print(f"  executed {len(ran)} check(s) in {total} s; reused {len(executed) - len(ran)}.")
+
+
 def run_release_preflight(
     *,
     plan_path: Path | None = None,
     release_version: str | None = None,
     release_date: str | None = None,
+    force: bool = False,
+    dry_run: bool = False,
 ) -> int:
-    """Run the strict pre-step-11 release gate and persist a handoff snapshot."""
+    """Run the resumable pre-step-11 release gate and persist a handoff snapshot.
+
+    Every release check result is stored in the report with a fingerprint of
+    its inputs. A later invocation re-runs only checks whose fingerprint,
+    dependencies or output artifacts changed (``force`` discards all stored
+    results; ``dry_run`` only prints what would run).
+    """
     _purge_release_transient_async_logs()
     resolved_plan = _resolved_plan_path(plan_path, version=release_version)
     target_version = _canonical_version(
         release_version or _release_version_from_plan(resolved_plan)
     )
     target_date = release_date or _release_date_from_clock()
+    check_records: dict[str, dict[str, object]] = (
+        {} if force else _load_previous_check_records(target_version)
+    )
+
+    if dry_run:
+        try:
+            checks = _release_checks(target_version)
+        except RuntimeError as exc:
+            print(f"ERROR: {exc}")
+            return 1
+        print(f"Release-preflight plan for v{target_version} (no files are changed):")
+        _run_release_checks(
+            checks, records=check_records, release_version=target_version, dry_run=True
+        )
+        return 0
+
     records: list[dict[str, object]] = []
     prepared_release_files: list[str] | None = None
+    required_checks: list[str] = []
     started_at = time.monotonic()
 
     def record_step(name: str, command: str, rc: int, step_started_at: float) -> None:
@@ -1952,6 +3043,21 @@ def run_release_preflight(
                 "exit_code": rc,
                 "elapsed_seconds": round(time.monotonic() - step_started_at, 3),
             }
+        )
+
+    def write_report(rc: int, *, completed: bool = False) -> None:
+        _write_release_preflight_report(
+            records,
+            started_at,
+            RELEASE_PREFLIGHT_REPORT,
+            observed=observed,
+            exit_status=rc,
+            git_status_porcelain=_current_git_status_porcelain(),
+            prepared_release_files=prepared_release_files,
+            completed=completed,
+            checks=check_records,
+            required_checks=required_checks,
+            forced=force,
         )
 
     readiness_started_at = time.monotonic()
@@ -1965,15 +3071,7 @@ def run_release_preflight(
         readiness_rc,
         readiness_started_at,
     )
-    git_status_porcelain = _current_git_status_porcelain()
-    _write_release_preflight_report(
-        records,
-        started_at,
-        RELEASE_PREFLIGHT_REPORT,
-        observed=observed,
-        exit_status=readiness_rc,
-        git_status_porcelain=git_status_porcelain,
-    )
+    write_report(readiness_rc)
     if readiness_rc != 0:
         return readiness_rc
 
@@ -1996,93 +3094,50 @@ def run_release_preflight(
         preparation_rc,
         preparation_started_at,
     )
-    git_status_porcelain = _current_git_status_porcelain()
-    _write_release_preflight_report(
-        records,
-        started_at,
-        RELEASE_PREFLIGHT_REPORT,
-        observed=observed,
-        exit_status=preparation_rc,
-        git_status_porcelain=git_status_porcelain,
-        prepared_release_files=prepared_release_files,
-    )
+    write_report(preparation_rc)
     if preparation_rc != 0:
         return preparation_rc
 
-    steps = [
-        Step("Full pytest suite", _python_cmd("-m", "pytest", "-q")),
-        Step(
-            "Editable install (release tree)", _python_cmd("-m", "pip", "install", "-e", ".[dev]")
-        ),
-        Step(
-            "Editable install version smoke",
-            _python_cmd("-c", "import calibrated_explanations as ce; print(ce.__version__)"),
-        ),
-        *_release_notebook_steps(),
-        Step("Release profile", _python_cmd("scripts/local_checks.py", "--profile", "release")),
-    ]
-    for step in steps:
-        step_started_at = time.monotonic()
-        rc = _run_step(step)
-        record_step(step.name, _command_text(step.command), rc, step_started_at)
-        git_status_porcelain = _current_git_status_porcelain()
-        _write_release_preflight_report(
-            records,
-            started_at,
-            RELEASE_PREFLIGHT_REPORT,
-            observed=observed,
-            exit_status=rc,
-            git_status_porcelain=git_status_porcelain,
-            prepared_release_files=prepared_release_files,
+    try:
+        checks = _release_checks(target_version)
+    except RuntimeError as exc:
+        print(f"ERROR: {exc}")
+        write_report(1)
+        return 1
+    required_checks = [check.id for check in checks]
+    for stale_id in set(check_records) - set(required_checks):
+        del check_records[stale_id]
+
+    base_records = list(records)
+
+    def on_update(executed: list[dict[str, object]]) -> None:
+        records[:] = [*base_records, *executed]
+        write_report(0)
+
+    rc, executed = _run_release_checks(
+        checks,
+        records=check_records,
+        release_version=target_version,
+        on_update=on_update,
+    )
+    records[:] = [*base_records, *executed]
+    write_report(rc, completed=rc == 0)
+    _print_release_check_summary(executed)
+    if rc == 0:
+        print(
+            f"\nPASS: release-preflight for v{target_version} is complete. "
+            "Run `make release-finalize` immediately before the manual release steps."
         )
-        if rc != 0:
-            return rc
-
-    twine_started_at = time.monotonic()
-    twine_rc = _run_release_twine_check()
-    record_step(
-        "Release artifact validation",
-        "python -m twine check dist/*",
-        twine_rc,
-        twine_started_at,
-    )
-    git_status_porcelain = _current_git_status_porcelain()
-    _write_release_preflight_report(
-        records,
-        started_at,
-        RELEASE_PREFLIGHT_REPORT,
-        observed=observed,
-        exit_status=twine_rc,
-        git_status_porcelain=git_status_porcelain,
-        prepared_release_files=prepared_release_files,
-    )
-    if twine_rc != 0:
-        return twine_rc
-
-    wheel_started_at = time.monotonic()
-    wheel_rc = _run_release_wheel_smoke()
-    record_step(
-        "Release wheel smoke",
-        "create temp venv; install calibrated_explanations from dist; import version",
-        wheel_rc,
-        wheel_started_at,
-    )
-    git_status_porcelain = _current_git_status_porcelain()
-    _write_release_preflight_report(
-        records,
-        started_at,
-        RELEASE_PREFLIGHT_REPORT,
-        observed=observed,
-        exit_status=wheel_rc,
-        git_status_porcelain=git_status_porcelain,
-        prepared_release_files=prepared_release_files,
-        completed=True,
-    )
-    return wheel_rc
+    return rc
 
 
 def run_release_finalize(*, plan_path: Path | None = None) -> int:
-    """Verify that release-preflight is still valid before manual release steps."""
+    """Verify that release-preflight is still valid before manual release steps.
+
+    Validity is content-based: every required check result is re-fingerprinted
+    against the current workspace, and every file recorded as changed at the
+    end of preflight must still be byte-identical, regardless of git status.
+    """
     _purge_release_transient_async_logs()
     resolved_plan = _resolved_plan_path(plan_path)
     print("\n[Release finalize guard]")
@@ -2113,7 +3168,7 @@ def run_release_finalize(*, plan_path: Path | None = None) -> int:
                 "ERROR: The latest release-preflight is incomplete. "
                 f"Last recorded step: {last_step_name!r} (exit code {last_step_exit}). "
                 "A successful checkpoint does not mean the complete preflight passed. "
-                "Re-run `make release-preflight` and let it finish before finalizing."
+                "Re-run `make release-preflight`; it resumes from the stored results."
             )
             return 1
         print(
@@ -2125,6 +3180,20 @@ def run_release_finalize(*, plan_path: Path | None = None) -> int:
         print(
             "ERROR: The release-preflight report is inconsistent: it is marked passed "
             f"but records exit status {exit_status!r}. Re-run `make release-preflight`."
+        )
+        return 1
+
+    stored_checks = payload.get("checks")
+    required = payload.get("required_checks")
+    if (
+        payload.get("schema_version") != PREFLIGHT_REPORT_SCHEMA_VERSION
+        or not isinstance(stored_checks, dict)
+        or not isinstance(required, list)
+        or not required
+    ):
+        print(
+            "ERROR: The release-preflight report has no per-check verification records "
+            "(it predates the resumable preflight). Re-run `make release-preflight`."
         )
         return 1
 
@@ -2154,43 +3223,56 @@ def run_release_finalize(*, plan_path: Path | None = None) -> int:
         )
         return 1
 
-    current_status = _current_git_status_porcelain()
-    recorded_status = payload.get("git_status_porcelain")
-    recorded_files = payload.get("worktree_changed_files")
-    if current_status != recorded_status:
-        if not isinstance(recorded_files, dict):
-            # Report predates the per-file content-hash field; fall back to
-            # the strict status-string comparison this replaces.
-            print(
-                "ERROR: The worktree changed after release-preflight. Re-run `make release-preflight` before step 11."
-            )
-            return 1
-        changed_paths = _changed_paths_since(
-            payload.get("head_sha") if isinstance(payload.get("head_sha"), str) else None
-        )
-        unexpected_new = sorted(changed_paths - set(recorded_files))
-        if unexpected_new:
-            print(
-                "ERROR: The worktree changed after release-preflight with file(s) outside the "
-                f"preflight snapshot: {', '.join(unexpected_new)}. Re-run `make release-preflight` before step 11."
-            )
-            return 1
-        content_mismatches = sorted(
-            path
-            for path, recorded_hash in recorded_files.items()
-            if _file_content_hash(path) != recorded_hash
-        )
-        if content_mismatches:
-            print(
-                "ERROR: The following file(s) changed content after release-preflight (not "
-                f"just commit status): {', '.join(content_mismatches)}. Re-run `make release-preflight` before step 11."
-            )
-            return 1
+    missing = [
+        check_id for check_id in required if not isinstance(stored_checks.get(check_id), dict)
+    ]
+    if missing:
         print(
-            "NOTE: The worktree's commit status changed since release-preflight (e.g. its "
-            "output was committed), but every affected file's content is byte-identical to the "
-            "successful preflight snapshot. Continuing."
+            "ERROR: The release-preflight report lacks results for required check(s): "
+            f"{', '.join(map(str, missing))}. Re-run `make release-preflight`."
         )
+        return 1
+    stale = _stale_release_checks(
+        [stored_checks[check_id] for check_id in required],
+        records=stored_checks,
+        release_version=reported_version,
+        enforce_max_age=False,
+    )
+    if stale:
+        print("ERROR: Release verification results are no longer valid for the current workspace:")
+        for name, reason in stale:
+            print(f"- {name}: {reason}")
+        print("Re-run `make release-preflight`; it re-runs only the affected checks.")
+        return 1
+
+    recorded_files = payload.get("worktree_changed_files")
+    if not isinstance(recorded_files, dict):
+        print(
+            "ERROR: The release-preflight report has no worktree content snapshot. "
+            "Re-run `make release-preflight` before step 11."
+        )
+        return 1
+    changed_paths = _changed_paths_since(
+        payload.get("head_sha") if isinstance(payload.get("head_sha"), str) else None
+    )
+    unexpected_new = sorted(changed_paths - set(recorded_files))
+    if unexpected_new:
+        print(
+            "ERROR: The worktree changed after release-preflight with file(s) outside the "
+            f"preflight snapshot: {', '.join(unexpected_new)}. Re-run `make release-preflight` before step 11."
+        )
+        return 1
+    content_mismatches = sorted(
+        path
+        for path, recorded_hash in recorded_files.items()
+        if _file_content_hash(path) != recorded_hash
+    )
+    if content_mismatches:
+        print(
+            "ERROR: The following file(s) changed content after release-preflight: "
+            f"{', '.join(content_mismatches)}. Re-run `make release-preflight` before step 11."
+        )
+        return 1
 
     print(
         "PASS: release-preflight is still valid. Continue with the manual release phase "
@@ -2641,9 +3723,15 @@ def build_profile_plan(
     if profile == "release":
         return ProfilePlan(
             profile="release",
-            steps=_release_steps(
-                mypy_targets, lint_targets, pre_commit_available=pre_commit_available
-            ),
+            steps=[
+                check.step
+                for check in _release_checks(
+                    _canonical_version(_pyproject_release_version()),
+                    include_preparation=False,
+                    inplace_notebooks=False,
+                    pre_commit_available=pre_commit_available,
+                )
+            ],
             skipped_heavy_gates=[],
         )
     raise ValueError(f"Unknown profile: {profile}")
@@ -2684,13 +3772,39 @@ def run_profile_plan(
     if plan.profile == "release":
         _purge_release_transient_async_logs()
     commands_run: list[str] = []
+    executed: list[dict[str, object]] = []
     exit_status = 0
+    sources_before = _worktree_source_hashes()
     for step in plan.steps:
         commands_run.append(_command_text(step.command))
+        started_at = time.monotonic()
         rc = _run_step(step)
+        executed.append(
+            {
+                "name": step.name,
+                "phase": plan.profile,
+                "exit_code": rc,
+                "elapsed_seconds": round(time.monotonic() - started_at, 1),
+            }
+        )
         if rc != 0:
             exit_status = rc
             break
+    _print_release_check_summary(executed, title=f"Local checks timing, {plan.profile} profile")
+    # A check that rewrites a source file would leave earlier passed checks
+    # describing content that no longer exists (#274). Generated reports are
+    # excluded: they are written by design and validated by their own checks.
+    modified = sorted(
+        path
+        for path in set(sources_before) | set(_worktree_source_hashes())
+        if sources_before.get(path) != _file_content_hash(path)
+    )
+    if modified:
+        print("ERROR: files changed while the checks ran, so earlier results may be stale:")
+        for path in modified:
+            print(f"  {path}")
+        print("Review the changes and re-run the profile.")
+        exit_status = exit_status or 1
     if task_report_path is not None:
         _write_task_profile_report(
             plan,
@@ -2729,6 +3843,11 @@ def main() -> int:
         help="Compatibility alias for --profile pr.",
     )
     parser.add_argument(
+        "--instruction-index-sync",
+        action="store_true",
+        help="Regenerate derived ADR, standard and skill indexes and platform skill packages.",
+    )
+    parser.add_argument(
         "--ci-parity",
         action="store_true",
         help="Run the local workflow run-block smoke runner (not an exact GitHub Actions emulator).",
@@ -2751,7 +3870,7 @@ def main() -> int:
     parser.add_argument(
         "--deprecation-ledger",
         action="store_true",
-        help="Run only the zero-active-deprecation ledger gate (v1 PR-profile check).",
+        help="Run only the ADR-011 deprecation ledger gate (PR-profile check).",
     )
     parser.add_argument(
         "--release-prepare-files",
@@ -2765,6 +3884,21 @@ def main() -> int:
         "--release-preflight",
         action="store_true",
         help="Run the strict pre-step-11 release gate and write the handoff report.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="With --release-preflight: discard stored check results and re-run every check.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="With --release-preflight: print which checks would run or be reused, then exit.",
+    )
+    parser.add_argument(
+        "--release-action",
+        choices=("build", "twine-check", "wheel-smoke"),
+        help="Run one packaging action used as an atomic release check.",
     )
     parser.add_argument(
         "--release-finalize",
@@ -2815,6 +3949,14 @@ def main() -> int:
         for target in _mypy_targets():
             print(target)
         return 0
+    if args.instruction_index_sync:
+        # Indexes and platform skill packages derive from the same canonical
+        # sources, so one local regeneration command refreshes both.
+        return subprocess.call(  # noqa: S603
+            _python_cmd("scripts/quality/sync_instruction_indexes.py", "--write")
+        ) or subprocess.call(  # noqa: S603
+            _python_cmd("scripts/quality/sync_skill_packages.py", "--write")
+        )
     if args.uv_install_smoke:
         return _run_uv_install_smoke()
     if args.adr030_ratification:
@@ -2834,7 +3976,11 @@ def main() -> int:
             plan_path=args.plan,
             release_version=args.release_version,
             release_date=args.release_date,
+            force=args.force,
+            dry_run=args.dry_run,
         )
+    if args.release_action:
+        return run_release_action(args.release_action, release_version=args.release_version)
     if args.release_finalize:
         return run_release_finalize(plan_path=args.plan)
     if args.release_postcommit:

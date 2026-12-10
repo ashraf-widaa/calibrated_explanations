@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "calibrated_explanations"
-version = "1.1.0-dev"
+version = "1.1.2"
 description = "Extract calibrated explanations from machine learning models."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -69,7 +69,6 @@ dev = [
     "pre-commit",
     "nbqa",
     "sphinx",
-    "sphinx-design",
     "myst-parser",
     "nbsphinx",
     "numpydoc",
@@ -173,6 +172,13 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "coverage_html"
+
+[tool.skill-packages]
+source = "skills"
+targets = [
+    ".claude/skills",
+    ".agents/skills",
+]
 
 [tool.setuptools.packages.find]
 where = [

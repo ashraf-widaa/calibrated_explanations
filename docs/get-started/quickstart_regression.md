@@ -10,7 +10,7 @@ score one year ahead. If you have not yet chosen a mode, start with
 ## Prerequisites
 
 ```bash
-pip install calibrated-explanations scikit-learn
+pip install calibrated-explanations==1.1.2 scikit-learn
 ```
 
 You need a regression model with `predict`, and labelled data you can split

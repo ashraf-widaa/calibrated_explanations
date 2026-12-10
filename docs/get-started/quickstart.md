@@ -20,7 +20,7 @@ dataset. Prefer to see the result first, without code? Read
 ## 1. Install
 
 ```bash
-pip install "calibrated-explanations[viz,narrative]"
+pip install "calibrated-explanations[viz,narrative]==1.1.2"
 ```
 
 The `viz` extra adds plotting; the `narrative` extra (PyYAML) is needed for the

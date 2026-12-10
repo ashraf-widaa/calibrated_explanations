@@ -183,13 +183,3 @@ alternative_explanation.plot()
 
 Full signatures, methods and parameters: {doc}`AlternativeExplanation API reference <../_autosummary/calibrated_explanations.explanations.AlternativeExplanation>`.
 
-
-## Narrative facts
-
-`build_narrative_spec` turns one serialized explanation into an immutable
-`NarrativeSpec` (ADR-041). See [Generate narratives](../foundations/how-to/to_narrative.md).
-
-```{eval-rst}
-.. automodule:: calibrated_explanations.explanations.narrative_spec
-   :members: build_narrative_spec, NarrativeSpec, NarrativeRuleFact, NarrativeInterval
-```

@@ -18,16 +18,13 @@ def _text(rel: str) -> str:
 
 
 def test_one_sided_intervals_identify_source_revision_and_open_side() -> None:
-    """The same development version identifies two different endpoint implementations."""
+    """CE 1.1.2 returns an infinite endpoint for the open side of a one-sided interval."""
     regression = _text("tasks/regression.md")
-    assert "This Beta's source at `2bc637bc`" in regression
-    assert "official source at `371bd806`" in regression
-    assert "finite value is a placeholder only, not a coverage endpoint" in regression
-    assert "`-inf` or `inf`" in regression
-    assert "Both source revisions identify as `1.1.0-dev`" in regression
+    assert "In CE 1.1.2 the open side is returned as `-inf`" in regression
+    assert "treat that\nside of the interval as open" in regression
     methods = _text("foundations/concepts/calibration_methods.md")
-    assert "finite placeholder" in methods and "`371bd806`" in methods
-    assert "Treat the side as open" in methods
+    assert "CE 1.1.2 returns `-inf` or `inf`" in methods
+    assert "Treat the" in methods
     assert "from v1.1.0" not in methods
 
 

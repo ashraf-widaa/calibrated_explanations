@@ -79,7 +79,7 @@ All publications: {doc}`../../citing`.
 Install the curated dependency bundle when needed:
 
 ```bash
-pip install "calibrated-explanations[external-plugins]"
+pip install "calibrated-explanations[external-plugins]==1.1.2"
 ```
 
 Wheel and sdist installs register the shipped FAST identifiers automatically; no

@@ -23,10 +23,10 @@ Prefer not to install anything yet? Use **Path A** of the Quick Start: the
 | Internet access | The example data are read from the CE repository on GitHub |
 | About 200 MB of disk space | For the virtual environment with scikit-learn, pandas and matplotlib |
 
-**Tested versions.** Every output on this page was produced, identically, with the
-released CE 1.0.2 (installed from PyPI with scikit-learn 1.9.1 on Python 3.13.7) and
-with the 1.1.0 development version these pages are built from. Other versions of
-scikit-learn can change the numbers slightly.
+**Versions.** These pages document CE 1.1.2. The outputs on this page were
+produced with CE 1.0.2 (scikit-learn 1.9.1, Python 3.13.7) and a 1.1.0
+development version, and the documentation tests were re-run against 1.1.2.
+Other versions of scikit-learn can change the numbers slightly.
 
 ## Step 2. Install Calibrated Explanations
 
@@ -40,7 +40,7 @@ projects, then install CE with the `viz` extra, which adds the plots.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install "calibrated-explanations[viz]"
+python -m pip install "calibrated-explanations[viz]==1.1.2"
 ```
 
 **Windows (PowerShell):**
@@ -48,14 +48,14 @@ python -m pip install "calibrated-explanations[viz]"
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install "calibrated-explanations[viz]"
+python -m pip install "calibrated-explanations[viz]==1.1.2"
 ```
 
-To use Reviewer 3's verified CE and scikit-learn versions, use this command
-in place of the unpinned install:
+To reproduce the environment in which this example was verified (Python 3.11.9,
+Windows), use this command instead:
 
 ```bash
-python -m pip install "calibrated-explanations[viz]==1.0.2" "scikit-learn==1.8.0"
+python -m pip install "calibrated-explanations[viz]==1.1.2" "scikit-learn==1.9.1"
 ```
 
 Check that the installation works:

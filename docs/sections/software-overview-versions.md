@@ -2,10 +2,10 @@
 
 This page summarises the software status and links to release references.
 
-- **Latest release:** 1.0.2 (2026-10-20). See the [changelog](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md) and
+- **Latest release:** 1.1.2 (2026-12-04); install with `pip install calibrated-explanations==1.1.2`. See the [changelog](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md) and
   [GitHub releases](https://github.com/Moffran/calibrated_explanations/releases).
-- **This documentation** is built from the development version (1.1.0-dev), so it can
-  describe features that are not yet released.
+- **This documentation** is built from the v1.1.2 release sources and describes
+  that release.
 - **Python:** 3.10 or later; the package is tested on 3.10 to 3.13.
 
 - {doc}`../tasks/capabilities`
@@ -20,9 +20,9 @@ stable as of `1.0.0`, and that only patch-level defect fixes would be accepted
 against these contracts.
 
 This is a historical, version-specific statement about the 1.0.x release
-line. It does not establish that development revisions, including the
-`1.1.0-dev` sources these pages are built from, carry the same compatibility
-guarantees; check the release notes of the version you install. Before
+line. It does not by itself establish the compatibility guarantees of later
+releases, including 1.1.2, which these pages describe; check the release notes
+of the version you install. Before
 adopting a 1.0.x release, the official documentation recommends reviewing
 the {doc}`v1.0.0 upgrade checklist <../upgrade/v1.0.0-upgrade-checklist>`,
 the {doc}`Explanation Schema v1 freeze <../schema_v1>` and the

@@ -11,7 +11,7 @@ You need Python 3.10 or later and a scikit-learn-style model (`fit` and
 `predict`; a classifier also needs `predict_proba`).
 
 ```bash
-pip install "calibrated-explanations[viz]"
+pip install "calibrated-explanations[viz]==1.1.2"
 ```
 
 The `viz` extra adds the plots. Other options, conda and a check that the

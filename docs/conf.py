@@ -139,7 +139,7 @@ linkcheck_ignore = [
     r"https://raw.githubusercontent.com/Moffran/calibrated_explanations/main/\.claude/.*",
     # GitHub-hosted notebook files sometimes hit rate limits during CI linkcheck
     # runs; ignore repo-hosted notebooks to avoid transient failures.
-    r"https://github.com/Moffran/calibrated_explanations/blob/main/notebooks/.*",
+    r"https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/notebooks/.*",
     r"https://raw.githubusercontent.com/Moffran/calibrated_explanations/main/notebooks/.*",
     # Maintainer-only development paths may not be present on the public default
     # branch at every release checkpoint. Suppress them in linkcheck so genuine
@@ -215,9 +215,9 @@ if (
         # Furo keeps announcements on one fixed-height line; let this one wrap.
         "<style>.announcement{height:auto;min-height:var(--header-height)}"
         ".announcement-content{white-space:normal;overflow-wrap:anywhere}</style>"
-        "<strong>Beta Documentation</strong> — This is an independent development "
-        "version of Calibrated Explanations documentation. Content is under review "
-        "and may change. For official documentation, visit "
+        "<strong>Beta Documentation</strong> for CE v1.1.2 — These pages document "
+        "release 1.1.2 (<code>pip install calibrated-explanations==1.1.2</code>). "
+        "Content is under review and may change. For official documentation, visit "
         '<a href="https://calibrated-explanations.readthedocs.io/">'
         "https://calibrated-explanations.readthedocs.io/</a>."
     )

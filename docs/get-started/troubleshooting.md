@@ -2,9 +2,9 @@
 
 This page lists the errors and surprises that users of CE most often meet, with
 the exact message, the cause, how to check it and how to fix it. Every entry
-was reproduced on 2026-11-16 with CE 1.0.2 (the released version) and
-1.1.0.dev0 (this Beta's source), unless the entry says otherwise; the
-reproductions run in the documentation tests.
+was reproduced on 2026-11-16 with CE 1.0.2 and a 1.1.0 development version,
+unless the entry says otherwise; the reproductions run in the documentation
+tests, which were re-run against CE 1.1.2 on 2026-12-10.
 
 For the calls themselves, see the {doc}`Quick API <quick_api>`; for a full,
 working example, see the {doc}`Python tutorials <../tutorials/index>`.
@@ -191,7 +191,7 @@ source code.
 - **Narratives.** If PyYAML is missing, `to_narrative()` with a YAML template
   (including the default one) raises a `SerializationError` containing
   `PyYAML not installed`. Install it with
-  `pip install "calibrated-explanations[narrative]"` or `pip install pyyaml`.
+  `pip install "calibrated-explanations[narrative]==1.1.2"` or `pip install pyyaml`.
 
 ## Collect diagnostics
 

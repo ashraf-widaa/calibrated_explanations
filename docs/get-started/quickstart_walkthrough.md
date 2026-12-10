@@ -20,7 +20,7 @@ including how the calibration works. The same case without code is
 Install the packages once:
 
 ```bash
-pip install calibrated-explanations scikit-learn matplotlib
+pip install calibrated-explanations==1.1.2 scikit-learn matplotlib
 ```
 
 ## 1. The prediction problem and the case we follow

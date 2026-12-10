@@ -106,7 +106,7 @@ def test_python_page_keeps_the_former_step_labels_and_installation() -> None:
     text = _text(PY)
     for n in range(1, 7):
         assert f"(try-step-{n})=" in text
-    assert 'python -m pip install "calibrated-explanations[viz]"' in text
+    assert 'python -m pip install "calibrated-explanations[viz]==1.1.2"' in text
     assert "python -m venv .venv" in text
     steps = re.findall(r"^## Step (\d+)\.", text, flags=re.MULTILINE)
     assert [int(s) for s in steps] == list(range(1, 14))

@@ -41,7 +41,7 @@ list the configured plot style with fallbacks.
 
 ```{note}
 Install the external FAST bundle before referencing `core.interval.fast`.
-Run ``pip install "calibrated-explanations[external-plugins]"`` and call
+Run ``pip install "calibrated-explanations[external-plugins]==1.1.2"`` and call
 ``external_plugins.fast_explanations.register()`` to populate the registry.
 ```
 

@@ -29,7 +29,7 @@ JOURNEYS = {
         ("index.md", "sections/in-practice.html"),
         ("sections/in-practice.md", "../tasks/index"),
         ("tasks/index.md", "classification"),
-        ("tasks/classification.md", GITHUB + "blob/main/notebooks/core_demos/"),
+        ("tasks/classification.md", GITHUB + "blob/v1.1.2/notebooks/core_demos/"),
         ("tasks/classification.md", "../_autosummary/calibrated_explanations.core.WrapCalibratedExplainer"),
     ],
     "researcher": [

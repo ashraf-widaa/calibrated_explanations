@@ -438,7 +438,7 @@ takes you through 13 steps:
 
 | Steps | What you do |
 |---|---|
-| 1–3 | Check the prerequisites, install CE in a virtual environment (`pip install "calibrated-explanations[viz]"`) and import the libraries |
+| 1–3 | Check the prerequisites, install CE in a virtual environment (`pip install "calibrated-explanations[viz]==1.1.2"`) and import the libraries |
 | 4–7 | Load the Diabetes data, split it into training, calibration and test sets, train a model and calibrate it |
 | 8–10 | Predict one patient with its uncertainty, explain it (factual) and explore alternatives, with real plots |
 | 11–12 | Predict one California district's house value with a prediction interval, then ask the threshold question *P(value ≤ $300,000)* |
@@ -497,7 +497,7 @@ effect of changing the instance in the real world.
 
 | Step | Page | Time |
 |---|---|---|
-| 3 | {doc}`Install CE <installation>`: `pip install "calibrated-explanations[viz]"`; the `viz` extra adds plots | 2 minutes |
+| 3 | {doc}`Install CE <installation>`: `pip install "calibrated-explanations[viz]==1.1.2"`; the `viz` extra adds plots | 2 minutes |
 | 4 | {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`: which number is the prediction, which is a weight, and what each range is | 15 minutes |
 | 5 | {doc}`Apply CE to your own data <apply-to-your-data>`: split, wrap, calibrate, explain, check and save | 30 minutes |
 

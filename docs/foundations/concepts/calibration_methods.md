@@ -341,11 +341,8 @@ the range from how wrong the model was on the calibration cases.
 `(low, high)`. CE uses a split conformal predictive system from the `crepes` package
 (`calibration/interval_regressor.py`). `predict(x)` returns the CPS median, which can
 differ from the model's own prediction. A one-sided request (`-np.inf` or `np.inf`)
-leaves one side open. This Beta's pinned implementation reports the calibration-target
-minimum or maximum as a finite placeholder; the official source at `371bd806`
-returns an infinity instead. The shared `1.1.0-dev` version label does not distinguish
-these revisions. Treat the side as open and check the source revision, as explained
-in {doc}`../../tasks/regression`.
+leaves one side open; CE 1.1.2 returns `-inf` or `inf` for that side. Treat the
+side as open, as explained in {doc}`../../tasks/regression`.
 :::
 
 ### Exchangeability
@@ -608,7 +605,7 @@ P(y <= 150) = 0.056, probability interval [0.000, 0.059]
 | Subgroups with different noise | Coverage holds on average, not per group | Mondrian `bins`; check coverage per group |
 | Calibration data also used for training | Errors look too small; intervals too narrow | Keep training, calibration and test data separate |
 | Small calibration set | Wide Venn–Abers intervals; extreme percentiles may be undefined; thresholded queries use half the set | Use a larger calibration set |
-| One-sided intervals | Reporting differs between this Beta and the pinned official source despite the shared development version label | Treat the side as open; check the source revision |
+| One-sided intervals | The open side is unbounded (since 1.1.0 it is reported as an infinite endpoint) | Treat the side as open; do not report it as a numeric limit |
 | Merged probability | Does not inherit the pair's exact calibration property | Keep the pair/merge distinction; the pair is not an individual-probability confidence interval |
 | Multiclass default normalisation | Bounds rescaled; an upper bound can exceed 1 | `normalization="simplex"` preserves raw pairs, without establishing joint multiclass validity |
 :::

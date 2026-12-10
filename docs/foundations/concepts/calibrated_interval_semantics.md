@@ -171,7 +171,6 @@ note.
 | SR-16 | Which accepted-case error and reject-rate statements hold for reject policies | {doc}`../../practitioner/advanced/reject-policy` |
 | SR-06 | Whether any evidence-backed stability comparison with other explainers can be stated | {doc}`../../compare` |
 | Legal | The mapping of CE records to EU AI Act and data or liability obligations; these pages are not evidence of compliance | {doc}`../../practitioner/playbooks/eu-ai-act-compliance`; {doc}`../../practitioner/playbooks/eu-data-liability-compliance` |
-| Versions | One-sided interval endpoints differ between the Beta source and the official source although both identify as `1.1.0-dev` | {doc}`../../tasks/regression` |
 
 The maintained registers are
 `development/reports/official-vs-beta-20261117/SCIENTIFIC_REVIEW_REGISTER.md`

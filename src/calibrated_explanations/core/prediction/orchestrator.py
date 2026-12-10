@@ -43,11 +43,16 @@ from ...utils.exceptions import (
     ValidationError,
 )
 from ..config_manager import ConfigManager
+from ..validation import validate_low_high_percentiles
 from .interval_summary import coerce_interval_summary
 from .validation import check_interval_runtime_metadata
 
 if TYPE_CHECKING:
     from ..calibrated_explainer import CalibratedExplainer
+
+# The only interval plugin that feeds out-of-bag calibration predictions to its
+# calibrators (via ``explainer.predict_calibration()``); see issue #272.
+_OOB_INTERVAL_PLUGIN = "core.interval.legacy"
 
 
 def _freeze_context_value(value: Any) -> Any:
@@ -516,26 +521,7 @@ class PredictionOrchestrator:
         if "regression" in self.explainer.mode:
             # pylint: disable=unexpected-keyword-arg, no-value-for-parameter
             if threshold is None:  # normal regression
-                if not (low_high_percentiles[0] <= low_high_percentiles[1]):  # pylint: disable=superfluous-parens
-                    raise ValidationError(
-                        "The low percentile must be smaller than (or equal to) the high percentile."
-                    )
-                if not (
-                    (
-                        (low_high_percentiles[0] > 0 and low_high_percentiles[0] <= 50)
-                        and (low_high_percentiles[1] >= 50 and low_high_percentiles[1] < 100)
-                    )
-                    or low_high_percentiles[0] == -np.inf
-                    or low_high_percentiles[1] == np.inf
-                    and not (
-                        low_high_percentiles[0] == -np.inf and low_high_percentiles[1] == np.inf
-                    )
-                ):
-                    raise ValidationError(
-                        "The percentiles must be between 0 and 100 (exclusive). \
-                            The lower percentile can be -np.inf and the higher percentile can \
-                            be np.inf (but not at the same time) to allow one-sided intervals."
-                    )
+                low_high_percentiles = validate_low_high_percentiles(low_high_percentiles)
                 low = (
                     [low_high_percentiles[0], 50]
                     if low_high_percentiles[0] != -np.inf
@@ -888,12 +874,25 @@ class PredictionOrchestrator:
         metadata: Mapping[str, Any],
     ) -> Tuple[Any, str | None]:
         """Resolve and instantiate the interval calibrator for the active mode."""
+        oob = getattr(self.explainer, "oob", False) is True
+        if oob and fast:
+            raise ConfigurationError(
+                "FAST explanations are not supported with oob=True: their calibrators score "
+                "perturbed copies of the training rows, for which no out-of-bag predictions exist.",
+                details={"param": "oob", "conflict": "fast"},
+            )
         self.ensure_interval_runtime_state()
         hints = self.gather_interval_hints(fast=fast)
         with logging_context(
             explainer_id=getattr(self.explainer, "id", None),
         ):
             plugin, identifier = self.resolve_interval_plugin(fast=fast, hints=hints)
+            if oob and identifier != _OOB_INTERVAL_PLUGIN:
+                raise ConfigurationError(
+                    f"oob=True requires the built-in interval plugin '{_OOB_INTERVAL_PLUGIN}'; "
+                    f"'{identifier}' does not receive the out-of-bag calibration predictions.",
+                    details={"param": "oob", "interval_plugin": identifier},
+                )
             with logging_context(plugin_identifier=identifier):
                 context = self.build_interval_context(
                     fast=fast,

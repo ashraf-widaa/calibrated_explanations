@@ -4,10 +4,10 @@ Executable, step-by-step tutorials for the CE Python library. Every code block
 on these pages runs as shown, and every printed output is the real output,
 checked by the documentation tests.
 
-**Versions.** The outputs shown were verified with the current release,
-CE 1.0.2 (`pip install calibrated-explanations`), and with the 1.1.0
-development version that these pages are built from; both print the same
-numbers.
+**Versions.** These pages document CE 1.1.2
+(`pip install calibrated-explanations==1.1.2`). The outputs shown were first
+verified with CE 1.0.2 and a 1.1.0 development version, and the documentation
+tests were re-run against 1.1.2.
 
 **Before these tutorials.** For the ideas, start with the
 {doc}`Quick Start <../get-started/index>`; the first complete Python example is

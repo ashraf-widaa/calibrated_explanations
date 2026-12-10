@@ -301,11 +301,19 @@ class LegacyIntervalCalibratorPlugin(IntervalCalibratorPlugin):
                         },
                     )
                 predict_function = getattr(explainer, "predict_function", None)
+            # With oob=True the calibration rows are the training rows: score them
+            # with the learner's out-of-bag probabilities, not in-sample (#272).
+            cprobs = (
+                explainer.predict_calibration()
+                if explainer is not None and getattr(explainer, "oob", False) is True
+                else None
+            )
             calibrator = VennAbers(
                 x_cal,
                 y_cal,
                 learner,
                 bins,
+                cprobs=cprobs,
                 difficulty_estimator=difficulty,
                 predict_function=predict_function,
             )
@@ -635,6 +643,7 @@ class _ExecutionExplanationPluginBase(_LegacyExplanationBase):
                             bins=request.bins,
                             features_to_ignore=tuple(int(f) for f in new_request_ignore.tolist()),
                             feature_filter_per_instance_ignore=filter_result.per_instance_ignore,
+                            interval_summary=request.interval_summary,
                             extras=request.extras,
                         )
                     except (AttributeError, CalibratedError, ConfigurationError) as exc_inner:
@@ -649,7 +658,8 @@ class _ExecutionExplanationPluginBase(_LegacyExplanationBase):
                         emit_feature_filter_governance_event(
                             decision="filter_skipped",
                             level=level,
-                            reason=str(exc_inner),
+                            reason="FAST-based feature filter disabled",
+                            error_type=type(exc_inner).__name__,
                             strict=cfg.strict_observability,
                             mode=self._mode,
                         )
@@ -664,6 +674,7 @@ class _ExecutionExplanationPluginBase(_LegacyExplanationBase):
                             feature_filter_per_instance_ignore=getattr(
                                 request, "feature_filter_per_instance_ignore", None
                             ),
+                            interval_summary=request.interval_summary,
                             extras=request.extras,
                         )
             except CalibratedError as exc_cfg:  # ADR002_ALLOW: filter is optional; continue without it.  # pragma: no cover
@@ -686,7 +697,8 @@ class _ExecutionExplanationPluginBase(_LegacyExplanationBase):
                 emit_feature_filter_governance_event(
                     decision="filter_error",
                     level=level,
-                    reason=str(exc_cfg),
+                    reason="FAST feature filter configuration failed",
+                    error_type=type(exc_cfg).__name__,
                     strict=cfg.strict_observability,
                     mode=self._mode,
                 )
