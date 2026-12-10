@@ -74,11 +74,14 @@ model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 model.fit(x_proper, y_proper)
 ```
 
-Put preprocessing inside the model (a scikit-learn `Pipeline`), so that it is
-fitted on the training set only and applied the same way to every case CE
-passes to the model. CE passes NumPy arrays to the model; a pipeline fitted on
-a pandas DataFrame still works but warns about missing feature names, so fit it
-on arrays (`df.to_numpy()`) as here.
+Fit preprocessing on the training set only and apply the same transformations
+during calibration and inference. A directly wrapped model or scikit-learn
+`Pipeline` must accept two-dimensional NumPy feature arrays. Preserve the
+training column order when preparing each split. A fitted pipeline with
+named DataFrame selectors can fail at calibration because its transformer
+requires column names. See {doc}`Integrate with scikit-learn pipelines
+<../foundations/how-to/integrate_with_pipelines>` for a compatibility check
+and a configured preprocessing example.
 
 ## 3. Wrap and calibrate
 
@@ -228,7 +231,7 @@ when the population changes.
 | `ConfigurationError` mentioning `predict_proba` | The classifier has no `predict_proba` (for example `LinearSVC`) | Use a classifier with `predict_proba`, or wrap it in `CalibratedClassifierCV` first |
 | An explanation has no rules | The cause depends on the explanation configuration; the earlier saturated-probability explanation has not been reproduced | If guarded filtering is enabled, inspect its audit ({doc}`quickstart_guarded`); retain the prediction and report a reproducing case if the empty result is unexpected |
 | Very wide ranges | Small calibration set, or few calibration cases like this one | Use a larger, representative calibration set if you have one; check the range widths on the test set. More data tends to help on average but does not narrow every case |
-| `UserWarning` about feature names | The model was fitted on a pandas DataFrame | Fit the model on NumPy arrays |
+| Feature-name warning or calibration fails with a named selector | A directly wrapped model receives arrays | Check whether the fitted model accepts arrays. For a new pipeline, use positional selectors and a fixed feature order. See {doc}`the pipeline guide <../foundations/how-to/integrate_with_pipelines>` |
 | `ValidationError: Invalid argument type` when indexing explanations | Indexing with a NumPy integer | Use a plain `int`, for example `factual[int(i)]` |
 | Explanations are slow | Many features or many cases explained at once | Explain fewer cases, use `features_to_ignore` (on its own explainer: see the known issue in {doc}`troubleshooting`), see {doc}`../practitioner/performance-tuning` |
 

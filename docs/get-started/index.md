@@ -57,7 +57,7 @@ fitted model, without retraining it, together with a separate set of labelled ca
 model was not trained on: the **calibration data**. For the instance you want to
 understand, it reports:
 
-1. the **prediction**;
+1. the **calibrated prediction**;
 2. **uncertainty information that depends on the task**: lower and upper values for a
    probability, or a prediction interval for a value;
 3. a **factual explanation**: *why this prediction?* Which conditions of this instance
@@ -86,7 +86,7 @@ world, and its ranges are not guarantees for an individual case.
   <a href="../_static/figures/ce-adds-to-workflow.svg" title="Open the figure at full size">
     <picture>
       <source media="(max-width: 600px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg">
-      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
+      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
     </picture>
   </a>
   <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Notice that the two kinds of uncertainty are drawn differently: bounds on a probability (0 to 1) or an interval in the target's units.</figcaption>

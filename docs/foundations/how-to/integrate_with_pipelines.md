@@ -1,7 +1,23 @@
 # Integrate with scikit-learn pipelines
 
-WrapCalibratedExplainer can manage preprocessing pipelines so calibration and
-inference use the same transformations.
+Choose how to supply preprocessing based on the input interface of your model.
+
+## Check a fitted pipeline before direct wrapping
+
+Direct wrapping sends NumPy arrays to the pipeline. For a classifier, first
+try its probability method on a few feature rows in the training column order:
+
+```python
+fitted_pipeline.predict_proba(calibration_frame.loc[:, training_columns].head(3).to_numpy())
+```
+
+For a regressor, use `predict` on those rows. This checks input compatibility
+without fitting anything. If the pipeline requires named DataFrame columns,
+converting the input to an array removes the names it needs. Keep the existing
+pipeline intact and use a separately fitted array-compatible pipeline if
+retraining is available. The configured example below demonstrates that route
+with positional selectors. Keep the feature order fixed for fit, calibration
+and inference.
 
 ## Configure a preprocessing pipeline
 
@@ -85,9 +101,8 @@ available), and whether auto-encoding is enabled.
 ## Tips
 
 - Keep preprocessing deterministic so calibration and inference remain aligned.
-- Prefer column selectors over positional slicing when working with pandas
-  DataFrames.
+- Use positional selectors with the array-based example above. Keep the same column order across data splits.
 - Construct configured wrappers through the public
   `WrapCalibratedExplainer.from_config(config)` factory.
 
-> **Telemetry note:** Runtime telemetry remains opt-in. Enable it only when governance teams need pipeline provenance, then follow :doc:`configure_telemetry` to capture preprocessing metadata for each batch.
+> **Telemetry note:** Runtime telemetry remains opt-in. Enable it only when governance teams need pipeline provenance, then follow {doc}`configure_telemetry` to capture preprocessing metadata for each batch.

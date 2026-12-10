@@ -7,6 +7,8 @@
 
 ### Documentation
 
+- Clarify pipeline compatibility, labelled data requirements and prediction return shapes; pin tutorial inputs, update alternative plotting calls and label the Quick Start figure’s calibrated prediction.
+
 - Enable the Beta banner on the current Read the Docs project, clarify the scales of Quick Start outputs, and link installation and integration to the first Python example.
 
 - Label the instance in the "What CE adds" figure as test data or a new case, and correct its range note for alternatives; align task, mode and capability definitions with the beginner tutorial; add a capability map showing where each core and optional capability applies.

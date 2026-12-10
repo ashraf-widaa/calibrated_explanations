@@ -51,6 +51,13 @@ python -m venv .venv
 python -m pip install "calibrated-explanations[viz]"
 ```
 
+To use Reviewer 3's verified CE and scikit-learn versions, use this command
+in place of the unpinned install:
+
+```bash
+python -m pip install "calibrated-explanations[viz]==1.0.2" "scikit-learn==1.8.0"
+```
+
 Check that the installation works:
 
 ```bash
@@ -82,8 +89,8 @@ Indians Diabetes data: each row is a patient (an *observation*), described by ei
 *features*, and the *target* `Y` is 1 for diabetes and 0 for no diabetes.
 
 ```python
-DATA = ("https://raw.githubusercontent.com/Moffran/"
-        "calibrated_explanations/main/tests/data/")
+DATA = ("https://raw.githubusercontent.com/ashraf-widaa/ce_doc_beta/"
+        "cad1c79bab6d3b86df6e07bfc129005358e0c2dc/tests/data/")
 diab = pd.read_csv(DATA + "diabetes_full.csv")
 Xc, yc = diab.drop(columns="Y"), diab["Y"]
 print(list(Xc.columns))
@@ -94,6 +101,10 @@ print(yc.value_counts().to_dict())
 ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age']
 {0: 500, 1: 268}
 ```
+
+The URL pins both tutorial datasets to the review snapshot. For offline use,
+point `DATA` to a local copy of that snapshot’s `tests/data/` directory, including
+the trailing slash.
 
 There are 500 patients without and 268 with diabetes. In this dataset a value of 0 for,
 say, blood pressure means *not measured*.
@@ -255,7 +266,7 @@ for i, rule in enumerate(alt["rule"]):
         print(f"{rule:14s} P(diabetes) {alt['predict'][i]:.3f} "
               f"[{alt['predict_low'][i]:.3f}, "
               f"{alt['predict_high'][i]:.3f}]")
-c_alts.plot(filter_top=None)
+c_alts[0].plot(filter_top=None)
 ```
 
 ```text
@@ -403,7 +414,7 @@ for i, rule in enumerate(alt["rule"]):
         print(f"{rule:22s} ${alt['predict'][i]:,.0f} "
               f"[${alt['predict_low'][i]:,.0f}, "
               f"${alt['predict_high'][i]:,.0f}]")
-r_alts.plot(filter_top=None)
+r_alts[0].plot(filter_top=None)
 ```
 
 ```text

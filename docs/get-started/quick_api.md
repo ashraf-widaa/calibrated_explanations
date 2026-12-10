@@ -15,8 +15,8 @@ Full signatures are in the {doc}`API reference <../api/index>`.
 |---|---|
 | How do I install it? | `pip install calibrated-explanations` (Python 3.10 or later). Plotting needs the `viz` extra: `pip install "calibrated-explanations[viz]"`. Details and other extras: {doc}`installation`. |
 | What do I import? | `from calibrated_explanations import WrapCalibratedExplainer` |
-| Which model? | A scikit-learn-style model with `fit` and `predict`; a classifier also needs `predict_proba`. CE wraps it and does not change it. |
-| Which data? | Three parts with known labels: a **proper training set** for `fit`, a **calibration set** the model never saw for `calibrate`, and the cases you want to predict or explain. |
+| Which model? | Use a scikit-learn-style classifier with `predict_proba` or a regressor with `predict`. If CE will train it, provide `fit` as well. A directly wrapped estimator must accept two-dimensional NumPy arrays. See {doc}`the pipeline guide <../foundations/how-to/integrate_with_pipelines>` for preprocessing. |
+| Which data? | Fit on labelled training data and calibrate using separate labelled data. Pass feature rows alone to predict or explain new cases. Keep a separate labelled test set when evaluating performance. |
 | What are the minimum steps? | `fit` → `calibrate` → `predict_proba` or `predict` → `explain_factual` or `explore_alternatives`. |
 | Which call for my task? | Classification: `predict_proba`. Interval regression: `predict(..., uq_interval=True)`. Probabilistic regression: `predict_proba(..., threshold=...)`. See {doc}`ce-tasks-and-modes`. |
 | What comes back? | Calibrated predictions; with `uq_interval=True`, also a lower and an upper value. Explanation calls return collections you can print, plot or export, with a range for each feature weight. The prediction bounds and the weight ranges mean different things, and the bounds differ per task: see {doc}`../foundations/concepts/calibrated_interval_semantics`. |
@@ -131,6 +131,25 @@ probs, (low, high) = explainer.predict_proba(X_query, uq_interval=True)
 factual = explainer.explain_factual(X_query)
 alternatives = explainer.explore_alternatives(X_query)
 ```
+
+## Prediction return shapes
+
+For calibrated calls with rejection disabled, let `n` be the number of input
+rows and `k` the number of classes. By default the call returns the NumPy array
+in the second column. With `uq_interval=True` it returns `(output, (low, high))`.
+
+| Prediction call | Output shape | Shape of each endpoint | What the endpoints describe |
+|---|---|---|---|
+| Binary classification, `predict_proba(X)` | `(n, 2)` | `(n,)` | Probability bounds for column 1 |
+| Multiclass classification, `predict_proba(X)` | `(n, k)` | `(n, k)` | Bounds by class, subject to the selected normalization |
+| Interval regression, `predict(X)` | `(n,)` | `(n,)` | Prediction interval in the target units |
+| Thresholded regression, `predict_proba(X, threshold=t)` | `(n, 2)` | `(n,)` | Probability bounds for the event `Y <= t` in column 1. Column 0 gives the complement |
+
+See {doc}`interval semantics <../foundations/concepts/calibrated_interval_semantics>`
+for interpretation and multiclass normalization. Explanation methods return
+collections of explanation objects. See the
+{doc}`interpretation guide <../foundations/how-to/interpret_explanations>` for
+their rules and weights.
 
 ## Reject-aware prediction note
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-labelledby="ce-w-title ce-w-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
   <title id="ce-w-title">What CE adds to supervised machine learning</title>
-  <desc id="ce-w-desc">Top row, supervised machine learning, in blue: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations, in orange: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.</desc>
+  <desc id="ce-w-desc">Top row, supervised machine learning, in blue: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations, in orange: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.</desc>
   <defs>
     <marker id="w-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
@@ -61,7 +61,7 @@
   <path d="M582,412 H598" stroke="#ea580c" stroke-width="2.5" fill="none" marker-end="url(#w-arrow-o)"/>
 
   <rect x="600" y="146" width="300" height="48" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="616" y="176" font-size="15" font-weight="700" fill="#7c2d12">1 · Prediction</text>
+  <text x="616" y="176" font-size="15" font-weight="700" fill="#7c2d12">1 · Calibrated prediction</text>
 
   <rect x="600" y="204" width="300" height="114" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
   <text x="616" y="228" font-size="15" font-weight="700" fill="#7c2d12">2 · Uncertainty, by task</text>

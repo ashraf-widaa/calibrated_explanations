@@ -26,8 +26,11 @@ PAGES = [
     "docs/get-started/first-explanation-python.md",
     "docs/integrate/consume-output.md",
 ]
-# first-explanation-python.md and consume-output.md read their data from the official repository on GitHub; the test
-# reads the same files from this checkout (tests/data) so it runs offline.
+# Replace remote data paths with the matching checkout fixtures for offline tests.
+PINNED_TUTORIAL_DATA = (
+    '("https://raw.githubusercontent.com/ashraf-widaa/ce_doc_beta/"\n'
+    '        "cad1c79bab6d3b86df6e07bfc129005358e0c2dc/tests/data/")'
+)
 GITHUB_DATA = (
     '("https://raw.githubusercontent.com/Moffran/"\n'
     '        "calibrated_explanations/main/tests/data/")'
@@ -49,7 +52,9 @@ def test_quickstart_blocks_execute_in_order(page: str) -> None:
         for index, (code, published) in enumerate(blocks):
             printed = io.StringIO()
             with contextlib.redirect_stdout(printed):
-                local_code = code.replace(GITHUB_DATA, LOCAL_DATA)
+                local_code = code.replace(GITHUB_DATA, LOCAL_DATA).replace(
+                    PINNED_TUTORIAL_DATA, LOCAL_DATA
+                )
                 exec(compile(local_code, f"{page}#block{index}", "exec"), namespace)
             if published:
                 assert printed.getvalue() == published, (
