@@ -556,6 +556,7 @@ Installation <installation>
 Your First Explanation with Calibrated Explanations in Python <first-explanation-python>
 Read Your First Explanation <../foundations/how-to/interpret_explanations>
 Apply Calibrated Explanations to Your Own Data <apply-to-your-data>
+What Calibrated Explanations Is <../what-is-ce>
 Coming from SHAP or LIME <coming-from-shap-lime>
 Calibrated Explanations by Example (No Code) <ce-by-example>
 ```
