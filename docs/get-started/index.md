@@ -52,6 +52,10 @@ yes or no*, or a number, such as *a district's median house value*.
 decisions if one is supported within 0.68–0.72 and the other only within 0.4–0.9, and a
 bare number does not say which conditions it rests on.
 
+A calibrated forecast of 0.7 means that, among cases given probabilities near
+0.7, the event should occur about 70% of the time. This describes probability
+reliability across cases. See {doc}`calibration versus accuracy <../what-is-ce>`.
+
 **CE adds calibrated uncertainty and explanations.** Calibrated Explanations uses the
 fitted model, without retraining it, together with a separate set of labelled cases the
 model was not trained on: the **calibration data**. For the instance you want to
@@ -107,9 +111,10 @@ Three words the docs use help you choose:
 - the **mode** is *the question you ask and the shape of the answer*: classification
   probabilities, interval regression, or thresholded (probabilistic) regression;
 - a **capability** is *an operation you request from the calibrated wrapper*: predict
-  with uncertainty, explain factually, explore alternatives, and optionally add
-  conjunctions, filter alternatives, guard explanations or flag predictions for review
-  (rejection).
+  with uncertainty, explain factually, or explore alternatives.
+
+Once you have a first result, you can combine conditions into rules, filter
+alternatives, guard rules using calibration data, or flag a prediction for review.
 
 The same regressor can serve two modes, depending on the call, because you can ask two
 different questions about the same number. The
@@ -185,7 +190,10 @@ The full account is {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`.
 | Which value, and within what range? | Interval regression | `predict(X, uq_interval=True)` |
 | How probable is it that the value is at most *t*? | Probabilistic (thresholded) regression | `predict_proba(X, uq_interval=True, threshold=t)` |
 
-Every mode explains with `explain_factual(X)` and `explore_alternatives(X)`. What each
+For classification and interval regression, use `explain_factual(X)` and
+`explore_alternatives(X)`. To explain the event above, pass `threshold=t` to
+both calls: `explain_factual(X, threshold=t)` and
+`explore_alternatives(X, threshold=t)`. What each
 range guarantees differs by mode: see
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 
@@ -206,7 +214,7 @@ explanations. Choose the one that suits you.
 **No installation and no Python needed.** About 15 minutes.
 
 - **Expert Hub:** calibrate a model on built-in data and explore its explanations.
-- **Decision Lab:** make decisions with a calibrated assistant and see the outcome.
+- **Decision Lab:** practise decisions with a teaching application powered by a separate enterprise engine. The open-source CE guarantees are documented for the Python library.
 
 +++
 Start Path A →
@@ -265,8 +273,10 @@ were checked on 19 November 2026.
    the separate calibration part. Wait for *Calibration finished*; the project then shows
    **Calibrated**.
 3. **Generate a prediction and a factual explanation.** Select **Next: Explain**, then
-   click a row under **Test Set Instances**. The badge shows the predicted class and the
-   calibrated probability with its lower and upper values, labelled *Venn-Abers*. Each
+   click a row under **Test Set Instances**. The badge shows the predicted class and the calibrated probability of the
+   positive class, with its lower and upper values. Venn–Abers is the
+   probability calibration method. The positive-class probability can be shown
+   even when the predicted class is negative. Each
    rule card is a condition that is true for this patient, with its weight and the
    weight's range.
 
@@ -280,6 +290,8 @@ were checked on 19 November 2026.
 4. **Explore alternatives.** Open the **Alternatives** tab. Alternatives are grouped as
    **Changes prediction**, **Confirms prediction** and **Strengthens prediction**; each
    shows the probability CE would report if that condition held instead, with its range.
+   *Ensured* and *Pareto frontier* are optional ways of filtering and ranking
+   model alternatives. See the {doc}`glossary <../glossary/index>` for definitions.
 
 ```{raw} html
 <figure class="ce-figure ce-shot-figure" id="qs-screenshot-3">
@@ -464,6 +476,17 @@ Whichever path you took, read your result with five questions.
 | **What alternatives are available?** | The prediction the model would give if one condition were different. It describes the model, not an intervention in the world |
 | **Which assumptions and limits apply?** | The assumptions depend on the calibration method. They include a fixed fitted model and *exchangeability* of calibration and new cases. Check the mode-specific limits below before interpreting any range as a statistical guarantee |
 
+A factual weight compares the calibrated output for the observed case with
+outputs obtained by substituting other feature values. On the probability scale,
++0.20 is a difference of 20 percentage points. A weight range that excludes
+zero is not a statistical significance test. Plot colours can vary between
+renderers. Read the sign, the axis and the quantity being explained.
+
+Keep the fitted model and any fitted preprocessing fixed before calibration.
+Exchangeability means that the joint distribution of the calibration and test
+cases is unchanged by permuting their order. A population change or temporal
+drift can break this assumption. Keep a separate test set for evaluation.
+
 The precise statements for each mode are in
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 
@@ -529,9 +552,8 @@ effect of changing the instance in the real world.
 :hidden:
 :maxdepth: 1
 
-What Calibrated Explanations Is <../what-is-ce>
-Your First Explanation with Calibrated Explanations in Python <first-explanation-python>
 Installation <installation>
+Your First Explanation with Calibrated Explanations in Python <first-explanation-python>
 Read Your First Explanation <../foundations/how-to/interpret_explanations>
 Apply Calibrated Explanations to Your Own Data <apply-to-your-data>
 Coming from SHAP or LIME <coming-from-shap-lime>
