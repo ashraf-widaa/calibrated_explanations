@@ -32,10 +32,9 @@ classification; regression outputs are covered in
   factual feature rules. Every rule binds the observed feature value to a
   condition and surfaces the calibrated feature weight plus its uncertainty
   interval.
-- **Alternative explanation** – proposes changes to feature values that would
-  produce a different calibrated outcome. Each rule couples the alternative
-  condition with the calibrated prediction estimate and uncertainty interval for
-  that scenario.
+- **Alternative explanation** – reports the calibrated prediction and its
+  uncertainty under a changed feature condition. An alternative can change,
+  confirm or strengthen the existing prediction.
 - **Rule** – a feature-level contribution (weight + condition) inside each
   factual explanation and a prediction + condition pair inside each alternative
   explanation. Metadata retains the complementary quantities for ranking and
@@ -50,7 +49,9 @@ calibration modes: both can be produced in every mode (classification,
 interval regression, probabilistic regression). A factual explanation describes
 the case as it is; an alternative explanation describes how the calibrated
 prediction would respond if one feature had a value in another range. The
-figure shows both for one case.
+figure shows both for one case from a breast-cancer example. Quick Start uses
+Diabetes, but the same reading steps apply. Browser readers can start with the
+figure and use the guidance in section 3 to interpret plots.
 
 ```{raw} html
 <figure class="ce-figure ce-figure--compact">
@@ -77,10 +78,10 @@ available for inspection in Python.
 
 Calibrated explanations return collections (`CalibratedExplanations`, `AlternativeExplanations`) that behave like sequences. The first step is to look at the summary for each item:
 
-The code fragments below assume an `explainer` that is already fitted and
-calibrated, and a query matrix `x_test`. For a complete setup, run the
-{doc}`Quick API example <../../get-started/quick_api>` and use its `X_test`
-as `x_test` here.
+If you completed the Diabetes example in the Python tutorial, reuse its fitted
+and calibrated wrapper and query by setting `explainer = clf` and
+`x_test = c_case` in the same session. For a fresh setup, use the
+{doc}`Quick API example <../../get-started/quick_api>` and set `x_test = X_test`.
 
 ```python
 factual_batch = explainer.explain_factual(x_test[:1])
@@ -96,7 +97,7 @@ Key attributes shared by both explanation types:
 
 | Attribute | Description |
 | --------- | ----------- |
-| `predict` | Calibrated probability (classification) or numeric estimate (regression). |
+| `predict` | Calibrated class probability, numerical regression prediction in target units, or probability of the specified regression event. |
 | `prediction_interval` | Tuple of `(low, high)` from the explanation's prediction record; its meaning depends on the mode. |
 | `get_rules()` | Rule dictionary with aligned lists such as `rule`, `weight` and `predict`; not a list of rule objects. |
 
@@ -211,7 +212,8 @@ Interpret the chart as follows:
    interval. These prediction quantities have different qualifications from
    the derived weight ranges; see {doc}`../concepts/calibrated_interval_semantics`.
 
-When reviewing alternative explanations, use `plot(style="alternative")` (or open the alternative tab in interactive renderers) to see how the suggested feature changes alter the bars and the calibrated outcome.
+Use `alternative.plot()` to plot an alternative explanation. In interactive
+renderers, open the alternatives view.
 
 If the plot does not match the table, check the selected instance, output class,
 ranking and plotting options. Record the CE version and a reproducing example
