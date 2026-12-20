@@ -26,7 +26,9 @@ Prefer not to install anything yet? Use **Path A** of the Quick Start: the
 **Versions.** These pages document CE 1.1.2. The outputs on this page were
 produced with CE 1.0.2 (scikit-learn 1.9.1, Python 3.13.7) and a 1.1.0
 development version, and the documentation tests were re-run against 1.1.2.
-Other versions of scikit-learn can change the numbers slightly.
+Other versions of scikit-learn can change the numbers slightly. The separate
+review run on Linux with CE 1.1.3 reproduced the documented classification
+outputs. That run did not execute the regression examples.
 
 ## Step 2. Install Calibrated Explanations
 
@@ -107,7 +109,9 @@ point `DATA` to a local copy of that snapshot’s `tests/data/` directory, inclu
 the trailing slash.
 
 There are 500 patients without and 268 with diabetes. In this dataset a value of 0 for,
-say, blood pressure means *not measured*.
+say, blood pressure means *not measured*. The tutorial leaves these entries
+as encoded to reproduce the worked example. For an application, define a
+missing-data policy and fit any preprocessing on training data only.
 
 ## Step 5. Split the data into training, calibration and test sets
 
@@ -178,7 +182,8 @@ model has never seen. For classification, CE calibrates with a
 (try-step-3)=
 ## Step 8. Generate a prediction with its uncertainty
 
-Predict one test patient and ask for the range.
+Select an illustrative test case near the decision boundary and request its
+probability bounds. The one-row slice keeps the input two-dimensional.
 
 ```python
 c_case = Xc_test.to_numpy()[112:113]
@@ -303,7 +308,9 @@ changed the world: a lower BMI in the data is not a treatment plan. See
 
 The second case is **regression**: the target is a number, the median house value of a
 California district, in **US dollars**. The steps are the same: load, split, train,
-calibrate, predict, explain.
+calibrate, predict, explain. The numeric codes for `ocean_proximity` represent
+categories, so a rule that splits those codes does not describe an ordered
+physical quantity. For an application, configure categorical features explicitly.
 
 ```python
 house = pd.read_csv(DATA + "reg/housing.csv", sep=";").dropna()
