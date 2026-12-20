@@ -62,10 +62,8 @@ To run a full worked example after installing, continue with
 {doc}`Your first CE explanation in Python <first-explanation-python>` (start at Step 3
 if you have already installed the visualization extra in this environment).
 
-**Next in Get started (step 4 of 5):**
+After generating your first result, continue to
 {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`.
-To run a first example in Python now, follow
-{doc}`Your First CE Explanation in Python <first-explanation-python>` (about 30 minutes).
 
 <span id="optional-contributor-fast-path"></span>
 
