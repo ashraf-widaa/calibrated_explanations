@@ -223,9 +223,9 @@ Go deeper: {doc}`../foundations/how-to/interpret_explanations`,
    explanation explains the predicted class only; `multi_labels_enabled=True`
    is not part of the stable interface.
 3. **Probabilistic regression splits the calibration set.** CE uses part of
-   the calibration data to compute threshold probabilities and the rest to
-   calibrate them, so each part is smaller and the bounds can be wider than
-   with the same data in classification.
+   the calibration data to construct the conformal event score and the rest
+   to calibrate that score against event labels. Each stage therefore uses
+   fewer cases than the full calibration set.
 
 Operational issues, such as errors from specific call orders, are listed in
 {doc}`troubleshooting`.
@@ -245,22 +245,19 @@ stages required by each protocol. The
 {doc}`canonical semantics <../foundations/concepts/calibrated_interval_semantics>`
 states the qualifications and open author-review questions for each mode.
 
-- **Classification** uses Venn–Abers calibration. It calibrates the model's
-  score twice, once assuming the new case belongs to the class and once
-  assuming it does not. The two results are the lower and upper probability.
-  Under exchangeability, the value that matches the case's true outcome is
-  calibrated in the long run; because that outcome is unknown when you
-  predict, CE reports both. The single probability CE reports merges the pair
-  into one number between them; it is designed to stay close to calibrated
-  but does not keep the exact guarantee. The bounds are **not** a
-  conventional confidence interval for an unknown true probability.
-- **Interval regression** uses conformal prediction, which turns the model's
-  errors on the calibration set into intervals (CE uses conformal predictive
-  systems). Under exchangeability, intervals contain the true value at the
-  requested rate *on average over cases* (marginal coverage), not for every
-  individual case. *Wording under review by the CE authors.*
-- **Probabilistic regression** combines both: a conformal predictive
-  distribution gives the event probability, and Venn–Abers calibrates it.
+- **Binary classification** uses Venn–Abers to compute two values for the
+  positive class, one for each possible query label. The calibration result
+  concerns the member selected by the true label under the method's
+  assumptions. CE also merges the pair into a point probability for use
+  before the label is known.
+- **Interval regression** uses a conformal predictive system to construct a
+  prediction interval in the target's units. The 5th and 95th percentiles
+  give a nominal 90% interval. Marginal coverage concerns inclusion over
+  repeated calibration and test draws under the method's assumptions.
+- **Probabilistic regression** uses the conformal predictive system to
+  construct an event score and applies Venn–Abers to that score.
+  Separately calibrated thresholds need not form a monotone cumulative
+  distribution.
 
 Go deeper: {doc}`../foundations/concepts/calibration_methods` shows how
 Venn–Abers and conformal predictive systems work, with worked examples.
