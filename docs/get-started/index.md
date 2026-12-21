@@ -282,7 +282,7 @@ were checked on 19 November 2026.
 ```{raw} html
 <figure class="ce-figure ce-shot-figure" id="qs-screenshot-2">
   <div class="ce-shot"><a href="../_static/screenshots/eh-factual.png" title="Open the screenshot at full size"><img src="../_static/screenshots/eh-factual.png" width="1116" height="1500" alt="Expert Hub Explain page for Diabetes test row 0. Badge: predicted positive, P(Y=positive) 0.7448 with lower and upper values 0.7273 and 0.7959, labelled Venn-Abers. Rule cards list eight conditions with weights and ranges, for example plas greater than 139.50 with weight plus 0.517, range 0.510 to 0.538, and skin at most 32.50 with weight minus 0.035. A rule-weights chart and a factual bar plot show the same weights."></a><span class="ce-mark" style="left:2.5%;top:7.5%" aria-hidden="true">1</span><span class="ce-mark" style="left:2.5%;top:38%" aria-hidden="true">2</span><span class="ce-mark" style="left:2.5%;top:46.6%" aria-hidden="true">3</span><span class="ce-mark" style="left:2.5%;top:71%" aria-hidden="true">4</span></div>
-  <figcaption><strong>Screenshot 2.</strong> Expert Hub, factual explanation for one Diabetes test patient.<ol class="ce-shot-key"><li>The prediction: the predicted class and its calibrated probability with lower and upper values.</li><li>A condition that raises the probability (plas, the glucose test, above 139.5), with the range of its weight.</li><li>A condition that lowers it slightly.</li><li>The same weights as a plot; a range crossing 0 means the direction is uncertain.</li></ol><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
+  <figcaption><strong>Screenshot 2.</strong> Expert Hub, factual explanation for one Diabetes test patient.<ol class="ce-shot-key"><li>The predicted class, shown alongside the positive-class probability and its Venn–Abers lower and upper values.</li><li>A condition that raises the probability (plas, the glucose test, above 139.5), with the range of its weight.</li><li>A condition that lowers it slightly.</li><li>The same weights as a plot; a range crossing zero includes both positive and negative weight values.</li></ol><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
 </figure>
 ```
 
@@ -300,7 +300,7 @@ were checked on 19 November 2026.
 ```
 
 5. **Interpret.** Notice that some rules have a narrow range and others a wide one; that
-   a rule whose range crosses 0 has an uncertain direction; and that an alternative can
+   a rule whose range crosses zero includes both positive and negative weight values; and that an alternative can
    change the predicted class. An alternative describes how the model responds, not what
    would happen to the patient. Section 6 below helps you read each number.
 
@@ -499,9 +499,11 @@ The badge (Expert Hub), the assistant assessment (Decision Lab) or the first pri
 
 :::{dropdown} 2. What does its range mean?
 For a probability, the lower and upper values CE reports for that probability. For a
-value, a prediction interval that, under exchangeability, is designed to contain the
-true value for about 90 % of comparable cases on average (the exact coverage statement
-is under review by the CE authors). Neither is a guarantee for this one instance.
+numerical value, the 5th and 95th percentiles give a nominal 90% prediction interval.
+Marginal coverage describes how often intervals contain the observed target over
+repeated calibration and test draws under the method's assumptions. See the
+{doc}`interval semantics guide <../foundations/concepts/calibrated_interval_semantics>`
+for the release-specific qualifications.
 :::
 
 :::{dropdown} 3. What changes under one alternative condition?
