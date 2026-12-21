@@ -55,6 +55,22 @@ the diagram does not add a guarantee for an individual case.
 - **B and C, regression:** see the {doc}`regression tutorial <../../get-started/quickstart_regression>`
   and {doc}`calibration_methods` (sections 3–4).
 
+## What the published CE methods establish
+
+| Output | How to read it | Published method |
+|---|---|---|
+| Binary class probability | Venn–Abers computes two values by assigning each possible label to the query in turn. Its calibration result concerns the member associated with the observed label across exchangeable cases. CE also reports a regularized point probability for use before that label is known. | [Löfström et al. (2024), Expert Systems with Applications](https://doi.org/10.1016/j.eswa.2024.123154) |
+| Multiclass probability | The multiclass extension combines classwise calibration results. In CE's default normalization the bounds are rescaled along with point probabilities, so a rescaled upper bound can exceed one. The binary calibration statement applies to the underlying binary construction. | [Löfström et al. (2024), Calibrated Explanations for Multi-class](https://proceedings.mlr.press/v230/lofstrom24a.html) |
+| Numerical prediction interval | A conformal predictive system uses calibration residuals to construct a predictive distribution. The requested percentiles specify the interval on the target scale. Coverage concerns the frequency with which intervals contain outcomes across cases under the applicable assumptions. | [Löfström et al. (2025), Machine Learning](https://doi.org/10.1007/s10994-024-06642-8) |
+| Regression event probability | A conformal predictive system supplies scores for the numerical event. Venn–Abers calibrates these scores using binary event labels. For `threshold=t`, CE reports the probability of `Y <= t` in column 1. | [Löfström et al. (2025), Machine Learning](https://doi.org/10.1007/s10994-024-06642-8) |
+
+For a factual rule, CE compares the calibrated output for the original case
+with outputs obtained by substituting feature values. The reported weight
+range describes that comparison on the scale of the output being explained.
+An alternative rule reports the calibrated output and its bounds under a
+changed feature condition. See the [classification paper](https://doi.org/10.1016/j.eswa.2024.123154)
+and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
+
 ## Mode 1: Classification (Venn-Abers)
 
 ### Calibration prerequisites
