@@ -33,7 +33,7 @@ a different meaning. The figure shows one real CE output of each type.
 ```{raw} html
 <figure class="ce-figure ce-figure--compact">
   <a href="../../_static/figures/ce-output-types.svg" title="Open the figure at full size">
-    <img src="../../_static/figures/ce-output-types.svg" width="400" height="714" alt="Three panels. A, classification: walkthrough case 2 has a calibrated probability of benign of 0.286 with lower and upper probability 0.167 and 0.333, so the predicted class is malignant; these are bounds of a probability, not a confidence interval. B, interval regression: regression tutorial case 0 has a prediction of 273.4 with a 5th to 95th percentile prediction interval from 186.5 to 409.2, and the actual value 321 lies inside; about 90 percent of such intervals contain the true value on average over cases, not for every case. C, probabilistic regression: for the same case, the calibrated probability that the outcome is at most 150 is 0.077 with bounds 0.000 and 0.083; this is a probability for an event, not an interval for the value.">
+    <img src="../../_static/figures/ce-output-types.svg" width="400" height="714" alt="Three panels. A, classification: walkthrough case 2 has a calibrated probability of benign of 0.286 with lower and upper probability 0.167 and 0.333, so the predicted class is malignant; these are bounds of a probability, not a confidence interval. B, interval regression: regression tutorial case 0 has a prediction of 273.4 with a 5th to 95th percentile prediction interval from 186.5 to 409.2, and the actual value 321 lies inside; the nominal interval level is 90 percent. C, probabilistic regression: for the same case, the calibrated probability that the outcome is at most 150 is 0.077 with bounds 0.000 and 0.083; this is a probability for an event, not an interval for the value.">
   </a>
   <figcaption>CE outputs from the Python walkthrough (A) and the regression tutorial (B, C). The bounds in A and C bound a probability; the interval in B bounds the value itself. The statistical interpretation depends on the method and assumptions described below.</figcaption>
 </figure>
@@ -141,6 +141,9 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
   This is a range for an event probability, not a prediction interval for
   the numeric target. The exact validity statement is under author review
   (SR-15); the pair/merged-probability distinction also applies.
+- Separately calibrated scalar queries need not form a monotone cumulative
+  distribution. Interpret each result for its stated event. See
+  [upstream issue #252](https://github.com/Moffran/calibrated_explanations/issues/252).
 
 ### Assumptions
 - Exchangeability and the calibration/scoring construction described in
@@ -158,6 +161,11 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 (cross-mode-non-guarantees)=
 
 ## Cross-mode non-guarantees
+
+The regression paper discusses how perturbation can create feature combinations
+with little or no support in the observed data. Rule-weight ranges and ranges
+for alternatives therefore require their own interpretation when reading a
+local explanation. [Löfström et al. (2025)](https://doi.org/10.1007/s10994-024-06642-8).
 
 - Calibration guarantees are conditional on calibration assumptions.
 - No unconditional guarantee under dataset shift, temporal drift, or adversarial change.
