@@ -320,9 +320,10 @@ on one small test set.
 
 ## 3. Conformal prediction and conformal predictive systems
 
-**In one minute.** For a numeric target, CE gives a range that contains the true value in
-about 90 % of cases, provided that future cases resemble the calibration cases. It builds
-the range from how wrong the model was on the calibration cases.
+**In one minute.** For a numeric target, CE constructs a prediction interval
+from the model's calibration residuals. The 5th and 95th percentiles give a
+nominal 90% interval. The
+statistical interpretation depends on exchangeability and the calibration protocol.
 
 **How it works.**
 
@@ -350,8 +351,8 @@ side as open, as explained in {doc}`../../tasks/regression`.
 Cases {math}`Z_1, \dots, Z_{n+1}` (here {math}`Z_i = (X_i, Y_i)`) are *exchangeable* if
 their joint distribution does not change when they are reordered. Independent draws from
 one distribution are exchangeable; data with a time trend, or from a population that
-changed after calibration, are not. *Wording under review: some CE pages also say
-"exchangeable or distribution-matched".*
+changed after calibration, can violate exchangeability. Matching marginal
+distributions alone does not establish exchangeability (SR-01).
 
 ### Conformal predictive systems
 
@@ -436,21 +437,22 @@ calibration set.
 :::{admonition} Theoretical guarantee
 :class: important
 
-Under assumptions 1–3 and the endpoint conventions stated above, the {math}`(l, h)` prediction interval
-contains the true value with probability at least {math}`h - l`, **on average over cases**
-(marginal coverage; Vovk, Gammerman and Shafer, 2022; Lei et al., 2018). It is not a
-statement about each individual case, or about each subgroup.
-
-*Wording under review: the derivation above follows the `crepes` endpoint rule; whether
-the documentation should say "at least" or "about" the requested rate is being confirmed.*
+The requested percentile interval has nominal coverage {math}`h - l`.
+Marginal coverage measures how often the interval contains the target over
+repeated calibration and test draws under the method's assumptions (Vovk,
+Gammerman and Shafer, 2022; Lei et al., 2018). The exact finite-sample statement
+for CE depends on the endpoint and tie conventions and remains under review
+(SR-02).
 :::
 
 **Subgroups and difficulty.**
 
 - *Mondrian* calibration repeats the construction separately within each category
-  (`bins=`), which gives the coverage statement within each category (Boström, Johansson
-  and Löfström, 2021). See {doc}`../how-to/conditional_calibration`.
-  *Wording under review.*
+  (`bins=`). A group-specific coverage statement requires the calibration
+  construction and its assumptions to apply within that group. Report calibration
+  counts and evaluate observed coverage by group. See
+  {doc}`../how-to/conditional_calibration` and Boström, Johansson and Löfström (2021).
+  The release-specific wording remains under review (SR-02).
 - *Normalised* CPS divide residuals by a difficulty estimate so that intervals widen where
   the model is less accurate. See {doc}`../../practitioner/advanced/normalization-guide`.
 
@@ -556,9 +558,12 @@ half of the calibration cases. See {doc}`../../tasks/probabilistic_regression`.
 :::{admonition} Theoretical guarantee
 :class: important
 
-Because the score function is fixed by the first half before the second half and the test
-case are used, the Venn–Abers validity of section 2 applies to the event
-{math}`\{Y \le t\}`, under exchangeability of the second half and the test case.
+For a fixed event, the first half supplies a score function before the second
+half and the test case are used. The relevant Venn–Abers result concerns the
+member of the pair selected by the observed event label, conditional on the
+scoring construction meeting the method's assumptions. Independently calibrated
+scalar events do not acquire a joint CDF guarantee. See
+[upstream issue #252](https://github.com/Moffran/calibrated_explanations/issues/252).
 
 *Wording under review: this follows from the Venn–Abers result and the calibration split
 described above; the formulation has not yet been confirmed by the CE authors.*
