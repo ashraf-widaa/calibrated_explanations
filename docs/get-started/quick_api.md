@@ -88,10 +88,11 @@ CalibratedExplanations with 1 explanation
 AlternativeExplanations with 1 explanation
 ```
 
-How to read it: the calibrated probability that this case is benign is 0.286,
-so the predicted class is malignant. For binary classification, `low` and
-`high` are the lower and upper calibrated probability for the positive class
-(here *benign*); they are bounds of a probability, not a confidence interval.
+The explained quantity is the positive-class probability, `P(benign) = 0.286`.
+The predicted label is *malignant*. The endpoints `low` and `high` are the
+Venn–Abers lower and upper values for *benign*. The regularized point estimate
+and the pair have different statistical interpretations. The calibration result
+concerns the member of the pair selected by the true label under the method's assumptions.
 `factual.plot()` and `alternatives.plot()` draw the explanations; the
 walkthrough shows and explains both plots.
 For the interpretation and assumptions of each output, see the
@@ -140,7 +141,7 @@ in the second column. With `uq_interval=True` it returns `(output, (low, high))`
 
 | Prediction call | Output shape | Shape of each endpoint | What the endpoints describe |
 |---|---|---|---|
-| Binary classification, `predict_proba(X)` | `(n, 2)` | `(n,)` | Probability bounds for column 1 |
+| Binary classification, `predict_proba(X)` | `(n, 2)` | `(n,)` | Venn–Abers lower and upper values for the positive class in column 1 |
 | Multiclass classification, `predict_proba(X)` | `(n, k)` | `(n, k)` | Bounds by class, subject to the selected normalization |
 | Interval regression, `predict(X)` | `(n,)` | `(n,)` | Prediction interval in the target units |
 | Thresholded regression, `predict_proba(X, threshold=t)` | `(n, 2)` | `(n,)` | Probability bounds for the event `Y <= t` in column 1. Column 0 gives the complement |
