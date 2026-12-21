@@ -140,7 +140,7 @@ others are optional and serve a specific need.
 | Mode | Output | Read it as |
 |---|---|---|
 | Classification | Merged class-probability estimate and two Venn–Abers values | An estimate and reported bounds; the pair and merged estimate have different qualifications, explained below |
-| Interval regression | Point prediction with a prediction interval (default 5th–95th percentile) | "The outcome is likely to fall in this range" |
+| Interval regression | Point prediction with a prediction interval (default 5th–95th percentile) | "This range uses the requested percentiles of the predictive distribution" |
 | Probabilistic regression | Calibrated probability of `y ≤ t` with lower and upper probability | "The chance the outcome is at or below `t`" |
 :::
 
@@ -167,7 +167,7 @@ Explanations sit on top of the calibrated output:
 
 Explanations describe the model's behaviour. They are not causal claims about
 the world, and acting on an alternative does not guarantee a different real
-outcome. The canonical statement of guarantees and non-guarantees for each
+outcome. The method-specific interpretation and assumptions for each
 mode is {doc}`../foundations/concepts/calibrated_interval_semantics`.
 
 The {doc}`practical workflow <apply-overview>` connects task selection to
