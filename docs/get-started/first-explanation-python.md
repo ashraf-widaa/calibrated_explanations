@@ -1,5 +1,9 @@
 # Your First Explanation with Calibrated Explanations in Python
 
+```{raw} html
+<nav class="ce-journey" aria-label="Get started, step 4 of 6"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li aria-current="step"><a href="first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
+```
+
 <span id="your-first-ce-explanation-in-python"></span>
 
 This is **Path B** of the {doc}`Quick Start <index>`: install the open-source
@@ -68,6 +72,21 @@ python -c "import calibrated_explanations as ce; print(ce.__version__)"
 
 Other options, such as conda, are in {doc}`Installation <installation>`. If something
 fails, see {doc}`Troubleshooting <troubleshooting>`.
+
+### Run the walkthrough as a script
+
+{download}`Download the complete Python walkthrough <try_assets/first_explanation.py>`.
+Run `python first_explanation.py` from the activated environment. On a headless
+Linux machine, use `MPLBACKEND=Agg python first_explanation.py` to run the plotting
+calls without a graphical window. Use the captured plots below to compare the
+figures. The downloaded script prints the same intermediate outputs as the
+individual code blocks.
+
+Reviewer runs on Linux reported font messages about Arial and an alternative
+plotting warning when calling the collection-level plotting interface. Their
+classification workflow completed. Step 10 uses the individual explanation's
+plot method. Check the installed CE version and read the full traceback if a
+plot fails.
 
 ## Step 3. Import the libraries
 
