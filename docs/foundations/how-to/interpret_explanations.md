@@ -148,7 +148,7 @@ substituted scenario's range. Do not use it to reconstruct a weight interval.
 
 Read the factual core from top to bottom:
 
-1. **Weight sign and units** – first identify the output being explained. For the binary example it is `P(benign)`; a positive factual weight means the current condition raises that output relative to the substituted values, and a negative weight means it lowers it. For interval regression, weights are in target units; for probabilistic regression, they are in event-probability units. In multiclass explanations, identify the class being explained before interpreting a sign.
+1. **Weight sign and units** – first identify the output being explained. In the published binary method, subtract the mean calibrated prediction over the selected feature substitutions from the calibrated prediction for the observed case. A weight of +0.20 is a difference of 20 percentage points on this scale. [Löfström et al. (2024)](https://doi.org/10.1016/j.eswa.2024.123154). For the binary example it is `P(benign)`; a positive factual weight means the current condition raises that output relative to the substituted values, and a negative weight means it lowers it. For interval regression, weights are in target units; for probabilistic regression, they are in event-probability units. In multiclass explanations, identify the class being explained before interpreting a sign.
 2. **Condition** – confirms the feature value observed in the instance (for example, `glucose >= 140`). Use this to cross-check domain constraints.
 3. **Prediction** – available through the metadata, showing the calibrated contribution when the feature is perturbed; compare it to `predict` to understand marginal impact.
 4. **Weight interval** – the core payload keeps only the numeric bounds; consult the metadata if you need the representation (percentile vs. probabilistic) or raw percentiles used to derive them.
@@ -204,8 +204,9 @@ Interpret the chart as follows:
 
 1. **Weight range.** With `uncertainty=True`, each bar spans the rule's
    lower and upper weight values. Its length is not the absolute point weight;
-   read that estimate from the rule table. A range crossing zero does not
-   establish a direction, and excluding zero is not a statistical significance test.
+   read that estimate from the rule table. A range crossing zero includes both positive and negative weight values.
+   Treat these as bounds for the reported model comparison. A significance test
+   would require a separate statistical procedure.
 2. **Colour** indicates direction. With the default plot style, classification and
    probabilistic-regression plots draw contributions that raise the prediction in red
    and those that lower it in blue; plain regression plots swap the two (raise in blue,
