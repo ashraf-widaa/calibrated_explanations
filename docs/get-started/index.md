@@ -15,7 +15,7 @@
 <span id="try-ce-in-your-browser"></span>
 
 ```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 2 of 5"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li aria-current="step"><a href="index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">4</span>Read it</a></li><li><a href="apply-to-your-data.html"><span class="ce-journey-n">5</span>Your data</a></li></ol></nav>
+<nav class="ce-journey" aria-label="Get started, step 2 of 6"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li aria-current="step"><a href="index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
 ```
 
 **Calibrated Explanations (CE)** is an open-source Python library that explains
@@ -24,7 +24,7 @@ It wraps a classification or regression model you already have, calibrates the
 model's outputs on labelled data the model has not seen, and then explains each
 calibrated prediction, with a range for the prediction and for every feature's weight.
 
-**Get started, step 2 of 5 · about 15 minutes in the browser, or 30 minutes in Python.**
+**Get started, step 2 of 6 · about 15 minutes in the browser, or 30 minutes in Python.**
 This page shows what CE adds, helps you choose your task and mode, and takes you to
 your first explanation in one of two ways. New to CE? Read
 {doc}`What CE is <../what-is-ce>` first (5 minutes), or start with section 1 below.
@@ -93,7 +93,7 @@ world, and its ranges are not guarantees for an individual case.
       <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
     </picture>
   </a>
-  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Notice that the two kinds of uncertainty are drawn differently: bounds on a probability (0 to 1) or an interval in the target's units.</figcaption>
+  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: bounds on a probability (0 to 1) or an interval in the target's units.</figcaption>
 </figure>
 ```
 
@@ -516,13 +516,14 @@ effect of changing the instance in the real world.
 (choose-your-path)=
 ## 7. Where to go next
 
-**Continue Get started.** Every page ends with a link to the next.
+**Continue Get started.** If you used the browser example, go directly to step 5. For Python, follow steps 3–6.
 
 | Step | Page | Time |
 |---|---|---|
 | 3 | {doc}`Install CE <installation>`: `pip install "calibrated-explanations[viz]==1.1.2"`; the `viz` extra adds plots | 2 minutes |
-| 4 | {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`: which number is the prediction, which is a weight, and what each range is | 15 minutes |
-| 5 | {doc}`Apply CE to your own data <apply-to-your-data>`: split, wrap, calibrate, explain, check and save | 30 minutes |
+| 4 | {doc}`Run your first Python example <first-explanation-python>` | 30 minutes |
+| 5 | {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`: which number is the prediction, which is a weight, and what each range is | 15 minutes |
+| 6 | {doc}`Apply CE to your own data <apply-to-your-data>`: split, wrap, calibrate, explain, check and save | 30 minutes |
 
 **Or follow your goal.**
 
