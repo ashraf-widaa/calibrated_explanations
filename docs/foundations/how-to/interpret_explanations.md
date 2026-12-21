@@ -11,10 +11,10 @@ read {doc}`../concepts/ce_workflow`; the mode-specific range meanings are in
 {doc}`../concepts/calibrated_interval_semantics`.
 
 ```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 4 of 5"><ol><li><a href="../../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="../../get-started/index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="../../get-started/installation.html"><span class="ce-journey-n">3</span>Install</a></li><li aria-current="step"><a href="interpret_explanations.html"><span class="ce-journey-n">4</span>Read it</a></li><li><a href="../../get-started/apply-to-your-data.html"><span class="ce-journey-n">5</span>Your data</a></li></ol></nav>
+<nav class="ce-journey" aria-label="Get started, step 5 of 6"><ol><li><a href="../../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="../../get-started/index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="../../get-started/installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="../../get-started/first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li aria-current="step"><a href="interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="../../get-started/apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
 ```
 
-**Get started, step 4 of 5 · about 15 minutes.** Coming from the
+**Get started, step 5 of 6 · about 15 minutes.** Coming from the
 {doc}`Quick Start <../../get-started/index>`,
 {doc}`Your First CE Explanation in Python <../../get-started/first-explanation-python>`, the
 {doc}`Python quickstart <../../get-started/quickstart>` or the in-depth
@@ -73,6 +73,14 @@ effect or recommending an intervention.
 
 The collections below make these prediction, rule and alternative values
 available for inspection in Python.
+
+**Reading a browser result?** Start with the figure above and jump to
+{ref}`reading-explanation-plots`. The Python sections below are optional.
+
+**Following the Python Diabetes example?** Reuse `clf` and `c_case` from the
+tutorial. Set `explainer = clf` and `x_test = c_case` before running the collection
+examples below. Read probability weights as changes in `P(diabetes)` for that
+case. The figure above illustrates the same reading process for `P(benign)`.
 
 ## 1. Start with the explanation collections
 
@@ -177,6 +185,7 @@ A large change in model output is not evidence that a real-world action is
 feasible, beneficial or causal. Alternatives describe how the model's calibrated
 output responds to a different feature range; changing a feature in the real
 world need not change the outcome.
+(reading-explanation-plots)=
 ## 3. Connect explanations to plots
 
 PlotSpec plots visualise the same rule rankings and uncertainty intervals:
