@@ -93,7 +93,7 @@ world, and its ranges are not guarantees for an individual case.
       <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
     </picture>
   </a>
-  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: bounds on a probability (0 to 1) or an interval in the target's units.</figcaption>
+  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: probability bounds for binary and event outputs, rescaled bounds for multiclass outputs, or an interval in the target's units.</figcaption>
 </figure>
 ```
 
@@ -193,8 +193,7 @@ The full account is {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`.
 For classification and interval regression, use `explain_factual(X)` and
 `explore_alternatives(X)`. To explain the event above, pass `threshold=t` to
 both calls: `explain_factual(X, threshold=t)` and
-`explore_alternatives(X, threshold=t)`. What each
-range guarantees differs by mode: see
+`explore_alternatives(X, threshold=t)`. For the meaning and assumptions of each output, see
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 
 (qs-choose-route)=
