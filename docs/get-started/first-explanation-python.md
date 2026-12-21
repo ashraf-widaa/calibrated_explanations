@@ -451,7 +451,8 @@ median_income > 3.93   $282,174 [$216,863, $371,683]
 **Reading it.** This district's `median_income` is 3.18. Above 3.93, the median
 prediction would rise to about $282,000. Its interval [$216,863, $371,683] overlaps the
 current one ([$172,503, $327,324]), so the two point predictions hide substantial
-overlap in the reported ranges.
+overlap in the reported ranges. Assessing uncertainty in the change itself
+would require a separate analysis of that change.
 
 ```{figure} try_assets/try-reg-alternatives.png
 :alt: CE alternative plot for the housing case with four numbered callouts. Fifteen alternative conditions on a dollar axis from about 0 to 500,000. A shaded band from about 173,000 to 327,000 dollars with a line at about 238,000 marks the current prediction. Each alternative has a median marker and a 90 percent interval; all intervals overlap the shaded band.
@@ -564,7 +565,7 @@ read separately:
 | **Bounds on a threshold-event probability** | The probability that the target is at most *t* | Probability, 0 to 1 | P(value ≤ $300,000) 0.905, [0.904, 0.917] (Step 12) |
 | **Feature-weight range** | How much one condition moves the prediction, and the range CE reports for that weight | Probability points or the target's units | `median_income <= 5.00`: −$86,776, [−$176,285, −$21,465] (Step 11) |
 
-**What the ranges rest on.** Their statistical meaning assumes **exchangeability**: in
+**What the prediction ranges rest on.** The calibration methods require **exchangeability**: in
 plain language, the calibration cases and the new case behave like draws from the same
 process, and the model is fixed before calibration. When new cases come from a different
 population (for example another region or a later year), the ranges may no longer mean
