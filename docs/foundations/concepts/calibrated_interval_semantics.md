@@ -35,7 +35,7 @@ a different meaning. The figure shows one real CE output of each type.
   <a href="../../_static/figures/ce-output-types.svg" title="Open the figure at full size">
     <img src="../../_static/figures/ce-output-types.svg" width="400" height="714" alt="Three panels. A, classification: walkthrough case 2 has a calibrated probability of benign of 0.286 with lower and upper probability 0.167 and 0.333, so the predicted class is malignant; these are bounds of a probability, not a confidence interval. B, interval regression: regression tutorial case 0 has a prediction of 273.4 with a 5th to 95th percentile prediction interval from 186.5 to 409.2, and the actual value 321 lies inside; about 90 percent of such intervals contain the true value on average over cases, not for every case. C, probabilistic regression: for the same case, the calibrated probability that the outcome is at most 150 is 0.077 with bounds 0.000 and 0.083; this is a probability for an event, not an interval for the value.">
   </a>
-  <figcaption>CE outputs from the Python walkthrough (A) and the regression tutorial (B, C). The bounds in A and C bound a probability; the interval in B bounds the value itself. Each mode's guarantee is stated below.</figcaption>
+  <figcaption>CE outputs from the Python walkthrough (A) and the regression tutorial (B, C). The bounds in A and C bound a probability; the interval in B bounds the value itself. The statistical interpretation depends on the method and assumptions described below.</figcaption>
 </figure>
 ```
 
@@ -59,9 +59,9 @@ the diagram does not add a guarantee for an individual case.
 
 | Output | How to read it | Published method |
 |---|---|---|
-| Binary class probability | Venn–Abers computes two values by assigning each possible label to the query in turn. Its calibration result concerns the member associated with the observed label across exchangeable cases. CE also reports a regularized point probability for use before that label is known. | [Löfström et al. (2024), Expert Systems with Applications](https://doi.org/10.1016/j.eswa.2024.123154) |
+| Binary class probability | Venn–Abers computes two values by assigning each possible label to the query in turn. Under exchangeability and the method’s data-splitting conditions, the Venn–Abers calibration result concerns the member selected by the true label. The [inductive Venn–Abers reference](https://arxiv.org/abs/1511.00213) describes this property. CE also reports a regularized point probability for use before that label is known. | [Löfström et al. (2024), Expert Systems with Applications](https://doi.org/10.1016/j.eswa.2024.123154) |
 | Multiclass probability | The multiclass extension combines classwise calibration results. In CE's default normalization the bounds are rescaled along with point probabilities, so a rescaled upper bound can exceed one. The binary calibration statement applies to the underlying binary construction. | [Löfström et al. (2024), Calibrated Explanations for Multi-class](https://proceedings.mlr.press/v230/lofstrom24a.html) |
-| Numerical prediction interval | A conformal predictive system uses calibration residuals to construct a predictive distribution. The requested percentiles specify the interval on the target scale. Coverage concerns the frequency with which intervals contain outcomes across cases under the applicable assumptions. | [Löfström et al. (2025), Machine Learning](https://doi.org/10.1007/s10994-024-06642-8) |
+| Numerical prediction interval | A conformal predictive system uses calibration residuals to construct a predictive distribution. The requested percentiles specify the interval on the target scale. Coverage concerns the frequency with which intervals contain outcomes across cases under the applicable assumptions. The [split conformal predictive systems paper](https://doi.org/10.1016/j.neucom.2019.10.110) develops the underlying predictive distributions. | [Löfström et al. (2025), Machine Learning](https://doi.org/10.1007/s10994-024-06642-8) |
 | Regression event probability | A conformal predictive system supplies scores for the numerical event. Venn–Abers calibrates these scores using binary event labels. For `threshold=t`, CE reports the probability of `Y <= t` in column 1. | [Löfström et al. (2025), Machine Learning](https://doi.org/10.1007/s10994-024-06642-8) |
 
 For a factual rule, CE compares the calibrated output for the original case
@@ -77,7 +77,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - Fit on a proper training split.
 - Calibrate on a held-out calibration split.
 
-### Mode-specific guarantees
+### Reported output and statistical interpretation
 - CE returns a merged class probability and the two Venn–Abers values.
   The exact calibration property of the pair must not be transferred to the
   merged probability. These bounds are not a conventional confidence interval
@@ -109,7 +109,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - Fit on a proper training split.
 - Calibrate with CPS on a held-out calibration split.
 
-### Mode-specific guarantees
+### Reported output and statistical interpretation
 - CE returns a CPS median and prediction interval for the requested percentiles.
   Coverage concerns the target value over calibration/test draws, not the
   correctness of each point prediction. The precise finite-sample statement,
@@ -135,7 +135,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - Fit regression model on a proper training split.
 - Build threshold event probabilities through CPS outputs calibrated with Venn-Abers.
 
-### Mode-specific guarantees
+### Reported output and statistical interpretation
 - Returns event probabilities and lower/upper values from CPS scores followed
   by Venn–Abers calibration, for queries such as `P(y <= t)` or interval events.
   This is a range for an event probability, not a prediction interval for
