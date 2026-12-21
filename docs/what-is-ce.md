@@ -3,7 +3,7 @@
 <span id="what-ce-is-and-what-it-adds"></span>
 
 ```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 1 of 5"><ol><li aria-current="step"><a href="what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="get-started/index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="get-started/installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">4</span>Read it</a></li><li><a href="get-started/apply-to-your-data.html"><span class="ce-journey-n">5</span>Your data</a></li></ol></nav>
+<nav class="ce-journey" aria-label="Get started, step 1 of 6"><ol><li aria-current="step"><a href="what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="get-started/index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="get-started/installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="get-started/first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="get-started/apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
 ```
 
 **Calibrated Explanations (CE)** is an open-source Python library that adds two
@@ -12,7 +12,7 @@ upper bounds available on request**, and **explanations of each prediction with
 an uncertainty range for every feature's weight**. It works with models that have a
 scikit-learn-style classification or regression interface.
 
-**Get started, step 1 of 5 · about 5 minutes.** Use this overview to
+**Get started, step 1 of 6 · about 5 minutes.** Use this overview to
 understand CE's purpose, outputs and fit for your task. To see these
 outputs on two worked cases, continue with the
 {doc}`Quick Start <get-started/index>` (step 2, no installation).
@@ -206,7 +206,7 @@ explains the returned quantities, while
 {doc}`foundations/concepts/calibration_methods` develops the statistical
 construction behind them.
 
-**Next in Get started (step 2 of 5):** the
+**Next in Get started (step 2 of 6):** the
 {doc}`Quick Start <get-started/index>`: learn the CE workflow and
 read your first explanation.
 
