@@ -15,6 +15,8 @@ Calibrated Explanations (CE) is an open-source Python library (BSD 3-Clause lice
 
 :::::
 
+<span id="learn-calibrated-explanations"></span>
+
 ## Explore the documentation
 
 <nav class="ce-sections" aria-label="Documentation sections"><a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE: What &amp; Why</span><span class="ce-section-desc"><em>For readers exploring whether CE fits their problem.</em><br>See when uncertainty matters and how CE compares with other explanation methods.</span></a><a class="ce-section-card ce-s2" href="sections/understand-ce.html#how-ce-works"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">How CE Works</span><span class="ce-section-desc"><em>For readers studying the methods behind CE.</em><br>Learn how CE calibrates predictions, builds explanations, and quantifies uncertainty.</span></a><a class="ce-section-card ce-s3" href="sections/in-practice.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE in Practice</span><span class="ce-section-desc"><em>For readers using CE in Python.</em><br>Follow task-specific tutorials, interpret plots, and apply CE to your own data.</span></a><a class="ce-section-card ce-s4" href="sections/software-integration.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE Software Architecture &amp; Integration</span><span class="ce-section-desc"><em>For developers integrating or extending CE.</em><br>Find the architecture, API reference, output formats, and plugin interfaces.</span></a></nav>
@@ -30,10 +32,23 @@ Find publications, replication materials, and citation guidance in {doc}`Researc
 :maxdepth: 2
 
 Home <self>
+```
+
+```{toctree}
+:hidden:
+:caption: Get Started
+:maxdepth: 2
+
 Get the big picture <what-is-ce>
-Get Started <get-started/index>
-Understand Calibrated Explanations <sections/understand-ce>
-Use Calibrated Explanations <sections/in-practice>
+Quick Start <get-started/index>
+```
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+Understand CE <sections/understand-ce>
+CE in Practice <sections/in-practice>
 Software Architecture & Integration <sections/software-integration>
 Project & Resources <sections/project-evolution>
 ```
