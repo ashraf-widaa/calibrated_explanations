@@ -33,7 +33,7 @@
 
 The SHAP, LIME and counterfactual columns describe the standard form of each
 method; variants exist, and this wording is part of the comparison that
-remains under CE author review (SR-06). The table describes purposes and
+remains under CE author review. The table describes purposes and
 outputs, not a performance ranking. Coming from SHAP or LIME? See
 {doc}`get-started/coming-from-shap-lime`.
 
@@ -59,7 +59,7 @@ explains these constructions without treating their guarantees as interchangeabl
 
 Ranges on CE feature weights do not establish causal effects or formal
 per-feature coverage. The earlier comparative rule-stability claim remains an
-author-review question (SR-06); no general stability advantage is asserted here.
+author-review question; no general stability advantage is asserted here.
 For guarantees and open qualifications, see
 {doc}`foundations/concepts/calibrated_interval_semantics`.
 
