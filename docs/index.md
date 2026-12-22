@@ -8,8 +8,8 @@
 
 Calibrated Explanations (CE) is an open-source Python library (BSD 3-Clause licence) focused on probability calibration and predictive uncertainty quantification, while providing local explanations of individual predictions. It offers a reusable workflow for both fitting scikit-learn-compatible models and wrapping pre-trained models, using separate labelled data for calibration.
 
-- {doc}`Get the big picture <what-is-ce>` — See what calibration and explanations add to one prediction.
-- {doc}`Quick Start <get-started/index>` — Try CE in your browser or run your first example in Python.
+- <span aria-hidden="true">🧭</span> {doc}`Get the big picture <what-is-ce>` — New to CE.
+- <span aria-hidden="true">▶</span> {doc}`Quick Start <get-started/index>` — Ready to try CE
 
 ::::
 
