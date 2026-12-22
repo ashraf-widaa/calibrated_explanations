@@ -88,6 +88,7 @@ classification workflow completed. Step 10 uses the individual explanation's
 plot method. Check the installed CE version and read the full traceback if a
 plot fails.
 
+(first-python-imports)=
 ## Step 3. Import the libraries
 
 Start Python (or a Jupyter notebook) in the activated environment and run:
