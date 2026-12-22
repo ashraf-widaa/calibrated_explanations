@@ -43,7 +43,7 @@ references and BibTeX entries, see {doc}`../../citing`.
 ### Preprints and in-flight studies
 - **Ensured explanations (2024):** Studies uncertainty in alternative explanations.
   The software's ensured filter compares reported widths; the uncertainty
-  interpretation remains under author review (SR-07/SR-09). Preprint:
+  interpretation remains under author review. Preprint:
   [`arXiv:2410.05479`](https://arxiv.org/abs/2410.05479).
 
 ## Benchmarks and evaluations
