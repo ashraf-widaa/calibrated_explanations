@@ -188,6 +188,10 @@ above 0.5.
 
 ## Applying and interpreting this example
 
+To keep reading without running code, continue to the
+{ref}`visual interpretation guide <reading-explanation-plots>`. It shows how to
+read the prediction, factual weights, and alternative outputs.
+
 The [Python walkthrough](quickstart_walkthrough.md) contains the code and
 outputs behind this case. The [CE workflow](../foundations/concepts/ce_workflow.md)
 connects the rule, substituted predictions and weight calculation; the
