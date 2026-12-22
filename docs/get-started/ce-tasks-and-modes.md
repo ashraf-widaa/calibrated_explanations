@@ -218,7 +218,7 @@ Go deeper: {doc}`../foundations/how-to/interpret_explanations`,
    outside its own raw pair. Preserving a pair does not establish a joint
    multiclass or predicted-class-selection guarantee. The interpretation of
    rescaled bounds and any cross-class uncertainty comparison remains under
-   author review (SR-13).
+   author review.
 2. **All-class explanations are experimental.** By default a multiclass
    explanation explains the predicted class only; `multi_labels_enabled=True`
    is not part of the stable interface.
