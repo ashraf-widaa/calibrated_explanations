@@ -223,7 +223,7 @@ class probabilities, so the probabilities add up to 1 but an upper bound can exc
 default merged estimates. A normalized estimate may then lie outside its raw pair.
 Preserving each pair does not establish joint multiclass validity or a guarantee
 after selecting the predicted class. Those interpretations remain under author
-review (SR-13). See
+review. See
 {doc}`../../get-started/ce-tasks-and-modes`.
 :::
 
@@ -352,7 +352,7 @@ Cases {math}`Z_1, \dots, Z_{n+1}` (here {math}`Z_i = (X_i, Y_i)`) are *exchangea
 their joint distribution does not change when they are reordered. Independent draws from
 one distribution are exchangeable; data with a time trend, or from a population that
 changed after calibration, can violate exchangeability. Matching marginal
-distributions alone does not establish exchangeability (SR-01).
+distributions alone does not establish exchangeability.
 
 ### Conformal predictive systems
 
@@ -441,8 +441,7 @@ The requested percentile interval has nominal coverage {math}`h - l`.
 Marginal coverage measures how often the interval contains the target over
 repeated calibration and test draws under the method's assumptions (Vovk,
 Gammerman and Shafer, 2022; Lei et al., 2018). The exact finite-sample statement
-for CE depends on the endpoint and tie conventions and remains under review
-(SR-02).
+for CE depends on the endpoint and tie conventions and remains under review.
 :::
 
 **Subgroups and difficulty.**
@@ -452,7 +451,7 @@ for CE depends on the endpoint and tie conventions and remains under review
   construction and its assumptions to apply within that group. Report calibration
   counts and evaluate observed coverage by group. See
   {doc}`../how-to/conditional_calibration` and Boström, Johansson and Löfström (2021).
-  The release-specific wording remains under review (SR-02).
+  The release-specific wording remains under review.
 - *Normalised* CPS divide residuals by a difficulty estimate so that intervals widen where
   the model is less accurate. See {doc}`../../practitioner/advanced/normalization-guide`.
 
