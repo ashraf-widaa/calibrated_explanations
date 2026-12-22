@@ -324,6 +324,8 @@ An alternative describes how **the model** responds, not what would happen if yo
 changed the world: a lower BMI in the data is not a treatment plan. See
 {doc}`Factual and alternative explanations <../foundations/concepts/alternatives>`.
 
+**First-result checkpoint.** You now have a calibrated prediction, a factual explanation, and alternatives for one classification case. {ref}`Read the explanation plots <reading-explanation-plots>` or continue below to explore the regression modes.
+
 ## Step 11. Explore regression: a value with a prediction interval
 
 The second case is **regression**: the target is a number, the median house value of a
