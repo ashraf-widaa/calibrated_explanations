@@ -37,7 +37,7 @@ class or threshold, and filtering options so that the comparison is meaningful.
 ## Understanding Epistemic vs Aleatoric Uncertainty
 
 Whether CE's reported ranges should be interpreted as epistemic or aleatoric
-uncertainty remains under review by the CE authors (SR-07). This guide describes
+uncertainty remains under review by the CE authors. This guide describes
 the observable width comparison and does not claim that the filter measures or
 reduces a separately identified uncertainty component.
 
