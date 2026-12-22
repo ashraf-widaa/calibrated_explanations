@@ -15,25 +15,15 @@
 <span id="try-ce-in-your-browser"></span>
 
 ```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 2 of 6"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li aria-current="step"><a href="index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
+<nav class="ce-journey" aria-label="Get started, step 2 of 6"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>Get the big picture</a></li><li aria-current="step"><a href="index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
 ```
 
-**Calibrated Explanations (CE)** is an open-source Python library that explains
-individual predictions from supervised machine-learning models, with uncertainty.
-It wraps a classification or regression model you already have, calibrates the
-model's outputs on labelled data the model has not seen, and then explains each
-calibrated prediction, with a range for the prediction and for every feature's weight.
+Choose a route to see your first calibrated prediction and explanation.
 
-**Get started, step 2 of 6 · about 15 minutes in the browser, or 30 minutes in Python.**
-This page shows what CE adds, helps you choose your task and mode, and takes you to
-your first explanation in one of two ways. New to CE? Read
-{doc}`What CE is <../what-is-ce>` first (5 minutes), or start with section 1 below.
+- **{ref}`Try CE in your browser <qs-path-a>`.** Explore a guided example without installing Python, then {ref}`read the explanation plots <reading-explanation-plots>`.
+- **{doc}`Run CE in Python <first-explanation-python>`.** Fit and calibrate a model, generate factual and alternative explanations, and interpret the results.
 
-```{raw} html
-<nav class="ce-start-here" aria-label="Start here"><span class="ce-start-here-label">Start here:</span> <a href="#qs-path-a">Explore CE in your browser</a> <span aria-hidden="true">·</span> <a href="first-explanation-python.html">Run your first example in Python</a></nav>
-```
-
-Sections 1 and 2 take about two minutes and help you choose.
+For a short introduction to what CE adds, read {doc}`Get the big picture <../what-is-ce>`.
 
 <span id="quick-start-learn-the-ce-workflow-and-read-your-first-explanation"></span><span id="define-a-predictive-task"></span><span id="the-ce-workflow-fit-calibrate-predict-explain-interpret"></span>
 
@@ -521,16 +511,10 @@ effect of changing the instance in the real world.
 (choose-your-path)=
 ## 7. Where to go next
 
-**Continue Get started.** If you used the browser example, go directly to step 5. For Python, follow steps 3–6.
+- **After the browser example:** {ref}`Read the explanation plots <reading-explanation-plots>`.
+- **After the Python example:** {doc}`Interpret your results <../foundations/how-to/interpret_explanations>`, then {doc}`apply CE to your own data <apply-to-your-data>`.
 
-| Step | Page | Time |
-|---|---|---|
-| 3 | {doc}`Install CE <installation>`: `pip install "calibrated-explanations[viz]==1.1.2"`; the `viz` extra adds plots | 2 minutes |
-| 4 | {doc}`Run your first Python example <first-explanation-python>` | 30 minutes |
-| 5 | {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`: which number is the prediction, which is a weight, and what each range is | 15 minutes |
-| 6 | {doc}`Apply CE to your own data <apply-to-your-data>`: split, wrap, calibrate, explain, check and save | 30 minutes |
-
-**Or follow your goal.**
+**Continue by goal.**
 
 | I want to… | Go to |
 |---|---|
@@ -552,8 +536,6 @@ effect of changing the instance in the real world.
 {doc}`Quick API <quick_api>` the main calls on one page;
 {doc}`Troubleshooting <troubleshooting>` covers installation and runtime problems.
 
-**Next after a browser or captured example:** {ref}`Read the explanation plots <reading-explanation-plots>`.
-**Next for Python:** {doc}`Your first explanation in Python <first-explanation-python>` includes installation.
 
 ```{toctree}
 :hidden:
