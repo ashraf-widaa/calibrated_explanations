@@ -195,8 +195,8 @@ p, (plo, phi) = explainer.predict_proba(X_sample, uq_interval=True, threshold=12
 ### Classification
 
 - **Calibration prerequisites**: fit on proper split and calibrate on held-out calibration split.
-- **Reported output**: CE returns a Venn-Abers pair and a merged class probability; the exact pair/merged-probability validity wording remains under author review (SR-03).
-- **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).
+- **Reported output**: CE returns a Venn-Abers pair and a merged class probability; the exact pair/merged-probability validity wording remains under author review.
+- **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review.
 - **Explicit non-guarantees**: no guarantee under drift or regime shift.
 - **Explanation-envelope limits**: feature-level intervals are model-response summaries, not causal claims.
 - **Formal semantics**: {doc}`../foundations/concepts/calibrated_interval_semantics`.
@@ -205,7 +205,7 @@ p, (plo, phi) = explainer.predict_proba(X_sample, uq_interval=True, threshold=12
 
 - **Calibration prerequisites**: fit regression model and calibrate CPS on held-out calibration split.
 - **Reported output**: CPS prediction interval in the target’s units for the requested `low_high_percentiles`. Coverage describes the fraction of cases whose outcomes lie inside their intervals under the applicable assumptions.
-- **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).
+- **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review.
 - **Explicit non-guarantees**: no guarantee under drift or fixed interval width across subpopulations.
 - **Explanation-envelope limits**: interval effects on explanations summarize model behavior under perturbation.
 - **Formal semantics**: {doc}`../foundations/concepts/calibrated_interval_semantics`.
@@ -213,8 +213,8 @@ p, (plo, phi) = explainer.predict_proba(X_sample, uq_interval=True, threshold=12
 ### Probabilistic or thresholded regression
 
 - **Calibration prerequisites**: fit regression model and calibrate before threshold queries.
-- **Reported output**: threshold queries return event probabilities and ranges from CPS scores followed by Venn-Abers; the exact validity statement remains under author review (SR-15).
-- **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).
+- **Reported output**: threshold queries return event probabilities and ranges from CPS scores followed by Venn-Abers; the exact validity statement remains under author review.
+- **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review.
 - **Explicit non-guarantees**: no guarantee under drift and no causal guarantee from threshold probabilities.
 - **Explanation-envelope limits**: feature-level probability shifts are model-response summaries.
 - **Formal semantics**: {doc}`../foundations/concepts/calibrated_interval_semantics`.
