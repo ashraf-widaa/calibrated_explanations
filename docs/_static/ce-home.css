@@ -301,11 +301,11 @@ body:has(#calibrated-explanations-ce) .announcement-content a:hover {
 }
 
 /* Documentation heading. */
-#learn-calibrated-explanations {
+#explore-the-documentation {
   margin-top: 38px;
 }
 
-#learn-calibrated-explanations > h2 {
+#explore-the-documentation > h2 {
   align-items: center;
   color: var(--ce-text);
   display: flex;
@@ -315,7 +315,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:hover {
   padding-left: 0;
 }
 
-#learn-calibrated-explanations > h2::before {
+#explore-the-documentation > h2::before {
   background: var(--ce-accent);
   content: "";
   flex: none;
@@ -325,14 +325,14 @@ body:has(#calibrated-explanations-ce) .announcement-content a:hover {
   width: 42px;
 }
 
-#learn-calibrated-explanations > p {
+#explore-the-documentation > p {
   color: var(--ce-muted);
   font-size: 17px;
   margin: 4px 0 22px 58px;
 }
 
-/* Four section cards: 1, 2 or 4 columns, never an unbalanced row. */
-#learn-calibrated-explanations .ce-sections {
+/* Two columns when the content area has room, one on narrow screens. */
+#explore-the-documentation .ce-sections {
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -426,7 +426,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 /* Footer row. */
-#learn-calibrated-explanations .ce-foot {
+#explore-the-documentation .ce-foot {
   border-top: 1px solid var(--ce-border);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -498,18 +498,18 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 /* Small print required by the documentation standard. */
-#learn-calibrated-explanations .ce-note {
+#explore-the-documentation .ce-note {
   color: var(--ce-subtle);
   font-size: 13px;
   line-height: 1.5;
   margin-top: 26px;
 }
 
-#learn-calibrated-explanations .ce-note p {
+#explore-the-documentation .ce-note p {
   margin: 0 0 4px;
 }
 
-#learn-calibrated-explanations .ce-note a {
+#explore-the-documentation .ce-note a {
   color: var(--ce-link);
 }
 
@@ -623,31 +623,6 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
   body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(5) { --ce-mask: var(--ce-i-leaf); }
   body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(6) { --ce-mask: var(--ce-i-book); }
 
-  /* 2026-11-19 navigation: the sections are root entries (not caption groups);
-     the same section icons are attached to them. Root order: Home, Quick Start,
-     What & Why, How CE Works, In Practice, Software & Integration, Project & Resources. */
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(n+3) > .reference {
-    align-items: center;
-    display: flex;
-    gap: 9px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(n+3) > .reference::before {
-    background: var(--ce-muted);
-    content: "";
-    flex: none;
-    height: 16px;
-    -webkit-mask: var(--ce-mask) center / contain no-repeat;
-    mask: var(--ce-mask) center / contain no-repeat;
-    width: 16px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(3) > .reference { --ce-mask: var(--ce-i-cube); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(4) > .reference { --ce-mask: var(--ce-i-sigma); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(5) > .reference { --ce-mask: var(--ce-i-bars); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(6) > .reference { --ce-mask: var(--ce-i-code); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree > ul > li.toctree-l1:nth-child(7) > .reference { --ce-mask: var(--ce-i-book); }
-
   body:has(#calibrated-explanations-ce) .sidebar-tree .current-page > .reference {
     background: linear-gradient(90deg, #7c3aed, #6d28d9);
     border-radius: 8px;
@@ -696,12 +671,6 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
   }
 }
 
-@media (min-width: 77.5em) {
-  #learn-calibrated-explanations .ce-sections {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 63em) and (max-width: calc(77.5em - 0.02px)) {
   #calibrated-explanations-ce .ce-hero::after {
     opacity: 0.55;
@@ -740,7 +709,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 @media (max-width: 52em) {
-  #learn-calibrated-explanations .ce-foot {
+  #explore-the-documentation .ce-foot {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 14px;
   }
@@ -758,7 +727,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 @media (max-width: 40em) {
-  #learn-calibrated-explanations .ce-sections {
+  #explore-the-documentation .ce-sections {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -770,7 +739,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
     margin-top: 10px;
   }
 
-  #learn-calibrated-explanations > p {
+  #explore-the-documentation > p {
     margin-left: 0;
   }
 
@@ -833,41 +802,33 @@ body:has(#calibrated-explanations-ce) .announcement-content {
   width: 16px;
 }
 
-#learn-calibrated-explanations {
+#explore-the-documentation {
   container-type: inline-size;
   margin-top: 26px;
 }
 
-#learn-calibrated-explanations > h2 {
+#explore-the-documentation > h2 {
   font-size: clamp(1.3rem, 1.15rem + 0.45vw, 1.6rem);
   gap: 10px;
 }
 
-#learn-calibrated-explanations > h2::before {
+#explore-the-documentation > h2::before {
   height: 28px;
   width: 28px;
 }
 
-#learn-calibrated-explanations > p {
+#explore-the-documentation > p {
   font-size: 15px;
   margin: 2px 0 14px 38px;
 }
 
-#learn-calibrated-explanations .ce-sections {
+#explore-the-documentation .ce-sections {
   gap: 14px;
   grid-template-columns: minmax(0, 1fr);
 }
 
 @container (min-width: 520px) {
-  #learn-calibrated-explanations .ce-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@container (min-width: 760px) {
-  #learn-calibrated-explanations .ce-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@container (min-width: 1100px) {
-  #learn-calibrated-explanations .ce-sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #explore-the-documentation .ce-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .ce-section-card {
@@ -908,7 +869,7 @@ body:has(#calibrated-explanations-ce) .announcement-content {
   width: 14px;
 }
 
-#learn-calibrated-explanations .ce-foot {
+#explore-the-documentation .ce-foot {
   margin-top: 24px;
   padding-top: 16px;
 }
@@ -933,7 +894,7 @@ body:has(#calibrated-explanations-ce) .announcement-content {
   font-size: 13.5px;
 }
 
-#learn-calibrated-explanations .ce-note {
+#explore-the-documentation .ce-note {
   font-size: 12.5px;
   margin-top: 18px;
 }
