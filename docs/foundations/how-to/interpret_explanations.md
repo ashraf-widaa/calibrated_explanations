@@ -269,5 +269,5 @@ Keeping the interpretation workflow front and centre helps people read calibrate
 (next-in-the-learning-journey)=
 ## Next in Get started
 
-**Step 5 of 5:** {doc}`../../get-started/apply-to-your-data` applies the same
+**Step 6 of 6:** {doc}`../../get-started/apply-to-your-data` applies the same
 calls to your own model and data.
