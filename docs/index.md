@@ -32,10 +32,9 @@ You can also {doc}`follow a worked prediction without running code <get-started/
 
 ## Learn Calibrated Explanations
 
-New to CE? Start with {doc}`What CE is <what-is-ce>`. To run Python, follow
-{doc}`Quick Start <get-started/index>` and choose the installation path.
-For statistical assumptions and guarantees, see the
-{doc}`interval semantics guide <foundations/concepts/calibrated_interval_semantics>`.
+- **New to CE?** Start with {doc}`What CE is <what-is-ce>` to see what calibration and explanations add to a prediction.
+- **Ready to try CE?** Open {doc}`Quick Start <get-started/index>` and choose the browser or Python path.
+- **Studying or reproducing the methods?** Start with the {doc}`Researcher Hub <researcher/index>` for papers, replication materials, and statistical assumptions.
 
 <nav class="ce-sections" aria-label="Documentation sections"><a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE: What &amp; Why</span><span class="ce-section-desc">What problem does CE address, and when is it useful?</span><span class="ce-section-explore">Explore section</span></a><a class="ce-section-card ce-s2" href="sections/understand-ce.html#how-ce-works"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">How CE Works</span><span class="ce-section-desc">How does the workflow produce calibrated outputs and explanations, and what assumptions matter?</span><span class="ce-section-explore">Explore section</span></a><a class="ce-section-card ce-s3" href="sections/in-practice.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE in Practice</span><span class="ce-section-desc">Where can I follow an example, try CE in my browser, or use it in Python?</span><span class="ce-section-explore">Explore section</span></a><a class="ce-section-card ce-s4" href="sections/software-integration.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE Software Architecture &amp; Integration</span><span class="ce-section-desc">How can I integrate CE into an application or understand and extend its codebase?</span><span class="ce-section-explore">Explore section</span></a></nav>
 
@@ -60,6 +59,7 @@ The project, how to contribute, the terms and the source code.
 :maxdepth: 2
 
 Home <self>
+What Calibrated Explanations Is <what-is-ce>
 Get Started <get-started/index>
 Understand Calibrated Explanations <sections/understand-ce>
 Use Calibrated Explanations <sections/in-practice>
