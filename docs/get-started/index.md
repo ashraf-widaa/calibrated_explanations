@@ -30,7 +30,7 @@ your first explanation in one of two ways. New to CE? Read
 {doc}`What CE is <../what-is-ce>` first (5 minutes), or start with section 1 below.
 
 ```{raw} html
-<nav class="ce-start-here" aria-label="Start here"><span class="ce-start-here-label">Start here:</span> <a href="#qs-path-a">Explore CE in your browser</a> <span aria-hidden="true">·</span> <a href="#qs-python">Install CE locally</a></nav>
+<nav class="ce-start-here" aria-label="Start here"><span class="ce-start-here-label">Start here:</span> <a href="#qs-path-a">Explore CE in your browser</a> <span aria-hidden="true">·</span> <a href="first-explanation-python.html">Run your first example in Python</a></nav>
 ```
 
 Sections 1 and 2 take about two minutes and help you choose.
@@ -438,6 +438,10 @@ The Decision Lab also offers **Port Authority** and **Uncertain Acres**; both ar
 
 <span id="two-worked-cases-step-by-step"></span><span id="step-1-task-and-data"></span><span id="step-2-model-and-calibration"></span><span id="step-3-prediction-and-uncertainty"></span><span id="step-4-factual-explanation"></span><span id="step-5-one-alternative"></span><span id="step-6-the-same-district-a-threshold-question"></span><span id="try-cls-factual-figure"></span><span id="try-reg-factual-figure"></span><span id="try-cls-alternatives-figure"></span><span id="try-reg-alternatives-figure"></span><span id="try-thr-factual-figure"></span><span id="run-the-examples-in-python-practitioner-hub"></span>
 
+**Finished the browser example?** Continue to the
+{ref}`visual interpretation guide <reading-explanation-plots>` to read the
+prediction, factual weights, and alternatives.
+
 (qs-python)=
 ## 5. Path B — Install Calibrated Explanations locally
 
@@ -537,7 +541,8 @@ effect of changing the instance in the real world.
 | Map a SHAP or LIME workflow to CE | {doc}`Coming from SHAP or LIME <coming-from-shap-lime>`, then the {doc}`comparison with other methods <../compare>` |
 | Go deeper into tasks, modes and capabilities | {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` |
 | Understand the theory: why CE, calibration by task, guarantees and limits | {doc}`Understand CE <../sections/understand-ce>` |
-| Run the Python tutorials and task recipes | {doc}`CE in Practice <../sections/in-practice>` and the {doc}`Practitioner Hub <../practitioner/index>` |
+| Find tutorials and recipes by task | {doc}`CE in Practice <../sections/in-practice>` |
+| Follow a sequence of Python examples | {doc}`Practitioner Hub <../practitioner/index>` |
 | Integrate CE into an application, or understand and extend its code | {doc}`Software Architecture & Integration <../sections/software-integration>` |
 | Find the research, how to cite CE, governance and support | {doc}`Project <../sections/project-evolution>` |
 
@@ -547,7 +552,7 @@ effect of changing the instance in the real world.
 {doc}`Quick API <quick_api>` the main calls on one page;
 {doc}`Troubleshooting <troubleshooting>` covers installation and runtime problems.
 
-**Next after a browser or captured example:** {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`.
+**Next after a browser or captured example:** {ref}`Read the explanation plots <reading-explanation-plots>`.
 **Next for Python:** {doc}`Your first explanation in Python <first-explanation-python>` includes installation.
 
 ```{toctree}
@@ -558,7 +563,6 @@ Installation <installation>
 Your First Explanation with Calibrated Explanations in Python <first-explanation-python>
 Read Your First Explanation <../foundations/how-to/interpret_explanations>
 Apply Calibrated Explanations to Your Own Data <apply-to-your-data>
-What Calibrated Explanations Is <../what-is-ce>
 Coming from SHAP or LIME <coming-from-shap-lime>
 Calibrated Explanations by Example (No Code) <ce-by-example>
 ```
