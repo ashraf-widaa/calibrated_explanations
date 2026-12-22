@@ -3,8 +3,7 @@
 This page is the semantics source for user-facing documentation.
 
 Read an output description separately from a statistical guarantee. The
-exact guarantee wording for the Venn–Abers pair and its merged probability
-(SR-03), CPS coverage (SR-02), and threshold-event probabilities (SR-15)
+exact guarantee wording for the Venn–Abers pair and its merged probability, CPS coverage, and threshold-event probabilities
 remains under review by the CE authors. The
 {doc}`methods page <calibration_methods>` distinguishes the cited results
 from CE's implementation and from illustrative examples.
@@ -81,8 +80,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - CE returns a merged class probability and the two Venn–Abers values.
   The exact calibration property of the pair must not be transferred to the
   merged probability. These bounds are not a conventional confidence interval
-  for an individual case's unknown probability. *Wording under author review
-  (SR-03); see {doc}`calibration_methods`, section 2.*
+  for an individual case's unknown probability. *Wording under author review; see {doc}`calibration_methods`, section 2.*
 - In multiclass classification, the default normalization also rescales the
   bounds; an upper bound can exceed 1. These rescaled values must not be read
   as unchanged binary Venn–Abers bounds. See
@@ -92,7 +90,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - Calibration and new cases must satisfy the method's exchangeability
   assumption, with the predictive model fixed before calibration. Older CE
   wording also says "distribution-matched"; whether that wording is sufficient
-  is under author review (SR-01).
+  is under author review.
 
 ### Explicit non-guarantees
 - No guarantee under distribution drift or regime shift.
@@ -113,13 +111,12 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - CE returns a CPS median and prediction interval for the requested percentiles.
   Coverage concerns the target value over calibration/test draws, not the
   correctness of each point prediction. The precise finite-sample statement,
-  endpoint conventions, ties, and subgroup conditions are under author review
-  (SR-02); see {doc}`calibration_methods`, section 3.
+  endpoint conventions, ties, and subgroup conditions are under author review; see {doc}`calibration_methods`, section 3.
 
 ### Assumptions
 - Exchangeability of calibration and new cases, with the model and any fitted
   difficulty estimator fixed before calibration. The alternative
-  "distribution-matched" wording remains under review (SR-01).
+  "distribution-matched" wording remains under review.
 
 ### Explicit non-guarantees
 - No guarantee that requested percentiles remain calibrated after drift.
@@ -139,8 +136,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 - Returns event probabilities and lower/upper values from CPS scores followed
   by Venn–Abers calibration, for queries such as `P(y <= t)` or interval events.
   This is a range for an event probability, not a prediction interval for
-  the numeric target. The exact validity statement is under author review
-  (SR-15); the pair/merged-probability distinction also applies.
+  the numeric target. The exact validity statement is under author review; the pair/merged-probability distinction also applies.
 - Separately calibrated scalar queries need not form a monotone cumulative
   distribution. Interpret each result for its stated event. See
   [upstream issue #252](https://github.com/Moffran/calibrated_explanations/issues/252).
@@ -148,7 +144,7 @@ and the [regression extension](https://doi.org/10.1007/s10994-024-06642-8).
 ### Assumptions
 - Exchangeability and the calibration/scoring construction described in
   {doc}`calibration_methods`, section 4. The alternative
-  "distribution-matched" wording remains under review (SR-01).
+  "distribution-matched" wording remains under review.
 
 ### Explicit non-guarantees
 - No guarantee for threshold probability calibration under drift.
@@ -184,16 +180,16 @@ items are collected here so that they stay visible; none of them is resolved
 by this documentation. Pages that touch an item carry an inline *under review*
 note.
 
-| Item | What is open | Where it appears |
+| Topic | What is open | Where it appears |
 |---|---|---|
-| SR-01 | Which exchangeability, data-use and fitted-component conditions apply to each CE path, and whether any distribution-match alternative is justified | Assumptions on this page; {doc}`calibration_methods`; {doc}`../../what-is-ce` |
-| SR-02 | The exact finite-sample statement for CPS intervals (ties, endpoints, one-sided requests, difficulty estimates) and the conditions for per-group (Mondrian) coverage | Mode 2; {doc}`calibration_methods`; {doc}`../../practitioner/evaluate_ce` |
-| SR-03 / SR-13 | Validity wording for the Venn–Abers pair versus the merged probability, rescaled multiclass bounds (upper bounds above 1) and selection of the predicted class | Mode 1; {doc}`../../get-started/ce-tasks-and-modes`; {doc}`../../tasks/classification` |
-| SR-15 | The validity statement for threshold-event probabilities built from CPS scores and Venn–Abers, including their merged output | Mode 3; {doc}`probabilistic_regression`; {doc}`../../practitioner/evaluate_ce` |
-| SR-08 / SR-10 / SR-14 | What a feature-weight range should be called and which inferences it supports (including zero crossing and conjunctions) | Explanation-envelope limits; {doc}`../how-to/interpret_explanations`; {doc}`alternatives` |
-| SR-07 / SR-09 | The interpretation of ensured filtering (no claim that it reduces an identified uncertainty component) | {doc}`../../practitioner/playbooks/ensured-explanations`; {doc}`../../practitioner/playbooks/index` |
-| SR-16 | Which accepted-case error and reject-rate statements hold for reject policies | {doc}`../../practitioner/advanced/reject-policy` |
-| SR-06 | Whether any evidence-backed stability comparison with other explainers can be stated | {doc}`../../compare` |
+| Exchangeability and calibration data | Which exchangeability, data-use and fitted-component conditions apply to each CE path, and whether any distribution-match alternative is justified | Assumptions on this page; {doc}`calibration_methods`; {doc}`../../what-is-ce` |
+| Regression interval coverage | The exact finite-sample statement for CPS intervals (ties, endpoints, one-sided requests, difficulty estimates) and the conditions for per-group (Mondrian) coverage | Mode 2; {doc}`calibration_methods`; {doc}`../../practitioner/evaluate_ce` |
+| Binary and multiclass probability bounds | Validity wording for the Venn–Abers pair versus the merged probability, rescaled multiclass bounds (upper bounds above 1) and selection of the predicted class | Mode 1; {doc}`../../get-started/ce-tasks-and-modes`; {doc}`../../tasks/classification` |
+| Regression event probabilities | The validity statement for threshold-event probabilities built from CPS scores and Venn–Abers, including their merged output | Mode 3; {doc}`probabilistic_regression`; {doc}`../../practitioner/evaluate_ce` |
+| Rule-weight ranges | What a feature-weight range should be called and which inferences it supports (including zero crossing and conjunctions) | Explanation-envelope limits; {doc}`../how-to/interpret_explanations`; {doc}`alternatives` |
+| Ensured filtering | The interpretation of ensured filtering (no claim that it reduces an identified uncertainty component) | {doc}`../../practitioner/playbooks/ensured-explanations`; {doc}`../../practitioner/playbooks/index` |
+| Rejection policies | Which accepted-case error and reject-rate statements hold for reject policies | {doc}`../../practitioner/advanced/reject-policy` |
+| Stability comparisons | Whether any evidence-backed stability comparison with other explainers can be stated | {doc}`../../compare` |
 | Legal | The mapping of CE records to EU AI Act and data or liability obligations; these pages are not evidence of compliance | {doc}`../../practitioner/playbooks/eu-ai-act-compliance`; {doc}`../../practitioner/playbooks/eu-data-liability-compliance` |
 
 The maintained registers are
