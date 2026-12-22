@@ -542,9 +542,9 @@ effect of changing the instance in the real world.
 :maxdepth: 1
 
 Installation <installation>
-Your First Explanation with Calibrated Explanations in Python <first-explanation-python>
-Read Your First Explanation <../foundations/how-to/interpret_explanations>
+Run CE in Python <first-explanation-python>
+Interpret Results <../foundations/how-to/interpret_explanations>
 Apply Calibrated Explanations to Your Own Data <apply-to-your-data>
 Coming from SHAP or LIME <coming-from-shap-lime>
-Calibrated Explanations by Example (No Code) <ce-by-example>
+CE by Example (No Code) <ce-by-example>
 ```
