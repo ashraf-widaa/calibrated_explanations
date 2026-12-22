@@ -76,6 +76,9 @@ To compare those outputs side by side, run the {doc}`classification example
 {doc}`capability map <../tasks/capabilities>` to see which modes support
 each operation and where it fits in the workflow.
 
+For published studies and reproduction instructions, see
+{doc}`Research and Reproducibility <../researcher/index>`.
+
 ## Context and foundations
 
 7. {doc}`Comparison with other methods <../compare>`: what CE answers that
