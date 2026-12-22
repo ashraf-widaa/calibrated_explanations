@@ -4,7 +4,7 @@
 
 <span id="ce-in-practice-explore-apply"></span>
 
-*Where can I follow an example, try CE in my browser, or use it in Python?*
+Follow task-specific tutorials, interpret plots, and apply CE to your own data.
 
 This section helps you complete a task with CE. Work through it in order:
 learn the workflow, practise in the browser, then run CE in Python. Demos and
