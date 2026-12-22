@@ -6,11 +6,17 @@
 
 ::::{container} ce-hero-copy
 
-Calibrated Explanations (CE) is an open-source Python library that provides
-uncertainty-aware explanations of individual predictions from supervised
-machine-learning models.
+Calibrated Explanations (CE) is an open-source Python library for calibrating
+and explaining individual machine-learning predictions. It can fit a
+scikit-learn-compatible model or accept an already fitted one, then calibrate
+its predictions on separate labelled data held out from training.
 
-For example, CE can use separate labelled data to calibrate a classifier’s predicted probability, then show its lower and upper bounds and explain which feature conditions contribute to that prediction.
+CE provides class probabilities with Venn–Abers bounds, conformal prediction
+intervals for numerical outcomes, and calibrated probabilities for
+user-defined regression events. Factual explanations show how observed
+feature conditions contribute to a prediction, with signed weights and
+bounds. Alternative explanations show the prediction and its uncertainty
+under different feature conditions.
 
 :::{container} ce-hero-actions
 
