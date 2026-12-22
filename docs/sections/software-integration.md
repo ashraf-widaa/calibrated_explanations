@@ -2,8 +2,7 @@
 
 <span id="ce-software-integration"></span>
 
-*How can I integrate CE into an application or understand and extend its
-codebase?*
+Find the architecture, API reference, output formats, and plugin interfaces.
 
 This section has two routes. Choose the one that matches your task; the two
 are linked wherever a procedure or contract applies to both. Readers who have
