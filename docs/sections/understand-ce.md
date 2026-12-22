@@ -15,7 +15,7 @@ link here.
 (ce-what-why)=
 ## Calibrated Explanations: What & Why
 
-*What problem does CE address, and when is it useful?*
+See when uncertainty matters and how CE compares with other explanation methods.
 
 A model's output often looks like a probability, but it may not behave like
 one, and it does not say how much evidence lies behind it. Explanation
@@ -43,8 +43,7 @@ of compliance, and its compliance wording remains under review.
 (how-ce-works)=
 ## How Calibrated Explanations Works
 
-*How does the workflow produce calibrated outputs and explanations, and what
-assumptions matter?*
+Learn how CE calibrates predictions, builds explanations, and quantifies uncertainty.
 
 Every CE output can be traced along one chain:
 **task → CE mode → statistical method → output and what its range means →
