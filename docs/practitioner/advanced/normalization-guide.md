@@ -107,7 +107,7 @@ When difficulty estimation is active:
 * **Coverage by region**: Check on held-out outcomes; width alone does not establish it.
 
 The exact validity wording for normalized and group-conditioned intervals
-remains under author review (SR-02). See
+remains under author review. See
 {doc}`../../foundations/concepts/calibrated_interval_semantics`.
 
 ```python
