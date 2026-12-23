@@ -187,7 +187,7 @@ both calls: `explain_factual(X, threshold=t)` and
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 
 (qs-choose-route)=
-## 3. Choose how to start
+## 3. Compare the browser and Python routes
 
 Both paths lead to the same kind of result: a prediction, its uncertainty and its
 explanations. Choose the one that suits you.
@@ -203,7 +203,7 @@ explanations. Choose the one that suits you.
 **No installation and no Python needed.** About 15 minutes.
 
 - **Expert Hub:** calibrate a model on built-in data and explore its explanations.
-- **Decision Lab:** practise decisions with a teaching application powered by a separate enterprise engine. The open-source CE guarantees are documented for the Python library.
+- **Decision Lab:** practise decisions in a teaching game powered by CE Enterprise. See the [scope of the Decision Lab](#try-decision-lab) before comparing its outputs with the Python library.
 
 +++
 Start Path A →
@@ -228,7 +228,7 @@ Start Path B: Your First CE Explanation in Python →
 (qs-path-a)=
 ## 4. Path A — Continue without installation
 
-Two browser applications, with different purposes. You need only one.
+Choose a browser option based on what you want to do. To read a complete prediction and explanation without opening an interactive app, follow {doc}`CE by Example <ce-by-example>` first.
 
 <span id="expert-hub-one-classification-and-one-regression-example-side-by-side"></span>
 
@@ -437,20 +437,9 @@ prediction, factual weights, and alternatives.
 
 <span id="path-b-install-ce-locally"></span>
 
-Install the open-source CE library and run a complete, tested example on your own
-computer. The tutorial **{doc}`Your First CE Explanation in Python <first-explanation-python>`**
-takes you through 13 steps:
+Open {doc}`Run CE in Python <first-explanation-python>` to generate a calibrated prediction, a factual explanation, and alternatives for a classification case. The tutorial starts with setup and continues into regression after the first-result checkpoint.
 
-| Steps | What you do |
-|---|---|
-| 1–3 | Check the prerequisites, install CE in a virtual environment (`pip install "calibrated-explanations[viz]==1.1.2"`) and import the libraries |
-| 4–7 | Load the Diabetes data, split it into training, calibration and test sets, train a model and calibrate it |
-| 8–10 | Predict one patient with its uncertainty, explain it (factual) and explore alternatives, with real plots |
-| 11–12 | Predict one California district's house value with a prediction interval, then ask the threshold question *P(value ≤ $300,000)* |
-| 13 | Interpret the four kinds of range and continue |
-
-Every code block runs as written and every printed output is checked by the
-documentation tests. More installation options are in {doc}`Installation <installation>`.
+Already installed CE? {ref}`Start at the imports <first-python-imports>`. For other setup options, see {doc}`Installation <installation>`.
 
 <span id="read-the-uncertainty-beside-each-output"></span><span id="checkpoint-and-next-action"></span><span id="go-deeper"></span>
 
@@ -541,10 +530,8 @@ effect of changing the instance in the real world.
 :hidden:
 :maxdepth: 1
 
-Installation <installation>
-Run CE in Python <first-explanation-python>
-Interpret Results <../foundations/how-to/interpret_explanations>
-Apply Calibrated Explanations to Your Own Data <apply-to-your-data>
-Coming from SHAP or LIME <coming-from-shap-lime>
 CE by Example (No Code) <ce-by-example>
+Run CE in Python <first-explanation-python>
+Installation <installation>
+Coming from SHAP or LIME <coming-from-shap-lime>
 ```
