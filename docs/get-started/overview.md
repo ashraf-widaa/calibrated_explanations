@@ -8,10 +8,16 @@ When a machine-learning prediction informs a decision, readers may want to know 
 
 A typical supervised workflow fits a model on labelled training data and then uses the fitted model to make predictions. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
 
-```{figure} ../_static/figures/ce-adds-to-workflow.svg
-:alt: Standard supervised learning fits a model and predicts for a new case. CE adds calibration on held-out labelled data and returns a calibrated prediction, uncertainty, factual rules, and alternative rules.
-
-A standard prediction workflow and the additional steps CE introduces.
+```{raw} html
+<figure class="ce-figure" id="qs-workflow-figure">
+  <a href="../_static/figures/ce-adds-to-workflow.svg" title="Open the figure at full size">
+    <picture>
+      <source media="(max-width: 600px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg">
+      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
+    </picture>
+  </a>
+  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: probability bounds for binary and event outputs, rescaled bounds for multiclass outputs, or an interval in the target's units.</figcaption>
+</figure>
 ```
 
 CE supports classification, numerical regression, and probabilistic regression. Classification gives class probabilities with bounds. Numerical regression gives a prediction interval in the target’s units. Probabilistic regression gives a probability with bounds for a defined event, such as the target exceeding a threshold. See {ref}`How CE Works <how-ce-works>` for the methods and assumptions.
@@ -22,7 +28,7 @@ Platt scaling and isotonic regression adjust class probabilities to better match
 
 ## What CE returns
 
-In {doc}`CE by Example <ce-by-example>`, the model originally estimates the probability of **benign** at **0.16**. The calibrated probability and both explanations below refer to that class. The predicted label is **malignant**.
+In {doc}`CE by Example <ce-by-example>`, the model originally estimates the probability of **benign** at **0.16**. The calibrated probability and both explanations below refer to that class. The predicted label is **malignant**. The browser and Python walkthroughs use the Diabetes dataset. The same reading steps apply.
 
 | Capability | What to look for |
 |---|---|
