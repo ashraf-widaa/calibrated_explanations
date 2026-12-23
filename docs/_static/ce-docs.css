@@ -316,3 +316,8 @@
 .ethical-sidebar {
   display: none !important;
 }
+
+/* Quick Start branches by route; its in-page links provide the next step. */
+body:has(article nav.ce-journey [aria-current="step"] a[href="index.html"]) .related-pages .next-page {
+  display: none;
+}
