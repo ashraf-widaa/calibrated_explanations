@@ -33,6 +33,8 @@ All tutorials are listed, with a suggested order, in
 
 <span id="core-path"></span><span id="optional-tools"></span>
 
+After generating your first explanation, {doc}`interpret the result <../foundations/how-to/interpret_explanations>` before applying the workflow to your own data.
+
 ## 3. Apply the workflow to your own data
 
 1. {doc}`Apply CE: the practical workflow <../get-started/apply-overview>`:
