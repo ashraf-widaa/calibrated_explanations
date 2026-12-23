@@ -503,7 +503,5 @@ effect of changing the instance in the real world.
 :maxdepth: 1
 
 CE by Example (No Code) <ce-by-example>
-Run CE in Python <first-explanation-python>
-Installation <installation>
 Coming from SHAP or LIME <coming-from-shap-lime>
 ```
