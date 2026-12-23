@@ -18,7 +18,7 @@ New to CE? {doc}`Get Started <get-started/overview>`.
 
 ## Explore the documentation
 
-<nav class="ce-sections" aria-label="Documentation sections"><a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE: What &amp; Why</span><span class="ce-section-desc"><em>For readers exploring whether CE fits their problem.</em></span></a><a class="ce-section-card ce-s2" href="sections/understand-ce.html#how-ce-works"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">How CE Works</span><span class="ce-section-desc"><em>For readers studying the methods behind CE.</em></span></a><a class="ce-section-card ce-s3" href="sections/in-practice.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE in Practice</span><span class="ce-section-desc"><em>For readers using CE in Python.</em></span></a><a class="ce-section-card ce-s4" href="sections/software-integration.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE Software Architecture &amp; Integration</span><span class="ce-section-desc"><em>For developers integrating or extending CE.</em></span></a></nav>
+<nav class="ce-sections" aria-label="Documentation sections"><a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE: What &amp; Why</span><span class="ce-section-desc"><em>For readers exploring whether CE fits their problem.</em></span></a><a class="ce-section-card ce-s2" href="sections/understand-ce.html#how-ce-works"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">How CE Works</span><span class="ce-section-desc"><em>For readers studying the methods behind CE.</em></span></a><a class="ce-section-card ce-s3" href="sections/in-practice.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">CE in Practice</span><span class="ce-section-desc"><em>For readers using CE in Python.</em></span></a><a class="ce-section-card ce-s4" href="sections/software-integration.html"><span class="ce-tile" aria-hidden="true"></span><span class="ce-section-title">Software Architecture &amp; Integration</span><span class="ce-section-desc"><em>For developers integrating or extending CE.</em></span></a></nav>
 
 ## Project & Resources
 
@@ -62,3 +62,13 @@ CE Beta Documentation
 
 
 :::
+
+```{raw} html
+<script>
+  // Open the beginner pages on the homepage while keeping Furo's toggle usable.
+  const getStartedToggle = document.querySelector(
+    '.sidebar-tree a[href="get-started/overview.html"] + input.toctree-checkbox'
+  );
+  if (getStartedToggle) getStartedToggle.checked = true;
+</script>
+```
