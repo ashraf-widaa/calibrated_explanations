@@ -1,12 +1,20 @@
-# Get the big picture
+# CE Concepts: The Big Picture
+
+<span id="get-the-big-picture"></span>
 
 <span id="what-ce-is-and-what-it-adds"></span>
 
-```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 1 of 6"><ol><li aria-current="step"><a href="what-is-ce.html"><span class="ce-journey-n">1</span>Get the big picture</a></li><li><a href="get-started/index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="get-started/installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="get-started/first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="get-started/apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
+Calibrated Explanations (CE) calibrates a model's predictions on separate labelled data and explains individual calibrated predictions. This overview follows one classification case.
+
+## The CE workflow
+
+```{figure} _static/figures/ce-adds-to-workflow.svg
+:alt: The fitted model and separate labelled calibration data feed the CE workflow, yielding a calibrated prediction with uncertainty and factual and alternative explanations.
+
+CE wraps a compatible fitted model and calibrates its outputs using separate labelled data. The calibrated output is the basis for both types of explanation.
 ```
 
-Calibrated Explanations (CE) calibrates a model's predictions on separate labelled data and explains individual calibrated predictions. This overview follows one classification case.
+The Python wrapper can also fit a model on training data before calibration. Choose classification for class probabilities with bounds, numerical regression for a prediction interval, or probabilistic regression for the probability of a defined event with bounds. To adapt the workflow, use options such as conditional calibration, rule conjunctions or alternative filters where supported. See {ref}`How CE Works <how-ce-works>` for the methods and {doc}`CE in Practice <sections/in-practice>` for recipes.
 
 (wic-problem)=
 
@@ -70,8 +78,6 @@ explains the returned quantities, while
 {doc}`foundations/concepts/calibration_methods` develops the statistical
 construction behind them.
 
-**Next in Get started (step 2 of 6):** the
-{doc}`Quick Start <get-started/index>`: learn the CE workflow and
-read your first explanation.
+**Try it in Python.** Open {doc}`Quick Start with the CE Library <get-started/first-explanation-python>` to generate an explanation.
 
 For the published methods, see {doc}`Research and Reproducibility <researcher/index>`.
