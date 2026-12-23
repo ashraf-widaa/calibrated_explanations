@@ -1,21 +1,14 @@
-# Your First Explanation with Calibrated Explanations in Python
+# Quick Start with the CE Library
 
-```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 4 of 6"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li aria-current="step"><a href="first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
-```
+<span id="your-first-explanation-with-calibrated-explanations-in-python"></span>
 
 <span id="your-first-ce-explanation-in-python"></span>
 
-This is **Path B** of the {doc}`Quick Start <index>`: install the open-source
-CE library and run a complete example on your own computer. You follow one patient
-(classification) and one housing district (regression) from raw data to a calibrated
-prediction, a factual explanation and alternative explanations, and then ask a
-threshold question about the same district. Every code block runs as written, in
-order, in one Python session, and every printed output below is checked by the
-documentation tests. It takes about 30 minutes.
+Run one Diabetes classification case from setup to a calibrated prediction, a factual explanation, and alternatives. At the first-result checkpoint you can read the plots or continue to the regression examples.
 
-Prefer not to install anything yet? Use **Path A** of the Quick Start: the
-{ref}`Expert Hub <qs-expert-lab>` or the {ref}`Decision Lab <try-decision-lab>`.
+- **New installation?** Start with the prerequisites and setup below. See {doc}`Installation <installation>` for additional options.
+- **CE already installed?** {ref}`Start at the imports <first-python-imports>`.
+- **Prefer a browser example?** {ref}`Try CE in your browser <qs-path-a>`.
 
 <span id="qs-worked-cases"></span>
 
