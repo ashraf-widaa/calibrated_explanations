@@ -1,10 +1,10 @@
-# Project
+# Project & Resources
+
+<span id="project"></span>
 
 <span id="ce-project-vision-evolution"></span><span id="reference"></span>
 
-Find CE's research, status and support: the publications behind the method,
-how to cite it, where development is heading, how the project is governed,
-its license and the separate commercial services.
+Find the published work behind CE, cite the software, review the roadmap, or get help with a contribution.
 
 ## Research and publications
 
@@ -33,7 +33,7 @@ library.
   support is best-effort. Feedback on these Beta pages goes to the
   [Beta documentation repository](https://github.com/ashraf-widaa/calibrated-explanations-docs-dev/issues).
 - **Contributing:** start with {doc}`Contribute in 4 steps <../contributor/index>`
-  under *Software Architecture & Integration*.
+  for setup, checks, and pull requests.
 - **About the project:** the [project README](https://github.com/Moffran/calibrated_explanations#readme)
   and the [source repository](https://github.com/Moffran/calibrated_explanations).
 
@@ -58,4 +58,5 @@ Research and Reproducibility <../researcher/index>
 How to Cite Calibrated Explanations <../citing>
 Roadmap <../ROADMAP>
 Governance & Support <../foundations/governance/index>
+Contribute in 4 Steps <../contributor/index>
 ```
