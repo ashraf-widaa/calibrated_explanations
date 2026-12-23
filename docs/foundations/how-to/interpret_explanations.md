@@ -58,7 +58,7 @@ figure and use the guidance in section 3 to interpret plots.
   <a href="../../_static/figures/ce-reading-an-output.svg" title="Open the figure at full size">
     <img src="../../_static/figures/ce-reading-an-output.svg" width="480" height="572" alt="Three panels. 1, calibrated prediction: the calibrated probability of benign is 0.29, with a range from 0.17 to 0.33, all below 0.5, so the label is malignant. 2, factual rule worst concave points greater than 0.14: weight minus 0.19, with a range from minus 0.31 to minus 0.05, all below 0, so this condition lowers the probability of benign. 3, alternative worst concave points below 0.14: the calibrated probability of benign would be 0.48, with a range from 0.33 to 0.60, instead of 0.29 now; this describes how the model would respond, not a recommended action.">
   </a>
-  <figcaption>CE output for case 2 of the Python walkthrough: the calibrated prediction (1), one factual rule with its weight and range (2), and one alternative with the calibrated prediction it would give (3). Panel 3 describes the model's response, not a recommended action.</figcaption>
+  <figcaption>CE output for the breast-cancer case in the no-code walkthrough: the calibrated prediction (1), one factual rule with its weight and range (2), and one alternative with the calibrated prediction it would give (3). Panel 3 describes the model's response, not a recommended action.</figcaption>
 </figure>
 ```
 
@@ -81,6 +81,56 @@ available for inspection in Python.
 tutorial. Set `explainer = clf` and `x_test = c_case` before running the collection
 examples below. Read probability weights as changes in `P(diabetes)` for that
 case. The figure above illustrates the same reading process for `P(benign)`.
+
+(reading-explanation-plots)=
+## Read explanation plots
+
+<span id="connect-explanations-to-plots"></span>
+
+PlotSpec plots visualise the same rule rankings and uncertainty intervals:
+
+Interpret the chart as follows:
+
+1. **Weight range.** With `uncertainty=True`, each bar spans the rule's
+   lower and upper weight values. Its length is not the absolute point weight;
+   read that estimate from the rule table. A range crossing zero includes both positive and negative weight values.
+   Treat these as bounds for the reported model comparison. A significance test
+   would require a separate statistical procedure.
+2. **Colour** indicates direction. With the default plot style, classification and
+   probabilistic-regression plots draw contributions that raise the prediction in red
+   and those that lower it in blue; plain regression plots swap the two (raise in blue,
+   lower in red). The colours come from the plot style configuration and can be changed.
+3. **Dark and light portions.** In the default factual uncertainty plot,
+   the dark portion runs from zero to the range endpoint nearest zero. The
+   remaining range is light; a range crossing zero has no dark portion.
+   The grey band behind the rules redraws the original prediction range on
+   the weight scale; it is not a confidence region for the feature weights.
+4. **Prediction panel.** The vertical marker is the point estimate; the
+   reported lower and upper values determine the dark/light probability bar.
+   Interval-regression headers instead show the numeric estimate and target
+   interval. These prediction quantities have different qualifications from
+   the derived weight ranges; see {doc}`../concepts/calibrated_interval_semantics`.
+
+Use `alternative.plot()` to plot an alternative explanation. In interactive
+renderers, open the alternatives view.
+
+If the plot does not match the table, check the selected instance, output class,
+ranking and plotting options. Record the CE version and a reproducing example
+before reporting a mismatch.
+
+(interpret-regression-outputs)=
+
+### Generate the plot in Python
+
+```python
+fig = factual.plot(uncertainty=True, filter_top=6)
+try:
+    from matplotlib import pyplot as plt
+
+    plt.close(fig)
+except Exception:
+    pass
+```
 
 ## 1. Start with the explanation collections
 
@@ -185,52 +235,6 @@ A large change in model output is not evidence that a real-world action is
 feasible, beneficial or causal. Alternatives describe how the model's calibrated
 output responds to a different feature range; changing a feature in the real
 world need not change the outcome.
-(reading-explanation-plots)=
-## 3. Connect explanations to plots
-
-PlotSpec plots visualise the same rule rankings and uncertainty intervals:
-
-```python
-fig = factual.plot(uncertainty=True, filter_top=6)
-try:
-    from matplotlib import pyplot as plt
-
-    plt.close(fig)
-except Exception:
-    pass
-```
-
-Interpret the chart as follows:
-
-1. **Weight range.** With `uncertainty=True`, each bar spans the rule's
-   lower and upper weight values. Its length is not the absolute point weight;
-   read that estimate from the rule table. A range crossing zero includes both positive and negative weight values.
-   Treat these as bounds for the reported model comparison. A significance test
-   would require a separate statistical procedure.
-2. **Colour** indicates direction. With the default plot style, classification and
-   probabilistic-regression plots draw contributions that raise the prediction in red
-   and those that lower it in blue; plain regression plots swap the two (raise in blue,
-   lower in red). The colours come from the plot style configuration and can be changed.
-3. **Dark and light portions.** In the default factual uncertainty plot,
-   the dark portion runs from zero to the range endpoint nearest zero. The
-   remaining range is light; a range crossing zero has no dark portion.
-   The grey band behind the rules redraws the original prediction range on
-   the weight scale; it is not a confidence region for the feature weights.
-4. **Prediction panel.** The vertical marker is the point estimate; the
-   reported lower and upper values determine the dark/light probability bar.
-   Interval-regression headers instead show the numeric estimate and target
-   interval. These prediction quantities have different qualifications from
-   the derived weight ranges; see {doc}`../concepts/calibrated_interval_semantics`.
-
-Use `alternative.plot()` to plot an alternative explanation. In interactive
-renderers, open the alternatives view.
-
-If the plot does not match the table, check the selected instance, output class,
-ranking and plotting options. Record the CE version and a reproducing example
-before reporting a mismatch.
-
-(interpret-regression-outputs)=
-
 ## 4. Regression outputs
 
 For **interval regression without a threshold**, `prediction_interval` is a
@@ -269,5 +273,4 @@ Keeping the interpretation workflow front and centre helps people read calibrate
 (next-in-the-learning-journey)=
 ## Next in Get started
 
-**Step 6 of 6:** {doc}`../../get-started/apply-to-your-data` applies the same
-calls to your own model and data.
+**Ready to use your own data?** Open {doc}`Apply CE to your own data <../../get-started/apply-to-your-data>`. For more practice with worked examples, follow the {doc}`Practitioner Hub <../../practitioner/index>`.
