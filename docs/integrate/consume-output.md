@@ -13,7 +13,8 @@ introduced in the {doc}`Quick Start <../get-started/index>`.
 
 ## 1. Produce: explain and serialize
 
-This example reuses the diabetes case from the Quick Start.
+This example uses the same pinned Diabetes dataset and case as the
+{doc}`first Python tutorial <../get-started/first-explanation-python>`.
 
 ```python
 import json
@@ -22,8 +23,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from calibrated_explanations import WrapCalibratedExplainer
 
-DATA = ("https://raw.githubusercontent.com/Moffran/"
-        "calibrated_explanations/main/tests/data/")
+DATA = ("https://raw.githubusercontent.com/ashraf-widaa/ce_doc_beta/"
+        "cad1c79bab6d3b86df6e07bfc129005358e0c2dc/tests/data/")
 diab = pd.read_csv(DATA + "diabetes_full.csv")
 X, y = diab.drop(columns="Y"), diab["Y"]
 X_rest, X_test, y_rest, y_test = train_test_split(
@@ -34,8 +35,10 @@ X_train, X_cal, y_train, y_cal = train_test_split(
 explainer = WrapCalibratedExplainer(
     RandomForestClassifier(n_estimators=100, random_state=42))
 explainer.fit(X_train.to_numpy(), y_train.to_numpy())
+assert explainer.fitted is True
 explainer.calibrate(X_cal.to_numpy(), y_cal.to_numpy(),
                     feature_names=list(X.columns))
+assert explainer.calibrated is True
 
 batch = explainer.explain_factual(X_test.to_numpy()[112:113])
 message = json.dumps(batch.to_json(), default=str)
