@@ -1,12 +1,38 @@
 # Get Started
 
-Choose an introduction, a no-code example, or a runnable Python tutorial.
+Choose how you want to get started with Calibrated Explanations.
 
-- **{doc}`CE Concepts: The Big Picture <../what-is-ce>`.** Follow the CE workflow from a fitted model to a calibrated prediction and its explanations.
-- **{ref}`Try CE in your browser <qs-path-a>`.** Explore Expert Hub or Decision Lab, or {doc}`follow one worked prediction without code <ce-by-example>`.
-- **{doc}`Quick Start with the CE Library <first-explanation-python>`.** Run your first calibrated prediction and explanations. See {doc}`Installation <installation>` for setup or {ref}`start at the imports <first-python-imports>` if CE is already installed.
+::::{grid} 1 1 2 3
+:gutter: 3
 
-After either route, use {ref}`Read explanation plots <reading-explanation-plots>` to interpret your result.
+:::{grid-item-card} CE Concepts: The Big Picture
+:link: ../what-is-ce
+:link-type: doc
+
+See what CE adds to a fitted model and follow one prediction through calibration and explanation.
+:::
+
+:::{grid-item-card} Try CE in your browser
+:link: qs-path-a
+:link-type: ref
+
+Explore a guided example without installing CE. You can also follow the static worked example.
+:::
+
+:::{grid-item-card} Quick Start with the CE Library
+:link: first-explanation-python
+:link-type: doc
+
+Run a Python example to generate a calibrated prediction, a factual explanation, and alternatives.
+:::
+
+::::
+
+Prefer to read an example? {doc}`Follow one prediction without code <ce-by-example>`.
+
+Setting up Python? See {doc}`Installation <installation>` or {ref}`start at the imports <first-python-imports>` if CE is already installed.
+
+After either hands-on route, use {ref}`Read explanation plots <reading-explanation-plots>` to interpret your result.
 
 ```{toctree}
 :hidden:
