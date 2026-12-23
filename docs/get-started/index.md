@@ -34,46 +34,18 @@ For a short introduction to what CE adds, read {doc}`Get the big picture <../wha
 
 <span id="ce-in-60-seconds"></span>
 
-**A supervised model makes a prediction.** It has learned from labelled examples (the
-*training data*) and now gives an output for a new instance: a class, such as *diabetes:
-yes or no*, or a number, such as *a district's median house value*.
+**What does CE add?** Probability calibration methods such as Platt scaling and isotonic regression adjust class probabilities to better match observed outcome frequencies. Local explanation methods such as LIME and SHAP can explain a calibrated output when given a calibrated prediction function. CE brings calibration, predictive uncertainty, and local rule explanations into the same workflow. See {ref}`CE: What & Why <ce-what-why>` for context.
 
-**A prediction alone is often not enough.** Two predictions of 0.7 can deserve different
-decisions if one is supported within 0.68–0.72 and the other only within 0.4–0.9, and a
-bare number does not say which conditions it rests on.
+**Wrap and calibrate a model.** The CE wrapper can fit a scikit-learn-compatible model on training data or accept an already fitted one. CE uses a separate, held-out labelled calibration set to calibrate the fitted model's outputs. The example below uses a separate test case.
 
-A calibrated forecast of 0.7 means that, among cases given probabilities near
-0.7, the event should occur about 70% of the time. This describes probability
-reliability across cases. See {doc}`calibration versus accuracy <../what-is-ce>`.
+**Read one prediction and its explanations.** In the no-code classification example, the model's original probability estimate for the **benign** class is **0.16**. CE reports a calibrated probability of **0.286** with bounds **[0.167, 0.333]** for that class. The predicted label is **malignant**.
 
-**CE adds calibrated uncertainty and explanations.** Calibrated Explanations uses the
-fitted model, without retraining it, together with a separate set of labelled cases the
-model was not trained on: the **calibration data**. For the instance you want to
-understand, it reports:
+| Output | How to read it |
+|---|---|
+| **Factual rule** | The observed condition `worst concave points > 0.14` has a weight of **−0.190** with a range of **[−0.314, −0.048]**. The weight corresponds to a 19-percentage-point decrease in the estimated probability of benign relative to the feature substitutions used by CE. The range describes the weight. |
+| **Alternative rule** | Under `worst concave points < 0.14`, the model's calibrated probability of benign is **0.476**, with bounds **[0.333, 0.600]**. These bounds describe the model output under the changed condition. |
 
-1. the **calibrated prediction**;
-2. **uncertainty information that depends on the task**: lower and upper values for a
-   probability, or a prediction interval for a value;
-3. a **factual explanation**: *why this prediction?* Which conditions of this instance
-   push it up or down, each with a range;
-4. **alternative explanations**: *what if one condition were different?*
-
-:::{admonition} Optional background
-:class: note
-
-- [Supervised learning, Google for Developers](https://developers.google.com/machine-learning/intro-to-ml/supervised):
-  features, labels, training a model and using it to predict.
-- [Dividing a dataset, Google for Developers](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets):
-  why training and evaluation use separate data. CE's calibration data is a further,
-  separate part with its own job: CE uses it, with its labels, to calibrate the model's
-  outputs.
-- [Probability calibration, scikit-learn](https://scikit-learn.org/stable/modules/calibration.html):
-  what it means for a classifier's probabilities to be calibrated.
-:::
-
-Other methods can also explain models or estimate uncertainty; CE combines the two in
-calibrated outputs. Its explanations describe the model's behaviour, not causes in the
-world, and its ranges are not guarantees for an individual case.
+The ranges have different meanings. See {doc}`CE by Example <ce-by-example>` for the full case and {ref}`Read explanation plots <reading-explanation-plots>` for the shared interpretation guide. The interactive Expert Hub and Python tutorial start with a different dataset, Diabetes. The same reading steps apply.
 
 ```{raw} html
 <figure class="ce-figure" id="qs-workflow-figure">
