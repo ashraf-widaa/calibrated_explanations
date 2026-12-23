@@ -4,11 +4,7 @@
 
 Find the architecture, API reference, output formats, and plugin interfaces.
 
-This section has two routes. Choose the one that matches your task; the two
-are linked wherever a procedure or contract applies to both. Readers who have
-not used CE yet can start with the
-{doc}`Quick Start <../get-started/index>`, which needs no
-installation.
+Use **Integrate CE** to call the library from an application or pipeline. Use **Understand and extend CE** to find the architecture and plugin contracts.
 
 <span id="software-foundations"></span><span id="development-integration"></span><span id="configuration-operations"></span>
 
@@ -19,43 +15,49 @@ installation.
 :link: integrate-ce
 :link-type: ref
 
-Public interfaces and application integration: the API, parameters, output
-schema, CLI, runtime configuration, compatibility, troubleshooting,
-migration and the changelog.
+Connect CE to a model or pipeline and find the required APIs and output formats.
 :::
 
 :::{grid-item-card} Understand and extend CE
 :link: extend-ce
 :link-type: ref
 
-Internal components and execution flow, extension points and plugin
-contracts, and how to contribute: start with **Contribute in 4 steps**.
+Explore the components and find the contracts for adding a plugin.
 :::
 ::::
-
-**Direct links:** {doc}`API Reference <../api/index>` ·
-{doc}`Contribute in 4 steps <../contributor/index>`
 
 <span id="install-and-troubleshoot"></span><span id="use-ce-with-your-model-and-calibration-data"></span><span id="integrate-with-pipelines"></span><span id="api-configuration-and-plugins"></span><span id="maintenance-support"></span>
 
 (integrate-ce)=
 ## Integrate Calibrated Explanations
 
-Use CE's public interfaces from your own software.
+### Set up and connect CE
 
 | Task | Page |
 |---|---|
 | Install CE in your environment | {doc}`Installation <../get-started/installation>` |
 | Run a complete example and inspect the outputs | {doc}`Your first CE explanation in Python <../get-started/first-explanation-python>` |
 | Fit, calibrate and evaluate using your data | {doc}`Apply CE to your own data <../get-started/apply-to-your-data>` |
+| Fit CE into a scikit-learn pipeline | {doc}`Integrate with pipelines <../foundations/how-to/integrate_with_pipelines>` |
 | Pass CE output to another application as JSON | {doc}`Consume CE output from an application <../integrate/consume-output>` |
+ 
+### Look up interfaces and output formats
+
+The API reference describes Python calls and their return values. Explanation Schema v1 describes serialized explanation data exchanged with other applications.
+
+| Task | Page |
+|---|---|
 | See the main calls on one page | {doc}`Quick API <../get-started/quick_api>` |
 | Look up a class, method or exception | {doc}`API Reference <../api/index>` |
 | Check every parameter and its default | {doc}`Parameter reference <../foundations/concepts/parameter-reference>` |
 | Read or validate the JSON output schema | {doc}`Explanation Schema v1 <../schema_v1>` |
 | Run CE from the command line | {doc}`CLI reference <../api/cli>` |
+ 
+### Configure and maintain an integration
+
+| Task | Page |
+|---|---|
 | Configure runtime behaviour | {doc}`Runtime configuration <../foundations/how-to/configure_runtime>` and {doc}`Safe defaults for production <../foundations/how-to/safe-defaults>` |
-| Fit CE into a scikit-learn pipeline | {doc}`Integrate with pipelines <../foundations/how-to/integrate_with_pipelines>` |
 | Find a plugin | {doc}`Plugins and plugin catalog <../plugins>` |
 | Check supported versions and compatibility | {doc}`Compatibility & versions <software-overview-versions>` |
 | Handle errors and validation | {doc}`Errors and validation <../foundations/concepts/error_handling>` |
@@ -101,6 +103,5 @@ Errors & Validation <../foundations/concepts/error_handling>
 Troubleshooting <../get-started/troubleshooting>
 Upgrade & Migration <../upgrade/index>
 Glossary <../glossary/index>
-Contribute in 4 Steps <../contributor/index>
 Architecture <../foundations/concepts/architecture>
 ```
