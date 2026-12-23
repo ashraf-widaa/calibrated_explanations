@@ -20,13 +20,13 @@ A supervised prediction workflow fits a model on labelled training data and uses
 </figure>
 ```
 
-CE supports classification, numerical regression, and probabilistic regression. Classification gives class probabilities with bounds. Numerical regression gives a prediction interval in the target’s units. Probabilistic regression gives a probability with bounds for a defined event, such as the target exceeding a threshold. See {ref}`How CE Works <how-ce-works>` for the methods and assumptions.
+CE supports four prediction modes across two tasks. Classification can be binary or multiclass. Regression can return an interval for a numerical outcome or a probability for a defined event. Classification gives class probabilities with bounds. Numerical regression gives a prediction interval in the target’s units. Probabilistic regression gives a probability with bounds for a defined event, such as the target exceeding a threshold. See {ref}`How CE Works <how-ce-works>` for the methods and assumptions.
 
 ## How CE relates to other methods
 
 Platt scaling and isotonic regression adjust class probabilities to better match observed outcome frequencies. Conformal prediction provides prediction sets or intervals with coverage guarantees under stated assumptions. Local explanation methods such as LIME and SHAP explain model outputs, including calibrated outputs when supplied with a calibrated prediction function. CE combines calibration, predictive uncertainty, and local rule explanations so readers can examine all three for the same case. See {ref}`Understand CE: What and why <ce-what-why>` for more context.
 
-## What CE returns
+## Read a first result
 
 In {doc}`CE by Example <ce-by-example>`, the model originally estimates the probability of **benign** at **0.16**. The calibrated probability and both explanations below refer to that class. The predicted label is **malignant**. The browser and Python walkthroughs use the Diabetes dataset. The same reading steps apply.
 
@@ -57,11 +57,9 @@ Install CE, then run a Diabetes classification example to generate a calibrated 
 
 ::::
 
-Prefer to read an example? {doc}`Follow one prediction without code <ce-by-example>`.
-
 After trying either route, use {ref}`Read explanation plots <reading-explanation-plots>` to interpret your result.
 
-## Next steps and playbooks
+## Continue after your first result
 
 - {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
 - {ref}`How CE Works <how-ce-works>` for prediction modes, calibration methods, and assumptions.
