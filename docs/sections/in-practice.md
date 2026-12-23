@@ -6,9 +6,8 @@
 
 Follow task-specific tutorials, interpret plots, and apply CE to your own data.
 
-This section helps you complete a task with CE. Work through it in order:
-learn the workflow, practise in the browser, then run CE in Python. Demos and
-games illustrate how CE works; they do not validate CE for your data.
+Start with the {doc}`Practitioner Hub <../practitioner/index>` to move from a worked Python example to your own data. To make sense of an output you already have, open {doc}`Interpret Results <../foundations/how-to/interpret_explanations>`.
+
 Mode-specific guarantees and their assumptions are stated in
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 
@@ -90,10 +89,10 @@ your task is covered in {doc}`Understand CE <understand-ce>`.
 :hidden:
 :maxdepth: 2
 
-Decision Lab (browser) <https://games.grejna.ai/>
-Expert Hub (browser) <https://calibrated-explanations-demo.ju.se/expert>
 Practitioner Hub <../practitioner/index>
-Python Tutorials <../tutorials/index>
+Task Tutorials <../tutorials/index>
+Interpret Results <../foundations/how-to/interpret_explanations>
+Apply CE to Your Own Data <../get-started/apply-to-your-data>
 Tasks and Capabilities <../tasks/index>
 How-to Guides <../foundations/how-to/index>
 ```
