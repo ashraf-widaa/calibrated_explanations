@@ -1,28 +1,16 @@
 # Practitioner Hub
 
-Install CE, run worked Python examples and apply the CE workflow on your own
-machine. New to CE? Read the {doc}`Quick Start <../get-started/index>`
-first; it explains every output used below and offers a browser route with no
-installation.
+Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`Get Started <../get-started/overview>` for the browser and Python routes.
 
 ## 1. Install
 
-You need Python 3.10 or later and a scikit-learn-style model (`fit` and
-`predict`; a classifier also needs `predict_proba`).
-
-```bash
-pip install "calibrated-explanations[viz]==1.1.2"
-```
-
-The `viz` extra adds the plots. Other options, conda and a check that the
-installation works are in {doc}`Installation <../get-started/installation>`;
-problems are covered in {doc}`Troubleshooting <../get-started/troubleshooting>`.
+Use {doc}`Installation <../get-started/installation>` for supported environments and optional plotting dependencies. If CE is already installed, choose a worked example below.
 
 ## 2. Run the worked examples
 
 | Example | What you get |
 |---|---|
-| {doc}`Your First CE Explanation in Python <../get-started/first-explanation-python>` | **Start here.** Install, then one patient and one district from data to calibrated predictions, factual and alternative explanations, and a threshold question (13 steps) |
+| {doc}`Quick Start with the CE Library <../get-started/first-explanation-python>` | Your first calibrated prediction, factual explanation, and alternatives. Continue to regression after the first-result checkpoint. |
 | {doc}`Python quickstart <../get-started/quickstart>` | A shorter, single classification example (breast-cancer data), in about 10 minutes |
 | {doc}`Classification tutorial <../get-started/quickstart_classification>` | Binary and multiclass classification, probabilities and their ranges, factual and alternative explanations |
 | {doc}`Regression tutorial <../get-started/quickstart_regression>` | Prediction intervals (interval regression) and threshold probabilities (thresholded regression) from one model |
@@ -41,8 +29,7 @@ After generating your first explanation, {doc}`interpret the result <../foundati
    the decisions to make before you write code.
 2. {doc}`Apply CE to your own data <../get-started/apply-to-your-data>`:
    split, wrap, calibrate, explain, check and save.
-3. {doc}`Evaluate CE on your own data <evaluate_ce>`: are the probabilities
-   calibrated and the intervals wide enough on *your* held-out data?
+3. {doc}`Evaluate CE on your own data <evaluate_ce>`: check probability calibration and empirical interval coverage on separate test data.
 4. {doc}`Task API comparison <task_api_comparison>`: choose between the
    wrapper and lower-level calls.
 
