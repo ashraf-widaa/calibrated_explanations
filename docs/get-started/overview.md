@@ -2,11 +2,11 @@
 
 ## Why calibrate and explain predictions?
 
-When a machine-learning prediction informs a decision, readers may want to know whether the model's probabilities reflect observed outcomes, how uncertain the prediction is, and which feature conditions contribute to it. **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
+When a machine-learning prediction informs a decision, three questions matter. Do the model’s probabilities match observed outcome frequencies? How uncertain is this prediction? Which feature conditions contribute to it? **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
 
 ## What CE adds to a machine-learning workflow
 
-A typical supervised workflow fits a model on labelled training data and then uses the fitted model to make predictions. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
+A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
 
 ```{raw} html
 <figure class="ce-figure" id="qs-workflow-figure">
@@ -33,7 +33,7 @@ In {doc}`CE by Example <ce-by-example>`, the model originally estimates the prob
 | Capability | What to look for |
 |---|---|
 | **Predict with uncertainty** | CE reports a calibrated probability of **0.286** with class probability bounds of **[0.167, 0.333]**. |
-| **Explain the observed case** | The observed condition `worst concave points > 0.14` has a signed weight of **−0.190**, or **−19 percentage points**, with a weight range of **[−0.314, −0.048]**. The weight compares the observed prediction with predictions under substituted feature values. |
+| **Explain the observed case** | The observed condition `worst concave points > 0.14` has a signed weight of **−0.190**, or **−19 percentage points**, with a weight range of **[−0.314, −0.048]**. The weight compares the calibrated prediction for the observed case with predictions obtained by substituting other values for that feature. |
 | **Explore an alternative** | Under `worst concave points < 0.14`, the model's calibrated probability of benign is **0.476**, with bounds of **[0.333, 0.600]**. |
 
 ## Choose how to try CE
