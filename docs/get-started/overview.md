@@ -1,12 +1,36 @@
 # Get Started with Calibrated Explanations
 
-## What is calibration?
+## Why calibrate and explain predictions?
 
-A model can give a confident prediction while leaving readers with two questions. Does its probability reflect how often the outcome occurs? Which features contributed to this prediction? A well-calibrated model that assigns probabilities near 70% should see the outcome occur in about 70% of those cases. Local explanations help readers understand the model’s output for one case.
+When a machine-learning prediction informs a decision, readers may want to know whether the model's probabilities reflect observed outcomes, how uncertain the prediction is, and which feature conditions contribute to it. **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
 
-CE calibrates model outputs using separate, held-out labelled data and uses the calibrated outputs to quantify predictive uncertainty and explain individual predictions. See {doc}`CE Concepts: The Big Picture <../what-is-ce>` for the workflow figure and a comparison with other methods.
+## What CE adds to a machine-learning workflow
 
-## Choose a learning route
+A typical supervised workflow fits a model on labelled training data and then uses the fitted model to make predictions. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
+
+```{figure} ../_static/figures/ce-adds-to-workflow.svg
+:alt: Standard supervised learning fits a model and predicts for a new case. CE adds calibration on held-out labelled data and returns a calibrated prediction, uncertainty, factual rules, and alternative rules.
+
+A standard prediction workflow and the additional steps CE introduces.
+```
+
+See {doc}`CE Concepts: The Big Picture <../what-is-ce>` for prediction modes and optional capabilities.
+
+## How CE relates to other methods
+
+Platt scaling and isotonic regression adjust class probabilities to better match observed outcome frequencies. Conformal prediction provides prediction sets or intervals with coverage guarantees under stated assumptions. Local explanation methods such as LIME and SHAP explain model outputs, including calibrated outputs when supplied with a calibrated prediction function. CE combines calibration, predictive uncertainty, and local rule explanations so readers can examine all three for the same case. See {ref}`Understand CE: What and why <ce-what-why>` for more context.
+
+## What CE returns
+
+In {doc}`CE by Example <ce-by-example>`, the model originally estimates the probability of **benign** at **0.16**. The calibrated probability and both explanations below refer to that class. The predicted label is **malignant**.
+
+| Capability | What to look for |
+|---|---|
+| **Predict with uncertainty** | CE reports a calibrated probability of **0.286** with class probability bounds of **[0.167, 0.333]**. |
+| **Explain the observed case** | The observed condition `worst concave points > 0.14` has a signed weight of **−0.190**, or **−19 percentage points**, with a weight range of **[−0.314, −0.048]**. The weight compares the observed prediction with predictions under substituted feature values. |
+| **Explore an alternative** | Under `worst concave points < 0.14`, the model's calibrated probability of benign is **0.476**, with bounds of **[0.333, 0.600]**. |
+
+## Choose how to try CE
 
 ::::{grid} 1 1 2 2
 :gutter: 3
@@ -22,22 +46,12 @@ Explore a prediction in Expert Hub, or follow a worked case without code.
 :link: first-explanation-python
 :link-type: doc
 
-Install CE, then run a classification example to generate a calibrated prediction and both types of explanation.
+Install CE, then run a Diabetes classification example to generate a calibrated prediction and both types of explanation.
 :::
 
 ::::
 
 Prefer to read an example? {doc}`Follow one prediction without code <ce-by-example>`.
-
-## Three core capabilities
-
-The {doc}`Python walkthrough <first-explanation-python>` shows how to call these capabilities. For a preview without code, the worked classification case below explains the probability of the **benign** class.
-
-| Capability | What to look for |
-|---|---|
-| **Predict with uncertainty** | CE reports a calibrated probability of **0.286** with class probability bounds of **[0.167, 0.333]**. |
-| **Explain the observed case** | One factual rule has a signed weight of **−0.190**, or **−19 percentage points**, with a weight range of **[−0.314, −0.048]**. The weight compares the observed prediction with predictions under substituted feature values. |
-| **Explore an alternative** | Under a different feature condition, the model's calibrated probability of benign is **0.476**, with bounds of **[0.333, 0.600]**. |
 
 After trying either route, use {ref}`Read explanation plots <reading-explanation-plots>` to interpret your result.
 
