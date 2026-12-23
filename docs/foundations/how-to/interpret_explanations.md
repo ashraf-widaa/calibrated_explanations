@@ -4,25 +4,9 @@ sidebarclass: how-to
 
 # Interpret calibrated explanations
 
-Use this guide after generating explanations: identify the quantity being
-explained, read the conditions and weights, then inspect the public rule
-payloads and plots. For how the substituted predictions are constructed,
-read {doc}`../concepts/ce_workflow`; the mode-specific range meanings are in
-{doc}`../concepts/calibrated_interval_semantics`.
+Use this guide to identify what CE predicted, what its uncertainty describes, and how to read factual and alternative rules. If you have a plot, go to {ref}`Read explanation plots <reading-explanation-plots>`. If you are starting from the Python tutorial, use the collection and rule-table sections below to inspect the same outputs in code.
 
-```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 5 of 6"><ol><li><a href="../../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="../../get-started/index.html"><span class="ce-journey-n">2</span>Quick Start</a></li><li><a href="../../get-started/installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="../../get-started/first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li aria-current="step"><a href="interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li><a href="../../get-started/apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
-```
-
-**Get started, step 5 of 6 · about 15 minutes.** Coming from the
-{doc}`Quick Start <../../get-started/index>`,
-{doc}`Your First CE Explanation in Python <../../get-started/first-explanation-python>`, the
-{doc}`Python quickstart <../../get-started/quickstart>` or the in-depth
-{doc}`Python walkthrough <../../get-started/quickstart_walkthrough>`, use this
-page to read the records and plots you produced there. The examples are
-classification; regression outputs are covered in
-{ref}`a section of their own <interpret-regression-outputs>`. The next step is
-{doc}`../../get-started/apply-to-your-data`.
+For numerical predictions or threshold events, see {ref}`Regression outputs <interpret-regression-outputs>`. The {doc}`mode-specific semantics <../concepts/calibrated_interval_semantics>` explain the assumptions and limits behind the reported ranges.
 
 ```{admonition} Terminology
 :class: tip
@@ -44,14 +28,9 @@ classification; regression outputs are covered in
 
 ## Factual and alternative explanations at a glance
 
-Factual and alternative explanations are two **explanation types**, not
-calibration modes: both can be produced in every mode (classification,
-interval regression, probabilistic regression). A factual explanation describes
-the case as it is; an alternative explanation describes how the calibrated
-prediction would respond if one feature had a value in another range. The
-figure shows both for one case from a breast-cancer example. Quick Start uses
-Diabetes, but the same reading steps apply. Browser readers can start with the
-figure and use the guidance in section 3 to interpret plots.
+CE can generate factual and alternative explanations for classification, interval regression, and probabilistic regression. A factual explanation describes the contribution of the case’s observed feature conditions. An alternative shows what the calibrated model predicts under a changed feature condition.
+
+The figure uses the breast-cancer case in {doc}`CE by Example <../../get-started/ce-by-example>`. The interactive browser example and the first Python tutorial use Diabetes. The same reading steps apply to both datasets.
 
 ```{raw} html
 <figure class="ce-figure ce-figure--compact">
@@ -87,9 +66,7 @@ case. The figure above illustrates the same reading process for `P(benign)`.
 
 <span id="connect-explanations-to-plots"></span>
 
-PlotSpec plots visualise the same rule rankings and uncertainty intervals:
-
-Interpret the chart as follows:
+Start by reading the quantity and scale shown on each axis.
 
 1. **Weight range.** With `uncertainty=True`, each bar spans the rule's
    lower and upper weight values. Its length is not the absolute point weight;
@@ -271,6 +248,8 @@ After you absorb the tables and plots:
 Keeping the interpretation workflow front and centre helps people read calibrated explanations consistently. It does not by itself make a decision safe: the guarantees and their limits are in {doc}`../concepts/calibrated_interval_semantics`.
 
 (next-in-the-learning-journey)=
-## Next in Get started
+## Use the results in your workflow
+
+<span id="next-in-get-started"></span>
 
 **Ready to use your own data?** Open {doc}`Apply CE to your own data <../../get-started/apply-to-your-data>`. For more practice with worked examples, follow the {doc}`Practitioner Hub <../../practitioner/index>`.
