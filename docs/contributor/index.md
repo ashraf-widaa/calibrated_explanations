@@ -2,12 +2,7 @@
 
 <span id="contributor-hub"></span><span id="core-path"></span>
 
-This page is the starting point for contributing code, tests or
-documentation to Calibrated Explanations. It summarizes the existing
-contribution policy in
-[`CONTRIBUTING.md`](https://github.com/Moffran/calibrated_explanations/blob/main/CONTRIBUTING.md)
-and the {doc}`pull request guide <../foundations/governance/pr_guide>`; those
-remain the authoritative sources.
+Use this guide to set up a development environment, make a change, run the checks, and open a pull request. Consult the [contribution policy](https://github.com/Moffran/calibrated_explanations/blob/main/CONTRIBUTING.md) and the {doc}`pull request guide <../foundations/governance/pr_guide>` for requirements.
 
 The authoritative public source, issue tracker, releases, changelog and
 published documentation belong to
