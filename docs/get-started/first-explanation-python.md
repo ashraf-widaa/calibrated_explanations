@@ -20,12 +20,7 @@ Run one Diabetes classification case from setup to a calibrated prediction, a fa
 | Internet access | The example data are read from the CE repository on GitHub |
 | About 200 MB of disk space | For the virtual environment with scikit-learn, pandas and matplotlib |
 
-**Versions.** These pages document CE 1.1.2. The outputs on this page were
-produced with CE 1.0.2 (scikit-learn 1.9.1, Python 3.13.7) and a 1.1.0
-development version, and the documentation tests were re-run against 1.1.2.
-Other versions of scikit-learn can change the numbers slightly. The separate
-review run on Linux with CE 1.1.3 reproduced the documented classification
-outputs. That run did not execute the regression examples.
+**Version and verification.** The installation below targets CE 1.1.2. The documented classification outputs were reproduced in a separate Linux check using CE 1.1.3 and scikit-learn 1.8.0. The full walkthrough, including the housing outputs, still needs verification in the same pinned environment. Record your CE and scikit-learn versions when comparing results.
 
 ## Step 2. Install Calibrated Explanations
 
@@ -50,17 +45,10 @@ python -m venv .venv
 python -m pip install "calibrated-explanations[viz]==1.1.2"
 ```
 
-To reproduce the environment in which this example was verified (Python 3.11.9,
-Windows), use this command instead:
-
-```bash
-python -m pip install "calibrated-explanations[viz]==1.1.2" "scikit-learn==1.9.1"
-```
-
 Check that the installation works:
 
 ```bash
-python -c "import calibrated_explanations as ce; print(ce.__version__)"
+python -c "import calibrated_explanations as ce, sklearn; print(ce.__version__, sklearn.__version__)"
 ```
 
 Other options, such as conda, are in {doc}`Installation <installation>`. If something
@@ -317,7 +305,9 @@ An alternative describes how **the model** responds, not what would happen if yo
 changed the world: a lower BMI in the data is not a treatment plan. See
 {doc}`Factual and alternative explanations <../foundations/concepts/alternatives>`.
 
-**First-result checkpoint.** You now have a calibrated prediction, a factual explanation, and alternatives for one classification case. {ref}`Read the explanation plots <reading-explanation-plots>` then visit {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes. To explore the regression modes in this tutorial, continue below.
+<span id="first-result-checkpoint"></span>
+
+**First-result checkpoint.** You now have a calibrated prediction, a factual explanation, and alternatives for one classification case. {ref}`Read the explanation plots <reading-explanation-plots>`, then visit {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes. To explore the regression modes in this tutorial, continue below.
 
 ## Step 11. Explore regression: a value with a prediction interval
 
