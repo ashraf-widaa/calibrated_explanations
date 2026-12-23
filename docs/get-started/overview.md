@@ -14,7 +14,7 @@ A typical supervised workflow fits a model on labelled training data and then us
 A standard prediction workflow and the additional steps CE introduces.
 ```
 
-See {doc}`CE Concepts: The Big Picture <../what-is-ce>` for prediction modes and optional capabilities.
+CE supports classification, numerical regression, and probabilistic regression. Classification gives class probabilities with bounds. Numerical regression gives a prediction interval in the target’s units. Probabilistic regression gives a probability with bounds for a defined event, such as the target exceeding a threshold. See {ref}`How CE Works <how-ce-works>` for the methods and assumptions.
 
 ## How CE relates to other methods
 
@@ -65,7 +65,6 @@ After trying either route, use {ref}`Read explanation plots <reading-explanation
 :hidden:
 :maxdepth: 2
 
-CE Concepts: The Big Picture <../what-is-ce>
 Try CE in your browser <index>
 Quick Start with the CE Library <first-explanation-python>
 Installation <installation>
