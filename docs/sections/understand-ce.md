@@ -5,9 +5,7 @@
 This section explains the methods, assumptions and guarantees behind
 Calibrated Explanations: what problem CE addresses and when it is useful,
 then how its workflow produces calibrated outputs and explanations and which
-assumptions those outputs rest on. New to the vocabulary? Take the
-{doc}`Quick Start <../get-started/index>` first; it introduces every
-term used here with two worked cases.
+assumptions those outputs rest on. New to CE? Begin with the workflow and worked prediction in {doc}`Get Started <../get-started/overview>`.
 
 Each concept has one main page in this section. Other pages summarize it and
 link here.
@@ -17,11 +15,7 @@ link here.
 
 See when uncertainty matters and how CE compares with other explanation methods.
 
-A model's output often looks like a probability, but it may not behave like
-one, and it does not say how much evidence lies behind it. Explanation
-methods that describe that output inherit both limits: they show which
-features drive the output, not how far the output or the explanation can be
-relied on.
+Probability calibration addresses whether forecast probabilities agree with observed outcome frequencies. Local explanation methods describe a model output for one case. Methods such as LIME and SHAP can work with calibrated predictions when supplied with a calibrated prediction function.
 
 CE first calibrates the model's outputs on held-out labelled data, then
 explains the calibrated output. Prediction calls can return uncertainty
@@ -49,7 +43,7 @@ First identify the **prediction task**: predicting a class or a numerical outcom
 
 | Task | Mode | What the output and its uncertainty describe |
 |---|---|---|
-| Classification | Binary or multiclass classification | A class probability and Venn–Abers bounds. Check which class the probability refers to and how multiclass bounds are handled. |
+| Classification | Binary or multiclass classification | A class probability and Venn–Abers bounds. Identify the explained class. Multiclass normalisation can rescale the bounds, so use the mode-specific semantics when reading them. |
 | Regression | Interval regression | A numerical prediction and a conformal prediction interval in the target's units. |
 | Regression | Probabilistic regression | The probability of a defined event, such as the target being at most a threshold, and bounds on that probability. |
 
