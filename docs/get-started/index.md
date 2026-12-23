@@ -232,35 +232,14 @@ prediction, factual weights, and alternatives.
 
 <span id="qs-in-60-seconds"></span><span id="qs-predictive-task"></span><span id="ce-in-four-steps-train-calibrate-explain-interpret"></span>
 
-(qs-workflow)=
-## 1. Calibrated Explanations in 60 seconds
-
+<span id="calibrated-explanations-in-60-seconds"></span>
 <span id="ce-in-60-seconds"></span>
+<span id="qs-workflow-figure"></span>
 
-**What does CE add?** Probability calibration methods such as Platt scaling and isotonic regression adjust class probabilities to better match observed outcome frequencies. Local explanation methods such as LIME and SHAP can explain a calibrated output when given a calibrated prediction function. CE brings calibration, predictive uncertainty, and local rule explanations into the same workflow. See {ref}`CE: What & Why <ce-what-why>` for context.
+(qs-workflow)=
+## The CE workflow overview
 
-**Wrap and calibrate a model.** The CE wrapper can fit a scikit-learn-compatible model on training data or accept an already fitted one. CE uses a separate, held-out labelled calibration set to calibrate the fitted model's outputs. The example below uses a separate test case.
-
-**Read one prediction and its explanations.** In the no-code classification example, the model's original probability estimate for the **benign** class is **0.16**. CE reports a calibrated probability of **0.286** with bounds **[0.167, 0.333]** for that class. The predicted label is **malignant**.
-
-| Output | How to read it |
-|---|---|
-| **Factual rule** | The observed condition `worst concave points > 0.14` has a weight of **−0.190** with a range of **[−0.314, −0.048]**. The weight corresponds to a 19-percentage-point decrease in the estimated probability of benign relative to the feature substitutions used by CE. The range describes the weight. |
-| **Alternative rule** | Under `worst concave points < 0.14`, the model's calibrated probability of benign is **0.476**, with bounds **[0.333, 0.600]**. These bounds describe the model output under the changed condition. |
-
-The ranges have different meanings. See {doc}`CE by Example <ce-by-example>` for the full case and {ref}`Read explanation plots <reading-explanation-plots>` for the shared interpretation guide. The interactive Expert Hub and Python tutorial start with a different dataset, Diabetes. The same reading steps apply.
-
-```{raw} html
-<figure class="ce-figure" id="qs-workflow-figure">
-  <a href="../_static/figures/ce-adds-to-workflow.svg" title="Open the figure at full size">
-    <picture>
-      <source media="(max-width: 600px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg">
-      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
-    </picture>
-  </a>
-  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: probability bounds for binary and event outputs, rescaled bounds for multiclass outputs, or an interval in the target's units.</figcaption>
-</figure>
-```
+The 60-second overview, workflow figure, and worked classification case are now on {doc}`Get Started <overview>`.
 
 <span id="task-mode-and-capability"></span>
 
