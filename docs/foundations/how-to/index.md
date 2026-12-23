@@ -9,8 +9,7 @@ and exact signatures in the {doc}`API reference <../../api/index>`.
 
 ## Explain and visualize
 
-- {doc}`interpret_explanations`: read rule tables, payloads and plots
-  (step 4 of *Get started*).
+- {doc}`interpret_explanations`: read calibrated outputs, plots, rule tables and payloads.
 - {doc}`plot_with_plotspec`: build and customise plots through PlotSpec.
 - {doc}`to_narrative`: turn explanations into plain-text narratives.
 - {doc}`../../practitioner/narrative_templates`: customise narrative templates.
