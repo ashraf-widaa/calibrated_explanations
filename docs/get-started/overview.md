@@ -15,14 +15,14 @@ CE calibrates model outputs using separate, held-out labelled data and uses the 
 :link: qs-path-a
 :link-type: ref
 
-Open the interactive demo and use Expert Hub to inspect a calibrated prediction and its explanations.
+Explore a prediction in Expert Hub, or follow a worked case without code.
 :::
 
-:::{grid-item-card} Run CE in Python
+:::{grid-item-card} Quick Start with the CE Library
 :link: first-explanation-python
 :link-type: doc
 
-Install CE with pip or jump to the imports if it is already installed. Walk through one Pima Indians Diabetes classification case using separate training, calibration, and test data.
+Install CE, then run a classification example to generate a calibrated prediction and both types of explanation.
 :::
 
 ::::
@@ -52,7 +52,7 @@ After trying either route, use {ref}`Read explanation plots <reading-explanation
 :maxdepth: 2
 
 CE Concepts: The Big Picture <../what-is-ce>
-Browser and Python Routes <index>
+Try CE in your browser <index>
 Quick Start with the CE Library <first-explanation-python>
 Installation <installation>
 ```
