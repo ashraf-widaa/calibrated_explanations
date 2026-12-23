@@ -8,7 +8,7 @@ its license and the separate commercial services.
 
 ## Research and publications
 
-The {doc}`Research & Publications <../researcher/index>` hub collects the
+The {doc}`Research and Reproducibility <../researcher/index>` hub collects the
 method papers, theory and literature, replication workflows and open
 research directions.
 
@@ -54,7 +54,7 @@ resources are listed under {doc}`Plugins <../plugins>`.
 :hidden:
 :maxdepth: 2
 
-Research & Publications <../researcher/index>
+Research and Reproducibility <../researcher/index>
 How to Cite Calibrated Explanations <../citing>
 Roadmap <../ROADMAP>
 Governance & Support <../foundations/governance/index>
