@@ -16,7 +16,7 @@
 
 <span id="try-ce-in-your-browser"></span>
 
-See a calibrated prediction, a factual rule, and an alternative explanation without installing CE. Start with the worked case or open an interactive example below.
+See how to read a calibrated prediction, a factual rule, and an alternative explanation without installing CE. Choose a worked case or an interactive example below.
 
 (qs-path-a)=
 ## Choose a browser example
@@ -227,250 +227,54 @@ The Decision Lab also offers **Port Authority** and **Uncertain Acres**; both ar
 {ref}`visual interpretation guide <reading-explanation-plots>` to read the
 prediction, factual weights, and alternatives.
 
-(qs-python)=
-<span id="quick-start-learn-the-ce-workflow-and-read-your-first-explanation"></span><span id="define-a-predictive-task"></span><span id="the-ce-workflow-fit-calibrate-predict-explain-interpret"></span>
 
-<span id="qs-in-60-seconds"></span><span id="qs-predictive-task"></span><span id="ce-in-four-steps-train-calibrate-explain-interpret"></span>
-
+<span id="quick-start-learn-the-ce-workflow-and-read-your-first-explanation"></span>
+<span id="define-a-predictive-task"></span>
+<span id="the-ce-workflow-fit-calibrate-predict-explain-interpret"></span>
+<span id="qs-in-60-seconds"></span>
+<span id="qs-predictive-task"></span>
+<span id="ce-in-four-steps-train-calibrate-explain-interpret"></span>
 <span id="calibrated-explanations-in-60-seconds"></span>
 <span id="ce-in-60-seconds"></span>
 <span id="qs-workflow-figure"></span>
-
-(qs-workflow)=
-## The CE workflow overview
-
-The 60-second overview, workflow figure, and worked classification case are now on {doc}`Get Started <overview>`.
-
 <span id="task-mode-and-capability"></span>
-
-(qs-task-mode-capability)=
-## 2. Choose your predictive task and Calibrated Explanations mode
-
 <span id="choose-your-predictive-task-and-ce-mode"></span>
-
-Three words the docs use help you choose:
-
-- the **task** is *what the model predicts*: classification (a class) or regression
-  (a number). It is fixed when you choose the estimator and the target;
-- the **mode** is *the question you ask and the shape of the answer*: classification
-  probabilities, interval regression, or thresholded (probabilistic) regression;
-- a **capability** is *an operation you request from the calibrated wrapper*: predict
-  with uncertainty, explain factually, or explore alternatives.
-
-Once you have a first result, you can combine conditions into rules, filter
-alternatives, guard rules using calibration data, or flag a prediction for review.
-
-The same regressor can serve two modes, depending on the call, because you can ask two
-different questions about the same number. The
-{doc}`capabilities manifest <../tasks/capabilities>` groups capabilities by mode;
-semantics are mode-specific, so a bound means something different in each mode.
-
-::::{grid} 1 1 3 3
-:gutter: 3
-
-:::{grid-item-card} Classification
-:class-card: ce-path-card
-
-**Question:** Which class is predicted, and how probable is it?
-
-*Example:* Is this patient predicted to have diabetes?
-
-**Output:** the predicted class and a calibrated probability with lower and upper
-values. In binary classification those values are between 0 and 1. In multiclass
-classification, default normalization can rescale an upper bound above 1. See
-{doc}`how to read multiclass bounds <../foundations/concepts/calibrated_interval_semantics>`.
-
-**Explanations:** factual weights are differences on the probability scale.
-Alternative rules report a probability estimate for the changed condition.
-
-**Try it:** Expert Hub (Diabetes) · Decision Lab (Mission Control)
-:::
-
-:::{grid-item-card} Interval regression
-:class-card: ce-path-card
-
-**Question:** What numerical value is predicted, and within what range?
-
-*Example:* What is this district's median house value?
-
-**Output:** a predicted value and a **prediction interval in the target's units**
-(by default the 5th to 95th percentile).
-
-**Explanations:** factual weights are differences in the target's units. Alternative
-rules report an estimate in the target's units for the changed condition.
-
-**Try it:** Expert Hub (California Housing) · Decision Lab (Precision Works, FORECAST)
-:::
-
-:::{grid-item-card} Probabilistic regression
-:class-card: ce-path-card
-
-**Question:** What is the probability of a numerical event, such as the value being at
-most a threshold?
-
-*Example:* How probable is it that the house value is at most $300,000?
-
-**Output:** the probability of the event with lower and upper values, between 0 and 1.
-**This is not an interval for the value.**
-
-**Explanations:** factual weights are differences on the event-probability scale.
-Alternative rules report a probability estimate for the same event under the
-changed condition.
-
-**Try it:** Expert Hub (California Housing, *Use Threshold*) · Decision Lab (Precision
-Works, LIMIT)
-:::
-::::
-
-The full account is {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`.
-
-<span id="which-ce-task-am-i-doing"></span><span id="which-ce-mode-am-i-using"></span><span id="which-calibrated-explanations-mode-am-i-using"></span>
-
-**In code**, the mode follows from the call you make:
-
-| Your question | Mode | Prediction call |
-|---|---|---|
-| Which class, and how probable? | Classification | `predict_proba(X, uq_interval=True)` |
-| Which value, and within what range? | Interval regression | `predict(X, uq_interval=True)` |
-| How probable is it that the value is at most *t*? | Probabilistic (thresholded) regression | `predict_proba(X, uq_interval=True, threshold=t)` |
-
-For classification and interval regression, use `explain_factual(X)` and
-`explore_alternatives(X)`. To explain the event above, pass `threshold=t` to
-both calls: `explain_factual(X, threshold=t)` and
-`explore_alternatives(X, threshold=t)`. For the meaning and assumptions of each output, see
-{doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
-
-(qs-choose-route)=
-## 3. Compare the browser and Python routes
-
-Both paths lead to the same kind of result: a prediction, its uncertainty and its
-explanations. Choose the one that suits you.
-
-::::{grid} 1 1 2 2
-:gutter: 3
-
-:::{grid-item-card} Path A — Explore CE in your browser
-:class-card: ce-path-card
-:link: qs-path-a
-:link-type: ref
-
-**No installation and no Python needed.** About 15 minutes.
-
-- **Expert Hub:** calibrate a model on built-in data and explore its explanations.
-- **Decision Lab:** practise decisions in a teaching game powered by CE Enterprise. See the [scope of the Decision Lab](#try-decision-lab) before comparing its outputs with the Python library.
-
-+++
-Start Path A →
-:::
-
-:::{grid-item-card} Path B — Install CE locally
-:class-card: ce-path-card
-:link: first-explanation-python
-:link-type: doc
-
-**Python 3.10 or later.** About 30 minutes.
-
-Install the open-source library and follow a complete, tested example: one patient
-(classification) and one district (regression and a threshold question), with code,
-expected output, plots and interpretation.
-
-+++
-Start Path B: Your First CE Explanation in Python →
-:::
-::::
-
-## 5. Path B — Install Calibrated Explanations locally
-
+<span id="which-ce-task-am-i-doing"></span>
+<span id="which-ce-mode-am-i-using"></span>
+<span id="which-calibrated-explanations-mode-am-i-using"></span>
 <span id="path-b-install-ce-locally"></span>
-
-Open {doc}`Run CE in Python <first-explanation-python>` to generate a calibrated prediction, a factual explanation, and alternatives for a classification case. The tutorial starts with setup and continues into regression after the first-result checkpoint.
-
-Already installed CE? {ref}`Start at the imports <first-python-imports>`. For other setup options, see {doc}`Installation <installation>`.
-
-<span id="read-the-uncertainty-beside-each-output"></span><span id="checkpoint-and-next-action"></span><span id="go-deeper"></span>
-
-(qs-uncertainty)=
-## 6. Understand your results
-
+<span id="read-the-uncertainty-beside-each-output"></span>
+<span id="checkpoint-and-next-action"></span>
+<span id="go-deeper"></span>
 <span id="understand-your-results-and-continue"></span>
+<span id="your-learning-journey"></span>
+<span id="your-path-through-this-section"></span>
+<span id="where-should-i-go-next"></span>
+<span id="next-steps"></span>
+<span id="look-things-up"></span>
+<span id="reference-and-further-reading"></span>
+<span id="the-ce-workflow-overview"></span>
+<span id="choose-your-predictive-task-and-calibrated-explanations-mode"></span>
+<span id="compare-the-browser-and-python-routes"></span>
+<span id="path-b-install-calibrated-explanations-locally"></span>
+<span id="understand-your-results"></span>
+<span id="check-yourself"></span>
+<span id="where-to-go-next"></span>
 
-Whichever path you took, read your result with five questions.
-
-| Question | Where to look |
-|---|---|
-| **What was predicted?** | The class (with its probability) or the value |
-| **What does the reported uncertainty mean?** | For binary classification and threshold events, read the lower and upper values on the **probability scale**. For multiclass classification, check the normalization. For interval regression, read the **prediction interval in the target's units** |
-| **Which feature conditions contribute?** | The factual explanation: conditions true for this instance, each with a weight and the range CE reports for that weight. A range that crosses 0 includes both positive and negative weights |
-| **What alternatives are available?** | The prediction the model would give if one condition were different. It describes the model, not an intervention in the world |
-| **Which assumptions and limits apply?** | The assumptions depend on the calibration method. They include a fixed fitted model and *exchangeability* of calibration and new cases. Check the mode-specific limits below before interpreting any range as a statistical guarantee |
-
-A factual weight compares the calibrated output for the observed case with
-outputs obtained by substituting other feature values. On the probability scale,
-+0.20 is a difference of 20 percentage points. A weight range that excludes
-zero is not a statistical significance test. Plot colours can vary between
-renderers. Read the sign, the axis and the quantity being explained.
-
-Keep the fitted model and any fitted preprocessing fixed before calibration.
-Exchangeability means that the joint distribution of the calibration and test
-cases is unchanged by permuting their order. A population change or temporal
-drift can break this assumption. Keep a separate test set for evaluation.
-
-The precise statements for each mode are in
-{doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
-
+(qs-python)=
+(qs-workflow)=
+(qs-task-mode-capability)=
+(qs-choose-route)=
+(qs-uncertainty)=
 (qs-checkpoint)=
-### Check yourself
-
-:::{dropdown} 1. What did CE predict for your instance?
-The badge (Expert Hub), the assistant assessment (Decision Lab) or the first printed line
-(Python): the class or value, followed by its range.
-:::
-
-:::{dropdown} 2. What does its range mean?
-For a probability, the lower and upper values CE reports for that probability. For a
-numerical value, the 5th and 95th percentiles give a nominal 90% prediction interval.
-Marginal coverage describes how often intervals contain the observed target over
-repeated calibration and test draws under the method's assumptions. See the
-{doc}`interval semantics guide <../foundations/concepts/calibrated_interval_semantics>`
-for the release-specific qualifications.
-:::
-
-:::{dropdown} 3. What changes under one alternative condition?
-The model's prediction if that condition held instead, with its own range. It is not the
-effect of changing the instance in the real world.
-:::
-
-<span id="your-learning-journey"></span><span id="your-path-through-this-section"></span><span id="where-should-i-go-next"></span><span id="next-steps"></span><span id="look-things-up"></span><span id="reference-and-further-reading"></span>
-
 (quick-start-next)=
 (choose-your-path)=
-## 7. Where to go next
-
-- **After the browser example:** {ref}`Read the explanation plots <reading-explanation-plots>`.
-- **After the Python example:** {doc}`Interpret your results <../foundations/how-to/interpret_explanations>`, then {doc}`apply CE to your own data <apply-to-your-data>`.
-
-**Continue by goal.**
-
-| I want to… | Go to |
-|---|---|
-| Run a complete first example in Python (Path B) | {doc}`Your first explanation in Python <first-explanation-python>` |
-| Practise in the browser with a guided scenario | {ref}`Decision Lab <try-decision-lab>` |
-| Experiment with CE outputs in the browser | {ref}`Expert Hub <qs-expert-lab>` |
-| Follow one worked prediction without code | {doc}`CE by example <ce-by-example>` |
-| Map a SHAP or LIME workflow to CE | {doc}`Coming from SHAP or LIME <coming-from-shap-lime>`, then the {doc}`comparison with other methods <../compare>` |
-| Go deeper into tasks, modes and capabilities | {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` |
-| Understand the theory: why CE, calibration by task, guarantees and limits | {doc}`Understand CE <../sections/understand-ce>` |
-| Find tutorials and recipes by task | {doc}`CE in Practice <../sections/in-practice>` |
-| Follow a sequence of Python examples | {doc}`Practitioner Hub <../practitioner/index>` |
-| Integrate CE into an application, or understand and extend its code | {doc}`Software Architecture & Integration <../sections/software-integration>` |
-| Find the research, how to cite CE, governance and support | {doc}`Project <../sections/project-evolution>` |
-
 (before-you-start)=
-**Look things up:** the {doc}`Glossary <../glossary/index>` defines the terms; the
-{doc}`API reference <../api/index>` gives full signatures and the
-{doc}`Quick API <quick_api>` the main calls on one page;
-{doc}`Troubleshooting <troubleshooting>` covers installation and runtime problems.
+## Continue after the browser example
 
+- {ref}`Read explanation plots <reading-explanation-plots>` to interpret the prediction, factual weights, and alternatives.
+- {doc}`Get Started <overview>` for the workflow figure and the worked classification case. See {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` for mode selection and {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>` for assumptions.
+- {doc}`Quick Start with the CE Library <first-explanation-python>` to reproduce the workflow in Python, or {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes.
 
 ```{toctree}
 :hidden:
