@@ -1,10 +1,9 @@
 # Research and Reproducibility
 
-Find the published work behind Calibrated Explanations, reproduce reported
-results, or cite the software and methods.
+Find CE publications, reproduce reported results, or cite the software. If you are new to the terminology, start with {ref}`How CE Works <how-ce-works>` and return here for the research materials.
 
 - **Reproduce published results.** Start with the
-  {doc}`Replication workflow <replication/index>`.
+  {doc}`Replication workflow <replication/index>`. Follow the version-specific environment and dataset instructions for the study you choose.
 - **Study the methods.** Read {doc}`Theory and literature <advanced/theory_and_literature>`
   for papers and benchmark context. For technical details, see
   {doc}`Calibration methods <../foundations/concepts/calibration_methods>` and
