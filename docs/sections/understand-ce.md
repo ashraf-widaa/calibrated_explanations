@@ -45,12 +45,15 @@ of compliance, and its compliance wording remains under review.
 
 Learn how CE calibrates predictions, builds explanations, and quantifies uncertainty.
 
-Every CE output can be traced along one chain:
-**task → CE mode → statistical method → output and what its range means →
-assumptions and guarantees**. Venn–Abers predictors supply classification
-probability information; conformal predictive systems (CPS) supply
-regression prediction information. Prediction bounds, prediction intervals
-and explanation-weight ranges do not share one guarantee.
+First identify the **prediction task**: predicting a class or a numerical outcome. Then choose the **CE mode** according to the output you want to explain.
+
+| Task | Mode | What the output and its uncertainty describe |
+|---|---|---|
+| Classification | Binary or multiclass classification | A class probability and Venn–Abers bounds. Check which class the probability refers to and how multiclass bounds are handled. |
+| Regression | Interval regression | A numerical prediction and a conformal prediction interval in the target's units. |
+| Regression | Probabilistic regression | The probability of a defined event, such as the target being at most a threshold, and bounds on that probability. |
+
+Optional capabilities apply at different steps. Conditional calibration groups the calibration cases, rejection acts on predictions, and guarding or conjunctions refine explanations where supported. Filters select which alternative rules to examine. See the {doc}`capability map <../tasks/capabilities>` for availability and the {doc}`guarantees and limits <../foundations/concepts/calibrated_interval_semantics>` for assumptions.
 
 {ref}`Which method CE uses for each task <ce-workflow-methods>` shows the
 chain for the three modes in one table; the
