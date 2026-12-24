@@ -2,6 +2,10 @@
 
 <span id="get-started-with-calibrated-explanations"></span>
 
+Use this page to see what CE adds to a prediction, choose the output you need, and find your first example.
+
+**Ready to try CE?** {ref}`Explore in your browser <qs-path-a>` or {doc}`install CE <installation>`.
+
 ## Why calibrate and explain predictions?
 
 When a machine-learning prediction informs a decision, three questions matter. Do the model’s probabilities match observed outcome frequencies? How uncertain is this prediction? Which feature conditions contribute to it? **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
@@ -24,16 +28,20 @@ A supervised prediction workflow fits a model on labelled training data and uses
 
 ## Supported tasks and prediction modes
 
-| Task | Mode | CE output |
-|---|---|---|
-| Classification | Binary | A calibrated class probability with bounds |
-| Classification | Multiclass | Calibrated class probabilities with mode-specific bounds |
-| Regression | Interval | A numerical prediction with a conformal prediction interval |
-| Regression | Probabilistic | The probability of a defined event, such as the target exceeding a threshold, with bounds |
+The **task** is what your model predicts: a class or a numerical value. The **mode** determines the question CE answers and how to read the uncertainty it returns. A single fitted regressor can answer either regression question.
+
+| Task | Mode | Example question | CE output |
+|---|---|---|---|
+| Classification | Binary | How probable is the positive class? | A calibrated class probability with bounds |
+| Classification | Multiclass | How probable is each class of an Iris flower? | Calibrated class probabilities with mode-specific bounds |
+| Regression | Interval | What is the predicted house value, and what range goes with it? | A numerical prediction with a conformal prediction interval in the target’s units |
+| Regression | Probabilistic | How likely is the house value to be at most $300,000? | A calibrated event probability with bounds |
 
 See {ref}`How CE Works <how-ce-works>` for calibration methods and assumptions.
 
 ## Key capabilities
+
+A **capability** is an operation you use once the model has been calibrated.
 
 - **Predict with uncertainty.** Use the calibrated output and its mode-specific bounds or interval.
 - **Explain the observed case.** Factual rules show how observed feature conditions contribute to an individual prediction through signed weights with uncertainty bounds.
@@ -52,14 +60,14 @@ Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one pr
 :link: qs-path-a
 :link-type: ref
 
-Explore calibrated predictions and explanations in Expert Hub or work through a Decision Lab teaching scenario.
+Read a complete result without code, explore an interactive prediction in Expert Hub, or work through a Decision Lab teaching scenario.
 :::
 
 :::{grid-item-card} Install CE
 :link: installation
 :link-type: doc
 
-Set up CE 1.1.3, then run your first Python example. If CE is already installed, you can go straight to the walkthrough.
+Set up CE 1.1.3, then generate a calibrated prediction, a factual explanation, and alternatives in Python. If CE is already installed, you can jump straight to the tutorial imports from the installation page.
 :::
 
 ::::
