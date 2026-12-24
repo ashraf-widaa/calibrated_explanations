@@ -14,7 +14,7 @@ A supervised prediction workflow fits a model on labelled training data and uses
 <figure class="ce-figure" id="qs-workflow-figure">
   <a href="../_static/figures/ce-adds-to-workflow.svg" title="Open the figure at full size">
     <picture>
-      <source media="(max-width: 600px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg">
+      <source media="(max-width: 767px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg" width="360" height="860">
       <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
     </picture>
   </a>
@@ -22,21 +22,24 @@ A supervised prediction workflow fits a model on labelled training data and uses
 </figure>
 ```
 
-CE supports four prediction modes across two tasks. Classification can be binary or multiclass. Regression can return an interval for a numerical outcome or a probability for a defined event. Classification gives class probabilities with bounds. Numerical regression gives a prediction interval in the target’s units. Probabilistic regression gives a probability with bounds for a defined event, such as the target exceeding a threshold. See {ref}`How CE Works <how-ce-works>` for the methods and assumptions.
+## Supported tasks and prediction modes
 
-## How CE relates to other methods
+| Task | Mode | CE output |
+|---|---|---|
+| Classification | Binary | A calibrated class probability with bounds |
+| Classification | Multiclass | Calibrated class probabilities with mode-specific bounds |
+| Regression | Interval | A numerical prediction with a conformal prediction interval |
+| Regression | Probabilistic | The probability of a defined event, such as the target exceeding a threshold, with bounds |
 
-Platt scaling and isotonic regression adjust class probabilities to better match observed outcome frequencies. Conformal prediction provides prediction sets or intervals with coverage guarantees under stated assumptions. Local explanation methods such as LIME and SHAP explain model outputs, including calibrated outputs when supplied with a calibrated prediction function. CE combines calibration, predictive uncertainty, and local rule explanations so readers can examine all three for the same case. See {ref}`Understand CE: What and why <ce-what-why>` for more context.
+See {ref}`How CE Works <how-ce-works>` for calibration methods and assumptions.
 
-## Read a first result
+## Key capabilities
 
-In {doc}`CE by Example <ce-by-example>`, the model originally estimates the probability of **benign** at **0.16**. The calibrated probability and both explanations below refer to that class. The predicted label is **malignant**. The browser and Python walkthroughs use the Diabetes dataset. The same reading steps apply.
+- **Predict with uncertainty.** Use the calibrated output and its mode-specific bounds or interval.
+- **Explain the observed case.** Factual rules show how observed feature conditions contribute to an individual prediction through signed weights with uncertainty bounds.
+- **Explore alternatives.** Alternative rules show the calibrated prediction and its uncertainty under different feature conditions.
 
-| Capability | What to look for |
-|---|---|
-| **Predict with uncertainty** | CE reports a calibrated probability of **0.286** with class probability bounds of **[0.167, 0.333]**. |
-| **Explain the observed case** | The observed condition `worst concave points > 0.14` has a signed weight of **−0.190**, or **−19 percentage points**, with a weight range of **[−0.314, −0.048]**. The weight compares the calibrated prediction for the observed case with predictions obtained by substituting other values for that feature. |
-| **Explore an alternative** | Under `worst concave points < 0.14`, the model's calibrated probability of benign is **0.476**, with bounds of **[0.333, 0.600]**. |
+Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction.
 
 ## Choose how to try CE
 
@@ -47,14 +50,14 @@ In {doc}`CE by Example <ce-by-example>`, the model originally estimates the prob
 :link: qs-path-a
 :link-type: ref
 
-Explore a prediction in Expert Hub, or follow a worked case without code.
+Explore calibrated predictions and explanations in Expert Hub or work through a Decision Lab teaching scenario.
 :::
 
 :::{grid-item-card} Install CE
 :link: first-explanation-python
 :link-type: doc
 
-Install CE, then run a Diabetes classification example to generate a calibrated prediction and both types of explanation.
+Install CE 1.1.3, then run a Python example to generate a calibrated prediction and both types of explanation.
 :::
 
 ::::
