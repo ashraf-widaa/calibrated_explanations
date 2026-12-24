@@ -4,7 +4,7 @@ sidebarclass: how-to
 
 # Interpret calibrated explanations
 
-Use this guide to identify what CE predicted, what its uncertainty describes, and how to read factual and alternative rules. If you have a plot, go to {ref}`Read explanation plots <reading-explanation-plots>`. If you are starting from the Python tutorial, use the collection and rule-table sections below to inspect the same outputs in code.
+Use the {ref}`first-result checklist <first-result-interpretation-checklist>` with a result from the browser demo or the Python tutorial. For the meaning of individual plot elements, go to {ref}`Read explanation plots <reading-explanation-plots>`.
 
 For numerical predictions or threshold events, see {ref}`Regression outputs <interpret-regression-outputs>`. The {doc}`mode-specific semantics <../concepts/calibrated_interval_semantics>` explain the assumptions and limits behind the reported ranges.
 
@@ -66,6 +66,19 @@ case. The figure above illustrates the same reading process for `P(benign)`.
 
 <span id="connect-explanations-to-plots"></span>
 
+(first-result-interpretation-checklist)=
+### Check your first result
+
+Use the result already open in your browser or Python session. The Diabetes walkthrough reports a probability of diabetes. The annotated breast-cancer example above reports a probability of benign. Apply the same reading steps to the class shown in your output.
+
+1. **Name the output.** Identify the explained class, the numerical target, or the threshold event. For classification, check the predicted label separately from the class whose probability is displayed.
+2. **Read the uncertainty in the right units.** A probability and its bounds are on a probability scale. A numerical prediction interval uses the target’s units. A factual weight range describes a feature rule, and a range that crosses zero spans both directions.
+3. **Compare one alternative with the original.** Read the changed condition, then compare the calibrated prediction and its uncertainty with the original result. This comparison describes the model’s response to the alternative condition.
+
+For the distinction between probability bounds and conformal prediction intervals, see {doc}`Guarantees and limits by mode <../concepts/calibrated_interval_semantics>`.
+
+### Read the plot elements
+
 Start by reading the quantity and scale shown on each axis.
 
 1. **Weight range.** With `uncertainty=True`, each bar spans the rule's
@@ -94,8 +107,6 @@ renderers, open the alternatives view.
 If the plot does not match the table, check the selected instance, output class,
 ranking and plotting options. Record the CE version and a reproducing example
 before reporting a mismatch.
-
-(interpret-regression-outputs)=
 
 ### Generate the plot in Python
 
@@ -218,6 +229,7 @@ A large change in model output is not evidence that a real-world action is
 feasible, beneficial or causal. Alternatives describe how the model's calibrated
 output responds to a different feature range; changing a feature in the real
 world need not change the outcome.
+(interpret-regression-outputs)=
 ## 4. Regression outputs
 
 For **interval regression without a threshold**, `prediction_interval` is a

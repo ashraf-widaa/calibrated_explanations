@@ -264,9 +264,7 @@ For this mode, use the {ref}`Iris example in Expert Hub <expert-hub-iris>`. Afte
 
 <span id="two-worked-cases-step-by-step"></span><span id="step-1-task-and-data"></span><span id="step-2-model-and-calibration"></span><span id="step-3-prediction-and-uncertainty"></span><span id="step-4-factual-explanation"></span><span id="step-5-one-alternative"></span><span id="step-6-the-same-district-a-threshold-question"></span><span id="try-cls-factual-figure"></span><span id="try-reg-factual-figure"></span><span id="try-cls-alternatives-figure"></span><span id="try-reg-alternatives-figure"></span><span id="try-thr-factual-figure"></span><span id="run-the-examples-in-python-practitioner-hub"></span>
 
-**Finished the browser example?** Continue to the
-{ref}`visual interpretation guide <reading-explanation-plots>` to read the
-prediction, factual weights, and alternatives.
+
 
 
 <span id="quick-start-learn-the-ce-workflow-and-read-your-first-explanation"></span>
@@ -313,7 +311,7 @@ prediction, factual weights, and alternatives.
 (before-you-start)=
 ## Continue after the browser example
 
-**Next:** {ref}`Read explanation plots <reading-explanation-plots>` to interpret the prediction, factual weights, and alternatives.
+**Next:** Keep your result open and use the {ref}`first-result checklist <first-result-interpretation-checklist>` to read the prediction, factual weights, and one alternative.
 
 Want to run an example in Python? Open {doc}`Install CE <installation>`.
 

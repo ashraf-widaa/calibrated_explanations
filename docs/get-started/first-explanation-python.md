@@ -285,7 +285,7 @@ changed the world: a lower BMI in the data is not a treatment plan. See
 
 <span id="first-result-checkpoint"></span>
 
-**First-result checkpoint.** You now have a calibrated prediction, a factual explanation, and alternatives for one classification case. {ref}`Read the explanation plots <reading-explanation-plots>`, then visit {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes. To explore the regression modes in this tutorial, continue below.
+**First-result checkpoint.** You now have a calibrated prediction, a factual explanation, and alternatives for one classification case. {ref}`Check your first result <first-result-interpretation-checklist>`, then visit {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes. To explore the regression modes in this tutorial, continue below.
 
 ## Step 11. Explore regression: a value with a prediction interval
 

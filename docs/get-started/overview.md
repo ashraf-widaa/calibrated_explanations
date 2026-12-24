@@ -10,6 +10,12 @@ Use this page to see what CE adds to a prediction, choose the output you need, a
 
 When a machine-learning prediction informs a decision, three questions matter. Do the model’s probabilities match observed outcome frequencies? How uncertain is this prediction? Which feature conditions contribute to it? **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
 
+Two models can report the same probability for a case and provide different uncertainty information. For example, an estimate of 0.70 with bounds of 0.68–0.72 is easier to distinguish from a decision threshold of 0.60 than an estimate of 0.70 with bounds of 0.40–0.90. These numbers illustrate how to read bounds.
+
+```{dropdown} New to training, calibration, or test data?
+See {doc}`Machine-Learning Essentials <ml-foundations>` for features, labels, and data splits. The {doc}`calibration methods guide <../foundations/concepts/calibration_methods>` explains how CE calibrates outputs for each task.
+```
+
 ## What CE adds to a machine-learning workflow
 
 A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
@@ -37,7 +43,7 @@ The **task** is what your model predicts: a class or a numerical value. The **mo
 | Regression | Interval | What is the predicted house value, and what range goes with it? | A numerical prediction with a conformal prediction interval in the target’s units |
 | Regression | Probabilistic | How likely is the house value to be at most $300,000? | A calibrated event probability with bounds |
 
-See {ref}`How CE Works <how-ce-works>` for calibration methods and assumptions.
+The same fitted regressor can answer both housing questions. For interval regression, read the prediction and its interval in units of house value. For a threshold question, read the probability of the event and its bounds. See {ref}`How CE Works <how-ce-works>` for calibration methods and assumptions.
 
 ## Key capabilities
 
@@ -49,7 +55,7 @@ A **capability** is an operation you use once the model has been calibrated.
 
 ### Read a first result
 
-Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction.
+Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction. Then use the {ref}`first-result checklist <first-result-interpretation-checklist>` to identify the output, its uncertainty, and what the alternative changes.
 
 ## Choose how to try CE
 
