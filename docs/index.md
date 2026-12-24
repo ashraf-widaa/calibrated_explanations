@@ -2,7 +2,7 @@
 
 <div class="ce-topbar"><span class="ce-topbar-label">Documentation</span><form class="ce-search" action="search.html" method="get" role="search"><label class="ce-sr" for="ce-q">Search the documentation</label><input id="ce-q" name="q" type="search" placeholder="Search documentation" autocomplete="off"></form></div>
 
-Calibrated Explanations is an open-source Python library for explaining predictions from machine-learning models.
+Calibrated Explanations (CE) is an open-source Python library for calibrating predictions from supervised machine-learning models, quantifying predictive uncertainty, and explaining individual predictions.
 
 New to CE? {doc}`QuickStart <get-started/overview>`.
 
@@ -19,7 +19,7 @@ New to CE? {doc}`QuickStart <get-started/overview>`.
 
 What problems does CE address, and when is it useful?
 
-*→ For readers exploring CE for the first time.*
+*→ For readers exploring CE.*
 :::
 
 :::{grid-item-card} How CE Works
@@ -28,7 +28,7 @@ What problems does CE address, and when is it useful?
 
 How does CE calibrate predictions and build explanations?
 
-*→ For researchers.*
+*→ For readers studying the methods.*
 :::
 
 :::{grid-item-card} CE in Practice
@@ -37,7 +37,7 @@ How does CE calibrate predictions and build explanations?
 
 How can I use CE in my workflow?
 
-*→ For practitioners.*
+*→ For Python practitioners.*
 :::
 
 :::{grid-item-card} CE Software Architecture & Integration
