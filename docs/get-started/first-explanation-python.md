@@ -1,4 +1,6 @@
-# Quick Start with the CE Library
+# Install CE
+
+<span id="quick-start-with-the-ce-library"></span>
 
 <span id="your-first-explanation-with-calibrated-explanations-in-python"></span>
 
@@ -20,7 +22,7 @@ Run one Diabetes classification case from setup to a calibrated prediction, a fa
 | Internet access | The example data are read from the CE repository on GitHub |
 | About 200 MB of disk space | For the virtual environment with scikit-learn, pandas and matplotlib |
 
-**Version and verification.** The installation below targets CE 1.1.2. The documented classification outputs were reproduced in a separate Linux check using CE 1.1.3 and scikit-learn 1.8.0. The full walkthrough, including the housing outputs, still needs verification in the same pinned environment. Record your CE and scikit-learn versions when comparing results.
+**Version and verification.** The installation below targets CE 1.1.3. The documented classification outputs were reproduced in a separate Linux check using CE 1.1.3 and scikit-learn 1.8.0. The full walkthrough, including the housing outputs, still needs verification in the same pinned environment. Record your CE and scikit-learn versions when comparing results.
 
 ## Step 2. Install Calibrated Explanations
 
@@ -34,7 +36,7 @@ projects, then install CE with the `viz` extra, which adds the plots.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install "calibrated-explanations[viz]==1.1.2"
+python -m pip install "calibrated-explanations[viz]==1.1.3"
 ```
 
 **Windows (PowerShell):**
@@ -42,7 +44,7 @@ python -m pip install "calibrated-explanations[viz]==1.1.2"
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install "calibrated-explanations[viz]==1.1.2"
+python -m pip install "calibrated-explanations[viz]==1.1.3"
 ```
 
 Check that the installation works:
@@ -582,3 +584,10 @@ the ranges to behave differently for defined groups, see
   {doc}`Understand CE <../sections/understand-ce>`.
 
 Back to the {doc}`Quick Start <index>`.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+Installation options <installation>
+```

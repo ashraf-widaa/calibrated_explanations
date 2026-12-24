@@ -58,5 +58,7 @@ Research and Reproducibility <../researcher/index>
 How to Cite Calibrated Explanations <../citing>
 Roadmap <../ROADMAP>
 Governance & Support <../foundations/governance/index>
-Contribute in 4 Steps <../contributor/index>
+Contribute <../contributor/index>
+Glossary <../glossary/index>
+GitHub Repository <https://github.com/Moffran/calibrated_explanations>
 ```

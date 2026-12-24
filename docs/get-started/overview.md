@@ -1,4 +1,6 @@
-# Get Started with Calibrated Explanations
+# QuickStart
+
+<span id="get-started-with-calibrated-explanations"></span>
 
 ## Why calibrate and explain predictions?
 
@@ -48,7 +50,7 @@ In {doc}`CE by Example <ce-by-example>`, the model originally estimates the prob
 Explore a prediction in Expert Hub, or follow a worked case without code.
 :::
 
-:::{grid-item-card} Quick Start with the CE Library
+:::{grid-item-card} Install CE
 :link: first-explanation-python
 :link-type: doc
 
@@ -70,6 +72,5 @@ After trying either route, use {ref}`Read explanation plots <reading-explanation
 :maxdepth: 2
 
 Try CE in your browser <index>
-Quick Start with the CE Library <first-explanation-python>
-Installation <installation>
+Install CE <first-explanation-python>
 ```

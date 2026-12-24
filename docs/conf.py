@@ -215,11 +215,10 @@ if (
         # Furo keeps announcements on one fixed-height line; let this one wrap.
         "<style>.announcement{height:auto;min-height:var(--header-height)}"
         ".announcement-content{white-space:normal;overflow-wrap:anywhere}</style>"
-        "<strong>Beta Documentation</strong> for CE v1.1.2 — These pages document "
-        "release 1.1.2 (<code>pip install calibrated-explanations==1.1.2</code>). "
-        "Content is under review and may change. For official documentation, visit "
+        "<strong>Beta documentation</strong> — This independent development version of "
+        "the Calibrated Explanations documentation is under review and may change. "
         '<a href="https://calibrated-explanations.readthedocs.io/">'
-        "https://calibrated-explanations.readthedocs.io/</a>."
+        "View the official documentation</a>."
     )
     # Lets pages show Beta-only content (for example the homepage footer marker)
     # through the ``only`` directive; official builds never set this tag.

@@ -102,6 +102,5 @@ Compatibility & Versions <software-overview-versions>
 Errors & Validation <../foundations/concepts/error_handling>
 Troubleshooting <../get-started/troubleshooting>
 Upgrade & Migration <../upgrade/index>
-Glossary <../glossary/index>
 Architecture <../foundations/concepts/architecture>
 ```
