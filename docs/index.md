@@ -71,12 +71,3 @@ CE Software Architecture & Integration <sections/software-integration>
 Project & Resources <sections/project-evolution>
 Commercial Services <https://grejna.ai/#kontakt>
 ```
-
-```{raw} html
-<script>
-  const quickstartToggle = document.querySelector(
-    '.sidebar-tree a[href="get-started/overview.html"] + input.toctree-checkbox'
-  );
-  if (quickstartToggle) quickstartToggle.checked = true;
-</script>
-```
