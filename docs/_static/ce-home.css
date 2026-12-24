@@ -301,11 +301,11 @@ body:has(#calibrated-explanations-ce) .announcement-content a:hover {
 }
 
 /* Documentation heading. */
-#explore-the-documentation {
+#learn-calibrated-explanations {
   margin-top: 38px;
 }
 
-#explore-the-documentation > h2 {
+#learn-calibrated-explanations > h2 {
   align-items: center;
   color: var(--ce-text);
   display: flex;
@@ -315,7 +315,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:hover {
   padding-left: 0;
 }
 
-#explore-the-documentation > h2::before {
+#learn-calibrated-explanations > h2::before {
   background: var(--ce-accent);
   content: "";
   flex: none;
@@ -325,14 +325,14 @@ body:has(#calibrated-explanations-ce) .announcement-content a:hover {
   width: 42px;
 }
 
-#explore-the-documentation > p {
+#learn-calibrated-explanations > p {
   color: var(--ce-muted);
   font-size: 17px;
   margin: 4px 0 22px 58px;
 }
 
 /* Two columns when the content area has room, one on narrow screens. */
-#explore-the-documentation .ce-sections {
+#learn-calibrated-explanations .ce-sections {
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -426,7 +426,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 /* Footer row. */
-#explore-the-documentation .ce-foot {
+#learn-calibrated-explanations .ce-foot {
   border-top: 1px solid var(--ce-border);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -498,18 +498,18 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 /* Small print required by the documentation standard. */
-#explore-the-documentation .ce-note {
+#learn-calibrated-explanations .ce-note {
   color: var(--ce-subtle);
   font-size: 13px;
   line-height: 1.5;
   margin-top: 26px;
 }
 
-#explore-the-documentation .ce-note p {
+#learn-calibrated-explanations .ce-note p {
   margin: 0 0 4px;
 }
 
-#explore-the-documentation .ce-note a {
+#learn-calibrated-explanations .ce-note a {
   color: var(--ce-link);
 }
 
@@ -709,7 +709,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 @media (max-width: 52em) {
-  #explore-the-documentation .ce-foot {
+  #learn-calibrated-explanations .ce-foot {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 14px;
   }
@@ -727,7 +727,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
 }
 
 @media (max-width: 40em) {
-  #explore-the-documentation .ce-sections {
+  #learn-calibrated-explanations .ce-sections {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -739,7 +739,7 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
     margin-top: 10px;
   }
 
-  #explore-the-documentation > p {
+  #learn-calibrated-explanations > p {
     margin-left: 0;
   }
 
@@ -802,33 +802,33 @@ body:has(#calibrated-explanations-ce) .announcement-content {
   width: 16px;
 }
 
-#explore-the-documentation {
+#learn-calibrated-explanations {
   container-type: inline-size;
   margin-top: 26px;
 }
 
-#explore-the-documentation > h2 {
+#learn-calibrated-explanations > h2 {
   font-size: clamp(1.3rem, 1.15rem + 0.45vw, 1.6rem);
   gap: 10px;
 }
 
-#explore-the-documentation > h2::before {
+#learn-calibrated-explanations > h2::before {
   height: 28px;
   width: 28px;
 }
 
-#explore-the-documentation > p {
+#learn-calibrated-explanations > p {
   font-size: 15px;
   margin: 2px 0 14px 38px;
 }
 
-#explore-the-documentation .ce-sections {
+#learn-calibrated-explanations .ce-sections {
   gap: 14px;
   grid-template-columns: minmax(0, 1fr);
 }
 
 @container (min-width: 520px) {
-  #explore-the-documentation .ce-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #learn-calibrated-explanations .ce-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .ce-section-card {
@@ -869,7 +869,7 @@ body:has(#calibrated-explanations-ce) .announcement-content {
   width: 14px;
 }
 
-#explore-the-documentation .ce-foot {
+#learn-calibrated-explanations .ce-foot {
   margin-top: 24px;
   padding-top: 16px;
 }
@@ -894,7 +894,7 @@ body:has(#calibrated-explanations-ce) .announcement-content {
   font-size: 13.5px;
 }
 
-#explore-the-documentation .ce-note {
+#learn-calibrated-explanations .ce-note {
   font-size: 12.5px;
   margin-top: 18px;
 }

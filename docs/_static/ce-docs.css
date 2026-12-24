@@ -345,9 +345,9 @@ body:has(article nav.ce-journey [aria-current="step"] a[href="index.html"]) .rel
 }
 
 /* Outline the four learning cards on the homepage. */
-#learn-calibrated-explanations .sd-card {
+#learn-calibrated-explanations .ce-section-card {
   border: 1px solid #c33;
 }
-body[data-theme="dark"] #learn-calibrated-explanations .sd-card {
+body[data-theme="dark"] #learn-calibrated-explanations .ce-section-card {
   border-color: #ff7777;
 }

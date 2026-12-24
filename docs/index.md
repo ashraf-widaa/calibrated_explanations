@@ -10,46 +10,32 @@ New to CE? {doc}`QuickStart <get-started/overview>`.
 
 ## Learn Calibrated Explanations
 
-::::{grid} 1 1 2 2
-:gutter: 3
-
-:::{grid-item-card} Understand CE: What & Why
-:link: ce-what-why
-:link-type: ref
-
-What problems does CE address, and when is it useful?
-
-*→ For readers exploring CE.*
-:::
-
-:::{grid-item-card} How CE Works
-:link: sections/how-ce-works
-:link-type: doc
-
-How does CE calibrate predictions and build explanations?
-
-*→ For readers studying the methods.*
-:::
-
-:::{grid-item-card} CE in Practice
-:link: sections/in-practice
-:link-type: doc
-
-How can I use CE in my workflow?
-
-*→ For Python practitioners.*
-:::
-
-:::{grid-item-card} CE Software Architecture & Integration
-:link: sections/software-integration
-:link-type: doc
-
-How can I integrate or extend CE?
-
-*→ For developers and contributors.*
-:::
-
-::::
+<nav class="ce-sections" aria-label="Documentation sections">
+  <a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">Understand CE: What &amp; Why</span>
+    <span class="ce-section-desc">What problems does CE address, and when is it useful?<br><em>For readers exploring CE.</em></span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s2" href="sections/how-ce-works.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">How CE Works</span>
+    <span class="ce-section-desc">How does CE calibrate predictions and build explanations?<br><em>For readers studying the methods.</em></span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s3" href="sections/in-practice.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">CE in Practice</span>
+    <span class="ce-section-desc">How can I use CE in my workflow?<br><em>For Python practitioners.</em></span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s4" href="sections/software-integration.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">CE Software Architecture &amp; Integration</span>
+    <span class="ce-section-desc">How can I integrate or extend CE?<br><em>For developers and contributors.</em></span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+</nav>
 
 ## Project & Resources
 
