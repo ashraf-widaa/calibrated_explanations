@@ -6,11 +6,16 @@ Calibrated Explanations is an open-source Python library for explaining predicti
 
 ## QuickStart
 
-```{figure} _static/figures/ce-adds-to-workflow.svg
-:alt: Workflow comparing standard supervised prediction with CE calibration and local explanation.
-:align: center
-
-CE uses held-out labelled data to calibrate a fitted model’s outputs and generate uncertainty-aware factual and alternative explanations.
+```{raw} html
+<figure class="ce-figure">
+  <a href="_static/figures/ce-adds-to-workflow.svg" title="Open the full-size workflow figure">
+    <picture>
+      <source media="(max-width: 767px)" srcset="_static/figures/ce-adds-to-workflow-narrow.svg" width="360" height="860">
+      <img src="_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Standard supervised learning fits a model and predicts an outcome. CE adds calibration on held-out labelled data and returns a prediction with uncertainty, a factual explanation, and alternative explanations.">
+    </picture>
+  </a>
+  <figcaption>CE uses held-out labelled data to calibrate a fitted model’s outputs and generate uncertainty-aware factual and alternative explanations.</figcaption>
+</figure>
 ```
 
 **Supported tasks and prediction modes**
