@@ -321,3 +321,18 @@
 body:has(article nav.ce-journey [aria-current="step"] a[href="index.html"]) .related-pages .next-page {
   display: none;
 }
+
+/* Furo marks the current page and tracks the visible heading as readers scroll. */
+.sidebar-tree .current-page > a,
+.sidebar-tree a[aria-current="page"],
+.toc-tree .scroll-current:not(:has(.scroll-current)) > a {
+  background: var(--color-background-hover);
+  color: var(--color-foreground-primary);
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--color-brand-primary);
+}
+
+.toc-tree .scroll-current:has(.scroll-current) > a {
+  color: var(--color-foreground-secondary);
+  font-weight: inherit;
+}
