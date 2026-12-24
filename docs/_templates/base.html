@@ -1,6 +1,10 @@
 {% extends "!base.html" %}
 {% block extrahead %}
   {{ super() }}
+  {% if pagename in ("get-started/overview", "get-started/index", "get-started/ce-by-example", "get-started/installation", "get-started/first-explanation-python") %}
+    {# These pages provide route-specific next links in their content. #}
+    <style>.related-pages .next-page { display: none; }</style>
+  {% endif %}
   {% if ce_beta_version_picker %}
     <meta name="readthedocs-addons-api-version" content="1">
     <script src="{{ pathto('_static/ce-rtd-versions.js', 1) }}"></script>

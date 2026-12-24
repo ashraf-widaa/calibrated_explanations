@@ -2,8 +2,7 @@
 
 <span id="why-ce-from-a-conventional-to-a-ce-workflow"></span>
 
-*The {doc}`Quick Start <index>` introduces this workflow in one minute,
-cases, starting from {ref}`one figure <qs-workflow>`.*
+For the workflow figure and the two ways to try CE, start with {doc}`QuickStart <overview>`.
 
 A conventional workflow trains and evaluates a predictive model. CE adds
 calibration and explanations of model responses to that workflow. The
@@ -24,48 +23,13 @@ remain open:
   more or far fewer than 90% may turn out positive.
 - **How certain is this prediction?** A single number hides how well the data
   support it.
-- **Why this prediction, and how firm is that reason?** Explanation tools
-  usually explain the model's raw output and give one number per feature,
-  without saying how certain that number is.
+- **Why this prediction, and how firm is that reason?** Local methods such as SHAP and LIME can explain raw or calibrated model outputs. CE constructs factual and alternative rules from calibrated outputs and reports rule-level uncertainty. See {doc}`Comparison with other methods <../compare>`.
 
 ## The Calibrated Explanations workflow
 
 <span id="the-ce-workflow"></span>
 
-```{raw} html
-<figure class="ce-figure">
-  <a href="../_static/figures/ce-in-ml-workflow.svg" title="Open the figure at full size">
-    <picture>
-      <source media="(max-width: 600px)" srcset="../_static/figures/ce-in-ml-workflow-narrow.svg">
-      <img src="../_static/figures/ce-in-ml-workflow.svg" width="1000" height="540" alt="In blue, a conventional workflow: labelled data is split into training and test sets, a model is trained (or an existing one is used), it predicts a label or a raw score, and it is evaluated on the test set. In orange, what CE adds: a calibration set held out from training, a Calibrate step (Venn-Abers predictors or conformal predictive systems) and an Explain step (factual and alternative explanations). CE returns a calibrated prediction with a lower and upper value and an explanation whose rules and weights each have a range; both are evaluated and interpreted on the test set.">
-    </picture>
-  </a>
-  <figcaption>The conventional workflow (blue) and what CE adds (orange).</figcaption>
-</figure>
-```
-
-Follow the arrows from the data split to the trained model, then through
-**Calibrate** and **Explain** to the two output boxes. The calibration set
-feeds the added calibration step; the test set feeds the final evaluation
-and interpretation step. Thus CE adds information about predictions and
-model responses while keeping training and final evaluation separate.
-The blue and orange groups distinguish existing steps from CE's additions;
-the labels identify their roles without relying on color.
-
-What changes:
-
-1. **A third data set.** Part of the labelled data becomes a *calibration
-   set*. The model never trains on it, so CE can see how the model behaves
-   on cases it has not seen.
-2. **CE wraps the trained model.** CE does not replace training. You can train
-   the model through CE or wrap a model you have already trained; the model
-   itself is not changed.
-3. **Calibrated outputs with ranges.** Every prediction comes back calibrated,
-   with a lower and an upper value.
-4. **Explanations from the calibrated output.** CE explains a prediction by
-   asking the calibrated model again with one feature changed at a time, so
-   explanations are computed from calibrated outputs and have their own ranges.
-   This does not transfer a prediction guarantee to a feature weight.
+See {doc}`QuickStart <overview>` for the workflow diagram and the roles of the training, calibration and test sets. The {doc}`CE workflow <../foundations/concepts/ce_workflow>` explains how the calibrated output is used to construct explanations.
 
 ## What Calibrated Explanations gives you: one example
 

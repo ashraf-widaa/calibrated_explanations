@@ -109,7 +109,11 @@ except Exception:
     pass
 ```
 
-## 1. Start with the explanation collections
+<span id="start-with-the-explanation-collections"></span>
+
+## Inspect explanation objects in Python
+
+Use the following sections when you need to inspect results in code. For a visual walkthrough, start with {ref}`Read explanation plots <reading-explanation-plots>`.
 
 Calibrated explanations return collections (`CalibratedExplanations`, `AlternativeExplanations`) that behave like sequences. The first step is to look at the summary for each item:
 
@@ -137,13 +141,15 @@ Key attributes shared by both explanation types:
 | `get_rules()` | Rule dictionary with aligned lists such as `rule`, `weight` and `predict`; not a list of rule objects. |
 
 
-## 2. Examine the rule tables in detail
+<span id="examine-the-rule-tables-in-detail"></span>
+
+### Examine the rule tables in detail
 
 Rules describe the calibrated model's response in terms of feature conditions.
 Use the helper payloads to inspect them in a structured way; a rule is not an
 instruction to change a real-world feature.
 
-### 2.1 Factual explanations
+#### 2.1 Factual explanations
 
 ```python
 factual_payload = factual.build_rules_payload()
@@ -180,7 +186,7 @@ Read the factual core from top to bottom:
 3. **Prediction** – available through the metadata, showing the calibrated contribution when the feature is perturbed; compare it to `predict` to understand marginal impact.
 4. **Weight interval** – the core payload keeps only the numeric bounds; consult the metadata if you need the representation (percentile vs. probabilistic) or raw percentiles used to derive them.
 
-### 2.2 Alternative explanations
+#### 2.2 Alternative explanations
 
 Alternative explanations add scenario guidance on top of feature contributions. The payload uses the same helper:
 

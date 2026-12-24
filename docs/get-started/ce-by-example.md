@@ -9,13 +9,6 @@ table and the plot below are CE outputs produced by the code of the
 step by step; this page is regenerated from that run. This is an educational
 example on a public dataset, not clinical decision support.
 
-[Why CE](why-ce.md) explains why CE adds a calibration
-step and how to read its outputs.
-
-**Without code.** This page shows the prediction of the
-[Python quickstart](quickstart.md) without any code. Run it yourself in the
-Python quickstart (about 10 minutes) or,
-step by step, in the [Python walkthrough](quickstart_walkthrough.md).
 
 ## 1. The question
 
@@ -188,18 +181,6 @@ above 0.5.
 
 ## Applying and interpreting this example
 
-To keep reading without running code, continue to the
-{ref}`visual interpretation guide <reading-explanation-plots>`. It shows how to
-read the prediction, factual weights, and alternative outputs.
+**Next:** {ref}`Read explanation plots <reading-explanation-plots>` to interpret the prediction, factual weights, and alternatives.
 
-The [Python walkthrough](quickstart_walkthrough.md) contains the code and
-outputs behind this case. The [CE workflow](../foundations/concepts/ce_workflow.md)
-connects the rule, substituted predictions and weight calculation; the
-[interpretation guide](../foundations/how-to/interpret_explanations.md)
-explains the returned records. Other tasks and output quantities are
-distinguished in [Tasks, modes and capabilities](ce-tasks-and-modes.md).
-
-Run this same example
-yourself in the [Python quickstart](quickstart.md) (about 10 minutes) or, step by
-step, in the [Python walkthrough](quickstart_walkthrough.md). The full journey
-is listed on [Get started](index.md).
+To reproduce this case in Python, use the {doc}`worked Python example <quickstart_walkthrough>`. To try an interactive example, return to {doc}`Try CE in your browser <index>`.

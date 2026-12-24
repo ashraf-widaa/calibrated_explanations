@@ -1,8 +1,6 @@
 # Tasks, modes and capabilities
 
-*The {doc}`Quick Start <index>` introduces tasks, modes and
-capabilities in plain language ({ref}`section 2 <qs-task-mode-capability>`);
-this page is the full account.*
+For a short introduction and the two onboarding routes, start with {doc}`QuickStart <overview>`.
 
 The prediction task and the question being asked determine which CE output
 is meaningful. Classification concerns classes; regression concerns numeric

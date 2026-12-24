@@ -313,6 +313,8 @@ changed the world: a lower BMI in the data is not a treatment plan. See
 
 ## Step 11. Explore regression: a value with a prediction interval
 
+This optional continuation uses a different dataset to demonstrate numerical regression.
+
 The second case is **regression**: the target is a number, the median house value of a
 California district, in **US dollars**. The steps are the same: load, split, train,
 calibrate, predict, explain. The numeric codes for `ocean_proximity` represent
@@ -583,7 +585,7 @@ the ranges to behave differently for defined groups, see
 - {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` and
   {doc}`Understand CE <../sections/understand-ce>`.
 
-Back to the {doc}`Quick Start <index>`.
+Back to {doc}`QuickStart <overview>`.
 
 ```{toctree}
 :hidden:

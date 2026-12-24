@@ -23,7 +23,9 @@ See how to read a calibrated prediction, a factual rule, and an alternative expl
 
 <span id="path-a-continue-without-installation"></span>
 
-Choose a browser option based on what you want to do. To read a complete prediction and explanation without opening an interactive app, follow {doc}`CE by Example <ce-by-example>` first.
+- {ref}`Expert Hub <qs-expert-lab>` lets you inspect a calibrated prediction and both types of explanation in the interactive demo.
+- {ref}`Decision Lab <try-decision-lab>` uses teaching games to illustrate how uncertainty can inform a decision.
+- {doc}`CE by Example <ce-by-example>` walks through one complete result without opening an interactive app.
 
 <span id="expert-hub-one-classification-and-one-regression-example-side-by-side"></span>
 
@@ -272,9 +274,9 @@ prediction, factual weights, and alternatives.
 (before-you-start)=
 ## Continue after the browser example
 
-- {ref}`Read explanation plots <reading-explanation-plots>` to interpret the prediction, factual weights, and alternatives.
-- {doc}`Get Started <overview>` for the workflow figure and the worked classification case. See {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` for mode selection and {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>` for assumptions.
-- {doc}`Quick Start with the CE Library <first-explanation-python>` to reproduce the workflow in Python, or {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes.
+**Next:** {ref}`Read explanation plots <reading-explanation-plots>` to interpret the prediction, factual weights, and alternatives.
+
+Want to run an example in Python? Open {doc}`Install CE <first-explanation-python>`.
 
 ```{toctree}
 :hidden:

@@ -64,9 +64,7 @@ Install CE 1.1.3, then run a Python example to generate a calibrated prediction 
 
 ::::
 
-After trying either route, use {ref}`Read explanation plots <reading-explanation-plots>` to interpret your result.
-
-## Continue after your first result
+## Further reading
 
 ### How CE relates to other methods
 

@@ -1,6 +1,6 @@
 # Installation
 
-Install CE, check that it imports, and then run {doc}`Quick Start with the CE Library <first-explanation-python>`. The tutorial uses the `viz` extra for plots.
+Install CE, check that it imports, and then run {doc}`Install CE <first-explanation-python>`. The tutorial uses the `viz` extra for plots.
 
 Calibrated Explanations is published on PyPI and conda-forge. Install the base
 package first, then add extras that unlock plotting, notebook examples, or
@@ -52,12 +52,8 @@ python -c "import calibrated_explanations; print(calibrated_explanations.__versi
 
 This prints the version selected by your package manager (`1.0.0` or later).
 
-If you’ve installed the visualization extra, continue directly to
-{ref}`Step 3: Import the libraries <first-python-imports>` in the first Python
-example. The walkthrough also covers the installation steps if you need them.
+**Next:** {ref}`Continue to the Python walkthrough <first-python-imports>` once CE imports successfully and the `viz` extra is installed.
 
-After generating your first result, continue to
-{doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`.
 
 <span id="optional-contributor-fast-path"></span>
 
