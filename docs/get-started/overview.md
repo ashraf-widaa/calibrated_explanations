@@ -56,10 +56,10 @@ Explore calibrated predictions and explanations in Expert Hub or work through a 
 :::
 
 :::{grid-item-card} Install CE
-:link: first-explanation-python
+:link: installation
 :link-type: doc
 
-Install CE 1.1.3, then run a Python example to generate a calibrated prediction and both types of explanation.
+Set up CE 1.1.3, then run your first Python example. If CE is already installed, you can go straight to the walkthrough.
 :::
 
 ::::
@@ -79,5 +79,5 @@ See {doc}`Comparison with other methods <../compare>` for how CE relates to prob
 :maxdepth: 2
 
 Try CE in your browser <index>
-Install CE <first-explanation-python>
+Install CE <installation>
 ```

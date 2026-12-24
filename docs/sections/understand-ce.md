@@ -7,7 +7,7 @@
 This section explains the methods, assumptions and guarantees behind
 Calibrated Explanations: what problem CE addresses and when it is useful,
 then how its workflow produces calibrated outputs and explanations and which
-assumptions those outputs rest on. New to CE? Begin with the workflow and worked prediction in {doc}`Get Started <../get-started/overview>`.
+assumptions those outputs rest on. New to CE? Begin with the workflow and worked prediction in {doc}`QuickStart <../get-started/overview>`.
 
 Each concept has one main page in this section. Other pages summarize it and
 link here.
@@ -67,5 +67,6 @@ Software components and execution flow are described separately, under
 Why Calibrated Explanations <../get-started/why-ce>
 Tasks, Modes and Capabilities <../get-started/ce-tasks-and-modes>
 Comparison with Other Methods <../compare>
+Coming from SHAP or LIME <../get-started/coming-from-shap-lime>
 ML and Statistical Foundations <../foundations/index>
 ```

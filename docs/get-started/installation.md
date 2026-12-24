@@ -1,6 +1,8 @@
-# Installation
+# Install CE
 
-Install CE, check that it imports, and then run {doc}`Install CE <first-explanation-python>`. The tutorial uses the `viz` extra for plots.
+<span id="installation"></span>
+
+Set up CE for the Python walkthrough and check that it imports successfully. If CE and the `viz` extra are already installed, {ref}`start at the tutorial imports <first-python-imports>`.
 
 Calibrated Explanations is published on PyPI and conda-forge. Install the base
 package first, then add extras that unlock plotting, notebook examples, or
@@ -10,6 +12,29 @@ Calibrated Explanations requires Python 3.10 or later and is tested on
 Python 3.10 to 3.13.
 
 ## PyPI
+
+Create a virtual environment so that CE and its dependencies stay separate from other
+projects, then install CE with the `viz` extra, which adds the plots.
+
+**macOS and Linux:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install "calibrated-explanations[viz]==1.1.3"
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install "calibrated-explanations[viz]==1.1.3"
+```
+
+{ref}`Verify the installation and continue <verify-ce-installation>`.
+
+### Base package and optional extras
 
 ```bash
 pip install calibrated-explanations==1.1.3
@@ -44,15 +69,16 @@ conda install -c conda-forge calibrated-explanations
 If you rely on extras from PyPI inside a conda environment, install the base
 package via conda and then add the relevant extras with `pip`.
 
+(verify-ce-installation)=
 ## Verifying your environment
 
 ```bash
-python -c "import calibrated_explanations; print(calibrated_explanations.__version__)"
+python -c "import calibrated_explanations as ce, sklearn; print(ce.__version__, sklearn.__version__)"
 ```
 
-This prints the version selected by your package manager (`1.0.0` or later).
+This prints the installed CE and scikit-learn versions.
 
-**Next:** {ref}`Continue to the Python walkthrough <first-python-imports>` once CE imports successfully and the `viz` extra is installed.
+**Next:** {ref}`Run your first explanation in Python <first-python-imports>` once CE imports successfully and the `viz` extra is installed.
 
 
 <span id="optional-contributor-fast-path"></span>
@@ -74,3 +100,10 @@ uv pip install -e .[dev] -c constraints.txt
 
 This `uv` command is optional and constraint-based. The project does not treat
 `uv.lock` as an authoritative dependency lockfile.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+First explanation in Python <first-explanation-python>
+```

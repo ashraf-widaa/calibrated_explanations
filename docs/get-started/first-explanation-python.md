@@ -1,4 +1,6 @@
-# Install CE
+# First explanation in Python
+
+<span id="install-ce"></span>
 
 <span id="quick-start-with-the-ce-library"></span>
 
@@ -8,7 +10,7 @@
 
 Run one Diabetes classification case from setup to a calibrated prediction, a factual explanation, and alternatives. At the first-result checkpoint you can read the plots or continue to the regression examples.
 
-- **New installation?** Start with the prerequisites and setup below. See {doc}`Installation <installation>` for additional options.
+- **New installation?** Follow {doc}`Install CE <installation>` to set up and verify the environment.
 - **CE already installed?** {ref}`Start at the imports <first-python-imports>`.
 - **Prefer a browser example?** {ref}`Try CE in your browser <qs-path-a>`.
 
@@ -22,39 +24,13 @@ Run one Diabetes classification case from setup to a calibrated prediction, a fa
 | Internet access | The example data are read from the CE repository on GitHub |
 | About 200 MB of disk space | For the virtual environment with scikit-learn, pandas and matplotlib |
 
-**Version and verification.** The installation below targets CE 1.1.3. The documented classification outputs were reproduced in a separate Linux check using CE 1.1.3 and scikit-learn 1.8.0. The full walkthrough, including the housing outputs, still needs verification in the same pinned environment. Record your CE and scikit-learn versions when comparing results.
+**Version and verification.** The installation guide targets CE 1.1.3. The documented classification outputs were reproduced in a separate Linux check using CE 1.1.3 and scikit-learn 1.8.0. The full walkthrough, including the housing outputs, still needs verification in the same pinned environment. Record your CE and scikit-learn versions when comparing results.
 
 ## Step 2. Install Calibrated Explanations
 
 <span id="step-2-install-ce"></span>
 
-Create a virtual environment so that CE and its dependencies stay separate from other
-projects, then install CE with the `viz` extra, which adds the plots.
-
-**macOS and Linux:**
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install "calibrated-explanations[viz]==1.1.3"
-```
-
-**Windows (PowerShell):**
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install "calibrated-explanations[viz]==1.1.3"
-```
-
-Check that the installation works:
-
-```bash
-python -c "import calibrated_explanations as ce, sklearn; print(ce.__version__, sklearn.__version__)"
-```
-
-Other options, such as conda, are in {doc}`Installation <installation>`. If something
-fails, see {doc}`Troubleshooting <troubleshooting>`.
+Follow {doc}`Install CE <installation>` for environment setup and the version check. Once it passes, continue to {ref}`the imports <first-python-imports>` below.
 
 ### Run the walkthrough as a script
 
@@ -587,9 +563,3 @@ the ranges to behave differently for defined groups, see
 
 Back to {doc}`QuickStart <overview>`.
 
-```{toctree}
-:hidden:
-:maxdepth: 1
-
-Installation options <installation>
-```

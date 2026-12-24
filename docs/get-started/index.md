@@ -23,9 +23,9 @@ See how to read a calibrated prediction, a factual rule, and an alternative expl
 
 <span id="path-a-continue-without-installation"></span>
 
+- {doc}`Read a worked example <ce-by-example>` to follow one complete result without opening an interactive app.
 - {ref}`Expert Hub <qs-expert-lab>` lets you inspect a calibrated prediction and both types of explanation in the interactive demo.
 - {ref}`Decision Lab <try-decision-lab>` uses teaching games to illustrate how uncertainty can inform a decision.
-- {doc}`CE by Example <ce-by-example>` walks through one complete result without opening an interactive app.
 
 <span id="expert-hub-one-classification-and-one-regression-example-side-by-side"></span>
 
@@ -276,12 +276,11 @@ prediction, factual weights, and alternatives.
 
 **Next:** {ref}`Read explanation plots <reading-explanation-plots>` to interpret the prediction, factual weights, and alternatives.
 
-Want to run an example in Python? Open {doc}`Install CE <first-explanation-python>`.
+Want to run an example in Python? Open {doc}`Install CE <installation>`.
 
 ```{toctree}
 :hidden:
 :maxdepth: 1
 
-CE by Example (No Code) <ce-by-example>
-Coming from SHAP or LIME <coming-from-shap-lime>
+Read a worked example <ce-by-example>
 ```
