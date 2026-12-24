@@ -39,6 +39,8 @@ See {ref}`How CE Works <how-ce-works>` for calibration methods and assumptions.
 - **Explain the observed case.** Factual rules show how observed feature conditions contribute to an individual prediction through signed weights with uncertainty bounds.
 - **Explore alternatives.** Alternative rules show the calibrated prediction and its uncertainty under different feature conditions.
 
+### Read a first result
+
 Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction.
 
 ## Choose how to try CE
@@ -65,6 +67,10 @@ Install CE 1.1.3, then run a Python example to generate a calibrated prediction 
 After trying either route, use {ref}`Read explanation plots <reading-explanation-plots>` to interpret your result.
 
 ## Continue after your first result
+
+### How CE relates to other methods
+
+See {doc}`Comparison with other methods <../compare>` for how CE relates to probability calibration, conformal prediction, and local explainers.
 
 - {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
 - {ref}`How CE Works <how-ce-works>` for prediction modes, calibration methods, and assumptions.
