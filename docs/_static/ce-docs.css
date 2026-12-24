@@ -336,3 +336,10 @@ body:has(article nav.ce-journey [aria-current="step"] a[href="index.html"]) .rel
   color: var(--color-foreground-secondary);
   font-weight: inherit;
 }
+
+/* Keep the homepage entry visible as the active route on its child pages. */
+.sidebar-tree .toctree-l1.current:not(.current-page) > a {
+  color: var(--color-brand-primary);
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--color-brand-primary);
+}
