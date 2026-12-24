@@ -1,4 +1,9 @@
 {#- Same tree as Furo's sidebar/navigation.html, inside a navigation landmark (accessibility). -#}
 <nav class="sidebar-tree" aria-label="Documentation navigation">
+  <ul>
+    <li class="toctree-l1{% if pagename == root_doc %} current-page{% endif %}">
+      <a class="reference internal" href="{{ pathto(root_doc) }}"{% if pagename == root_doc %} aria-current="page"{% endif %}>Home</a>
+    </li>
+  </ul>
   {{ furo_navigation_tree }}
 </nav>
