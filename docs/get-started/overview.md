@@ -60,14 +60,14 @@ Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one pr
 :link: qs-path-a
 :link-type: ref
 
-Read a complete result without code, explore an interactive prediction in Expert Hub, or work through a Decision Lab teaching scenario.
+Choose Expert Hub or Decision Lab. Explore on your own or follow a guided example by prediction mode.
 :::
 
 :::{grid-item-card} Install CE
 :link: installation
 :link-type: doc
 
-Set up CE 1.1.3, then generate a calibrated prediction, a factual explanation, and alternatives in Python. If CE is already installed, you can jump straight to the tutorial imports from the installation page.
+Set up CE 1.1.3, then follow a Python example, apply CE to your own data, or adapt an existing SHAP or LIME workflow.
 :::
 
 ::::

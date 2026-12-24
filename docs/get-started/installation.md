@@ -11,6 +11,12 @@ contributor tooling.
 Calibrated Explanations requires Python 3.10 or later and is tested on
 Python 3.10 to 3.13.
 
+## Choose what to do after installation
+
+- **Run a guided example.** Follow {doc}`First explanation in Python <first-explanation-python>` to fit a model, calibrate it, and produce both explanation types.
+- **Use your own data.** Follow {doc}`Apply CE to your own data <apply-to-your-data>`. Fit or supply your model, calibrate on separate labelled rows, then pass feature rows to CE for prediction and explanation. Keep test labels for evaluation.
+- **Adapt a SHAP or LIME workflow.** Use {doc}`Coming from SHAP or LIME <coming-from-shap-lime>` to map your current steps to CE and see where a labelled calibration set is needed.
+
 ## PyPI
 
 Create a virtual environment so that CE and its dependencies stay separate from other

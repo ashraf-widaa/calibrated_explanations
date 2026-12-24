@@ -23,16 +23,44 @@ See how to read a calibrated prediction, a factual rule, and an alternative expl
 
 <span id="path-a-continue-without-installation"></span>
 
-- {doc}`Read a worked example <ce-by-example>` to follow one complete result without opening an interactive app.
-- {ref}`Expert Hub <qs-expert-lab>` lets you inspect a calibrated prediction and both types of explanation in the interactive demo.
-- {ref}`Decision Lab <try-decision-lab>` uses teaching games to illustrate how uncertainty can inform a decision.
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Expert Hub
+
+Choose a dataset, calibrate a model, and inspect its predictions and explanations.
+
+[Explore Expert Hub](https://calibrated-explanations-demo.ju.se/expert) · {ref}`Follow the Expert Hub examples <qs-expert-lab>`
+:::
+
+:::{grid-item-card} Decision Lab
+
+Use a prediction and its uncertainty to make a decision in a teaching game.
+
+[Explore Decision Lab](https://games.grejna.ai/) · {ref}`Follow the Decision Lab examples <try-decision-lab>`
+:::
+
+::::
+
+Prefer to follow one result without opening an app? {doc}`Read a worked example <ce-by-example>`.
+
+### Choose a guided example by mode
+
+| Prediction mode | Expert Hub | Decision Lab |
+|---|---|---|
+| Binary classification | {ref}`Diabetes: probability of the positive class <qs-expert-lab>` | {ref}`Mission Control: assess a rover mission <decision-lab-mission-control>` |
+| Multiclass classification | {ref}`Iris: compare class probabilities <expert-hub-iris>` | {ref}`Use the Iris companion exercise <decision-lab-multiclass>` |
+| Interval regression | {ref}`California Housing: predict a value and interval <expert-hub-housing>` | {ref}`Precision Works: FORECAST <decision-lab-precision-works>` |
+| Probabilistic regression | {ref}`California Housing: ask a threshold question <expert-hub-housing>` | {ref}`Precision Works: LIMIT <decision-lab-precision-works>` |
 
 <span id="expert-hub-one-classification-and-one-regression-example-side-by-side"></span>
 
 <span id="experiment-with-ce-outputs-expert-lab"></span>
 
 (qs-expert-lab)=
-### Option 1: Expert Hub — explore the Calibrated Explanations workflow
+## Expert Hub guided examples
+
+### Binary classification with Diabetes
 
 <span id="option-1-expert-hub-explore-the-ce-workflow"></span>
 
@@ -89,13 +117,14 @@ were checked on 19 November 2026.
 5. **Interpret.** Notice that some rules have a narrow range and others a wide one; that
    a rule whose range crosses zero includes both positive and negative weight values; and that an alternative can
    change the predicted class. An alternative describes how the model responds, not what
-   would happen to the patient. Section 6 below helps you read each number.
+   would happen to the patient. See {ref}`Read explanation plots <reading-explanation-plots>` for help reading the outputs.
 
 The Expert Hub uses its own copies of the data, with short feature names such as `plas`
 (glucose) and `MedInc` (median income). Its numbers are not meant to match those in the
-Python example of Path B.
+{doc}`Python walkthrough <first-explanation-python>`.
 
-::::{dropdown} Other modes in the Expert Hub: interval and probabilistic regression
+(expert-hub-housing)=
+### Interval and probabilistic regression with California Housing
 **Interval regression.** Select **Project**, choose **California Housing (Regression)**
 and repeat steps 2–3. The badge now shows a predicted value with its interval, labelled
 *90% Conformal Interval · Conformal (CPS)*. **Units:** the target `MedHouseVal` is in
@@ -121,15 +150,20 @@ $300,000, with lower and upper values.
 </figure>
 ```
 
-The **Iris (Multiclass Classification)** demo works in the same way as Diabetes.
-::::
+(expert-hub-iris)=
+### Multiclass classification with Iris
+
+1. In **Project**, choose **Iris (Multiclass Classification)** from the demo datasets.
+2. Follow the same preparation and calibration steps as in the Diabetes example, then choose a test instance on **Explain**.
+3. Compare the calibrated probabilities for the Iris species. Identify which class an explanation refers to before reading the signs of its factual weights or comparing alternative rules.
+4. Use the {doc}`mode-specific uncertainty guide <../foundations/concepts/calibrated_interval_semantics>` to interpret the multiclass bounds.
 
 <span id="decision-lab-decide-then-reconsider"></span>
 
 <span id="follow-a-guided-scenario-decision-lab"></span><span id="scenario-mission-control"></span><span id="scenario-port-authority"></span>
 
 (try-decision-lab)=
-### Option 2: Decision Lab — learn through decisions
+## Decision Lab guided examples
 
 The [Decision Lab](https://games.grejna.ai/) is a set of teaching games by Grejna in which
 you make decisions with the help of a calibrated assistant. The primary route is a guided
@@ -146,7 +180,10 @@ these pages. They are teaching games: their predictions and explanations are not
 real-world guarantees. *This wording awaits confirmation by the CE authors.*
 ```
 
-**Mission Control, lesson 4 (classification).** You operate rovers. A mission that
+(decision-lab-mission-control)=
+### Binary classification with Mission Control
+
+In lesson 4, you operate rovers. A mission that
 succeeds pays 1,000 cr; a failed launch costs 2,000 cr; holding back a mission that would
 have worked costs 250 cr.
 
@@ -188,7 +225,8 @@ have worked costs 250 cr.
   model?
 ```
 
-::::{dropdown} Regression option: Precision Works
+(decision-lab-precision-works)=
+### Interval and probabilistic regression with Precision Works
 Open [Precision Works](https://games.grejna.ai/games/precision-works) and select
 **Enter factory**. You run a heat-treatment cell; the target is the batch mean hardness
 in HRC. Each customer order asks a different regression question:
@@ -217,9 +255,10 @@ Adjust the recipe and reassess before you **Run batch**.
   <figcaption><strong>Screenshot 9.</strong> Decision Lab, Precision Works LIMIT: the probability of an upper-tail event, P(Y &gt; 58).<ol class="ce-shot-key"><li>The estimated probability that the batch mean exceeds 58 HRC.</li><li>Its Venn–Abers probability bounds: a range for a probability, not for the hardness.</li></ol><span class="ce-shot-date">Real screenshot: Decision Lab, Precision Works, captured 19 November 2026. Numbers depend on the recipe you choose.</span></figcaption>
 </figure>
 ```
-::::
+(decision-lab-multiclass)=
+### Multiclass companion exercise
 
-The Decision Lab also offers **Port Authority** and **Uncertain Acres**; both are previews.
+For this mode, use the {ref}`Iris example in Expert Hub <expert-hub-iris>`. After selecting a case, compare the probabilities for its candidate classes and inspect an alternative. Ask which class the alternative supports and how its bounds affect your interpretation. This companion exercise runs in Expert Hub.
 
 <span id="run-ce-locally"></span><span id="qs-worked-cases"></span><span id="try-step-1"></span><span id="try-step-2"></span><span id="try-step-3"></span><span id="try-step-4"></span><span id="try-step-5"></span><span id="try-step-6"></span>
 
