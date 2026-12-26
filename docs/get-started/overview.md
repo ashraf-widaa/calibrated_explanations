@@ -94,4 +94,7 @@ See {doc}`Comparison with other methods <../compare>` for how CE relates to prob
 
 Try CE in your browser <index>
 Install CE <installation>
+Classification quickstart <quickstart_classification>
+Regression quickstart <quickstart_regression>
+Troubleshooting <troubleshooting>
 ```

@@ -23,4 +23,8 @@ plugins
 serialization
 visualization
 ../foundations/reference/index
+Quick API <../get-started/quick_api>
+Parameter Reference <../foundations/concepts/parameter-reference>
+Output Schema (v1) <../schema_v1>
+Errors & Validation <../foundations/concepts/error_handling>
 ```

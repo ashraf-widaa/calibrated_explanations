@@ -7,7 +7,7 @@
   </ul>
   {% if pagename == "get-started/overview" %}
     {# Keep the chooser collapsed until the reader opens it. Furo still expands it on child pages. #}
-    {{ furo_navigation_tree | replace('aria-label="Toggle navigation of QuickStart" checked=""', 'aria-label="Toggle navigation of QuickStart"') }}
+    {{ furo_navigation_tree | replace('aria-label="Toggle navigation of Get started" checked=""', 'aria-label="Toggle navigation of Get started"') }}
   {% else %}
     {{ furo_navigation_tree }}
   {% endif %}

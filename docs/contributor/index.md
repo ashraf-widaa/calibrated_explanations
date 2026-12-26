@@ -105,4 +105,5 @@ Reject Policy Usage <reject_policy_usage>
 Agent Skill Catalogue <agent_skills>
 CE-First Agent Guide <../get-started/ce_first_agent_guide>
 AI Agent Setup <../get-started/copilot-setup>
+Software Architecture & Integration <../sections/software-integration>
 ```

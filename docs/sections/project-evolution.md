@@ -58,11 +58,10 @@ resources are listed under {doc}`Plugins <../plugins>`.
 :hidden:
 :maxdepth: 2
 
-Research and Reproducibility <../researcher/index>
 How to Cite Calibrated Explanations <../citing>
 Roadmap <../ROADMAP>
 Governance & Support <../foundations/governance/index>
-Contribute <../contributor/index>
 Glossary <../glossary/index>
 GitHub Repository <https://github.com/Moffran/calibrated_explanations>
+Compatibility & Versions <software-overview-versions>
 ```

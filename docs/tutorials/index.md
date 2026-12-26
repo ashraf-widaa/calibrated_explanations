@@ -46,7 +46,5 @@ data), {doc}`../foundations/how-to/integrate_with_pipelines` and the
 :maxdepth: 1
 
 Python walkthrough <../get-started/quickstart_walkthrough>
-Classification Tutorial <../get-started/quickstart_classification>
-Regression and Thresholded Regression <../get-started/quickstart_regression>
 Guarded explanations tutorial <../get-started/quickstart_guarded>
 ```

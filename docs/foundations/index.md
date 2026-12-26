@@ -50,4 +50,8 @@ scientific explanations: see {doc}`governance/index`, also listed under
 
 Machine-Learning Essentials <../get-started/ml-foundations>
 More Concepts <concepts/index>
+What & Why <../sections/understand-ce>
+How CE Works <../sections/how-ce-works>
+Architecture <concepts/architecture>
+How-to guides <how-to/index>
 ```

@@ -54,10 +54,5 @@ For the assumptions behind a prediction interval or probability bound, see {doc}
 :hidden:
 :maxdepth: 2
 
-Practitioner Hub <../practitioner/index>
 Task Tutorials <../tutorials/index>
-Interpret Results <../foundations/how-to/interpret_explanations>
-Apply CE to Your Own Data <../get-started/apply-to-your-data>
-Tasks and Capabilities <../tasks/index>
-How-to Guides <../foundations/how-to/index>
 ```

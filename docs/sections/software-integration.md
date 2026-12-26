@@ -94,14 +94,4 @@ The source (`src/calibrated_explanations`) and tests (`tests/`) are on
 :maxdepth: 2
 
 Consume Calibrated Explanations Output <../integrate/consume-output>
-Quick API <../get-started/quick_api>
-API Reference <../api/index>
-Parameter Reference <../foundations/concepts/parameter-reference>
-Output Schema (v1) <../schema_v1>
-Plugins <../plugins>
-Compatibility & Versions <software-overview-versions>
-Errors & Validation <../foundations/concepts/error_handling>
-Troubleshooting <../get-started/troubleshooting>
-Upgrade & Migration <../upgrade/index>
-Architecture <../foundations/concepts/architecture>
 ```

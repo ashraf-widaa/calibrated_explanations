@@ -62,5 +62,4 @@ Why Calibrated Explanations <../get-started/why-ce>
 Tasks, Modes and Capabilities <../get-started/ce-tasks-and-modes>
 Comparison with Other Methods <../compare>
 Coming from SHAP or LIME <../get-started/coming-from-shap-lime>
-ML and Statistical Foundations <../foundations/index>
 ```
