@@ -1,4 +1,6 @@
-# Software Architecture & Integration
+# CE Software Architecture & Integration
+
+<span id="software-architecture-integration"></span>
 
 <span id="ce-software-integration"></span>
 
@@ -86,7 +88,6 @@ contribute a change.
 The source (`src/calibrated_explanations`) and tests (`tests/`) are on
 [GitHub](https://github.com/Moffran/calibrated_explanations/tree/main).
 
-**Next section:** {doc}`Project <project-evolution>`.
 
 ```{toctree}
 :hidden:

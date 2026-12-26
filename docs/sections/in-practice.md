@@ -1,10 +1,12 @@
-# Use Calibrated Explanations in Practice
+# CE in Practice
+
+<span id="use-calibrated-explanations-in-practice"></span>
 
 <span id="use-ce-ce-in-practice"></span>
 
 <span id="ce-in-practice-explore-apply"></span>
 
-Use CE in Python, interpret its outputs, and adapt the workflow to your own data. If you have yet to run an example, start with {doc}`Quick Start with the CE Library <../get-started/first-explanation-python>`.
+Use CE in Python, interpret its outputs, and adapt the workflow to your own data. If you have yet to run an example, start with {doc}`First explanation in Python <../get-started/first-explanation-python>`.
 
 ## Continue after your first example
 
@@ -46,7 +48,7 @@ and expected output for one task each, grouped by what you want to achieve:
 
 For the assumptions behind a prediction interval or probability bound, see {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 
-**Next section:** {doc}`Software Architecture & Integration <software-integration>`.
+**Ready to integrate CE into software?** See {doc}`Software Architecture & Integration <software-integration>`.
 
 ```{toctree}
 :hidden:

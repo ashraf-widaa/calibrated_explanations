@@ -4,13 +4,7 @@
 
 <span id="understand-ce"></span>
 
-This section explains the methods, assumptions and guarantees behind
-Calibrated Explanations: what problem CE addresses and when it is useful,
-then how its workflow produces calibrated outputs and explanations and which
-assumptions those outputs rest on. New to CE? Begin with the workflow and worked prediction in {doc}`QuickStart <../get-started/overview>`.
-
-Each concept has one main page in this section. Other pages summarize it and
-link here.
+Use this page to decide when calibrated predictions and local explanations are useful. To try CE, start with {doc}`QuickStart <../get-started/overview>`.
 
 (ce-what-why)=
 ## Calibrated Explanations: What & Why
@@ -58,7 +52,7 @@ the {doc}`Scientific & Theoretical Glossary <../glossary/science>`.
 Software components and execution flow are described separately, under
 {doc}`Software Architecture & Integration <software-integration>`.
 
-**Next section:** {doc}`Use CE: CE in Practice <in-practice>`.
+**Continue by goal.** Study the methods and assumptions in {ref}`How CE Works <how-ce-works>`, or choose a guided example in {doc}`QuickStart <../get-started/overview>`.
 
 ```{toctree}
 :hidden:

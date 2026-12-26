@@ -19,7 +19,11 @@ research directions.
 {doc}`Citing CE <../citing>` gives the references for the method papers and
 the software, with BibTeX entries.
 
-## Roadmap
+## Release history and roadmap
+
+<span id="roadmap"></span>
+
+See {doc}`Changelog and release references <../appendices/changelog_links>` for past changes and {doc}`Research Directions <../researcher/future_work>` for open research questions.
 
 The {doc}`Roadmap <../ROADMAP>` describes the planned development of the CE
 library.

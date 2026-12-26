@@ -1,7 +1,7 @@
 {% extends "!base.html" %}
 {% block extrahead %}
   {{ super() }}
-  {% if pagename in ("get-started/overview", "get-started/index", "get-started/ce-by-example", "get-started/installation", "get-started/first-explanation-python") %}
+  {% if pagename in ("get-started/overview", "get-started/index", "get-started/ce-by-example", "get-started/installation", "get-started/first-explanation-python", "sections/understand-ce", "sections/in-practice", "sections/software-integration") %}
     {# These pages provide route-specific next links in their content. #}
     <style>.related-pages .next-page { display: none; }</style>
   {% endif %}
