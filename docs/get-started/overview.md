@@ -6,6 +6,8 @@ Use this page to see what CE adds to a prediction, choose the output you need, a
 
 **Ready to try CE?** {ref}`Explore in your browser <qs-path-a>` or {doc}`install CE <installation>`.
 
+**CE and the `viz` extra already installed?** {ref}`Skip to the Python tutorial imports <first-python-imports>`.
+
 ## Why calibrate and explain predictions?
 
 When a machine-learning prediction informs a decision, three questions matter. Do the model’s probabilities match observed outcome frequencies? How uncertain is this prediction? Which feature conditions contribute to it? **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
