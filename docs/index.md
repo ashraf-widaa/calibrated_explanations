@@ -4,7 +4,15 @@
 
 Calibrated Explanations (CE) is an open-source Python library for calibrating predictions from supervised machine-learning models, quantifying predictive uncertainty, and explaining individual predictions.
 
-New to CE? {doc}`QuickStart <get-started/overview>`.
+New to CE? Start with a guided example in your browser or in Python.
+
+::::{container} ce-hero-actions
+:::{button-ref} get-started/overview
+:ref-type: doc
+:color: primary
+QuickStart
+:::
+::::
 
 <span id="explore-the-documentation"></span>
 
@@ -14,25 +22,25 @@ New to CE? {doc}`QuickStart <get-started/overview>`.
   <a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">Understand CE: What &amp; Why</span>
-    <span class="ce-section-desc">What problems does CE address, and when is it useful?<br><em>For readers exploring CE.</em></span>
+    <span class="ce-section-desc">See what CE adds to a prediction, when it is useful, and how it relates to other methods.<br><em>For readers exploring CE.</em></span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
   <a class="ce-section-card ce-s2" href="sections/how-ce-works.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">How CE Works</span>
-    <span class="ce-section-desc">How does CE calibrate predictions and build explanations?<br><em>For readers studying the methods.</em></span>
+    <span class="ce-section-desc">Learn how CE calibrates predictions, builds explanations, and quantifies uncertainty.<br><em>For readers studying the methods.</em></span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
   <a class="ce-section-card ce-s3" href="sections/in-practice.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE in Practice</span>
-    <span class="ce-section-desc">How can I use CE in my workflow?<br><em>For Python practitioners.</em></span>
+    <span class="ce-section-desc">Choose a tutorial, interpret your results, or apply CE to your own data.<br><em>For Python practitioners.</em></span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
   <a class="ce-section-card ce-s4" href="sections/software-integration.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE Software Architecture &amp; Integration</span>
-    <span class="ce-section-desc">How can I integrate or extend CE?<br><em>For developers and contributors.</em></span>
+    <span class="ce-section-desc">Integrate CE into a pipeline, look up an API or output format, or build an extension.<br><em>For developers and contributors.</em></span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
 </nav>
