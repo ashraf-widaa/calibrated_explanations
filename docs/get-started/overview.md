@@ -4,7 +4,26 @@
 
 Use this page to see what CE adds to a prediction, choose the output you need, and find your first example.
 
-**Ready to try CE?** {ref}`Explore in your browser <qs-path-a>` or {doc}`install CE <installation>`.
+## Choose how to try CE
+
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Try CE in your browser
+:link: qs-path-a
+:link-type: ref
+
+Choose Expert Hub or Decision Lab. Explore on your own or follow a guided example by prediction mode.
+:::
+
+:::{grid-item-card} Install CE
+:link: installation
+:link-type: doc
+
+Set up CE 1.1.3, then follow a Python example, apply CE to your own data, or adapt an existing SHAP or LIME workflow.
+:::
+
+::::
 
 **CE and its plotting extra (`viz`) already installed?** {ref}`Skip to the Python tutorial imports <first-python-imports>`.
 
@@ -56,27 +75,6 @@ A **capability** is an operation you use once the model has been calibrated.
 ### Read a first result
 
 Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction. Then use the {ref}`first-result checklist <first-result-interpretation-checklist>` to identify the output, its uncertainty, and what the alternative changes.
-
-## Choose how to try CE
-
-::::{grid} 1 1 2 2
-:gutter: 3
-
-:::{grid-item-card} Try CE in your browser
-:link: qs-path-a
-:link-type: ref
-
-Choose Expert Hub or Decision Lab. Explore on your own or follow a guided example by prediction mode.
-:::
-
-:::{grid-item-card} Install CE
-:link: installation
-:link-type: doc
-
-Set up CE 1.1.3, then follow a Python example, apply CE to your own data, or adapt an existing SHAP or LIME workflow.
-:::
-
-::::
 
 ## Further reading
 
