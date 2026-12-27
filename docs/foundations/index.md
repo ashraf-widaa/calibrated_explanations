@@ -1,4 +1,6 @@
-# ML and statistical foundations
+# Shared Foundations
+
+<span id="ml-and-statistical-foundations"></span>
 
 <span id="essential-foundations"></span>
 
