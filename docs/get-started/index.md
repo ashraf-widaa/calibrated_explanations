@@ -23,6 +23,8 @@ See how to read a calibrated prediction, a factual rule, and an alternative expl
 
 <span id="path-a-continue-without-installation"></span>
 
+**First time here?** Follow the {ref}`guided Diabetes example in Expert Hub <qs-expert-lab>`. It takes you from choosing a dataset to reading a calibrated prediction, factual rules, and alternatives.
+
 ::::{grid} 1 1 2 2
 :gutter: 3
 
