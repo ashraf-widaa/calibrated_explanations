@@ -45,7 +45,7 @@ The **task** is what your model predicts: a class or a numerical value. The **mo
 | Regression | Interval | What is the predicted house value, and what range goes with it? | A numerical prediction with a conformal prediction interval in the target’s units |
 | Regression | Probabilistic | How likely is the house value to be at most $300,000? | A calibrated event probability with bounds |
 
-The same fitted regressor can answer both housing questions. For interval regression, read the prediction and its interval in units of house value. For a threshold question, read the probability of the event and its bounds. See {ref}`How CE Works <how-ce-works>` for calibration methods and assumptions.
+See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
 
 ## Key capabilities
 
