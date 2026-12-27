@@ -8,24 +8,6 @@ Use the {ref}`first-result checklist <first-result-interpretation-checklist>` wi
 
 For numerical predictions or threshold events, see {ref}`Regression outputs <interpret-regression-outputs>`. The {doc}`mode-specific semantics <../concepts/calibrated_interval_semantics>` explain the assumptions and limits behind the reported ranges.
 
-```{admonition} Terminology
-:class: tip
-
-- **Factual explanation** – per the original CE classification and regression
-  papers, this pairs the calibrated prediction and its uncertainty interval with
-  factual feature rules. Every rule binds the observed feature value to a
-  condition and surfaces the calibrated feature weight plus its uncertainty
-  interval.
-- **Alternative explanation** – reports the calibrated prediction and its
-  uncertainty under a changed feature condition. An alternative can change,
-  confirm or strengthen the existing prediction.
-- **Rule** – a feature-level contribution (weight + condition) inside each
-  factual explanation and a prediction + condition pair inside each alternative
-  explanation. Metadata retains the complementary quantities for ranking and
-  provenance.
-- More terms: {doc}`Glossary <../../glossary/index>`.
-```
-
 ## Factual and alternative explanations at a glance
 
 CE can generate factual and alternative explanations for classification, interval regression, and probabilistic regression. A factual explanation describes the contribution of the case’s observed feature conditions. An alternative shows what the calibrated model predicts under a changed feature condition.
@@ -121,6 +103,38 @@ except Exception:
 ```
 
 <span id="start-with-the-explanation-collections"></span>
+
+(interpret-regression-outputs)=
+## Regression outputs
+
+<span id="regression-outputs"></span>
+
+For **interval regression without a threshold**, `prediction_interval` is a
+target prediction interval produced by a **conformal predictive system (CPS)**;
+`low_high_percentiles` selects its percentiles. With a threshold, the explained
+quantity is an event probability and its bounds, as described below.
+
+For regression with a scalar `threshold` `t`, the `predict` value is the calibrated event probability `P(y <= t)`; with a `(low, high)` threshold it is the probability that the outcome lies within those bounds. The interval gives the lower and upper calibrated probability for that event. See {doc}`../concepts/calibrated_interval_semantics` (Mode 3).
+
+<span id="provenance-and-telemetry"></span>
+
+```{admonition} Terminology
+:class: tip
+
+- **Factual explanation** – per the original CE classification and regression
+  papers, this pairs the calibrated prediction and its uncertainty interval with
+  factual feature rules. Every rule binds the observed feature value to a
+  condition and surfaces the calibrated feature weight plus its uncertainty
+  interval.
+- **Alternative explanation** – reports the calibrated prediction and its
+  uncertainty under a changed feature condition. An alternative can change,
+  confirm or strengthen the existing prediction.
+- **Rule** – a feature-level contribution (weight + condition) inside each
+  factual explanation and a prediction + condition pair inside each alternative
+  explanation. Metadata retains the complementary quantities for ranking and
+  provenance.
+- More terms: {doc}`Glossary <../../glossary/index>`.
+```
 
 ## Inspect explanation objects in Python
 
@@ -229,18 +243,6 @@ A large change in model output is not evidence that a real-world action is
 feasible, beneficial or causal. Alternatives describe how the model's calibrated
 output responds to a different feature range; changing a feature in the real
 world need not change the outcome.
-(interpret-regression-outputs)=
-## 4. Regression outputs
-
-For **interval regression without a threshold**, `prediction_interval` is a
-target prediction interval produced by a **conformal predictive system (CPS)**;
-`low_high_percentiles` selects its percentiles. With a threshold, the explained
-quantity is an event probability and its bounds, as described below.
-
-For regression with a scalar `threshold` `t`, the `predict` value is the calibrated event probability `P(y <= t)`; with a `(low, high)` threshold it is the probability that the outcome lies within those bounds. The interval gives the lower and upper calibrated probability for that event. See {doc}`../concepts/calibrated_interval_semantics` (Mode 3).
-
-<span id="provenance-and-telemetry"></span>
-
 ## 5. Structured payloads, provenance and telemetry
 
 For pipelines and audits, two more methods return the same explanation as
