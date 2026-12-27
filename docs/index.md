@@ -18,7 +18,7 @@ QuickStart
 
 ## Start here
 
-- {doc}`Get started <get-started/overview>` for browser examples, installation, and a first result in Python.
+- {doc}`QuickStart <get-started/overview>` for browser examples, installation, and a first result in Python.
 - {doc}`Practitioner hub <practitioner/index>` for task guides, interpretation, and applying CE to your own data.
 - {doc}`Researcher hub <researcher/index>` for publications, replication, and research directions.
 - {doc}`Contributor hub <contributor/index>` for contributing, architecture, and extending CE.
@@ -48,7 +48,7 @@ For customized CE solutions and commercial support, [contact Grejna AB](https://
 :maxdepth: 1
 :caption: Start here
 
-Get started <get-started/overview>
+QuickStart <get-started/overview>
 Practitioner hub <practitioner/index>
 Researcher hub <researcher/index>
 Contributor hub <contributor/index>
