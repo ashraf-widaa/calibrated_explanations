@@ -285,8 +285,15 @@ changed the world: a lower BMI in the data is not a treatment plan. See
 
 <span id="first-result-checkpoint"></span>
 
-**First-result checkpoint.** You now have a calibrated prediction, a factual explanation, and alternatives for one classification case. {ref}`Check your first result <first-result-interpretation-checklist>`, then visit {doc}`CE in Practice <../sections/in-practice>` for task guides and recipes. To explore the regression modes in this tutorial, continue below.
+## First-result checkpoint
 
+You now have a calibrated prediction, a factual explanation, and alternatives for one classification case.
+
+- {ref}`Interpret your first result <first-result-interpretation-checklist>` to read the prediction and rules.
+- {ref}`Try interval regression <first-python-interval-regression>` to continue the walkthrough with a numerical prediction.
+- {doc}`Apply CE to your own data <apply-to-your-data>` when you are ready to use your model and data. For more examples, visit {doc}`CE in Practice <../sections/in-practice>`.
+
+(first-python-interval-regression)=
 ## Step 11. Explore regression: a value with a prediction interval
 
 This optional continuation uses a different dataset to demonstrate numerical regression.
