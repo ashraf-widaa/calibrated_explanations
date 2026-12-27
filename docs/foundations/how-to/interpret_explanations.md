@@ -51,11 +51,12 @@ case. The figure above illustrates the same reading process for `P(benign)`.
 (first-result-interpretation-checklist)=
 ### Check your first result
 
-Use the result already open in your browser or Python session. The Diabetes walkthrough reports a probability of diabetes. The annotated breast-cancer example above reports a probability of benign. Apply the same reading steps to the class shown in your output.
+Keep your own result open as you go through these steps. The annotated breast-cancer figure illustrates the same steps with a different case.
 
 1. **Name the output.** Identify the explained class, the numerical target, or the threshold event. For classification, check the predicted label separately from the class whose probability is displayed.
 2. **Read the uncertainty in the right units.** A probability and its bounds are on a probability scale. A numerical prediction interval uses the target’s units. A factual weight range describes a feature rule, and a range that crosses zero spans both directions.
-3. **Compare one alternative with the original.** Read the changed condition, then compare the calibrated prediction and its uncertainty with the original result. This comparison describes the model’s response to the alternative condition.
+3. **Read one factual rule.** Identify the feature condition and the sign of its weight. A positive weight contributes towards a higher explained output, and a negative weight contributes towards a lower one. Read its bounds separately from the prediction’s uncertainty.
+4. **Compare one alternative with the original.** Read the changed condition, then compare the calibrated prediction and its uncertainty with the original result. This comparison describes the model’s response to the alternative condition.
 
 For the distinction between probability bounds and conformal prediction intervals, see {doc}`Guarantees and limits by mode <../concepts/calibrated_interval_semantics>`.
 
