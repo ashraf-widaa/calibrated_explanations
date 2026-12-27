@@ -7,7 +7,7 @@ Calibrated Explanations (CE) is an open-source Python library for calibrating pr
 See what CE adds to a prediction, then try it in your browser.
 
 ::::{container} ce-hero-actions
-:::{button-ref} get-started/overview
+:::{button-ref} get-started/index
 :ref-type: doc
 :color: primary
 Open QuickStart
@@ -47,7 +47,7 @@ For customized CE solutions and commercial support, [contact Grejna AB](https://
 :maxdepth: 1
 :caption: Start here
 
-QuickStart <get-started/overview>
+Get started <get-started/index>
 Practitioner hub <practitioner/index>
 Research and Reproducibility <researcher/index>
 Contributor hub <contributor/index>

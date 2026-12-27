@@ -1,327 +1,126 @@
-# Try CE in your browser
+# Get started
 
 <span id="get-started-with-calibrated-explanations"></span>
+<span id="quickstart"></span>
 
-<span id="get-started"></span>
+```{raw} html
+<script>
+  const legacyBrowserAnchors = ["try-ce-in-your-browser","get-started","quick-start-understand-calibrated-explanations-and-create-your-first-explanation","where-ce-fits","quick-start-understand-explore-and-apply-ce","quick-start-understand-ce-and-create-your-first-explanation","quick-start-try-ce-in-your-browser","qs-path-a","choose-a-browser-example","path-a-continue-without-installation","choose-a-guided-example-by-mode","expert-hub-one-classification-and-one-regression-example-side-by-side","experiment-with-ce-outputs-expert-lab","qs-expert-lab","expert-hub-guided-examples","binary-classification-with-diabetes","option-1-expert-hub-explore-the-ce-workflow","qs-screenshot-1","qs-screenshot-2","qs-screenshot-3","expert-hub-housing","interval-and-probabilistic-regression-with-california-housing","qs-screenshot-4","qs-screenshot-5","expert-hub-iris","multiclass-classification-with-iris","decision-lab-decide-then-reconsider","follow-a-guided-scenario-decision-lab","scenario-mission-control","scenario-port-authority","try-decision-lab","decision-lab-guided-examples","decision-lab-mission-control","binary-classification-with-mission-control","qs-screenshot-6","qs-screenshot-7","decision-lab-precision-works","interval-and-probabilistic-regression-with-precision-works","qs-screenshot-8","qs-screenshot-9","decision-lab-multiclass","multiclass-companion-exercise","run-ce-locally","qs-worked-cases","try-step-1","try-step-2","try-step-3","try-step-4","try-step-5","try-step-6","two-worked-cases-step-by-step","step-1-task-and-data","step-2-model-and-calibration","step-3-prediction-and-uncertainty","step-4-factual-explanation","step-5-one-alternative","step-6-the-same-district-a-threshold-question","try-cls-factual-figure","try-reg-factual-figure","try-cls-alternatives-figure","try-reg-alternatives-figure","try-thr-factual-figure","run-the-examples-in-python-practitioner-hub","quick-start-learn-the-ce-workflow-and-read-your-first-explanation","define-a-predictive-task","the-ce-workflow-fit-calibrate-predict-explain-interpret","qs-in-60-seconds","qs-predictive-task","ce-in-four-steps-train-calibrate-explain-interpret","calibrated-explanations-in-60-seconds","ce-in-60-seconds","task-mode-and-capability","choose-your-predictive-task-and-ce-mode","which-ce-task-am-i-doing","which-ce-mode-am-i-using","which-calibrated-explanations-mode-am-i-using","path-b-install-ce-locally","read-the-uncertainty-beside-each-output","checkpoint-and-next-action","go-deeper","understand-your-results-and-continue","your-learning-journey","your-path-through-this-section","where-should-i-go-next","next-steps","look-things-up","reference-and-further-reading","the-ce-workflow-overview","choose-your-predictive-task-and-calibrated-explanations-mode","compare-the-browser-and-python-routes","path-b-install-calibrated-explanations-locally","understand-your-results","check-yourself","where-to-go-next","qs-python","qs-workflow","qs-task-mode-capability","qs-choose-route","qs-uncertainty","qs-checkpoint","quick-start-next","choose-your-path","before-you-start","continue-after-the-browser-example"];
+  if (legacyBrowserAnchors.includes(window.location.hash.slice(1))) {
+    window.location.replace("try-in-browser.html" + window.location.hash);
+  }
+</script>
+```
 
-<span id="quick-start-understand-calibrated-explanations-and-create-your-first-explanation"></span>
+CE helps you answer three questions about a model’s predictions: Are the probabilities reliable? How uncertain is the result? What drives this particular prediction?
 
-<span id="where-ce-fits"></span>
+{ref}`Try CE in your browser <qs-first-browser-examples>` to see these ideas in an example.
 
-<span id="quick-start-understand-explore-and-apply-ce"></span>
+<span id="why-calibrate-and-explain-predictions"></span>
 
-<span id="quick-start-understand-ce-and-create-your-first-explanation"></span>
+## What does CE provide?
 
-<span id="quick-start-try-ce-in-your-browser"></span>
+### Calibration · Are the predicted probabilities reliable?
 
-<span id="try-ce-in-your-browser"></span>
+If a model assigns a probability of about 70% to many cases, the event should occur in about 70% of those cases. **Probability calibration** aims to bring predicted probabilities into agreement with observed outcome frequencies. CE calibrates the model’s outputs using labelled data held out from training, then uses those outputs to explain individual predictions.
 
-See how to read a calibrated prediction, a factual rule, and an alternative explanation without installing CE. Choose a worked case or an interactive example below.
+### Uncertainty · How much does the prediction tell us?
 
-(qs-path-a)=
-## Choose a browser example
+**Predictive uncertainty** helps you interpret a prediction beyond its point estimate. CE reports it in a form that matches your question:
 
-<span id="path-a-continue-without-installation"></span>
+- **How likely is a class or event?** CE reports an estimated probability with lower and upper bounds. For example, an estimate of 70% with bounds of 45% and 85% spans both sides of a 60% decision threshold.
+- **What numerical outcome should I expect?** CE reports a prediction interval in the same units as the outcome. For example, a house value prediction of $300,000 might come with an interval of $260,000 to $350,000.
 
-**First time here?** Follow the {ref}`guided Diabetes example in Expert Hub <qs-expert-lab>`. It takes you from choosing a dataset to reading a calibrated prediction, factual rules, and alternatives.
+### Explanations · What drives the prediction?
+
+**Global explanations** describe patterns across many cases, such as how a model’s average prediction varies with a feature. **Local explanations** focus on one prediction. CE provides two complementary types of local explanation:
+
+- **Factual explanations** show how the observed feature conditions contribute to the calibrated prediction. A signed rule weight indicates the direction of each contribution and comes with uncertainty bounds.
+- **Alternative explanations** show what the calibrated model predicts under a different feature condition and report the associated uncertainty.
+
+See {doc}`Comparison with other methods <../compare>` for how CE relates to calibration, conformal prediction, and local explanation methods.
+
+## What CE adds to a machine-learning workflow
+
+A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
+
+```{raw} html
+<figure class="ce-figure" id="qs-workflow-figure">
+  <a href="../_static/figures/ce-adds-to-workflow.svg" title="Open the figure at full size">
+    <picture>
+      <source media="(max-width: 767px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg" width="360" height="860">
+      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
+    </picture>
+  </a>
+  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: probability bounds for binary and event outputs, rescaled bounds for multiclass outputs, or an interval in the target's units.</figcaption>
+</figure>
+```
+
+## Supported tasks and prediction modes
+
+The **task** is what your model predicts: a class or a numerical value. The **mode** determines the question CE answers and how to read the uncertainty it returns. A single fitted regressor can answer either regression question.
+
+| Task | Mode | Example question | CE output |
+|---|---|---|---|
+| Classification | Binary | How probable is the positive class? | A calibrated class probability with bounds |
+| Classification | Multiclass | How probable is each class of an Iris flower? | Calibrated class probabilities with mode-specific bounds |
+| Regression | Interval | What is the predicted house value, and what range goes with it? | A numerical prediction with a conformal prediction interval in the target’s units |
+| Regression | Probabilistic | How likely is the house value to be at most $300,000? | A calibrated event probability with bounds |
+
+See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
+
+<span id="key-capabilities"></span>
+
+(qs-first-browser-examples)=
+## Choose how to try CE
 
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} Expert Hub
+:::{grid-item-card} Expert Hub — Inspect a prediction
+:link: qs-expert-lab
+:link-type: ref
 
-Choose a dataset, calibrate a model, and inspect its predictions and explanations.
-
-[Explore Expert Hub](https://calibrated-explanations-demo.ju.se/expert) · {ref}`Follow the Expert Hub examples <qs-expert-lab>`
+Follow the Diabetes example. Read a class probability and its bounds, then compare a factual rule with an alternative for the same case.
 :::
 
-:::{grid-item-card} Decision Lab
+:::{grid-item-card} Decision Lab — Make a decision
+:link: decision-lab-mission-control
+:link-type: ref
 
-Use a prediction and its uncertainty to make a decision in a teaching game.
-
-[Explore Decision Lab](https://games.grejna.ai/) · {ref}`Follow the Decision Lab examples <try-decision-lab>`
+Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do.
 :::
 
 ::::
 
-Prefer to follow one result without opening an app? {doc}`Read a worked example <ce-by-example>`.
+{ref}`Browse the examples by prediction mode <qs-path-a>` or {doc}`read a worked example without opening an app <ce-by-example>`.
 
-When you have a result, {ref}`read the explanation plots <reading-explanation-plots>` to make sense of the prediction and rules.
+### Continue in Python
 
-### Choose a guided example by mode
+{doc}`Install CE <installation>` to run a guided example. If CE and its plotting extra (`viz`) are already installed, {ref}`skip to the Python tutorial imports <first-python-imports>`.
 
-| Prediction mode | Expert Hub | Decision Lab |
-|---|---|---|
-| Binary classification | {ref}`Diabetes: probability of the positive class <qs-expert-lab>` | {ref}`Mission Control: assess a rover mission <decision-lab-mission-control>` |
-| Multiclass classification | {ref}`Iris: compare class probabilities <expert-hub-iris>` | {ref}`Use the Iris companion exercise <decision-lab-multiclass>` |
-| Interval regression | {ref}`California Housing: predict a value and interval <expert-hub-housing>` | {ref}`Precision Works: FORECAST <decision-lab-precision-works>` |
-| Probabilistic regression | {ref}`California Housing: ask a threshold question <expert-hub-housing>` | {ref}`Precision Works: LIMIT <decision-lab-precision-works>` |
+### Read a first result
 
-<span id="expert-hub-one-classification-and-one-regression-example-side-by-side"></span>
+Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction. Then use the {ref}`first-result checklist <first-result-interpretation-checklist>` to identify the output, its uncertainty, and what the alternative changes.
 
-<span id="experiment-with-ce-outputs-expert-lab"></span>
+## Further reading
 
-(qs-expert-lab)=
-## Expert Hub guided examples
+- Use the {doc}`Quick API <quick_api>` for common calls or the {doc}`60-second workflow guide <ce-tasks-and-modes>` to choose a task and mode.
 
-### Binary classification with Diabetes
+<span id="how-ce-relates-to-other-methods"></span>
 
-<span id="option-1-expert-hub-explore-the-ce-workflow"></span>
-
-The [Expert Hub](https://calibrated-explanations-demo.ju.se/expert) lets you inspect and
-experiment with the CE engine. Its primary example is **binary classification** on the
-Pima Indians Diabetes data. The application is under active development; the labels below
-were checked on 19 November 2026.
-
-1. **Open the application and select a dataset.** Open the
-   [Expert Hub](https://calibrated-explanations-demo.ju.se/expert). Under
-   **Quick Start — Demo Datasets**, choose **Diabetes (Binary Classification)**. The card
-   names the **task** (*classification*). Keep the default split: 20 % test, 33 %
-   calibration, 47 % training.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-1">
-  <div class="ce-shot"><a href="../_static/screenshots/eh-project.png" title="Open the screenshot at full size"><img src="../_static/screenshots/eh-project.png" width="1116" height="720" alt="Expert Hub Project Setup page. Under Quick Start, Demo Datasets, three cards: Diabetes (Binary Classification), Iris (Multiclass Classification) and California Housing (Regression), each labelled with its task. Below, sliders show test set size 20 percent and calibration data 33 percent of all data, with proper training 47 percent."></a><span class="ce-mark" style="left:3%;top:46%" aria-hidden="true">1</span><span class="ce-mark" style="left:51%;top:78%" aria-hidden="true">2</span></div>
-  <figcaption><strong>Screenshot 1.</strong> Expert Hub, Project Setup.<ol class="ce-shot-key"><li>The three demo datasets; each card names its task (classification or regression).</li><li>The split: test set and calibration data. The rest is used for training.</li></ol><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
-</figure>
-```
-
-2. **Calibrate.** Select **Next: Prepare & Calibrate**, then **Prepare Random Forest +
-   Calibrate**. A random forest is trained on the training part and CE calibrates it on
-   the separate calibration part. Wait for *Calibration finished*; the project then shows
-   **Calibrated**.
-3. **Generate a prediction and a factual explanation.** Select **Next: Explain**, then
-   click a row under **Test Set Instances**. The badge shows the predicted class and the calibrated probability of the
-   positive class, with its lower and upper values. Venn–Abers is the
-   probability calibration method. The positive-class probability can be shown
-   even when the predicted class is negative. Each
-   rule card is a condition that is true for this patient, with its weight and the
-   weight's range.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-2">
-  <div class="ce-shot"><a href="../_static/screenshots/eh-factual.png" title="Open the screenshot at full size"><img src="../_static/screenshots/eh-factual.png" width="1116" height="1500" alt="Expert Hub Explain page for Diabetes test row 0. Badge: predicted positive, P(Y=positive) 0.7448 with lower and upper values 0.7273 and 0.7959, labelled Venn-Abers. Rule cards list eight conditions with weights and ranges, for example plas greater than 139.50 with weight plus 0.517, range 0.510 to 0.538, and skin at most 32.50 with weight minus 0.035. A rule-weights chart and a factual bar plot show the same weights."></a><span class="ce-mark" style="left:2.5%;top:7.5%" aria-hidden="true">1</span><span class="ce-mark" style="left:2.5%;top:38%" aria-hidden="true">2</span><span class="ce-mark" style="left:2.5%;top:46.6%" aria-hidden="true">3</span><span class="ce-mark" style="left:2.5%;top:71%" aria-hidden="true">4</span></div>
-  <figcaption><strong>Screenshot 2.</strong> Expert Hub, factual explanation for one Diabetes test patient.<ol class="ce-shot-key"><li>The predicted class, shown alongside the positive-class probability and its Venn–Abers lower and upper values.</li><li>A condition that raises the probability (plas, the glucose test, above 139.5), with the range of its weight.</li><li>A condition that lowers it slightly.</li><li>The same weights as a plot; a range crossing zero includes both positive and negative weight values.</li></ol><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
-</figure>
-```
-
-4. **Explore alternatives.** Open the **Alternatives** tab. Alternatives are grouped as
-   **Changes prediction**, **Confirms prediction** and **Strengthens prediction**; each
-   shows the probability CE would report if that condition held instead, with its range.
-   *Ensured* and *Pareto frontier* are optional ways of filtering and ranking
-   model alternatives. See the {doc}`glossary <../glossary/index>` for definitions.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-3">
-  <div class="ce-shot"><a href="../_static/screenshots/eh-alternatives.png" title="Open the screenshot at full size"><img src="../_static/screenshots/eh-alternatives.png" width="1116" height="1150" alt="Expert Hub Alternatives tab for the same patient: 13 alternatives, 10 ensured, 3 on the Pareto frontier. Under Changes prediction, plas less than 147.50 gives P 0.2719 with range 0.2487 to 0.2811, a change of minus 0.4729. Further groups: Confirms prediction and Strengthens prediction."></a><span class="ce-mark" style="left:2%;top:9.6%" aria-hidden="true">1</span><span class="ce-mark" style="left:2%;top:42.8%" aria-hidden="true">2</span><span class="ce-mark" style="left:2%;top:47.7%" aria-hidden="true">3</span></div>
-  <figcaption><strong>Screenshot 3.</strong> Expert Hub, alternative explanations for the same patient.<ol class="ce-shot-key"><li>Summary of the alternatives found.</li><li>Alternatives that would change the predicted class.</li><li>One alternative: the probability CE would report under that condition, its range and the change.</li></ol><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
-</figure>
-```
-
-5. **Interpret.** Notice that some rules have a narrow range and others a wide one; that
-   a rule whose range crosses zero includes both positive and negative weight values; and that an alternative can
-   change the predicted class. An alternative describes how the model responds, not what
-   would happen to the patient. See {ref}`Read explanation plots <reading-explanation-plots>` for help reading the outputs.
-
-The Expert Hub uses its own copies of the data, with short feature names such as `plas`
-(glucose) and `MedInc` (median income). Its numbers are not meant to match those in the
-{doc}`Python walkthrough <first-explanation-python>`.
-
-(expert-hub-housing)=
-### Interval and probabilistic regression with California Housing
-**Interval regression.** Select **Project**, choose **California Housing (Regression)**
-and repeat steps 2–3. The badge now shows a predicted value with its interval, labelled
-*90% Conformal Interval · Conformal (CPS)*. **Units:** the target `MedHouseVal` is in
-units of **$100,000**, so 0.517 means about $51,700.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-4">
-  <div class="ce-shot"><a href="../_static/screenshots/eh-interval.png" title="Open the screenshot at full size"><img src="../_static/screenshots/eh-interval.png" width="1116" height="920" alt="Expert Hub, California Housing test row 0, interval regression. Badge: predicted value 0.5170 with interval 0.3087 to 0.7948, labelled 90% Conformal Interval and Conformal (CPS). Rule cards in target units, for example MedInc at most 4.07 with weight minus 1.333, range minus 2.761 to minus 0.263; rules whose range crosses zero are highlighted in yellow."></a><span class="ce-mark" style="left:2%;top:6.3%" aria-hidden="true">1</span><span class="ce-mark" style="left:2%;top:47.8%" aria-hidden="true">2</span><span class="ce-mark" style="left:2%;top:55.8%" aria-hidden="true">3</span></div>
-  <figcaption><strong>Screenshot 4.</strong> Expert Hub, interval regression for one California district. Values are in units of $100,000.<ol class="ce-shot-key"><li>The predicted value and its prediction interval, in the target&#x27;s units ($100,000).</li><li>A rule with a range entirely below 0: it lowers the predicted value.</li><li>A highlighted rule: its range crosses 0, so its direction is uncertain.</li></ol><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
-</figure>
-```
-
-**Probabilistic regression.** On **Explain**, switch on **Use Threshold (probabilistic
-regression)** and type the threshold in the target's units: for $300,000 type **3**, not
-300000 (the box's placeholder, *e.g. 250000*, does not match this dataset's units). Then
-click a row. The badge now shows `P(Y ≤ 3)`, the probability that the value is at most
-$300,000, with lower and upper values.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-5">
-  <div class="ce-shot"><a href="../_static/screenshots/eh-threshold.png" title="Open the screenshot at full size"><img src="../_static/screenshots/eh-threshold.png" width="1116" height="660" alt="Expert Hub, California Housing test row 0 with Use Threshold switched on and threshold 3. Badge: P(Y at most 3) 0.9986 with lower and upper values 0.9986 and 1.0000. Next to it the application shows the label 90% Conformal Interval, outlined in red because it is incorrect for this output. Rule cards with weights in probability points."></a><span class="ce-mark" style="left:2%;top:15.5%" aria-hidden="true">1</span><span class="ce-mark" style="left:2%;top:74.5%" aria-hidden="true">2</span><span class="ce-markbox" style="left:33.8%;top:12.6%;width:12.8%;height:5.6%" aria-hidden="true"></span></div>
-  <figcaption><strong>Screenshot 5.</strong> Expert Hub, probabilistic regression: the probability that the value is at most $300,000.<ol class="ce-shot-key"><li>The event probability P(Y ≤ 3) with its lower and upper values: a probability, not a house value.</li><li>Rules with weights in probability points towards the event.</li></ol><p>Outlined in red: the application labels this output “90% Conformal Interval”. That label is incorrect for this output: it is a range for an event probability, not a prediction interval.</p><span class="ce-shot-date">Real screenshot: Expert Hub, captured 19 November 2026. The application is under active development; labels may change and your numbers may differ.</span></figcaption>
-</figure>
-```
-
-(expert-hub-iris)=
-### Multiclass classification with Iris
-
-1. In **Project**, choose **Iris (Multiclass Classification)** from the demo datasets.
-2. Follow the same preparation and calibration steps as in the Diabetes example, then choose a test instance on **Explain**.
-3. Compare the calibrated probabilities for the Iris species. Identify which class an explanation refers to before reading the signs of its factual weights or comparing alternative rules.
-4. Use the {doc}`mode-specific uncertainty guide <../foundations/concepts/calibrated_interval_semantics>` to interpret the multiclass bounds.
-
-<span id="decision-lab-decide-then-reconsider"></span>
-
-<span id="follow-a-guided-scenario-decision-lab"></span><span id="scenario-mission-control"></span><span id="scenario-port-authority"></span>
-
-(try-decision-lab)=
-## Decision Lab guided examples
-
-The [Decision Lab](https://games.grejna.ai/) is a set of teaching games by Grejna in which
-you make decisions with the help of a calibrated assistant. The primary route is a guided
-**classification** exercise in Mission Control; Precision Works is the **regression**
-option.
-
-```{admonition} The Decision Lab is not the open-source library
-:class: note
-
-The games' assessments come from the **Calibrated Explanations Enterprise (CE-E)**
-service, not from the open-source library documented here. Do not assume that their
-outputs have the same properties or guarantees as the open-source CE outputs described in
-these pages. They are teaching games: their predictions and explanations are not
-real-world guarantees. *This wording awaits confirmation by the CE authors.*
-```
-
-(decision-lab-mission-control)=
-### Binary classification with Mission Control
-
-In lesson 4, you operate rovers. A mission that
-succeeds pays 1,000 cr; a failed launch costs 2,000 cr; holding back a mission that would
-have worked costs 250 cr.
-
-1. **Open the lesson.** Open
-   [lesson 4, *Explanations and alternatives need interpretation*](https://games.grejna.ai/learn/explanations-alternatives)
-   and select **Open guided exercise** (*WHY? What is it resting on?*). Guided practice
-   does not use any campaign capital.
-2. **Understand the decision.** Read **MISSION FILE**: battery, terrain difficulty, storm
-   risk, visibility, comms quality and route length.
-3. **Inspect the prediction and its uncertainty.** Under **ASSISTANT ASSESSMENT**, read
-   the **RECOMMENDATION**, the **CHANCE OF SUCCESS** (a calibrated probability) and
-   **COULD BE ANYWHERE IN** (its range).
-4. **Explore WHY?.** Select **WHY?**. Each bar shows how much a condition moves the chance
-   of success; the outlined box is that reason's own range. Green pushes towards GO, red
-   towards STOP.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-6">
-  <div class="ce-shot"><a href="../_static/screenshots/dl-mc-why.png" title="Open the screenshot at full size"><img src="../_static/screenshots/dl-mc-why.png" width="1160" height="860" alt="Mission Control guided exercise, level 4. Mission file with battery, terrain difficulty, storm risk, visibility, comms quality and route length. Assistant assessment: recommendation GO, chance of success 92 percent, could be anywhere in 92 to 95 percent. WHY panel: reasons such as comms quality 81 percent, plus 36 points with range plus 34 to plus 37, and storm risk 43 out of 100, minus 5 points."></a><span class="ce-mark" style="left:64.5%;top:12.8%" aria-hidden="true">1</span><span class="ce-mark" style="left:48%;top:22%" aria-hidden="true">2</span><span class="ce-mark" style="left:2%;top:50.7%" aria-hidden="true">3</span><span class="ce-mark" style="left:2%;top:74%" aria-hidden="true">4</span></div>
-  <figcaption><strong>Screenshot 6.</strong> Decision Lab, Mission Control: assessment and WHY? for one mission.<ol class="ce-shot-key"><li>The chance of success: a calibrated probability.</li><li>Its range (“could be anywhere in”).</li><li>The strongest reason for the recommendation, with its own range.</li><li>A reason that pushes towards STOP.</li></ol><span class="ce-shot-date">Real screenshot: Decision Lab, Mission Control guided exercise, captured 19 November 2026. Each session shows different missions.</span></figcaption>
-</figure>
-```
-
-5. **Decide.** Choose **GO** (launch the rover) or **STOP** (hold it on the pad).
-6. **Review the outcome and reflect.** The outcome line shows what happened, then the next
-   mission appears, often with a different recommendation and range.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-7">
-  <div class="ce-shot"><a href="../_static/screenshots/dl-mc-feedback.png" title="Open the screenshot at full size"><img src="../_static/screenshots/dl-mc-feedback.png" width="1366" height="340" alt="Mission Control after choosing GO: mission 1 launched, mission completed, plus 1,000 credits. The next mission shows recommendation STOP, chance of success 33 percent, could be anywhere in 32 to 34 percent."></a><span class="ce-mark" style="left:5.5%;top:23%" aria-hidden="true">1</span><span class="ce-mark" style="left:48%;top:61.8%" aria-hidden="true">2</span><span class="ce-mark" style="left:48%;top:85.6%" aria-hidden="true">3</span></div>
-  <figcaption><strong>Screenshot 7.</strong> Decision Lab, Mission Control: the outcome of a decision and the next mission.<ol class="ce-shot-key"><li>The outcome of your decision.</li><li>The next mission&#x27;s recommendation and chance of success.</li><li>Its range.</li></ol><span class="ce-shot-date">Real screenshot: Decision Lab, Mission Control guided exercise, captured 19 November 2026. Each session shows different missions.</span></figcaption>
-</figure>
-```
-
-```{dropdown} Reflect on your decision
-- Would you have made the same call at both ends of the range?
-- Which reason would most change your mind if its range crossed zero?
-- What does WHY? tell you about the rover, and what does it only tell you about the
-  model?
-```
-
-(decision-lab-precision-works)=
-### Interval and probabilistic regression with Precision Works
-Open [Precision Works](https://games.grejna.ai/games/precision-works) and select
-**Enter factory**. You run a heat-treatment cell; the target is the batch mean hardness
-in HRC. Each customer order asks a different regression question:
-
-- **FORECAST** — *Where will hardness land?* A value with a prediction interval
-  (interval regression).
-- **LIMIT** — *Will it reach the minimum?* The probability that the batch mean
-  **exceeds** 58 HRC, `P(Y > 58)`: an upper-tail event (probabilistic regression). The
-  Expert Hub and the open-source library report the lower tail, `P(Y ≤ t)`, instead.
-- **TOLERANCE** — *Will it stay within spec?* The probability that the batch mean lies
-  within a band.
-
-Choose an order, select **Assess recipe**, then **Why?** and **What could we change?**.
-Adjust the recipe and reassess before you **Run batch**.
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-8">
-  <div class="ce-shot ce-shot--narrow"><a href="../_static/screenshots/dl-pw-forecast.png" title="Open the screenshot at full size"><img src="../_static/screenshots/dl-pw-forecast.png" width="376" height="840" alt="Precision Works process advisor for a FORECAST order: median prediction 57.2 HRC with 90 percent conformal interval 56.2 to 58.6 HRC, a note that the percentage is a long-run coverage target and not a guarantee for a particular batch, and the Why? button."></a><span class="ce-mark" style="left:45%;top:41.5%" aria-hidden="true">1</span><span class="ce-mark" style="left:32%;top:90%" aria-hidden="true">2</span></div>
-  <figcaption><strong>Screenshot 8.</strong> Decision Lab, Precision Works FORECAST: a value with a prediction interval (HRC).<ol class="ce-shot-key"><li>The median prediction and its 90 % interval for the batch mean hardness.</li><li>Why? opens the factual explanation; What could we change? the alternatives.</li></ol><span class="ce-shot-date">Real screenshot: Decision Lab, Precision Works, captured 19 November 2026. Numbers depend on the recipe you choose.</span></figcaption>
-</figure>
-```
-
-```{raw} html
-<figure class="ce-figure ce-shot-figure" id="qs-screenshot-9">
-  <div class="ce-shot ce-shot--narrow"><a href="../_static/screenshots/dl-pw-limit.png" title="Open the screenshot at full size"><img src="../_static/screenshots/dl-pw-limit.png" width="376" height="840" alt="Precision Works process advisor for a LIMIT order: estimated probability that the batch mean hardness exceeds 58 HRC is 10 percent, with Venn-Abers probability bounds 0 to 11 percent, and a note that the bounds are not a confidence interval certifying the recipe&#x27;s true pass probability."></a><span class="ce-mark" style="left:30%;top:48%" aria-hidden="true">1</span><span class="ce-mark" style="left:84%;top:52.4%" aria-hidden="true">2</span></div>
-  <figcaption><strong>Screenshot 9.</strong> Decision Lab, Precision Works LIMIT: the probability of an upper-tail event, P(Y &gt; 58).<ol class="ce-shot-key"><li>The estimated probability that the batch mean exceeds 58 HRC.</li><li>Its Venn–Abers probability bounds: a range for a probability, not for the hardness.</li></ol><span class="ce-shot-date">Real screenshot: Decision Lab, Precision Works, captured 19 November 2026. Numbers depend on the recipe you choose.</span></figcaption>
-</figure>
-```
-(decision-lab-multiclass)=
-### Multiclass companion exercise
-
-For this mode, use the {ref}`Iris example in Expert Hub <expert-hub-iris>`. After selecting a case, compare the probabilities for its candidate classes and inspect an alternative. Ask which class the alternative supports and how its bounds affect your interpretation. This companion exercise runs in Expert Hub.
-
-<span id="run-ce-locally"></span><span id="qs-worked-cases"></span><span id="try-step-1"></span><span id="try-step-2"></span><span id="try-step-3"></span><span id="try-step-4"></span><span id="try-step-5"></span><span id="try-step-6"></span>
-
-<span id="two-worked-cases-step-by-step"></span><span id="step-1-task-and-data"></span><span id="step-2-model-and-calibration"></span><span id="step-3-prediction-and-uncertainty"></span><span id="step-4-factual-explanation"></span><span id="step-5-one-alternative"></span><span id="step-6-the-same-district-a-threshold-question"></span><span id="try-cls-factual-figure"></span><span id="try-reg-factual-figure"></span><span id="try-cls-alternatives-figure"></span><span id="try-reg-alternatives-figure"></span><span id="try-thr-factual-figure"></span><span id="run-the-examples-in-python-practitioner-hub"></span>
-
-
-
-
-<span id="quick-start-learn-the-ce-workflow-and-read-your-first-explanation"></span>
-<span id="define-a-predictive-task"></span>
-<span id="the-ce-workflow-fit-calibrate-predict-explain-interpret"></span>
-<span id="qs-in-60-seconds"></span>
-<span id="qs-predictive-task"></span>
-<span id="ce-in-four-steps-train-calibrate-explain-interpret"></span>
-<span id="calibrated-explanations-in-60-seconds"></span>
-<span id="ce-in-60-seconds"></span>
-<span id="qs-workflow-figure"></span>
-<span id="task-mode-and-capability"></span>
-<span id="choose-your-predictive-task-and-ce-mode"></span>
-<span id="which-ce-task-am-i-doing"></span>
-<span id="which-ce-mode-am-i-using"></span>
-<span id="which-calibrated-explanations-mode-am-i-using"></span>
-<span id="path-b-install-ce-locally"></span>
-<span id="read-the-uncertainty-beside-each-output"></span>
-<span id="checkpoint-and-next-action"></span>
-<span id="go-deeper"></span>
-<span id="understand-your-results-and-continue"></span>
-<span id="your-learning-journey"></span>
-<span id="your-path-through-this-section"></span>
-<span id="where-should-i-go-next"></span>
-<span id="next-steps"></span>
-<span id="look-things-up"></span>
-<span id="reference-and-further-reading"></span>
-<span id="the-ce-workflow-overview"></span>
-<span id="choose-your-predictive-task-and-calibrated-explanations-mode"></span>
-<span id="compare-the-browser-and-python-routes"></span>
-<span id="path-b-install-calibrated-explanations-locally"></span>
-<span id="understand-your-results"></span>
-<span id="check-yourself"></span>
-<span id="where-to-go-next"></span>
-
-(qs-python)=
-(qs-workflow)=
-(qs-task-mode-capability)=
-(qs-choose-route)=
-(qs-uncertainty)=
-(qs-checkpoint)=
-(quick-start-next)=
-(choose-your-path)=
-(before-you-start)=
-## Continue after the browser example
-
-**Next:** Keep your result open and {ref}`learn how to read the explanation plots <reading-explanation-plots>`. Start with the checklist to read the prediction, factual weights, and one alternative.
-
-Want to run an example in Python? Open {doc}`Install CE <installation>`.
+- {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
+- {ref}`How CE Works <how-ce-works>` for prediction modes, calibration methods, and assumptions.
+- {doc}`Integrate CE with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>` and use the {doc}`Task API Comparison <../practitioner/task_api_comparison>` to choose an interface.
 
 ```{toctree}
 :hidden:
-:maxdepth: 1
+:maxdepth: 2
 
-Read a worked example <ce-by-example>
+Try CE in your browser <try-in-browser>
+Install CE <installation>
+Classification quickstart <quickstart_classification>
+Regression quickstart <quickstart_regression>
+Guarded explanations <quickstart_guarded>
+Troubleshooting <troubleshooting>
 ```
