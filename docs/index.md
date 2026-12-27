@@ -18,9 +18,9 @@ Open QuickStart
 
 ## Start here
 
-- {doc}`Practitioner hub <practitioner/index>` for task guides, interpretation, and applying CE to your own data.
-- {doc}`Research and Reproducibility <researcher/index>` for publications, replication, and research directions.
-- {doc}`Contributor hub <contributor/index>` for contributing, architecture, and extending CE.
+- **Use CE in your work.** Open the {doc}`Practitioner Hub <practitioner/index>` for tutorials, interpretation, and guidance on your own data.
+- **Study or reproduce CE.** Open {doc}`Research and Reproducibility <researcher/index>` for publications and replication instructions.
+- **Contribute to CE.** Open the {doc}`Contributor hub <contributor/index>` for development setup, checks, and pull requests.
 
 ## Core references
 
@@ -48,7 +48,7 @@ For customized CE solutions and commercial support, [contact Grejna AB](https://
 :caption: Start here
 
 Get started <get-started/index>
-Practitioner hub <practitioner/index>
+Practitioner Hub <practitioner/index>
 Research and Reproducibility <researcher/index>
 Contributor hub <contributor/index>
 ```
