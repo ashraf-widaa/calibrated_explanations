@@ -4,7 +4,7 @@
 
 Calibrated Explanations (CE) is an open-source Python library for calibrating predictions from supervised machine-learning models, quantifying predictive uncertainty, and explaining individual predictions.
 
-Get your first calibrated prediction and explanation in your browser or in Python.
+See what CE adds to a prediction, then try it in your browser.
 
 ::::{container} ce-hero-actions
 :::{button-ref} get-started/overview
