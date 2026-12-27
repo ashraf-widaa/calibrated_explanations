@@ -1,6 +1,6 @@
 # Practitioner Hub
 
-Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`Get Started <../get-started/overview>` for the browser and Python routes.
+Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`QuickStart <../get-started/overview>` for the browser and Python routes.
 
 ## 1. Install
 
