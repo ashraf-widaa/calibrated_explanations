@@ -4,9 +4,7 @@
 
 <span id="essential-foundations"></span>
 
-This page collects the concepts, guides and references you need to
-understand and use calibrated explanations, ordered from first steps to
-advanced material.
+Use these guides to understand how CE works and what its outputs mean.
 
 ## Orientation and beginner foundations
 
@@ -17,12 +15,7 @@ them. The {doc}`glossary <../glossary/index>` supplies short definitions.
 
 ## Practical understanding and interpretation
 
-A factual explanation compares model responses associated with a condition
-that holds for the case. An alternative reports a prediction under a
-different condition. The {doc}`interpretation guide <how-to/interpret_explanations>`
-connects these quantities to returned records and plots. Guarded explanations
-add filtering of candidate feature intervals; they do not turn model-response
-comparisons into causal evidence.
+Use the {doc}`interpretation guide <how-to/interpret_explanations>` to read a calibrated prediction, a factual rule, or an alternative in a plot or Python result.
 
 ## Scientific and statistical foundations
 
@@ -34,11 +27,7 @@ qualifications are collected in {doc}`concepts/calibrated_interval_semantics`.
 
 ## Software architecture and reference
 
-The calibrated runtime coordinates prediction and explanation operations.
-The {doc}`architecture <concepts/architecture>` describes those
-responsibilities and their extension points. The sidebar provides the
-parameter, data-structure and API references for inspecting a specific
-operation.
+Read the {doc}`architecture guide <concepts/architecture>` to see how CE’s components fit together. Use the {doc}`API Reference <../api/index>` for calls, parameters, and output formats.
 
 ## Project governance (for maintainers)
 
