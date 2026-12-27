@@ -11,12 +11,6 @@ contributor tooling.
 Calibrated Explanations requires Python 3.10 or later and is tested on
 Python 3.10 to 3.13.
 
-## Choose what to do after installation
-
-- **Run a guided example.** Once you have verified your installation, {ref}`run your first explanation in Python <first-python-imports>` to fit a model, calibrate it, and produce both explanation types.
-- **Use your own data.** Follow {doc}`Apply CE to your own data <apply-to-your-data>`. Fit or supply your model, calibrate on separate labelled rows, then pass feature rows to CE for prediction and explanation. Keep test labels for evaluation.
-- **Adapt a SHAP or LIME workflow.** Use {doc}`Coming from SHAP or LIME <coming-from-shap-lime>` to map your current steps to CE and see where a labelled calibration set is needed.
-
 ## PyPI
 
 Create a virtual environment so that CE and its dependencies stay separate from other
@@ -84,7 +78,11 @@ python -c "import calibrated_explanations as ce, sklearn; print(ce.__version__, 
 
 This prints the installed CE and scikit-learn versions.
 
-**Next:** {ref}`Run your first explanation in Python <first-python-imports>` once CE imports successfully and the `viz` extra is installed.
+## Choose what to do after installation
+
+- **Run a guided example.** Once you have verified your installation, {ref}`run your first explanation in Python <first-python-imports>` to fit a model, calibrate it, and produce both explanation types.
+- **Use your own data.** Follow {doc}`Apply CE to your own data <apply-to-your-data>`. Fit or supply your model, calibrate on separate labelled rows, then pass feature rows to CE for prediction and explanation. Keep test labels for evaluation.
+- **Adapt a SHAP or LIME workflow.** Use {doc}`Coming from SHAP or LIME <coming-from-shap-lime>` to map your current steps to CE and see where a labelled calibration set is needed.
 
 
 <span id="optional-contributor-fast-path"></span>
