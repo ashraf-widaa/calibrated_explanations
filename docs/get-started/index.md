@@ -311,7 +311,7 @@ For this mode, use the {ref}`Iris example in Expert Hub <expert-hub-iris>`. Afte
 (before-you-start)=
 ## Continue after the browser example
 
-**Next:** Keep your result open and use the {ref}`first-result checklist <first-result-interpretation-checklist>` to read the prediction, factual weights, and one alternative.
+**Next:** Keep your result open and {ref}`learn how to read the explanation plots <reading-explanation-plots>`. Start with the checklist to read the prediction, factual weights, and one alternative.
 
 Want to run an example in Python? Open {doc}`Install CE <installation>`.
 
