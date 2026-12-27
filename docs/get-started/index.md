@@ -40,6 +40,34 @@ If a model assigns a probability of about 70% to many cases, the event should oc
 
 See {doc}`Comparison with other methods <../compare>` for how CE relates to calibration, conformal prediction, and local explanation methods.
 
+(qs-first-browser-examples)=
+## Choose how to try CE
+
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Expert Hub — Inspect a prediction
+:link: qs-expert-lab
+:link-type: ref
+
+Follow the Diabetes example. Read a class probability and its bounds, then compare a factual rule with an alternative for the same case.
+:::
+
+:::{grid-item-card} Decision Lab — Make a decision
+:link: decision-lab-mission-control
+:link-type: ref
+
+Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do.
+:::
+
+::::
+
+{ref}`Browse the examples by prediction mode <qs-path-a>` or {doc}`read a worked example without opening an app <ce-by-example>`.
+
+### Continue in Python
+
+{doc}`Install CE <installation>` to run a guided example. If CE and its plotting extra (`viz`) are already installed, {ref}`skip to the Python tutorial imports <first-python-imports>`.
+
 ## What CE adds to a machine-learning workflow
 
 A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
@@ -71,37 +99,7 @@ See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty i
 
 <span id="key-capabilities"></span>
 
-(qs-first-browser-examples)=
-## Choose how to try CE
-
-::::{grid} 1 1 2 2
-:gutter: 3
-
-:::{grid-item-card} Expert Hub — Inspect a prediction
-:link: qs-expert-lab
-:link-type: ref
-
-Follow the Diabetes example. Read a class probability and its bounds, then compare a factual rule with an alternative for the same case.
-:::
-
-:::{grid-item-card} Decision Lab — Make a decision
-:link: decision-lab-mission-control
-:link-type: ref
-
-Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do.
-:::
-
-::::
-
-{ref}`Browse the examples by prediction mode <qs-path-a>` or {doc}`read a worked example without opening an app <ce-by-example>`.
-
-### Continue in Python
-
-{doc}`Install CE <installation>` to run a guided example. If CE and its plotting extra (`viz`) are already installed, {ref}`skip to the Python tutorial imports <first-python-imports>`.
-
-### Read a first result
-
-Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one prediction. Then use the {ref}`first-result checklist <first-result-interpretation-checklist>` to identify the output, its uncertainty, and what the alternative changes.
+<span id="read-a-first-result"></span>
 
 ## Further reading
 
@@ -110,7 +108,6 @@ Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one pr
 <span id="how-ce-relates-to-other-methods"></span>
 
 - {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
-- {ref}`How CE Works <how-ce-works>` for prediction modes, calibration methods, and assumptions.
 - {doc}`Integrate CE with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>` and use the {doc}`Task API Comparison <../practitioner/task_api_comparison>` to choose an interface.
 
 ```{toctree}
