@@ -44,6 +44,8 @@ Use a prediction and its uncertainty to make a decision in a teaching game.
 
 Prefer to follow one result without opening an app? {doc}`Read a worked example <ce-by-example>`.
 
+When you have a result, {ref}`read the explanation plots <reading-explanation-plots>` to make sense of the prediction and rules.
+
 ### Choose a guided example by mode
 
 | Prediction mode | Expert Hub | Decision Lab |
