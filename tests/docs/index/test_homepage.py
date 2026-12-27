@@ -1,6 +1,6 @@
 """Structural tests for the Beta homepage (``docs/index.md``).
 
-They pin the homepage of the five-section redesign: the agreed one-sentence
+They pin the topic-oriented homepage with audience-first sidebar: the one-sentence
 definition followed directly by a single Quick Start action, the four
 documentation cards (each with its own question), the STD-004 semantics
 pointer, four Project & Resources links (Project, Contribute, Glossary,
@@ -20,20 +20,20 @@ CSS = ROOT / "docs" / "_static" / "ce-home.css"
 CONF = ROOT / "docs" / "conf.py"
 
 DEFINITION = (
-    "Calibrated Explanations (CE) is an open-source Python library that provides\n"
-    "uncertainty-aware explanations of individual predictions from supervised\n"
-    "machine-learning models."
+    "Calibrated Explanations (CE) is an open-source Python library for calibrating "
+    "predictions from supervised machine-learning models, quantifying predictive "
+    "uncertainty, and explaining individual predictions."
 )
 LEARN = "Learn Calibrated Explanations"
 CARDS = [
     ("sections/understand-ce.html#ce-what-why", "CE: What &amp; Why",
      "What problem does CE address, and when is it useful?"),
-    ("sections/understand-ce.html#how-ce-works", "How CE Works",
+    ("sections/how-ce-works.html", "How CE Works",
      "How does the workflow produce calibrated outputs and explanations, and what assumptions matter?"),
-    ("sections/in-practice.html", "CE in Practice",
-     "Where can I follow an example, try CE in my browser, or use it in Python?"),
     ("sections/software-integration.html", "CE Software Architecture &amp; Integration",
-     "How can I integrate CE into an application or understand and extend its codebase?"),
+     "What does the CE package provide, and how can I integrate or extend it?"),
+    ("sections/in-practice.html", "CE in Practice",
+     "Who can use CE, for what purpose, and how can I try it or apply it to my data?"),
 ]
 RESOURCES = [
     ("sections/project-evolution.html", "Project"),
@@ -60,7 +60,7 @@ def hrefs(fragment: str, css_class: str) -> list[str]:
 
 def test_beta_notice_links_to_the_official_documentation() -> None:
     conf = CONF.read_text(encoding="utf-8")
-    assert "<strong>Beta Documentation</strong>" in conf
+    assert "<strong>Beta documentation</strong>" in conf
     assert '<a href="https://calibrated-explanations.readthedocs.io/">' in conf
 
 
@@ -71,10 +71,10 @@ def test_definition_is_followed_directly_by_one_quick_start_action() -> None:
     assert DEFINITION in hero
     assert hero.count("{button-ref}") == 1
     after_definition = hero.split(DEFINITION, 1)[1]
-    assert after_definition.lstrip().startswith(":::{container} ce-hero-actions")
+    assert after_definition.lstrip().startswith("::::{container} ce-hero-actions")
     assert (
-        "```{button-ref} get-started/try-in-browser\n:ref-type: doc\n:color: primary\n\n"
-        "Quick Start\n```" in hero
+        ":::{button-ref} get-started/try-in-browser\n:ref-type: doc\n:color: primary\n"
+        "Quick Start\n:::" in hero
     )
     assert "learn the CE workflow and read your first explanation" in hero
     assert "{doc}`Get started <get-started/index>`" in hero
@@ -136,3 +136,12 @@ def test_homepage_has_no_audit_wording_or_undefined_icons() -> None:
     used = set(re.findall(r"var\((--ce-i-[a-z]+)\)", page))
     defined = set(re.findall(r"(--ce-i-[a-z]+):", CSS.read_text(encoding="utf-8")))
     assert used <= defined, f"undefined icon tokens: {sorted(used - defined)}"
+
+
+def test_audience_and_reference_sidebar_routes_are_preserved() -> None:
+    page = text()
+    toctrees = "".join(re.findall(r"```\{toctree\}\n(.*?)```", page, re.DOTALL))
+    for target in ("get-started/index", "practitioner/index", "researcher/index",
+                   "contributor/index", "foundations/index", "tasks/index", "api/index",
+                   "plugins", "sections/project-evolution", "migration/index", "upgrade/index"):
+        assert target in toctrees

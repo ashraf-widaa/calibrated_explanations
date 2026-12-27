@@ -4,43 +4,86 @@
 
 Calibrated Explanations (CE) is an open-source Python library for calibrating predictions from supervised machine-learning models, quantifying predictive uncertainty, and explaining individual predictions.
 
-See what CE adds to a prediction, then try it in your browser.
-
 ::::{container} ce-hero-actions
-:::{button-ref} get-started/index
+:::{button-ref} get-started/try-in-browser
 :ref-type: doc
 :color: primary
-Open QuickStart
+Quick Start
 :::
 ::::
 
-<span id="explore-the-documentation"></span><span id="learn-calibrated-explanations"></span>
+**Quick Start:** learn the CE workflow and read your first explanation. No installation needed. The full path, from the definition to your own data, is in {doc}`Get started <get-started/index>`.
 
-## Start here
+<span id="explore-the-documentation"></span>
 
-- **Use CE in your work.** Open the {doc}`Practitioner Hub <practitioner/index>` for tutorials, interpretation, and guidance on your own data.
-- **Study or reproduce CE.** Open {doc}`Research and Reproducibility <researcher/index>` for publications and replication instructions.
-- **Contribute to CE.** Open the {doc}`Contributor hub <contributor/index>` for development setup, checks, and pull requests.
+## Learn Calibrated Explanations
 
-## Core references
+<nav class="ce-sections" aria-label="Documentation sections">
+  <a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">CE: What &amp; Why</span>
+    <span class="ce-section-desc">What problem does CE address, and when is it useful?</span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s2" href="sections/how-ce-works.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">How CE Works</span>
+    <span class="ce-section-desc">How does the workflow produce calibrated outputs and explanations, and what assumptions matter?</span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s4" href="sections/software-integration.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">CE Software Architecture &amp; Integration</span>
+    <span class="ce-section-desc">What does the CE package provide, and how can I integrate or extend it?</span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s3" href="sections/in-practice.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">CE in Practice</span>
+    <span class="ce-section-desc">Who can use CE, for what purpose, and how can I try it or apply it to my data?</span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+</nav>
 
-- {doc}`Shared Foundations <foundations/index>` for what CE adds, how its methods work, and what its uncertainty outputs mean.
-- {doc}`Tasks and capabilities <tasks/index>` for supported prediction modes and operations.
-- {doc}`API Reference <api/index>` for inputs, return types, and output formats.
+Guarantees are mode-specific. See {doc}`Calibrated interval semantics <foundations/concepts/calibrated_interval_semantics>`.
 
-## Companion projects
+Direct links: {doc}`Practitioner Hub <practitioner/index>` · {doc}`Research <researcher/index>` · {doc}`Contribute <contributor/index>` · {doc}`ML and statistical foundations <foundations/index>`.
 
-{doc}`Plugins <plugins>` · {doc}`Replication workflow <researcher/replication/index>`
+Core references: {doc}`Tasks and capabilities <tasks/index>` · {doc}`API Reference <api/index>`.
 
-<span id="project-resources"></span>
+## Project & Resources
 
-## Migration and project docs
+The project, how to contribute, the terms and the source code.
 
-{doc}`Project & Resources <sections/project-evolution>` · {doc}`Upgrade guides <upgrade/index>` · {doc}`Migration guides <migration/index>` · [GitHub repository](https://github.com/Moffran/calibrated_explanations) · [BSD 3-Clause License](https://github.com/Moffran/calibrated_explanations/blob/main/LICENSE)
+<nav class="ce-foot" aria-label="Project and resources">
+  <a class="ce-foot-item" href="sections/project-evolution.html">
+    <span class="ce-foot-icon" style="--ce-i: var(--ce-i-flag)" aria-hidden="true"></span>
+    <span><span class="ce-foot-title">Project</span><span class="ce-foot-sub">Research, development journey, roadmap, open questions, governance, license and support.</span></span>
+  </a>
+  <a class="ce-foot-item" href="contributor/index.html">
+    <span class="ce-foot-icon" style="--ce-i: var(--ce-i-code)" aria-hidden="true"></span>
+    <span><span class="ce-foot-title">Contribute</span><span class="ce-foot-sub">Contribute in 4 steps: set up, change, check, open a pull request.</span></span>
+  </a>
+  <a class="ce-foot-item" href="glossary/index.html">
+    <span class="ce-foot-icon" style="--ce-i: var(--ce-i-book)" aria-hidden="true"></span>
+    <span><span class="ce-foot-title">Glossary</span><span class="ce-foot-sub">Scientific and software terms, A–Z.</span></span>
+  </a>
+  <a class="ce-foot-item" href="https://github.com/Moffran/calibrated_explanations">
+    <span class="ce-foot-icon" style="--ce-i: var(--ce-i-cube)" aria-hidden="true"></span>
+    <span><span class="ce-foot-title">GitHub Repository</span><span class="ce-foot-sub">Source code, issues and contributions.</span></span>
+  </a>
+</nav>
+
+{doc}`Plugins <plugins>` · {doc}`Replication workflow <researcher/replication/index>` · {doc}`Upgrade guides <upgrade/index>` · {doc}`Migration guides <migration/index>` · [BSD 3-Clause License](https://github.com/Moffran/calibrated_explanations/blob/main/LICENSE)
 
 ## Commercial Services
 
-For customized CE solutions and commercial support, [contact Grejna AB](https://grejna.ai/#kontakt).
+<div class="ce-commercial">
+  <a class="ce-foot-item" href="https://grejna.ai/#kontakt">
+    <span class="ce-foot-icon" style="--ce-i: var(--ce-i-mail)" aria-hidden="true"></span>
+    <span><span class="ce-foot-title">Contact Grejna AB</span><span class="ce-foot-sub">For customized CE solutions and commercial support, separate from the open-source library and its license.</span></span>
+  </a>
+</div>
 
 ```{toctree}
 :hidden:
@@ -81,3 +124,9 @@ migration/index
 upgrade/index
 appendices/rtd_tier_map
 ```
+
+:::{container} ce-meta
+```{only} ce_beta
+CE Beta Documentation
+```
+:::
