@@ -4,14 +4,14 @@ Choose a Python example for your task, interpret its outputs, then apply and eva
 
 ## 1. Install
 
-Use {doc}`Installation <../get-started/installation>` for supported environments and optional plotting dependencies. If CE is already installed, choose a worked example below.
+Use {doc}`Install CE <../get-started/installation>` for supported environments and optional plotting dependencies. If CE is already installed, choose a worked example below.
 
 ## 2. Run the worked examples
 
 | Example | What you get |
 |---|---|
-| {doc}`Quick Start with the CE Library <../get-started/first-explanation-python>` | Your first calibrated prediction, factual explanation, and alternatives. Continue to regression after the first-result checkpoint. |
-| {doc}`Python quickstart <../get-started/quickstart>` | A shorter, single classification example (breast-cancer data), in about 10 minutes |
+| {doc}`First explanation in Python <../get-started/first-explanation-python>` | Your first calibrated prediction, factual explanation, and alternatives. Continue to regression after the first-result checkpoint. |
+| {doc}`Ten-minute classification example <../get-started/quickstart>` | A shorter, single classification example (breast-cancer data), in about 10 minutes |
 | {doc}`Classification tutorial <../get-started/quickstart_classification>` | Binary and multiclass classification, probabilities and their ranges, factual and alternative explanations |
 | {doc}`Regression tutorial <../get-started/quickstart_regression>` | Prediction intervals (interval regression) and threshold probabilities (thresholded regression) from one model |
 | {doc}`Guarded explanations tutorial <../get-started/quickstart_guarded>` | Explanations restricted to typical feature values |
@@ -52,7 +52,7 @@ Semantics and non-guarantees are documented in
 :maxdepth: 1
 :hidden:
 
-Python Quickstart <../get-started/quickstart>
+Ten-minute classification example <../get-started/quickstart>
 Apply Calibrated Explanations: The Practical Workflow <../get-started/apply-overview>
 Task API Comparison <task_api_comparison>
 CE in Practice <../sections/in-practice>
