@@ -2,40 +2,33 @@
 
 <span id="get-started-with-calibrated-explanations"></span>
 
-Calibrated Explanations (CE) is an open-source Python library for calibrating predictions from supervised machine-learning models, quantifying their uncertainty, and explaining individual results. You can fit a scikit-learn-compatible model through CE or supply a fitted one, then calibrate its outputs on separate, held-out labelled data.
+CE helps you answer three questions about a model’s predictions: Are the probabilities reliable? How uncertain is the result? What drives this particular prediction?
 
-For binary or multiclass classification, CE reports class probabilities with bounds. For regression, it reports either a numerical prediction with a prediction interval or a probability with bounds for a defined event. Factual explanations show how observed feature conditions contribute to the calibrated output. Alternative explanations show how the output and its uncertainty change under different feature conditions. You can also calibrate within predefined groups, combine conditions into rules, and filter alternatives where supported.
+{ref}`Try CE in your browser <qs-first-browser-examples>` to see these ideas in an example.
 
-## Choose how to try CE
+<span id="why-calibrate-and-explain-predictions"></span>
 
-::::{grid} 1 1 2 2
-:gutter: 3
+## What does CE provide?
 
-:::{grid-item-card} Try CE in your browser
-:link: qs-path-a
-:link-type: ref
+### Calibration · Are the predicted probabilities reliable?
 
-Choose Expert Hub or Decision Lab. Explore on your own or follow a guided example by prediction mode.
-:::
+If a model assigns a probability of about 70% to many cases, the event should occur in about 70% of those cases. **Probability calibration** aims to bring predicted probabilities into agreement with observed outcome frequencies. CE calibrates the model’s outputs using labelled data held out from training, then uses those outputs to explain individual predictions.
 
-:::{grid-item-card} Install CE
-:link: installation
-:link-type: doc
+### Uncertainty · How much does the prediction tell us?
 
-Set up CE 1.1.3, then follow a Python example, apply CE to your own data, or adapt an existing SHAP or LIME workflow.
-:::
+**Predictive uncertainty** helps you interpret a prediction beyond its point estimate. CE reports it in a form that matches your question:
 
-::::
+- **How likely is a class or event?** CE reports an estimated probability with lower and upper bounds. For example, an estimate of 70% with bounds of 45% and 85% spans both sides of a 60% decision threshold.
+- **What numerical outcome should I expect?** CE reports a prediction interval in the same units as the outcome. For example, a house value prediction of $300,000 might come with an interval of $260,000 to $350,000.
 
-**CE and its plotting extra (`viz`) already installed?** {ref}`Skip to the Python tutorial imports <first-python-imports>`.
+### Explanations · What drives the prediction?
 
-## Why calibrate and explain predictions?
+**Global explanations** describe patterns across many cases, such as how a model’s average prediction varies with a feature. **Local explanations** focus on one prediction. CE provides two complementary types of local explanation:
 
-When a machine-learning prediction informs a decision, three questions matter. Do the model’s probabilities match observed outcome frequencies? How uncertain is this prediction? Which feature conditions contribute to it? **Probability calibration** addresses reliability across cases. If a model assigns well-calibrated probabilities near 70% to many cases, the event should occur in about 70% of those cases. A **local explanation** helps readers understand the model's output for one case.
+- **Factual explanations** show how the observed feature conditions contribute to the calibrated prediction. A signed rule weight indicates the direction of each contribution and comes with uncertainty bounds.
+- **Alternative explanations** show what the calibrated model predicts under a different feature condition and report the associated uncertainty.
 
-```{dropdown} New to training, calibration, or test data?
-See {doc}`Machine-Learning Essentials <ml-foundations>` for features, labels, and data splits. The {doc}`calibration methods guide <../foundations/concepts/calibration_methods>` explains how CE calibrates outputs for each task.
-```
+See {doc}`Comparison with other methods <../compare>` for how CE relates to calibration, conformal prediction, and local explanation methods.
 
 ## What CE adds to a machine-learning workflow
 
@@ -66,13 +59,35 @@ The **task** is what your model predicts: a class or a numerical value. The **mo
 
 See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
 
-## Key capabilities
+<span id="key-capabilities"></span>
 
-A **capability** is an operation you use once the model has been calibrated.
+(qs-first-browser-examples)=
+## Choose how to try CE
 
-- **Predict with uncertainty.** Use the calibrated output and its mode-specific bounds or interval.
-- **Explain the observed case.** Factual rules show how observed feature conditions contribute to an individual prediction through signed weights with uncertainty bounds.
-- **Explore alternatives.** Alternative rules show the calibrated prediction and its uncertainty under different feature conditions.
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Expert Hub — Inspect a prediction
+:link: qs-expert-lab
+:link-type: ref
+
+Follow the Diabetes example. Read a class probability and its bounds, then compare a factual rule with an alternative for the same case.
+:::
+
+:::{grid-item-card} Decision Lab — Make a decision
+:link: decision-lab-mission-control
+:link-type: ref
+
+Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do.
+:::
+
+::::
+
+{ref}`Browse the examples by prediction mode <qs-path-a>` or {doc}`read a worked example without opening an app <ce-by-example>`.
+
+### Continue in Python
+
+{doc}`Install CE <installation>` to run a guided example. If CE and its plotting extra (`viz`) are already installed, {ref}`skip to the Python tutorial imports <first-python-imports>`.
 
 ### Read a first result
 
@@ -80,9 +95,7 @@ Follow {doc}`CE by Example <ce-by-example>` to read all three outputs for one pr
 
 ## Further reading
 
-### How CE relates to other methods
-
-See {doc}`Comparison with other methods <../compare>` for how CE relates to probability calibration, conformal prediction, and local explainers.
+<span id="how-ce-relates-to-other-methods"></span>
 
 - {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
 - {ref}`How CE Works <how-ce-works>` for prediction modes, calibration methods, and assumptions.
