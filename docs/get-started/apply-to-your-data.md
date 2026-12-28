@@ -99,6 +99,29 @@ CE detects that the model is already trained, so you calibrate it directly;
 the model itself is not changed. To let CE train it, wrap an untrained model
 and call `explainer.fit(x_proper, y_proper)` first.
 
+### If your data include categorical features
+
+Numeric category codes are labels, not measurements on an ordered scale.
+When your fitted model already accepts those codes, provide the corresponding
+feature indices to CE during calibration. For example, if column `colour`
+contains the codes 0, 1 and 2, the calibration call for that dataset could be:
+
+```python
+colour_index = feature_names.index("colour")
+explainer.calibrate(
+    x_cal, y_cal,
+    feature_names=feature_names,
+    categorical_features=[colour_index],
+    categorical_labels={colour_index: {0: "red", 1: "green", 2: "blue"}},
+)
+```
+
+This is an illustrative variation, not a step to run on the breast-cancer
+example above. Use the actual codes and column indices for your model. The
+metadata describes categorical features to CE; it does not replace the
+estimator's preprocessing or encoding. Keep the same encoding and feature
+order for training, calibration and explanation.
+
 ## 4. Get calibrated predictions with ranges
 
 ```python

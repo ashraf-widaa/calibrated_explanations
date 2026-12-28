@@ -33,6 +33,8 @@ python -m pip install "calibrated-explanations[viz]==1.1.3"
 ```
 
 {ref}`Verify the installation and continue <verify-ce-installation>`.
+For the exact direct dependency versions reported by Reviewer 1, see
+{ref}`the optional reviewer classification environment <reviewer-classification-environment>`.
 
 ### Base package and optional extras
 

@@ -1,0 +1,7 @@
+# Direct dependencies reported by Reviewer 1 for classification (Linux, Python 3.12.16).
+# Not a transitive lockfile; not independently retested for the housing examples.
+calibrated-explanations[viz]==1.1.3
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2

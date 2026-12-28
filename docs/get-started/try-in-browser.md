@@ -123,8 +123,16 @@ were checked on 19 November 2026.
    change the predicted class. An alternative describes how the model responds, not what
    would happen to the patient. See {ref}`Read explanation plots <reading-explanation-plots>` for help reading the outputs.
 
+**Read the captured result.** Screenshot 2 reports a positive-class probability
+of 0.7448 with lower and upper values 0.7273 and 0.7959. The rule
+`plas > 139.50` has weight +0.517 (range 0.510 to 0.538), while
+`skin <= 32.50` has weight −0.035. In screenshot 3, the alternative
+`plas < 147.50` reports probability 0.2719 (0.2487 to 0.2811), a change of
+−0.4729. These are captured example values, not results from a new run.
+
 The Expert Hub uses its own copies of the data, with short feature names such as `plas`
-(glucose) and `MedInc` (median income). Its numbers are not meant to match those in the
+(plasma glucose), `skin` (skin-fold thickness) and `MedInc` (median income).
+Its numbers are not meant to match those in the
 {doc}`Python walkthrough <first-explanation-python>`.
 
 (expert-hub-housing)=

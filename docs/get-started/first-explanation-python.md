@@ -26,6 +26,23 @@ Run one Diabetes classification case from setup to a calibrated prediction, a fa
 
 **Version and verification.** The installation guide targets CE 1.1.3. The documented classification outputs were reproduced in a separate Linux check using CE 1.1.3 and scikit-learn 1.8.0. The full walkthrough, including the housing outputs, still needs verification in the same pinned environment. Record your CE and scikit-learn versions when comparing results.
 
+(reviewer-classification-environment)=
+### Optional: reproduce the reviewer's classification environment
+
+Reviewer 1 reported a successful classification run on Linux with Python
+3.12.16 and the direct dependency versions in
+{download}`requirements-reviewer1.txt <try_assets/requirements-reviewer1.txt>`.
+With that Python version, create and activate a separate virtual environment,
+then run:
+
+```bash
+python -m pip install -r requirements-reviewer1.txt
+```
+
+This records the reported direct dependencies; it is not a complete
+transitive lockfile or an independently retested environment. Reviewer 1 did
+not verify the housing regression walkthrough in this environment.
+
 ## Step 2. Install Calibrated Explanations
 
 <span id="step-2-install-ce"></span>
@@ -305,7 +322,8 @@ The second case is **regression**: the target is a number, the median house valu
 California district, in **US dollars**. The steps are the same: load, split, train,
 calibrate, predict, explain. The numeric codes for `ocean_proximity` represent
 categories, so a rule that splits those codes does not describe an ordered
-physical quantity. For an application, configure categorical features explicitly.
+physical quantity. For an application, configure categorical features explicitly; see the
+{doc}`own-data guide <apply-to-your-data>` for a categorical calibration example.
 
 ```python
 house = pd.read_csv(DATA + "reg/housing.csv", sep=";").dropna()
