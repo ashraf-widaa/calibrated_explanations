@@ -46,5 +46,4 @@ data), {doc}`../foundations/how-to/integrate_with_pipelines` and the
 :maxdepth: 1
 
 Python walkthrough <../get-started/quickstart_walkthrough>
-Guarded explanations tutorial <../get-started/quickstart_guarded>
 ```

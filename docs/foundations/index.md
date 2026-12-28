@@ -4,7 +4,7 @@
 
 <span id="essential-foundations"></span>
 
-Use these guides to understand how CE works and what its outputs mean.
+Use these guides to understand why CE exists, how it works, and what its outputs mean. Start with {doc}`CE: What & Why <../sections/understand-ce>`, then follow {doc}`How CE Works <../sections/how-ce-works>` as you need more detail.
 
 ## Orientation and beginner foundations
 
@@ -13,10 +13,6 @@ prediction. Training, calibration and evaluation data have different roles;
 {doc}`machine-learning essentials <../get-started/ml-foundations>` introduces
 them. The {doc}`glossary <../glossary/index>` supplies short definitions.
 
-## Practical understanding and interpretation
-
-Use the {doc}`interpretation guide <how-to/interpret_explanations>` to read a calibrated prediction, a factual rule, or an alternative in a plot or Python result.
-
 ## Scientific and statistical foundations
 
 The statistical meaning of an output depends on its calibration construction.
@@ -24,6 +20,10 @@ The statistical meaning of an output depends on its calibration construction.
 conformal predictive systems. Prediction bounds, target intervals and
 explanation-weight ranges must be distinguished; their assumptions and open
 qualifications are collected in {doc}`concepts/calibrated_interval_semantics`.
+
+## Practical understanding and interpretation
+
+Use the {doc}`interpretation guide <how-to/interpret_explanations>` to read a calibrated prediction, a factual rule, or an alternative in a plot or Python result.
 
 ## Software architecture and reference
 
@@ -39,10 +39,10 @@ scientific explanations: see {doc}`governance/index`, also listed under
 :hidden:
 :maxdepth: 1
 
-Machine-Learning Essentials <../get-started/ml-foundations>
-More Concepts <concepts/index>
 What & Why <../sections/understand-ce>
+Machine-Learning Essentials <../get-started/ml-foundations>
 How CE Works <../sections/how-ce-works>
+More Concepts <concepts/index>
 Architecture <concepts/architecture>
 How-to guides <how-to/index>
 ```
