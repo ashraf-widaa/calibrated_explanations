@@ -89,7 +89,24 @@ Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:
-:maxdepth: 2
+:maxdepth: 1
 
+Software Overview & Versions <software-overview-versions>
+Architecture <../foundations/concepts/architecture>
+Explanation structures <../foundations/concepts/explanation_structures>
+Task API comparison <../practitioner/task_api_comparison>
+Integrate with pipelines <../foundations/how-to/integrate_with_pipelines>
 Consume Calibrated Explanations Output <../integrate/consume-output>
+Safe defaults for production <../foundations/how-to/safe-defaults>
+Runtime configuration <../foundations/how-to/configure_runtime>
+Runtime performance <../foundations/how-to/tune_runtime_performance>
+Performance tuning <../practitioner/performance-tuning>
+Parallel execution <../practitioner/advanced/parallel_execution_playbook>
+Configure telemetry <../foundations/how-to/configure_telemetry>
+Use plugins <../practitioner/advanced/use_plugins>
+Modality plugins <../practitioner/advanced/modality-plugins>
+Plugin Contract <../contributor/plugin-contract>
+Extending Guides <../contributor/extending/guides/index>
+Advanced Plugin Wiring <../contributor/extending/plugin-advanced-contract>
+Troubleshooting <../get-started/troubleshooting>
 ```

@@ -95,9 +95,6 @@ match {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_in
 :maxdepth: 1
 :hidden:
 
-Plugin Contract <plugin-contract>
-Extending Guides <extending/guides/index>
-Advanced Plugin Wiring <extending/plugin-advanced-contract>
 Advanced Contributor Tooling <extending/advanced>
 Notebook Policy <notebook_policy>
 Performance Harness <performance_harness>
@@ -105,5 +102,4 @@ Reject Policy Usage <reject_policy_usage>
 Agent Skill Catalogue <agent_skills>
 CE-First Agent Guide <../get-started/ce_first_agent_guide>
 AI Agent Setup <../get-started/copilot-setup>
-Software Architecture & Integration <../sections/software-integration>
 ```

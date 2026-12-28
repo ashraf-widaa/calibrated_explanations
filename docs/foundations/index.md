@@ -21,9 +21,13 @@ conformal predictive systems. Prediction bounds, target intervals and
 explanation-weight ranges must be distinguished; their assumptions and open
 qualifications are collected in {doc}`concepts/calibrated_interval_semantics`.
 
+{doc}`More scientific concepts <concepts/index>` provides further theory.
+
 ## Practical understanding and interpretation
 
 Use the {doc}`interpretation guide <how-to/interpret_explanations>` to read a calibrated prediction, a factual rule, or an alternative in a plot or Python result.
+
+Browse the {doc}`practical how-to guides <how-to/index>` by objective.
 
 ## Software architecture and reference
 
@@ -34,15 +38,3 @@ Read the {doc}`architecture guide <concepts/architecture>` to see how CE’s com
 Release, testing and documentation policies are kept separate from the
 scientific explanations: see {doc}`governance/index`, also listed under
 *Project* in the sidebar.
-
-```{toctree}
-:hidden:
-:maxdepth: 1
-
-What & Why <../sections/understand-ce>
-Machine-Learning Essentials <../get-started/ml-foundations>
-How CE Works <../sections/how-ce-works>
-More Concepts <concepts/index>
-Architecture <concepts/architecture>
-How-to guides <how-to/index>
-```

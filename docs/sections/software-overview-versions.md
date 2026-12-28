@@ -31,8 +31,4 @@ the {doc}`v1.0.0 upgrade checklist <../upgrade/v1.0.0-upgrade-checklist>`,
 the {doc}`Explanation Schema v1 freeze <../schema_v1>` and the
 [release notes](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md).
 
-```{toctree}
-:maxdepth: 1
-
-../appendices/changelog_links
-```
+See {doc}`Changelog and release references <../appendices/changelog_links>` in Project & Resources.

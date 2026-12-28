@@ -34,15 +34,3 @@ deployment. For other audiences and entry points, see {doc}`CE in Practice
 <../sections/in-practice>`.
 Semantics and non-guarantees are documented in
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
-
-```{toctree}
-:maxdepth: 1
-:hidden:
-
-Ten-minute classification example <../get-started/quickstart>
-Apply Calibrated Explanations: The Practical Workflow <../get-started/apply-overview>
-Task API Comparison <task_api_comparison>
-CE in Practice <../sections/in-practice>
-Interpret Results <../foundations/how-to/interpret_explanations>
-Apply CE to your own data <../get-started/apply-to-your-data>
-```

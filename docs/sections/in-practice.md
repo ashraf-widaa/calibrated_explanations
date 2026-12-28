@@ -90,7 +90,12 @@ Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:
-:maxdepth: 2
+:maxdepth: 1
 
 Task Tutorials <../tutorials/index>
+Interpret Results <../foundations/how-to/interpret_explanations>
+Practical workflow <../get-started/apply-overview>
+Apply CE to your own data <../get-started/apply-to-your-data>
+Evaluate CE <../practitioner/evaluate_ce>
+How-to guides <../foundations/how-to/index>
 ```

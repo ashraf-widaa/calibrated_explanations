@@ -45,6 +45,8 @@ and exact signatures in the {doc}`API reference <../../api/index>`.
 
 ## Deploy and operate
 
+For the technical navigation route, see {doc}`Software Architecture & Integration <../../sections/software-integration>`. The links below remain available from the practical guide.
+
 - {doc}`integrate_with_pipelines`: scikit-learn pipelines and fitted
   preprocessing.
 - {doc}`safe-defaults`: recommended settings for production deployments.
@@ -81,19 +83,9 @@ export_explanations
 conditional_calibration
 out_of_bag_calibration
 ../../practitioner/advanced/normalization-guide
-../../practitioner/evaluate_ce
 ../../practitioner/advanced/reject-policy
 ../../practitioner/playbooks/ensured-explanations
 ../../practitioner/playbooks/decision-policies
-integrate_with_pipelines
-safe-defaults
-configure_runtime
-tune_runtime_performance
-../../practitioner/performance-tuning
-../../practitioner/advanced/parallel_execution_playbook
-configure_telemetry
-../../practitioner/advanced/use_plugins
-../../practitioner/advanced/modality-plugins
 ../../practitioner/playbooks/eu-ai-act-compliance
 ../../practitioner/playbooks/eu-data-liability-compliance
 ```

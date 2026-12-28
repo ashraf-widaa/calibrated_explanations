@@ -133,6 +133,8 @@ After either route, {ref}`interpret your first result <first-result-interpretati
 
 ## Further reading
 
+- Continue with the {doc}`classification <quickstart_classification>`, {doc}`regression <quickstart_regression>`, or {doc}`guarded explanations <quickstart_guarded>` tutorial. For installation or runtime issues see {doc}`Troubleshooting <troubleshooting>`.
+
 - Use the {doc}`Quick API <quick_api>` for common calls or the {doc}`60-second workflow guide <ce-tasks-and-modes>` to choose a task and mode.
 
 <span id="how-ce-relates-to-other-methods"></span>
@@ -150,8 +152,4 @@ Entry-point tier: Tier 1.
 
 Try CE in your browser <try-in-browser>
 Install CE <installation>
-Classification quickstart <quickstart_classification>
-Regression quickstart <quickstart_regression>
-Guarded explanations <quickstart_guarded>
-Troubleshooting <troubleshooting>
 ```

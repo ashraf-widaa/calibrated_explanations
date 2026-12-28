@@ -47,5 +47,9 @@ data), {doc}`../foundations/how-to/integrate_with_pipelines` and the
 :hidden:
 :maxdepth: 1
 
+Ten-minute classification example <../get-started/quickstart>
 Python walkthrough <../get-started/quickstart_walkthrough>
+Classification tutorial <../get-started/quickstart_classification>
+Regression tutorial <../get-started/quickstart_regression>
+Guarded explanations tutorial <../get-started/quickstart_guarded>
 ```

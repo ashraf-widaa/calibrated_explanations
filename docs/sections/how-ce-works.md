@@ -35,8 +35,10 @@ Entry-point tier: Tier 1.
 :hidden:
 :maxdepth: 1
 
+Machine-learning essentials <../get-started/ml-foundations>
 The Calibrated Explanations Workflow <../foundations/concepts/ce_workflow>
 Calibration by Task <../foundations/concepts/calibration_methods>
 Factual and Alternative Explanations <../foundations/concepts/alternatives>
+More scientific concepts <../foundations/concepts/index>
 Guarantees and Limits by Mode <../foundations/concepts/calibrated_interval_semantics>
 ```
