@@ -42,4 +42,4 @@ See {doc}`Guarantees and limits by mode <foundations/concepts/calibrated_interva
 (wic-compare)=
 ## Comparison and next steps
 
-Read [How CE relates to other methods](get-started/index.md#how-ce-relates-to-other-methods) or go to {ref}`Read explanation plots <reading-explanation-plots>`.
+Read {doc}`How CE relates to other methods <compare>` or go to {ref}`Read explanation plots <reading-explanation-plots>`.
