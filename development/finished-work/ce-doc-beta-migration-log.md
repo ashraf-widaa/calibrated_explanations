@@ -83,3 +83,78 @@ Completed the branch-only design baseline by recording the agreed reader-facing 
 - [CE technical architecture](ce-doc-technical-architecture.md): current/target source organization; navigation mapping; dependencies; compatibility; verification; TA-01–TA-10 acceptance mapping.
 
 Both specifications explicitly map ISO/IEC/IEEE 26514:2022 (public scope), Diátaxis, Docs as Code, CE STD-004 and ADR-012/ADR-021 to concrete design decisions and evidence. External guidance does not establish formal compliance or override existing CE policy. Checked the current entry-page sources, build configuration, active STD-004 and accepted ADR texts against the design; open/partial verification is identified. No public-docs sources, runtime, site, CI, settings or release plan changed; the existing build results are historical, not a fresh full build. The design record commit is available in this file's Git history (not self-referenced). Future migration entries should cite the applicable IA/TA checks and reviewer disposition. Full conformance review, live RTD preview and clean full-repository checks remain pending.
+
+## Pillar 2 — source comparison and technical-content reconciliation (28 December 2026)
+
+Scope: next incremental enhancement following IA-03, IA-05, TA-01–TA-08. Verified against official main `c0e336558687d81cee6e24237a1248c4fbaddb28` and beta `2180b6d672be8bdd1d3392df53b2290dd9b51880` before this change. Both recursive trees returned `truncated=false`. The selected software, interface, task, and extension-related inventory below comprises **44 beta files: seven identical, 27 changed and ten beta-only**, by same-path blob identity. Beta-only does not imply a new topic; e.g., the moved architecture page has an official counterpart. This is a scoped inventory, not all docs, nor a complete semantic diff of each changed file. Audit the remaining dependencies per slice. Candidate paths do not authorize a move, delete, or change in policy.
+
+### File-by-file ownership and disposition
+
+Paths relative to `docs/`. Comparison status is at the pre-change baseline.
+
+| Current beta path | Compared with official | Recommendation / destination |
+|---|---|---|
+| `api/calibrated_explainer.md` | changed | Retain API contracts; verify beta/official signature differences. |
+| `api/cli.md` | identical | Retain public CLI reference. |
+| `api/exceptions.md` | beta-only | Retain beta public exceptions reference; distinguish from validation concepts. |
+| `api/index.md` | changed | Retain API root; review generated-reference hierarchy. |
+| `api/plugins.md` | changed | Retain registry interface reference. |
+| `api/serialization.md` | identical | Retain serialization reference. |
+| `api/visualization.md` | changed | Retain visualization contracts; link from practice. |
+| `contributor/extending/advanced.md` | changed | Retain contributor path pending governance review; cross-link extensibility. |
+| `contributor/extending/guides/index.md` | changed | Retain contributor guides; review overlaps without merging contracts. |
+| `contributor/extending/plugin-advanced-contract.md` | changed | Retain advanced contract, cross-link extensibility; policy/path review before move. |
+| `contributor/plugin-contract.md` | changed | Retain canonical contributor plugin contract; cross-link extensibility. |
+| `foundations/concepts/architecture.md` | changed | Legacy route; canonical software/architecture/index.md already exists. |
+| `foundations/concepts/error_handling.md` | identical | Candidate api/errors-validation.md; reconcile with api/exceptions.md without losing validation how-to/concepts. |
+| `foundations/concepts/explanation_structures.md` | changed | Candidate software/architecture/explanation-structures.md; internal implementation, not public API. |
+| `foundations/concepts/parameter-reference.md` | changed | Candidate api/parameters.md; preserve semantic distinctions, anchors and aliases. |
+| `foundations/concepts/telemetry.md` | identical | Existing orphan pointer to foundations/governance/optional_telemetry; retain legacy route. |
+| `foundations/how-to/configure_runtime.md` | changed | Candidate software/configuration/runtime.md; content reconciliation in this stage before move. |
+| `foundations/how-to/configure_telemetry.md` | changed | Candidate software/configuration/telemetry.md; link governance provenance and version-specific plugin dependencies. |
+| `foundations/how-to/integrate_with_pipelines.md` | changed | Candidate software/integration/pipelines.md; retain fitted-array compatibility and data-split corrections. |
+| `foundations/how-to/safe-defaults.md` | identical | Candidate software/configuration/production-defaults.md; check security/trust and version assumptions. |
+| `foundations/how-to/tune_runtime_performance.md` | changed | Candidate software/configuration/runtime-performance.md; content reconciliation in this stage. |
+| `foundations/reference/api.md` | changed | Retain generated toctree; review consolidation under api/ without duplicating generated stubs. |
+| `foundations/reference/index.md` | changed | Retain for now; reference router, coordinate any consolidation with api/. |
+| `integrate/consume-output.md` | beta-only | Candidate software/integration/consume-output.md; retain schema guidance, verify example and older pinned data dependency. |
+| `plugins.md` | changed | Retain companion package catalog and root navigation; cross-link extensibility. |
+| `practitioner/advanced/modality-plugins.md` | changed | Candidate software/extensibility/modality-plugins.md; preserve audience route and external plugin version notes. |
+| `practitioner/advanced/parallel_execution_playbook.md` | identical | Candidate software/configuration/parallel-execution.md; distinguish playbook from configuration reference. |
+| `practitioner/advanced/use_plugins.md` | changed | Candidate software/extensibility/use-plugins.md; preserve practitioner links and trust model. |
+| `practitioner/performance-tuning.md` | changed | Candidate software/configuration/performance-tuning.md; reconcile scope with runtime enablement guide; no promotion of experimental features. |
+| `practitioner/task_api_comparison.md` | identical | Candidate software/integration/choosing-an-interface.md; compare public wrapper/direct lifecycle, verify example and avoid duplicating API reference. |
+| `schema_v1.md` | changed | Retain canonical serialized output contract and versioned URL; no parallel copy. |
+| `sections/development-integration.md` | beta-only | Retain orphan routing page; update links when destinations move. |
+| `sections/maintenance-support.md` | beta-only | Retain orphan route; link troubleshooting, upgrade, migration rather than duplicate. |
+| `sections/software-foundations.md` | beta-only | Retain orphan routing page; links to canonical software pages. |
+| `sections/software-integration.md` | beta-only | Retain legacy redirect to software/index.md. |
+| `sections/software-overview-versions.md` | beta-only | Retain legacy redirect to software/overview-versions.md. |
+| `software/architecture/index.md` | beta-only | Implemented canonical architecture; official counterpart at foundations/concepts/architecture.md. |
+| `software/index.md` | beta-only | Implemented canonical software landing. |
+| `software/overview-versions.md` | beta-only | Implemented canonical software version overview. |
+| `tasks/capabilities.md` | changed | Retain shared capability reference and current root route; verify version-specific capabilities. |
+| `tasks/classification.md` | changed | Retain shared task reference/workflow; link from practice, review Tier 2 vs reference purpose before moving. |
+| `tasks/index.md` | changed | Retain task/capability navigation. |
+| `tasks/probabilistic_regression.md` | changed | Retain shared task reference/workflow and event semantics. |
+| `tasks/regression.md` | changed | Retain shared task reference/workflow and percentile semantics. |
+
+### Findings requiring content reconciliation before further moves
+
+- Runtime config and runtime performance guides contained contradictory descriptions of invalid tokens as both ignored and errors, and the redaction description understated its key-based limits. Official main provides more explicit detail. Source comparison confirms **identical blobs** for `api/config.py`, `cache/cache.py`, `parallel/parallel.py`, `core/config_manager.py`, and `utils/redaction.py` under `src/calibrated_explanations/`; config manager and redaction unit tests also have identical blobs, while `tests/unit/core/test_perf_env_tokens.py` differs. Do not infer full test parity.
+- Corrected the two beta how-to pages in place: since v1.1.0 malformed cache/parallel tokens raise `ConfigurationError`, unlike earlier behavior; distinguish unknown variable names; added four checked examples, clarified nested key and schema-marked redaction and ordinary-key/free-text limitations. Preserved beta-specific singleton and cross-link guidance. No source code or configuration changed. Remaining official details (including additional token/entry point examples, auto strategy and diagnostics detail) require a scoped review rather than blanket copying.
+- The beta pipeline guide improves fitted-model array compatibility, positional preprocessing, and separation of training/calibration/test data relative to official. Preserve these improvements. The beta-only JSON consumer guide uses a dataset pinned in the older `ashraf-widaa/ce_doc_beta` repository and a version-captured output; verify availability, data license/provenance, schema and reproducibility before migration; do not silently repoint data or change captured results.
+- Both integration guides lack explicit STD-004 entry-point tier labels and a full applicable workflow semantics note. The integration move should add the scoped Tier 2 pattern (including prerequisites/assumptions/guarantees/non-guarantees/feature-level limits and canonical internal links) and validate the runnable example, not treat file relocation as compliance.
+- Explanation-structures beta text appropriately distinguishes private implementation from public use. Parameter reference has refined guard versus reject distinctions and threshold boundaries. Preserve verified beta corrections. The performance guide retains experimental feature-filtering scope; do not promote optional FAST behavior.
+- Plugin catalog lacks the original official Tier 1 label in the beta. Review with STD-004 and the trust/companion package boundary. Contributor contract and generated API reference are separate authority concerns: link them instead of duplicate text.
+
+### Recommended next bounded slice (proposal, not implemented)
+
+Create `software/integration/` with a concise Tier 1 index and three independent task-oriented topics over time: choosing an interface, integrating pipelines, and consuming structured outputs. First migrate the **two** integration guides only, preserving old paths/anchors and beta changes. Inventory existing links from software landing, tutorials, onboarding, practitioner playbooks, contributor extending guides, API and how-to routes; update relevant tests and check the whole repository for references missed by the partial snapshot. Keep interface comparison in place pending its separate content review. Then tackle architecture internals, API reference ownership, configuration/performance and extensibility slices. Confirm this more detailed mapping before moving additional sources.
+
+### Verification for this reconciliation
+
+- Local partial snapshot with `PYTHONPATH=src`: direct `CacheConfig.from_env`/`ParallelConfig.from_env` probes on four invalid settings verified `ConfigurationError` and the variable/token fields; nested redaction probe verified case-insensitive key matching, ordinary-key value retention and original object unchanged. Static inspected matching config export/sensitive schema code. No real secrets used.
+- Strict local incremental HTML (`CE_DOCS_BETA=true python -m sphinx -W --keep-going -b html docs <build-html>`): passed; 169 rendered pages, zero broken internal links and zero removed baseline pages via repository checker.
+- Targeted software migration and pillar navigation tests: 28 passed. Partial docs test subset (excluding the unavailable-helper navigation module): 302 passed, 42 failed; same failing case IDs as the previous 298/42 run, four added compatibility tests now included. No claim of full CI or unit suite pass.
+- Source paths remain unchanged in this stage. Live RTD, external linkcheck, full STD-004 review, clean full-checkout tests and future migration remain pending. Upstream, site and PR preparation unchanged. The commit for this entry is in Git history.

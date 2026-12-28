@@ -142,12 +142,21 @@ position, so ``CE_PARALLEL=threads,1`` and ``CE_PARALLEL=1,threads`` are
 equivalent. When a list holds more than one enable/disable label, the last one
 wins.
 
-A token that matches none of these, for example the typo in
-``CE_PARALLEL=enable,thread``, is ignored and CE emits a ``UserWarning`` plus an
-INFO log naming the variable and the token. From v1.1.0 such tokens raise
-``ConfigurationError``. A ``key=value`` directive whose value is not a number,
-such as ``workers=two``, and ``granularity=feature`` already raise
-``ConfigurationError``.
+Since v1.1.0 (#225), unrecognised tokens raise ``ConfigurationError``
+instead of being ignored with a warning as in v1.0.2. The error details
+identify the environment variable (``env_var``) and the offending ``token``.
+A disable label does not excuse an invalid token.
+
+| Invalid setting | Reason |
+|---|---|
+| ``CE_PARALLEL=enable,thread`` | Use ``threads`` rather than ``thread``. |
+| ``CE_CACHE=on,threads`` | ``threads`` belongs to ``CE_PARALLEL``. |
+| ``CE_CACHE=off,bogus`` | An invalid token still fails when caching is disabled. |
+| ``CE_PARALLEL=threads,force_serial=maybe`` | Use an accepted enable/disable label. |
+
+Non-numeric values for numeric directives (such as ``workers=two``) and
+``granularity=feature`` also raise ``ConfigurationError``. Unknown environment
+variable names are a separate case; see {doc}`configure_runtime`.
 
 ## What is guaranteed and what is a hint
 

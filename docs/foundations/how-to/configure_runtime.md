@@ -85,10 +85,12 @@ programmatic-only for this release cycle.
 Unknown `CE_*` variables emit a `UserWarning` rather than aborting, because
 environment namespaces can contain stale or mistyped settings.
 
-Unrecognised *tokens inside* `CE_CACHE` or `CE_PARALLEL` are ignored and emit a
-`UserWarning` plus an INFO log naming the variable and the token; from v1.1.0
-they raise `ConfigurationError`. The accepted tokens are listed in
-{doc}`tune_runtime_performance`.
+Unrecognised *tokens inside* `CE_CACHE` or `CE_PARALLEL` differ from unknown
+environment variable names. Since v1.1.0, an invalid token raises
+`ConfigurationError`, with `env_var` and `token` in its details; v1.0.2
+ignored such tokens with a warning. For example, `CE_PARALLEL=enable,thread`
+and `CE_CACHE=on,threads` fail. Correct the token or move it to the appropriate
+variable; see {doc}`tune_runtime_performance` for accepted settings.
 
 ## pyproject.toml sections
 
@@ -190,9 +192,14 @@ for key, value in snapshot.values.items():
     print(f"  {key}: {value!r}  [{source}]")
 ```
 
-Secret-like keys (passwords, tokens, API keys, credentials) are automatically
-redacted to `"<redacted>"`. Schema-marked sensitive plugin config values are
-also redacted when a plugin config schema is supplied.
+Secret-like keys (such as passwords, tokens, API keys and credentials) are
+matched case-insensitively at every depth of nested mappings and lists.
+Their values appear as `"<redacted>"`. When a plugin config schema is supplied,
+keys marked `"sensitive": True` are also redacted in effective plugin config and
+the raw environment and pyproject plugin config snapshots. The configuration
+itself is not modified. Redaction is key-based: values stored under ordinary
+keys or embedded in free text are not scanned for secrets. Do not treat
+exported diagnostics as a guarantee that all sensitive information is removed.
 
 The CLI equivalents are:
 
