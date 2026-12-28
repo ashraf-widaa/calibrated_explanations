@@ -74,3 +74,12 @@ Earlier partial test runs used smaller subsets; their counts must not be interpr
 ## Entry format for the next completed stage
 
 Append a dated entry with: scope and goal; commit SHA/link; changed paths and old-to-new map if needed; design decision and reviewer feedback addressed (or explicit pending item); verification commands/results and comparison baseline; known limitations and remaining work. Record only observed results. Do not create a second release plan or claim maintainer approval.
+
+## Documentation design specifications — 28 December 2026
+
+Completed the branch-only design baseline by recording the agreed reader-facing and technical architectures separately:
+
+- [CE information architecture](ce-doc-information-architecture.md): audience requirements; independent pillar routes; page patterns; tier/content ownership; IA-01–IA-08 acceptance mapping.
+- [CE technical architecture](ce-doc-technical-architecture.md): current/target source organization; navigation mapping; dependencies; compatibility; verification; TA-01–TA-10 acceptance mapping.
+
+Both specifications explicitly map ISO/IEC/IEEE 26514:2022 (public scope), Diátaxis, Docs as Code, CE STD-004 and ADR-012/ADR-021 to concrete design decisions and evidence. External guidance does not establish formal compliance or override existing CE policy. Checked the current entry-page sources, build configuration, active STD-004 and accepted ADR texts against the design; open/partial verification is identified. No public-docs sources, runtime, site, CI, settings or release plan changed; the existing build results are historical, not a fresh full build. The design record commit is available in this file's Git history (not self-referenced). Future migration entries should cite the applicable IA/TA checks and reviewer disposition. Full conformance review, live RTD preview and clean full-repository checks remain pending.
