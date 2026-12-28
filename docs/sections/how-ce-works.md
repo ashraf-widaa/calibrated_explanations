@@ -5,7 +5,7 @@
 <span id="the-chain-to-follow"></span><span id="calibration-methods-and-their-limits"></span><span id="from-calibrated-prediction-to-explanation"></span><span id="assumptions-and-guarantees"></span>
 <span id="pages-in-this-section"></span><span id="read-in-this-order"></span>
 
-Study CE as a scientific methodology, from the underlying concepts to the statistical construction and limits of its outputs. The software implementation is covered in {doc}`Software Architecture & Integration <software-integration>`.
+Study CE as a scientific methodology, from the underlying concepts to the statistical construction and limits of its outputs. The software implementation is covered in {doc}`Software Architecture & Integration <../software/index>`.
 
 ## Read the methodology in order
 
@@ -27,7 +27,7 @@ Study CE as a scientific methodology, from the underlying concepts to the statis
 
 For worked examples, use the {doc}`Python tutorials <../tutorials/index>`.
 For implementation details, see {doc}`Software Architecture & Integration
-<software-integration>`.
+<../software/index>`.
 
 Entry-point tier: Tier 1.
 

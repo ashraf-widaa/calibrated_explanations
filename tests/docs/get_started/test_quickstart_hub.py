@@ -70,7 +70,7 @@ def test_next_steps_route_to_theory_browser_python_and_integration_and_one_gloss
         "qs-expert-lab",
         "../sections/in-practice",
         "../practitioner/index",
-        "../sections/software-integration",
+        "../software/index",
         "../sections/project-evolution",
     ):
         assert target in section, target
@@ -86,7 +86,7 @@ def test_executable_pages_keep_their_url_and_move_to_python_tutorials(slug: str)
 
 def test_tutorials_hub_and_quick_api_have_new_sidebar_homes() -> None:
     assert "Python Tutorials <../tutorials/index>" in _text(DOCS / "sections" / "in-practice.md")
-    software = _toctree(_text(DOCS / "sections" / "software-integration.md"))
+    software = _toctree(_text(DOCS / "software" / "index.md"))
     assert ("Quick API", "../get-started/quick_api") in software
     assert (GET_STARTED / "quick_api.md").is_file()
 
@@ -113,3 +113,4 @@ def test_quick_start_pages_keep_contextual_links_without_route_instructions(page
     links = re.findall(r"\{(?:doc|ref)\}`[^`]+`|\[[^\]]+\]\([^)]+\)", text)
     assert len(links) >= 2, page
     assert "**Next:**" not in text and "**Go deeper:**" not in text, page
+

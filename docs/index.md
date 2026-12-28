@@ -31,7 +31,7 @@ Quick Start
     <span class="ce-section-desc">How does the workflow produce calibrated outputs and explanations, and what assumptions matter?</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
-  <a class="ce-section-card ce-s4" href="sections/software-integration.html">
+  <a class="ce-section-card ce-s4" href="software/index.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE Software Architecture &amp; Integration</span>
     <span class="ce-section-desc">What does the CE package provide, and how can I integrate or extend it?</span>
@@ -103,7 +103,7 @@ Contributor hub <contributor/index>
 
 CE: What & Why <sections/understand-ce>
 How CE Works <sections/how-ce-works>
-CE Software Architecture & Integration <sections/software-integration>
+CE Software Architecture & Integration <software/index>
 CE in Practice <sections/in-practice>
 ```
 

@@ -29,8 +29,8 @@ def test_open_author_questions_stay_listed_on_the_canonical_page() -> None:
 
 @pytest.mark.parametrize(("hub", "next_target"), [
     ("sections/understand-ce.md", "in-practice"),
-    ("sections/in-practice.md", "software-integration"),
-    ("sections/software-integration.md", "project-evolution"),
+    ("sections/in-practice.md", "../software/index"),
+    ("software/index.md", "../sections/project-evolution"),
 ])
 def test_section_hubs_hand_over_to_the_next_section(hub: str, next_target: str) -> None:
     text = _flat(hub)
@@ -59,3 +59,4 @@ def test_how_to_index_describes_every_guide() -> None:
                   "plot_with_plotspec", "integrate_with_pipelines", "configure_runtime", "safe-defaults",
                   "configure_telemetry", "tune_runtime_performance"):
         assert f"{{doc}}`{guide}`:" in text, guide
+

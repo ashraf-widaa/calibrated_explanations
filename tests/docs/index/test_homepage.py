@@ -31,7 +31,7 @@ CARDS = [
      "What problem does CE address, and when is it useful?"),
     ("sections/how-ce-works.html", "How CE Works",
      "How does the workflow produce calibrated outputs and explanations, and what assumptions matter?"),
-    ("sections/software-integration.html", "CE Software Architecture &amp; Integration",
+    ("software/index.html", "CE Software Architecture &amp; Integration",
      "What does the CE package provide, and how can I integrate or extend it?"),
     ("sections/in-practice.html", "CE in Practice",
      "Who can use CE, for what purpose, and how can I try it or apply it to my data?"),
@@ -146,4 +146,5 @@ def test_audience_and_reference_sidebar_routes_are_preserved() -> None:
                    "contributor/index", "foundations/index", "tasks/index", "api/index",
                    "plugins", "sections/project-evolution", "migration/index", "upgrade/index"):
         assert target in toctrees
+
 

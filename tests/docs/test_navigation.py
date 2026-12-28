@@ -49,10 +49,10 @@ def test_upgrade_index_in_toctree() -> None:
     # "Maintenance & Support" hub). test_top_level_toctree_targets_exist checks
     # only "Start here" and must NOT be modified.
     index = (DOCS / "index.md").read_text(encoding="utf-8")
-    hub = (DOCS / "sections" / "software-integration.md").read_text(encoding="utf-8")
+    hub = (DOCS / "software" / "index.md").read_text(encoding="utf-8")
     index_toctrees = "".join(re.findall(r"```\{toctree\}\n(.*?)```", index, re.DOTALL))
     hub_toctrees = "".join(re.findall(r"```\{toctree\}\n(.*?)```", hub, re.DOTALL))
-    assert "sections/software-integration" in index_toctrees
+    assert "software/index" in index_toctrees
     assert "../upgrade/index>" in hub_toctrees
     # 2026-11-19 redesign: one Upgrade & migration entry parents the migration guides.
     upgrade = (DOCS / "upgrade" / "index.md").read_text(encoding="utf-8")
@@ -76,3 +76,4 @@ def test_reject_policy_doc_contract_sections_exist() -> None:
 
     for snippet in required_snippets:
         assert snippet in content, f"Missing reject-policy contract snippet: {snippet}"
+

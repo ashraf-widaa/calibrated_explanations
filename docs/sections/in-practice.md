@@ -84,7 +84,7 @@ Explore additional [repository notebooks](https://github.com/Moffran/calibrated_
 2. {doc}`Apply CE to your own data <../get-started/apply-to-your-data>`: adapt the workflow to your model.
 3. {doc}`Interpret results <../foundations/how-to/interpret_explanations>` and {doc}`evaluate CE <../practitioner/evaluate_ce>` on independent evaluation data.
 
-For software integration see {doc}`Software Architecture & Integration <software-integration>`. Statistical guarantees and non-guarantees are mode-specific; consult {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
+For software integration see {doc}`Software Architecture & Integration <../software/index>`. Statistical guarantees and non-guarantees are mode-specific; consult {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
 
 Entry-point tier: Tier 1.
 

@@ -64,7 +64,7 @@ Contribute to code or documentation: setup, implementation, verification and pul
 
 For research reproducibility use the {doc}`replication workflow <../researcher/replication/index>`. For extending the software, use the {doc}`extending guides <../contributor/extending/guides/index>` and {doc}`plugin contract <../contributor/plugin-contract>`.
 
-For current software compatibility, see {doc}`Software Overview & Versions <software-overview-versions>`.
+For current software compatibility, see {doc}`Software Overview & Versions <../software/overview-versions>`.
 
 ## Governance and support
 

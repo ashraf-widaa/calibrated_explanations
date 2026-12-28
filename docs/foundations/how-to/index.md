@@ -45,7 +45,7 @@ and exact signatures in the {doc}`API reference <../../api/index>`.
 
 ## Deploy and operate
 
-For the technical navigation route, see {doc}`Software Architecture & Integration <../../sections/software-integration>`. The links below remain available from the practical guide.
+For the technical navigation route, see {doc}`Software Architecture & Integration <../../software/index>`. The links below remain available from the practical guide.
 
 - {doc}`integrate_with_pipelines`: scikit-learn pipelines and fitted
   preprocessing.

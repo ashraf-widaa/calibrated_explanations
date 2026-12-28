@@ -41,11 +41,11 @@ JOURNEYS = {
         ("foundations/concepts/ce_workflow.md", GITHUB + "blob/main/src/calibrated_explanations/"),
     ],
     "developer": [
-        ("index.md", "sections/software-integration.html"),
-        ("sections/software-integration.md", "../get-started/installation"),
-        ("sections/software-integration.md", "../api/index"),
+        ("index.md", "software/index.html"),
+        ("software/index.md", "../get-started/installation"),
+        ("software/index.md", "../api/index"),
         ("api/calibrated_explainer.md", "../_autosummary/calibrated_explanations.core.WrapCalibratedExplainer"),
-        ("sections/software-integration.md", GITHUB + "tree/main"),
+        ("software/index.md", GITHUB + "tree/main"),
     ],
 }
 
@@ -55,3 +55,4 @@ def test_each_step_links_to_the_next(journey: str) -> None:
     for page, target in JOURNEYS[journey]:
         text = (DOCS / page).read_text(encoding="utf-8")
         assert target in text, f"{journey}: {page} does not lead to {target!r}"
+

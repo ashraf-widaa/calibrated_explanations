@@ -66,7 +66,7 @@ SCIENCE_TARGETS = {
 }
 SOFTWARE_TARGET_PREFIXES = (
     "get-started/installation",
-    "foundations/concepts/architecture",
+    "software/architecture/index",
     "foundations/concepts/parameter-reference",
     "foundations/concepts/explanation_structures",
     "foundations/concepts/error_handling",
@@ -261,7 +261,7 @@ def test_hub_toctree_contains_both_categories() -> None:
 def test_homepage_links_to_glossary_in_sidebar_and_footer() -> None:
     """G-2b: sidebar entry (under Integrate CE) plus a visible Project & Resources link."""
     index = (DOCS / "index.md").read_text(encoding="utf-8")
-    assert "Glossary <../glossary/index>" in (DOCS / "sections" / "software-integration.md").read_text(encoding="utf-8")
+    assert "Glossary <../glossary/index>" in (DOCS / "software" / "index.md").read_text(encoding="utf-8")
     foot = index.split("## Project & Resources", 1)[1].split("```", 1)[0]
     assert 'href="glossary/index.html"' in foot
     assert 'class="ce-section-card' not in foot
@@ -287,7 +287,7 @@ CROSSLINK_PAGES = [
     "foundations/concepts/index.md",
     "sections/understand-ce.md",
     "api/index.md",
-    "sections/software-integration.md",
+    "software/index.md",
     "sections/development-integration.md",
     "foundations/concepts/parameter-reference.md",
     "foundations/how-to/interpret_explanations.md",
@@ -326,3 +326,4 @@ def test_no_term_link_loops_back_to_its_own_page() -> None:
             continue
         for term in re.findall(r"\{term\}`(?:[^`<]*<)?([^`>]+)>?`", path.read_text(encoding="utf-8")):
             assert owner.get(term.strip().casefold()) != rel, f"{rel} links {term!r} back to itself"
+

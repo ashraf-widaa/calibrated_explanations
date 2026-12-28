@@ -55,7 +55,7 @@ def test_api_overview_links_rendered_signatures_instead_of_broken_autodoc() -> N
 
 
 def test_software_versions_page_states_release_and_python() -> None:
-    text = (SECTIONS / "software-overview-versions.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "software" / "overview-versions.md").read_text(encoding="utf-8")
     assert "**Documentation baseline:** CE 1.1.2" in text
     assert "**Published releases:**" in text
     assert "https://github.com/Moffran/calibrated_explanations/releases" in text
@@ -67,7 +67,7 @@ def test_software_versions_page_states_release_and_python() -> None:
 
 def test_v1_stability_statement_is_restored_as_version_specific() -> None:
     """Batch 2: the official 1.0.0 stable-API notice returns, scoped to its release line."""
-    text = " ".join((SECTIONS / "software-overview-versions.md").read_text(encoding="utf-8").split())
+    text = " ".join((ROOT / "docs" / "software" / "overview-versions.md").read_text(encoding="utf-8").split())
     assert "stable as of `1.0.0`" in text
     assert "historical, version-specific statement about the 1.0.x release line" in text
     assert "does not by itself establish the compatibility guarantees" in text
@@ -103,7 +103,7 @@ def test_project_landing_routes_to_readme_and_feedback() -> None:
     assert "https://github.com/ashraf-widaa/calibrated-explanations-docs-dev/issues" in text
 
 
-LANDING = ["understand-ce", "how-ce-works", "in-practice", "software-integration", "project-evolution"]
+LANDING = ["sections/understand-ce", "sections/how-ce-works", "sections/in-practice", "software/index", "sections/project-evolution"]
 
 
 @pytest.mark.parametrize("name", LANDING)
@@ -111,16 +111,16 @@ def test_landing_pages_are_sidebar_overviews_not_orphans(name: str) -> None:
     """Each homepage card's landing page is a root sidebar entry that parents its own pages."""
     index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
     root = "\n".join(re.findall(r"```\{toctree\}\n(.*?)```", index, re.DOTALL))
-    assert re.search(rf"^(?:[^\n<]+ <sections/{name}>|sections/{name})$", root, re.MULTILINE), name
-    assert "```{toctree}" in (SECTIONS / f"{name}.md").read_text(encoding="utf-8"), name
-    page = (SECTIONS / f"{name}.md").read_text(encoding="utf-8")
+    assert re.search(rf"^(?:[^\n<]+ <{name}>|{name})$", root, re.MULTILINE), name
+    assert "```{toctree}" in (ROOT / "docs" / f"{name}.md").read_text(encoding="utf-8"), name
+    page = (ROOT / "docs" / f"{name}.md").read_text(encoding="utf-8")
     assert not page.startswith("---\norphan: true")
 
 
 def test_prediction_contract_has_one_canonical_reference() -> None:
     api = (ROOT / "docs" / "api" / "calibrated_explainer.md").read_text(encoding="utf-8")
     quick = (ROOT / "docs" / "get-started" / "quick_api.md").read_text(encoding="utf-8")
-    integration = (SECTIONS / "software-integration.md").read_text(encoding="utf-8")
+    integration = (ROOT / "docs" / "software" / "index.md").read_text(encoding="utf-8")
     assert "(ce-api-output-contracts)=" in api
     assert "(ce-api-output-contracts)=" not in quick
     assert "Shape of each endpoint" in api
@@ -128,4 +128,5 @@ def test_prediction_contract_has_one_canonical_reference() -> None:
     for page in (quick, integration):
         assert "<ce-api-output-contracts>`" in page
     assert "not a statistical guarantee" in api
+
 

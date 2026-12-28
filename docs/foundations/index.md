@@ -31,7 +31,7 @@ Browse the {doc}`practical how-to guides <how-to/index>` by objective.
 
 ## Software architecture and reference
 
-Read the {doc}`architecture guide <concepts/architecture>` to see how CE’s components fit together. Use the {doc}`API Reference <../api/index>` for calls, parameters, and output formats.
+Read the {doc}`architecture guide <../software/architecture/index>` to see how CE’s components fit together. Use the {doc}`API Reference <../api/index>` for calls, parameters, and output formats.
 
 ## Project governance (for maintainers)
 

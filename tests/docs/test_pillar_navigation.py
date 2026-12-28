@@ -33,12 +33,12 @@ def parents() -> dict[str, set[str]]:
     ("get-started/ml-foundations", "sections/how-ce-works"),
     ("foundations/concepts/calibration_methods", "sections/how-ce-works"),
     ("foundations/concepts/index", "sections/how-ce-works"),
-    ("foundations/concepts/architecture", "sections/software-integration"),
-    ("foundations/concepts/explanation_structures", "sections/software-integration"),
-    ("sections/software-overview-versions", "sections/software-integration"),
-    ("contributor/plugin-contract", "sections/software-integration"),
-    ("foundations/how-to/configure_runtime", "sections/software-integration"),
-    ("foundations/how-to/integrate_with_pipelines", "sections/software-integration"),
+    ("software/architecture/index", "software/index"),
+    ("foundations/concepts/explanation_structures", "software/index"),
+    ("software/overview-versions", "software/index"),
+    ("contributor/plugin-contract", "software/index"),
+    ("foundations/how-to/configure_runtime", "software/index"),
+    ("foundations/how-to/integrate_with_pipelines", "software/index"),
     ("tutorials/index", "sections/in-practice"),
     ("get-started/quickstart_classification", "tutorials/index"),
     ("get-started/quickstart_regression", "tutorials/index"),
@@ -60,6 +60,7 @@ def test_pillars_and_audience_routes_are_independent() -> None:
     for entry in (
         "get-started/index", "practitioner/index", "researcher/index",
         "contributor/index", "sections/understand-ce", "sections/how-ce-works",
-        "sections/software-integration", "sections/in-practice", "sections/project-evolution",
+        "software/index", "sections/in-practice", "sections/project-evolution",
     ):
         assert mapping.get(entry) == {"index"}, entry
+

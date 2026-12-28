@@ -42,7 +42,7 @@ def test_sidebar_root_is_home_and_five_sections() -> None:
         ("Get Started", "get-started/index"),
         ("Understand CE", "sections/understand-ce"),
         ("Use CE", "sections/in-practice"),
-        ("Software Architecture & Integration", "sections/software-integration"),
+        ("Software Architecture & Integration", "software/index"),
         ("Project", "sections/project-evolution"),
     ]
     assert "Home <self>" in _text("index.md")
@@ -68,7 +68,7 @@ def test_section_hubs_parent_their_pages_in_reading_order() -> None:
             "tasks/index",
             "foundations/how-to/index",
         ],
-        "sections/software-integration.md": [
+        "software/index.md": [
             "integrate/consume-output",
             "get-started/quick_api",
             "api/index",
@@ -76,7 +76,7 @@ def test_section_hubs_parent_their_pages_in_reading_order() -> None:
             "schema_v1",
             "upgrade/index",
             "contributor/index",
-            "foundations/concepts/architecture",
+            "software/architecture/index",
         ],
         "sections/project-evolution.md": [
             "researcher/index", "citing", "ROADMAP", "foundations/governance/index",
@@ -121,6 +121,7 @@ def test_get_started_is_one_path_with_the_browser_quick_start_before_installatio
 
 
 def test_api_reference_and_contribute_are_direct_children_of_software_section() -> None:
-    labels = {target: label for label, target in _entries("sections/software-integration.md")}
+    labels = {target: label for label, target in _entries("software/index.md")}
     assert labels["api/index"] == "API Reference"
     assert labels["contributor/index"] == "Contribute in 4 Steps"
+

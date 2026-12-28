@@ -36,7 +36,7 @@ work on notebooks.
   Agreeing on the change in the issue first saves rework.
 - **Make the change on a branch.** Add or update tests for new or changed
   behaviour, and update the documentation when public behaviour changes.
-- **Know where your change belongs:** the {doc}`architecture <../foundations/concepts/architecture>`
+- **Know where your change belongs:** the {doc}`architecture <../software/architecture/index>`
   describes the components; {doc}`extension points and plugin contracts <plugin-contract>`
   describe how to extend CE without changing its core.
 
@@ -83,7 +83,7 @@ The full checklist is in the {doc}`pull request guide <../foundations/governance
 | Pull requests and review | {doc}`Pull request guide <../foundations/governance/pr_guide>` |
 | Documentation and notebooks | {doc}`Notebook policy <notebook_policy>`, {doc}`documentation test policy <../foundations/governance/test_policy>` |
 | Extensions and plugins | {doc}`Plugin contract <plugin-contract>`, {doc}`extending guides <extending/guides/index>`, {doc}`advanced plugin wiring <extending/plugin-advanced-contract>` |
-| Architecture and execution flow | {doc}`Architecture <../foundations/concepts/architecture>` |
+| Architecture and execution flow | {doc}`Architecture <../software/architecture/index>` |
 | Performance work | {doc}`Performance harness <performance_harness>` |
 | Governance, releases and support | {doc}`Governance & support <../foundations/governance/index>`, {doc}`release checklist <../foundations/governance/release_checklist>` |
 | Working with AI coding agents | {doc}`Agent skill catalogue <agent_skills>`, {doc}`CE-first agent guide <../get-started/ce_first_agent_guide>`, {doc}`AI agent setup <../get-started/copilot-setup>` |

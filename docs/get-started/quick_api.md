@@ -3,7 +3,7 @@
 <span id="quick-api-main-components-and-calls"></span>
 
 This page is a compact map of the calls you use with `WrapCalibratedExplainer`,
-part of {doc}`CE Software & Integration <../sections/software-integration>`.
+part of {doc}`CE Software & Integration <../software/index>`.
 For what each output means, start with {doc}`ce-tasks-and-modes` (How CE Works);
 for longer worked examples, see the {doc}`Python tutorials <../tutorials/index>`.
 Full signatures are in the {doc}`API reference <../api/index>`.

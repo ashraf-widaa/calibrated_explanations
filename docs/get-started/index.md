@@ -94,7 +94,7 @@ This is a user-facing functional view, not an internal component or execution di
 | Integration and persistence | Use compatible models and pipelines, supported persistence, and structured explanation output for other applications. |
 | Configuration and extensibility | Configure runtime behaviour and use optional plugins and extension interfaces. Companion plugins can be independently installed and versioned. |
 
-Explore the {doc}`software architecture <../sections/software-integration>` for component responsibilities and interfaces, the {doc}`API reference <../api/index>` for technical contracts, and {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` for interpreting outputs.
+Explore the {doc}`software architecture <../software/index>` for component responsibilities and interfaces, the {doc}`API reference <../api/index>` for technical contracts, and {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` for interpreting outputs.
 
 (qs-first-browser-examples)=
 <span id="choose-how-to-try-ce"></span>
