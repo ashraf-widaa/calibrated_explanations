@@ -23,6 +23,8 @@ and exact signatures in the {doc}`API reference <../../api/index>`.
   calibrate per group.
 - {doc}`conditional_calibration`: configure conditional calibration (Mondrian
   `bins` or a categorizer).
+- {doc}`out_of_bag_calibration`: opt-in out-of-bag calibration, limitations and
+  remediation for affected earlier releases.
 - {doc}`../../practitioner/advanced/normalization-guide`: difficulty
   estimation and normalized intervals for heteroscedastic regression.
 - {doc}`../../practitioner/evaluate_ce`: check probabilities, intervals,
@@ -77,6 +79,7 @@ export_explanations
 ../../practitioner/advanced/explanation_retrieval
 ../../practitioner/playbooks/mondrian-calibration
 conditional_calibration
+out_of_bag_calibration
 ../../practitioner/advanced/normalization-guide
 ../../practitioner/evaluate_ce
 ../../practitioner/advanced/reject-policy
