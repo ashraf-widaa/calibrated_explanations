@@ -1,6 +1,6 @@
 """Structural tests for the Beta homepage (``docs/index.md``).
 
-They pin the topic-oriented homepage with audience-first sidebar: the one-sentence
+They pin the topic-oriented homepage with audience-first sidebar: the introductory
 definition followed directly by a single Quick Start action, the four
 documentation cards (each with its own question), the STD-004 semantics
 pointer, four Project & Resources links (Project, Contribute, Glossary,
@@ -20,9 +20,10 @@ CSS = ROOT / "docs" / "_static" / "ce-home.css"
 CONF = ROOT / "docs" / "conf.py"
 
 DEFINITION = (
-    "Calibrated Explanations (CE) is an open-source Python library for calibrating "
-    "predictions from supervised machine-learning models, quantifying predictive "
-    "uncertainty, and explaining individual predictions."
+    "Calibrated Explanations (CE) is an open-source Python library that brings calibration, "
+    "predictive uncertainty quantification and local explanations into a unified software framework. "
+    "It works with compatible supervised machine-learning models and provides interfaces for "
+    "prediction, explanation, visualization and integration into applications."
 )
 LEARN = "Learn Calibrated Explanations"
 CARDS = [
@@ -120,13 +121,13 @@ def test_homepage_has_three_parts_and_commercial_services_comes_last() -> None:
     )
 
 
-def test_footer_metadata_keeps_beta_marker_without_learning_tiers() -> None:
-    """The Beta marker remains; audience metadata is not reader-facing."""
+def test_footer_metadata_keeps_beta_marker_and_required_tier() -> None:
+    """The Beta marker remains; STD-004 requires an explicit tier label."""
     page = text().rstrip()
-    assert page.endswith(":::")
+    assert page.endswith("Entry-point tier: Tier 1.")
     meta = page.rsplit(":::{container} ce-meta", 1)[1]
     assert "```{only} ce_beta\nCE Beta Documentation\n```" in meta
-    assert "Entry-point tier:" not in page
+    assert page.count("Entry-point tier: Tier 1.") == 1
 
 
 def test_homepage_has_no_audit_wording_or_undefined_icons() -> None:
@@ -145,3 +146,4 @@ def test_audience_and_reference_sidebar_routes_are_preserved() -> None:
                    "contributor/index", "foundations/index", "tasks/index", "api/index",
                    "plugins", "sections/project-evolution", "migration/index", "upgrade/index"):
         assert target in toctrees
+

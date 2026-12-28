@@ -14,7 +14,7 @@
 
 CE helps you answer three questions about a model’s predictions: Are the probabilities reliable? How uncertain is the result? What drives this particular prediction?
 
-{ref}`Try CE in your browser <qs-first-browser-examples>` to see these ideas in an example.
+{ref}`Explore CE <qs-first-browser-examples>` in your browser or in Python.
 
 <span id="why-calibrate-and-explain-predictions"></span>
 
@@ -40,39 +40,9 @@ If a model assigns a probability of about 70% to many cases, the event should oc
 
 See {doc}`Comparison with other methods <../compare>` for how CE relates to calibration, conformal prediction, and local explanation methods.
 
-(qs-first-browser-examples)=
-## Choose how to try CE
-
-::::{grid} 1 1 2 2
-:gutter: 3
-
-:::{grid-item-card} Expert Hub — Inspect a prediction
-:link: qs-expert-lab
-:link-type: ref
-
-Follow the Diabetes example. Read a class probability and its bounds, then compare a factual rule with an alternative for the same case.
-:::
-
-:::{grid-item-card} Decision Lab — Make a decision
-:link: decision-lab-mission-control
-:link-type: ref
-
-Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do. This teaching game uses CE Enterprise; do not assume the same guarantees as the open-source library (wording under author review).
-:::
-
-::::
-
-{ref}`Browse the examples by prediction mode <qs-path-a>` or {doc}`read a worked example without opening an app <ce-by-example>`.
-
-### Continue in Python
-
-If you followed a browser example, {ref}`read your first result <first-result-interpretation-checklist>` next; no Python setup is required.
-
-{doc}`Install CE <installation>` to run a guided example. If CE and its plotting extra (`viz`) are already installed, {ref}`skip to the Python tutorial imports <first-python-imports>`.
-
 ## What CE adds to a machine-learning workflow
 
-A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** is the Python interface that connects CE to a scikit-learn-compatible model. You can fit the model through the wrapper or supply an already fitted one. CE uses the calibrated outputs to make predictions with uncertainty and generate local explanations.
+A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** connects CE to a compatible model. CE can fit the estimator through the wrapper or wrap an already fitted estimator without retraining it. Prepare separate training, labelled calibration and independent evaluation data; the data split is a user responsibility. New cases require feature values. See {doc}`The CE workflow <../foundations/concepts/ce_workflow>` for the scientific details.
 
 ```{raw} html
 <figure class="ce-figure" id="qs-workflow-figure">
@@ -86,7 +56,7 @@ A supervised prediction workflow fits a model on labelled training data and uses
 </figure>
 ```
 
-## Supported tasks and prediction modes
+### Supported tasks and prediction modes
 
 The **task** is what your model predicts: a class or a numerical value. The **mode** determines the question CE answers and how to read the uncertainty it returns. A single fitted regressor can answer either regression question.
 
@@ -99,7 +69,65 @@ The **task** is what your model predicts: a class or a numerical value. The **mo
 
 See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
 
+### Core and optional operations
+
+| Operation | Core functionality | Optional examples |
+|---|---|---|
+| Prepare and calibrate | Fit or wrap a compatible model, then calibrate on separate labelled data | {doc}`Conditional calibration <../foundations/how-to/conditional_calibration>` |
+| Predict | Obtain a prediction and request mode-specific uncertainty | {doc}`Rejection <../practitioner/advanced/reject-policy>` |
+| Explain | Request factual or alternative explanations | {doc}`Guarded explanations <quickstart_guarded>` |
+| Refine explanations | Inspect the returned rules | Conjunctions and {doc}`alternative filtering <../practitioner/playbooks/ensured-explanations>` |
+
+Prediction and explanation can be requested independently after calibration. Optional operations depend on the task, mode and configuration. Interpretation and the final decision policy belong to the user or application. See {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`.
+
 <span id="key-capabilities"></span>
+
+## CE Software Overview
+
+This is a user-facing functional view, not an internal component or execution diagram.
+
+| Functional area | What the software provides |
+|---|---|
+| Model interaction and public API | `WrapCalibratedExplainer` is the recommended entry point for using CE with a compatible estimator. |
+| Calibrated prediction and explanation | The lower-level `CalibratedExplainer` maintains the calibrated runtime and supports the operations introduced above. |
+| Result access and visualization | Prediction results and explanation collections can be inspected and, where supported, plotted. Interpretation is a user activity. |
+| Integration and persistence | Use compatible models and pipelines, supported persistence, and structured explanation output for other applications. |
+| Configuration and extensibility | Configure runtime behaviour and use optional plugins and extension interfaces. Companion plugins can be independently installed and versioned. |
+
+Explore the {doc}`software architecture <../sections/software-integration>` for component responsibilities and interfaces, the {doc}`API reference <../api/index>` for technical contracts, and {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` for interpreting outputs.
+
+(qs-first-browser-examples)=
+<span id="choose-how-to-try-ce"></span>
+
+## Explore CE
+
+Choose either route; both lead to interpreting a first explanation.
+
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Explore in your browser
+:link: try-in-browser
+:link-type: doc
+
+Follow the guided Diabetes example in Expert Hub, or explore a Decision Lab scenario without installing CE. Decision Lab uses CE Enterprise; do not assume the same guarantees as the open-source library (wording under author review).
+:::
+
+:::{grid-item-card} Explore in Python
+:link: installation
+:link-type: doc
+
+Install CE and run your first explanation. If CE and the plotting extra (`viz`) are already installed, go directly to the first Python example.
+:::
+
+::::
+
+<span id="continue-in-python"></span>
+
+{ref}`Browse browser examples by mode <qs-path-a>` · {doc}`Read a worked example <ce-by-example>` · {ref}`Skip to Python tutorial imports <first-python-imports>`.
+
+After either route, {ref}`interpret your first result <first-result-interpretation-checklist>` and continue to {doc}`CE in Practice <../sections/in-practice>` to apply the workflow to your own data.
+
 
 <span id="read-a-first-result"></span>
 
@@ -111,6 +139,10 @@ See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty i
 
 - {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
 - {doc}`Integrate CE with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>` and use the {doc}`Task API Comparison <../practitioner/task_api_comparison>` to choose an interface.
+
+Guarantees are mode-specific; see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
+
+Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:

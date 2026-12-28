@@ -9,28 +9,18 @@ to integrate it into software. For current functionality and supported modes,
 start with {doc}`Tasks and capabilities <../tasks/index>`; for versions and
 compatibility, see {doc}`Software Overview & Versions <software-overview-versions>`.
 
-Use **Integrate CE** for model and application integration, or **Understand
-and extend CE** for architecture and extension interfaces.
+## Explore the software
+
+| Area | Detailed documentation |
+|---|---|
+| Software overview | {doc}`Software Overview & Versions <software-overview-versions>` and {doc}`Tasks and capabilities <../tasks/index>` |
+| Architecture | {doc}`Architecture <../foundations/concepts/architecture>`: public interface, calibrated runtime, component ownership and execution paths |
+| Functional implementation | {doc}`Architecture <../foundations/concepts/architecture>` and {doc}`Explanation structures <../foundations/concepts/explanation_structures>` |
+| API and interfaces | {doc}`API Reference <../api/index>` and {ref}`output contracts <ce-api-output-contracts>` |
+| Software integration | {ref}`Integrate CE <integrate-ce>` |
+| Configuration and extensibility | {ref}`Understand and extend CE <extend-ce>`, {doc}`runtime configuration <../foundations/how-to/configure_runtime>` |
 
 <span id="software-foundations"></span><span id="development-integration"></span><span id="configuration-operations"></span>
-
-::::{grid} 1 1 2 2
-:gutter: 3
-
-:::{grid-item-card} Integrate CE
-:link: integrate-ce
-:link-type: ref
-
-Connect CE to a model or pipeline and find the required APIs and output formats.
-:::
-
-:::{grid-item-card} Understand and extend CE
-:link: extend-ce
-:link-type: ref
-
-Explore the components and find the contracts for adding a plugin.
-:::
-::::
 
 <span id="install-and-troubleshoot"></span><span id="use-ce-with-your-model-and-calibration-data"></span><span id="integrate-with-pipelines"></span><span id="api-configuration-and-plugins"></span><span id="maintenance-support"></span>
 
@@ -94,6 +84,8 @@ see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_inte
 The source (`src/calibrated_explanations`) and tests (`tests/`) are on
 [GitHub](https://github.com/Moffran/calibrated_explanations/tree/main).
 
+
+Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:

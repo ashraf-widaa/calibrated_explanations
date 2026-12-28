@@ -7,30 +7,62 @@
 Trace the research and software development of CE, find open questions, and learn
 how to contribute or extend the project.
 
-## Research and publications
+## CE development journey
 
-The {doc}`Research and Reproducibility <../researcher/index>` hub collects the
-method papers, theory and literature, replication workflows and open
-research directions.
-
-## Release history and roadmap
-
+<span id="research-and-publications"></span>
+<span id="release-history-and-roadmap"></span>
 <span id="roadmap"></span>
 
-See {doc}`Changelog and release references <../appendices/changelog_links>` for past changes and {doc}`Research Directions <../researcher/future_work>` for open research questions.
+::::{grid} 1 1 2 2
+:gutter: 3
 
-The {doc}`Roadmap <../ROADMAP>` describes planned software development. For
-current scientific qualifications, consult {doc}`Calibrated interval semantics
-<../foundations/concepts/calibrated_interval_semantics>`; for software
-limitations and supported operations, see {doc}`Tasks and capabilities
-<../tasks/index>`.
+:::{grid-item-card} Scientific development
+:link: ../researcher/advanced/theory_and_literature
+:link-type: doc
 
-## Contribute and extend CE
+Research publications, methodological developments, benchmarks and experimental context.
+:::
 
-- {doc}`Contribute in 4 steps <../contributor/index>`: setup, implementation,
-  verification and submitting a pull request.
-- {doc}`Extending guides <../contributor/extending/guides/index>` and
-  {doc}`plugin contract <../contributor/plugin-contract>`: extension interfaces.
+:::{grid-item-card} Software development
+:link: ../appendices/changelog_links
+:link-type: doc
+
+Software releases, changes and milestones documented in the changelog.
+:::
+
+::::
+
+## Limitations and future directions
+
+- {doc}`Research Directions <../researcher/future_work>`: open scientific questions.
+- {doc}`Roadmap <../ROADMAP>`: software development priorities.
+
+For current scientific qualifications, consult {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`; for supported operations and software limitations, see {doc}`Tasks and capabilities <../tasks/index>`.
+
+<span id="contribute-and-extend-ce"></span>
+
+## Participate in the CE project
+
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Researcher Hub
+:link: ../researcher/index
+:link-type: doc
+
+Research and reproducibility: publications, reproduction workflows and research questions.
+:::
+
+:::{grid-item-card} Contributor Hub
+:link: ../contributor/index
+:link-type: doc
+
+Contribute to code or documentation: setup, implementation, verification and pull requests.
+:::
+
+::::
+
+For research reproducibility use the {doc}`replication workflow <../researcher/replication/index>`. For extending the software, use the {doc}`extending guides <../contributor/extending/guides/index>` and {doc}`plugin contract <../contributor/plugin-contract>`.
 
 ## Governance and support
 
@@ -70,6 +102,8 @@ For customized CE solutions and commercial support, contact
 [Grejna AB](https://grejna.ai/#kontakt). These services are separate from the
 open-source library and its license. Optional plugins and companion
 resources are listed under {doc}`Plugins <../plugins>`.
+
+Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:

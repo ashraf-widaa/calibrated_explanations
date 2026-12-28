@@ -22,27 +22,71 @@ or proof of regulatory compliance.
 <span id="python-tutorials-and-task-pages"></span>
 <span id="how-to-guides-by-goal"></span>
 
-## Choose your route
+<span id="choose-your-route"></span>
 
-| Goal | Start here |
+## Learn and explore CE
+
+::::{grid} 1 1 3 3
+:gutter: 3
+
+:::{grid-item-card} Expert Hub
+:link: qs-expert-lab
+:link-type: ref
+
+Inspect calibrated predictions and explanation rules through interactive browser examples.
+:::
+
+:::{grid-item-card} Practitioner Hub
+:link: ../practitioner/index
+:link-type: doc
+
+Learn to implement CE in Python, interpret outputs and evaluate them on your own data.
+:::
+
+:::{grid-item-card} Decision Lab
+:link: try-decision-lab
+:link-type: ref
+
+Explore simulated decisions under uncertainty. This companion teaching game uses CE Enterprise, not the open-source library; do not assume identical statistical guarantees (wording under author review).
+:::
+
+::::
+
+{doc}`Try CE in your browser <../get-started/try-in-browser>` for all guided browser examples.
+
+## What do you want to achieve?
+
+| Practical objective | Start here |
 |---|---|
-| Inspect a worked prediction without installation | {doc}`Try CE in your browser <../get-started/try-in-browser>` |
-| Learn the Python workflow step by step | {doc}`Practitioner Hub <../practitioner/index>` |
-| Choose an executable example for your task | {doc}`Python tutorials <../tutorials/index>` |
-| Read a prediction and its explanations | {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` |
-| Apply CE to an existing model and data | {doc}`Apply CE to Your Own Data <../get-started/apply-to-your-data>` |
-| Check performance on separate test data | {doc}`Evaluate CE <../practitioner/evaluate_ce>` |
-| Solve a specific practical problem | {doc}`How-to guides <../foundations/how-to/index>` |
+| Assess prediction reliability | {doc}`Tasks and modes <../get-started/ce-tasks-and-modes>`, {doc}`conditional calibration <../foundations/how-to/conditional_calibration>` |
+| Understand individual predictions | {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` |
+| Explore alternative scenarios | {doc}`Alternative explanations <../foundations/concepts/alternatives>`, {doc}`ensured filters <../practitioner/playbooks/ensured-explanations>`, {doc}`guarded explanations <../get-started/quickstart_guarded>` |
+| Support decisions under uncertainty | {doc}`Reject policies <../practitioner/advanced/reject-policy>` and {doc}`decision policies <../practitioner/playbooks/decision-policies>` |
+| Communicate results | {doc}`Visualization <../foundations/how-to/plot_with_plotspec>`, {doc}`narratives <../foundations/how-to/to_narrative>`, {doc}`export explanations <../foundations/how-to/export_explanations>` |
+| Evaluate CE | {doc}`Evaluate CE <../practitioner/evaluate_ce>` |
 
-The how-to guides cover visualisation, conditional calibration, explanation
-filtering, decision policies, deployment and regulatory context. Use {doc}`Tasks and capabilities <../tasks/index>` for task-specific API
-examples, and {doc}`Comparison with other methods <../compare>` when selecting
-a method. For API integration, use {doc}`Software Architecture & Integration <software-integration>`.
+Optional operations depend on mode and configuration. Use {doc}`Tasks and capabilities <../tasks/index>` for task-specific API examples and {doc}`Comparison with other methods <../compare>` when selecting a method. Use the {doc}`How-to guides <../foundations/how-to/index>` for individual tasks, and {doc}`Python tutorials <../tutorials/index>` for worked examples by prediction task.
 
-For statistical assumptions and limitations, see {doc}`Guarantees and limits
-by mode <../foundations/concepts/calibrated_interval_semantics>`.
-Additional executable examples are maintained in the
-[repository notebooks](https://github.com/Moffran/calibrated_explanations/tree/main/notebooks).
+## Applications and use cases
+
+The repository provides illustrative executable examples, not evidence of validated deployments:
+
+- [Healthcare diagnosis](https://github.com/Moffran/calibrated_explanations/blob/main/examples/use_cases/healthcare_diagnosis.py) and [fraud detection](https://github.com/Moffran/calibrated_explanations/blob/main/examples/use_cases/fraud_detection.py): binary classification.
+- [Manufacturing quality](https://github.com/Moffran/calibrated_explanations/blob/main/examples/use_cases/manufacturing_quality.py): interval regression.
+- [Financial risk assessment](https://github.com/Moffran/calibrated_explanations/blob/main/examples/use_cases/financial_risk_assessment.py): probabilistic regression.
+- [Iris multiclass example](https://github.com/Moffran/calibrated_explanations/blob/main/examples/use_cases/iris_multiclass_all_classes.py): multiclass classification.
+
+Explore additional [repository notebooks](https://github.com/Moffran/calibrated_explanations/tree/main/notebooks).
+
+## Apply CE to your own problem
+
+1. {doc}`Plan the practical workflow <../get-started/apply-overview>`: select your task, mode and objective.
+2. {doc}`Apply CE to your own data <../get-started/apply-to-your-data>`: adapt the workflow to your model.
+3. {doc}`Interpret results <../foundations/how-to/interpret_explanations>` and {doc}`evaluate CE <../practitioner/evaluate_ce>` on independent evaluation data.
+
+For software integration see {doc}`Software Architecture & Integration <software-integration>`. Statistical guarantees and non-guarantees are mode-specific; consult {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
+
+Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:

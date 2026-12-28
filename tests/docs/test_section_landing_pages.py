@@ -34,7 +34,7 @@ def test_in_practice_routes_point_to_existing_destinations() -> None:
         "../practitioner/evaluate_ce",
         "../foundations/how-to/index",
     ):
-        assert f"<{route}>`" in text
+        assert f"<{route}>`" in text or f":link: {route}\n:link-type: doc" in text
         assert (SECTIONS / f"{route}.md").is_file()
     assert "not the causal effect" in text
     assert "proof of regulatory compliance" in text
@@ -92,8 +92,8 @@ def test_project_landing_routes_to_readme_and_feedback() -> None:
     # Project resources group citation and licensing without mixing commercial services.
     headings = re.findall(r"^## (.+)$", text, flags=re.MULTILINE)
     assert headings == [
-        "Research and publications", "Release history and roadmap",
-        "Contribute and extend CE", "Governance and support",
+        "CE development journey", "Limitations and future directions",
+        "Participate in the CE project", "Governance and support",
         "Project Resources", "Commercial services",
     ]
     resources = text.split("## Project Resources", 1)[1].split("## Commercial services", 1)[0]
@@ -103,15 +103,15 @@ def test_project_landing_routes_to_readme_and_feedback() -> None:
     assert "https://github.com/ashraf-widaa/calibrated-explanations-docs-dev/issues" in text
 
 
-LANDING = ["understand-ce", "in-practice", "software-integration", "project-evolution"]
+LANDING = ["understand-ce", "how-ce-works", "in-practice", "software-integration", "project-evolution"]
 
 
 @pytest.mark.parametrize("name", LANDING)
 def test_landing_pages_are_sidebar_overviews_not_orphans(name: str) -> None:
     """Each homepage card's landing page is a root sidebar entry that parents its own pages."""
     index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
-    root = re.search(r"```\{toctree\}\n(.*?)```", index, re.DOTALL).group(1)
-    assert re.search(rf"^[^\n<]+ <sections/{name}>$", root, re.MULTILINE), name
+    root = "\n".join(re.findall(r"```\{toctree\}\n(.*?)```", index, re.DOTALL))
+    assert re.search(rf"^(?:[^\n<]+ <sections/{name}>|sections/{name})$", root, re.MULTILINE), name
     assert "```{toctree}" in (SECTIONS / f"{name}.md").read_text(encoding="utf-8"), name
     page = (SECTIONS / f"{name}.md").read_text(encoding="utf-8")
     assert not page.startswith("---\norphan: true")
@@ -128,3 +128,4 @@ def test_prediction_contract_has_one_canonical_reference() -> None:
     for page in (quick, integration):
         assert "<ce-api-output-contracts>`" in page
     assert "not a statistical guarantee" in api
+

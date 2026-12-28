@@ -5,28 +5,16 @@
 <span id="the-chain-to-follow"></span><span id="calibration-methods-and-their-limits"></span><span id="from-calibrated-prediction-to-explanation"></span><span id="assumptions-and-guarantees"></span>
 <span id="pages-in-this-section"></span><span id="read-in-this-order"></span>
 
-CE calibrates a fitted predictive model using separate labelled data, then
-constructs explanations of its calibrated outputs. A prediction task is the
-kind of outcome the model predicts; the CE mode determines the output and
-its uncertainty interpretation. If these terms are new, read
-{doc}`Tasks, modes and capabilities <../get-started/ce-tasks-and-modes>`.
+Study CE as a scientific methodology, from the underlying concepts to the statistical construction and limits of its outputs. The software implementation is covered in {doc}`Software Architecture & Integration <software-integration>`.
 
 ## Read the methodology in order
 
-1. {doc}`The CE workflow <../foundations/concepts/ce_workflow>`: how training,
-   calibration, prediction, explanation and evaluation connect.
-2. {doc}`Calibration by task <../foundations/concepts/calibration_methods>`:
-   Venn–Abers predictors calibrate class or event probabilities; conformal
-   predictive systems (CPS) construct a predictive distribution for a numerical
-   target. The guide explains their use in probabilistic regression.
-3. {doc}`Factual and alternative explanations <../foundations/concepts/alternatives>`:
-   how observed and substituted feature conditions are compared.
-4. {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`:
-   the statistical meaning of each output, assumptions and unresolved questions.
-
-For a focused reading, see {ref}`the mode-to-method table <ce-workflow-methods>`,
-{ref}`the worked explanation construction <ce-workflow-explanations>`, and
-{ref}`the assumptions behind the guarantees <ce-workflow-guarantees>`.
+1. **Theoretical foundations.** {doc}`Machine-learning essentials <../get-started/ml-foundations>` introduces supervised learning, data roles and model explanations.
+2. **CE methodology.** {doc}`The CE workflow <../foundations/concepts/ce_workflow>` connects calibration, calibrated outputs and explanation construction.
+3. **Mathematical methods.** {doc}`Calibration by task <../foundations/concepts/calibration_methods>` develops Venn–Abers predictors and conformal predictive systems, including classification, interval regression and probabilistic regression.
+4. **Explanation methodology.** Study {ref}`how an explanation is built <ce-workflow-explanations>` and {doc}`factual and alternative explanations <../foundations/concepts/alternatives>`.
+5. **Advanced scientific methods.** Explore {doc}`guarded explanations <../foundations/concepts/guarded_explanations>`, {doc}`conditional calibration <../foundations/how-to/conditional_calibration>`, and {doc}`difficulty normalization <../practitioner/advanced/normalization-guide>`.
+6. **Statistical properties.** {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>` is the canonical source for calibration prerequisites, mode-specific semantics, assumptions and non-guarantees.
 
 ## Study further
 
@@ -40,6 +28,8 @@ For a focused reading, see {ref}`the mode-to-method table <ce-workflow-methods>`
 For worked examples, use the {doc}`Python tutorials <../tutorials/index>`.
 For implementation details, see {doc}`Software Architecture & Integration
 <software-integration>`.
+
+Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:
