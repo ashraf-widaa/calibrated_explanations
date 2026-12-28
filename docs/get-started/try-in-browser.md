@@ -37,7 +37,7 @@ Choose a dataset, calibrate a model, and inspect its predictions and explanation
 
 :::{grid-item-card} Decision Lab
 
-Use a prediction and its uncertainty to make a decision in a teaching game.
+Use a prediction and its uncertainty to make a decision in a teaching game powered by CE Enterprise, not the open-source library. Do not assume identical statistical guarantees; this distinction is under author review.
 
 [Explore Decision Lab](https://games.grejna.ai/) · {ref}`Follow the Decision Lab examples <try-decision-lab>`
 :::

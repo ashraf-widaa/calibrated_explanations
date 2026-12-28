@@ -11,9 +11,14 @@ First identify the **prediction task**: predicting a class or a numerical outcom
 
 | Task | Mode | What the output and its uncertainty describe |
 |---|---|---|
-| Classification | Binary or multiclass classification | A class probability and Venn–Abers bounds. Identify the explained class. Multiclass normalisation can rescale the bounds, so use the mode-specific semantics when reading them. |
+| Classification | Binary or multiclass classification | A class probability and Venn–Abers bounds. Identify the explained class. Default multiclass normalisation rescales the bounds and an upper bound can exceed 1; see the mode-specific semantics. |
 | Regression | Interval regression | A numerical prediction and a conformal prediction interval in the target's units. |
 | Regression | Probabilistic regression | The probability of a defined event, such as the target being at most a threshold, and bounds on that probability. |
+
+Venn–Abers predictors calibrate class (or event) probabilities; a conformal
+predictive system (CPS) constructs a predictive distribution for a numerical
+outcome from calibration data. Start with the three core capabilities:
+calibrated prediction, factual explanation and alternative explanation.
 
 Optional capabilities apply at different steps. Conditional calibration groups the calibration cases, rejection acts on predictions, and guarding or conjunctions refine explanations where supported. Filters select which alternative rules to examine. See the {doc}`capability map <../tasks/capabilities>` for availability and the {doc}`guarantees and limits <../foundations/concepts/calibrated_interval_semantics>` for assumptions.
 
@@ -29,10 +34,10 @@ separates the assumptions from what they do and do not give you.
 2. {doc}`Calibration by task <../foundations/concepts/calibration_methods>`:
    Venn–Abers predictors for classification and conformal predictive systems
    for regression, with the formal statements.
-3. {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`:
+3. {doc}`Factual and alternative explanations <../foundations/concepts/alternatives>`:
+   the "why" and "what if" explanations, and optional ensured filters.
+4. {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`:
    interval semantics, assumptions, guarantees and non-guarantees.
-4. {doc}`Factual and alternative explanations <../foundations/concepts/alternatives>`:
-   the "why" and "what if" explanations, and ensured filters.
 
 To compare those outputs side by side, run the {doc}`classification example
 <../get-started/quickstart_classification>` and the {doc}`regression example
@@ -49,6 +54,6 @@ For published studies and reproduction instructions, see
 
 The Calibrated Explanations Workflow <../foundations/concepts/ce_workflow>
 Calibration by Task <../foundations/concepts/calibration_methods>
-Guarantees and Limits by Mode <../foundations/concepts/calibrated_interval_semantics>
 Factual and Alternative Explanations <../foundations/concepts/alternatives>
+Guarantees and Limits by Mode <../foundations/concepts/calibrated_interval_semantics>
 ```

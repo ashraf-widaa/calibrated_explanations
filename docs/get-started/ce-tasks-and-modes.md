@@ -82,8 +82,14 @@ Regression tutorial →
 ::::
 
 In every mode you then explain predictions with `explain_factual` and
-`explore_alternatives`; adding `guarded_options` (see
-{doc}`quickstart_guarded`) restricts explanations to typical feature values.
+`explore_alternatives`. For probabilistic regression, pass the same threshold
+`t` to all three calls: `predict_proba(X, threshold=t, uq_interval=True)`,
+`explain_factual(X, threshold=t)` and `explore_alternatives(X, threshold=t)`.
+Without the threshold, the explanation concerns the numerical regression
+output instead of the event probability.
+
+After the core operations, optional `guarded_options` (see
+{doc}`quickstart_guarded`) restrict explanations to typical feature values.
 Probabilistic regression is not a separate kind of model: the model is the
 same regression model, and only the question asked of its predictions changes
 when you pass a `threshold`.

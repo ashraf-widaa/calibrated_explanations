@@ -36,6 +36,7 @@ these labelled roles.
 
 1. **Split the data.** The model trains on one part (the *proper training
    set*). A second part, the *calibration set*, is never used for training.
+   Reserve a third, untouched test set for evaluation.
 2. **Fit.** An ordinary model is trained, exactly as without CE.
 3. **Calibrate.** CE looks at how the trained model's outputs relate to the
    real outcomes on the calibration set. The model itself is not changed.
@@ -45,8 +46,11 @@ these labelled roles.
 5. **Explain.** CE explains a prediction by asking the calibrated model again
    with one feature changed at a time, and reports how much each feature's
    value moves the calibrated prediction, again with a range.
+6. **Evaluate and interpret.** Use the separate labelled test set to check
+   performance, calibration and interval coverage as appropriate for the
+   prediction mode. See {doc}`../../practitioner/evaluate_ce`.
 
-These five steps are a teaching view of CE. They follow the calls you make
+These six steps are a teaching view of CE. They follow the calls you make
 (`fit`, `calibrate`, `predict` or `predict_proba`, `explain_factual` or
 `explore_alternatives`), not every internal step of the implementation.
 
@@ -141,9 +145,12 @@ with the feature partitions in
 
 ## What the guarantees rest on
 
-The calibration data and new cases must be **exchangeable**, roughly, drawn
-from the same stable process, and the method's calibration protocol must be
-respected. For example, the predictive model is fixed before calibration;
+The calibration data and new cases must be **exchangeable**: reordering them
+leaves their joint distribution unchanged. Independent draws from one stable
+population are an example; temporal drift or a changed population can violate
+this condition. Superficial similarity does not establish exchangeability.
+The method's calibration protocol must also be respected. The predictive model
+and relevant fitted preprocessing are fixed before calibration;
 {doc}`calibration_methods` states the detailed prerequisites. The exact
 validity wording remains under author review. The statements concern
 calibrated predictions over calibration/test draws, not guaranteed correctness

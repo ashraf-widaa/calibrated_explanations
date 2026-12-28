@@ -182,12 +182,12 @@ note.
 
 | Topic | What is open | Where it appears |
 |---|---|---|
-| Exchangeability and calibration data | Which exchangeability, data-use and fitted-component conditions apply to each CE path, and whether any distribution-match alternative is justified | Assumptions on this page; {doc}`calibration_methods`; {doc}`../../what-is-ce` |
+| Exchangeability and calibration data | Which exchangeability, data-use and fitted-component conditions apply to each CE path, and whether any distribution-match alternative is justified | Assumptions on this page; {doc}`calibration_methods`; {doc}`../../get-started/why-ce` |
 | Regression interval coverage | The exact finite-sample statement for CPS intervals (ties, endpoints, one-sided requests, difficulty estimates) and the conditions for per-group (Mondrian) coverage | Mode 2; {doc}`calibration_methods`; {doc}`../../practitioner/evaluate_ce` |
 | Binary and multiclass probability bounds | Validity wording for the Venn–Abers pair versus the merged probability, rescaled multiclass bounds (upper bounds above 1) and selection of the predicted class | Mode 1; {doc}`../../get-started/ce-tasks-and-modes`; {doc}`../../tasks/classification` |
 | Regression event probabilities | The validity statement for threshold-event probabilities built from CPS scores and Venn–Abers, including their merged output | Mode 3; {doc}`probabilistic_regression`; {doc}`../../practitioner/evaluate_ce` |
 | Rule-weight ranges | What a feature-weight range should be called and which inferences it supports (including zero crossing and conjunctions) | Explanation-envelope limits; {doc}`../how-to/interpret_explanations`; {doc}`alternatives` |
-| Ensured filtering | The interpretation of ensured filtering (no claim that it reduces an identified uncertainty component) | {doc}`../../practitioner/playbooks/ensured-explanations`; {doc}`../../practitioner/playbooks/index` |
+| Ensured filtering | The interpretation of ensured filtering (no claim that it reduces an identified uncertainty component) | {doc}`../../practitioner/playbooks/ensured-explanations`; {doc}`../how-to/index` |
 | Rejection policies | Which accepted-case error and reject-rate statements hold for reject policies | {doc}`../../practitioner/advanced/reject-policy` |
 | Stability comparisons | Whether any evidence-backed stability comparison with other explainers can be stated | {doc}`../../compare` |
 | Legal | The mapping of CE records to EU AI Act and data or liability obligations; these pages are not evidence of compliance | {doc}`../../practitioner/playbooks/eu-ai-act-compliance`; {doc}`../../practitioner/playbooks/eu-data-liability-compliance` |

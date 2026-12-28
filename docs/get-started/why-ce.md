@@ -6,16 +6,16 @@ For the workflow figure and the two ways to try CE, start with {doc}`QuickStart 
 
 A conventional workflow trains and evaluates a predictive model. CE adds
 calibration and explanations of model responses to that workflow. The
-{doc}`project overview <../what-is-ce>` describes CE's scope and its
-relationship to other methods. Terms such as *feature*, *label* and *test set*
+{doc}`What & Why overview <../sections/understand-ce>` introduces CE's scope and
+links to its relationship with other methods. Terms such as *feature*, *label* and *test set*
 are introduced in {doc}`ml-foundations`.
 
 ## What a conventional workflow leaves open
 
 In a conventional supervised workflow you split labelled data into a
-training set and a test set, train a model, let it predict, and measure on the
-test set how often it is right. That tells you how good the model is **on
-average**. When someone has to act on **one** prediction, three questions
+training set and a test set, train a model, let it predict, and measure
+predictive performance on the test set. That tells you how well the model
+performs **on average**, using a metric suited to its task. When someone has to act on **one** prediction, three questions
 remain open:
 
 - **Is the score a real probability?** Many models produce scores that look
@@ -24,6 +24,19 @@ remain open:
 - **How certain is this prediction?** A single number hides how well the data
   support it.
 - **Why this prediction, and how firm is that reason?** Local methods such as SHAP and LIME can explain raw or calibrated model outputs. CE constructs factual and alternative rules from calibrated outputs and reports rule-level uncertainty. See {doc}`Comparison with other methods <../compare>`.
+
+(calibration-vs-accuracy)=
+## Calibration is not accuracy
+
+For a calibrated probability forecast, among many cases assigned a
+probability near 0.7, approximately 70% should have a positive outcome.
+Accuracy instead measures how often a chosen class label is correct. A
+classifier can be accurate but miscalibrated; a constant forecast equal to
+the overall event frequency can be calibrated but have little ability to
+distinguish individual cases. Calibration says nothing about whether one
+individual prediction is correct. See {doc}`ml-foundations` for data and
+evaluation basics and {doc}`../foundations/concepts/calibration_methods` for
+the statistical construction.
 
 ## The Calibrated Explanations workflow
 
@@ -46,7 +59,7 @@ follows this case step by step without code; the
 |---|---|---|
 | What is predicted? | *malignant* | *malignant*, with a calibrated probability of *benign* of 0.29, between 0.17 and 0.33 |
 | Why? | — | The strongest reason is `worst concave points > 0.14`: with typical values below 0.14 instead, the calibrated probability of *benign* would be about 0.19 higher |
-| What would change it? | — | If `worst concave points` were below 0.14, the calibrated probability of *benign* would be about 0.48 |
+| How would a different feature condition change the estimated probability? | — | If `worst concave points` were below 0.14, the calibrated probability of *benign* would be about 0.48; the point estimate remains below 0.5 |
 
 The figure shows how to read the three parts:
 
@@ -71,16 +84,18 @@ effect or recommending an intervention.
 ## The four ideas behind it
 
 - **Calibration.** CE relates model outputs to known outcomes on held-out
-  data. See {ref}`Calibration is not accuracy <wic-calibration>` for the
+  data. See {ref}`Calibration is not accuracy <calibration-vs-accuracy>` for the
   probability interpretation and {doc}`ce-tasks-and-modes` for CE's modes.
 - **Range (uncertainty).** The lower and upper value around a prediction
-  (panel 1), returned when requested. It is CE's calibrated uncertainty
-  information for that prediction: a statement about many cases, not a
-  promise about one case, and its exact meaning depends on the task.
+  (panel 1), returned when requested with `uq_interval=True` on prediction
+  calls. The statistical interpretation depends on the mode: a probability
+  pair, an interval in target units, or event-probability bounds. A guarantee
+  about repeated cases is not a promise about one case.
 - **Factual explanation.** For each feature, a rule that holds for the case and
-  a weight: how much the calibrated prediction would differ with typical
-  values from the other side of the condition, with a range (panel 2). A
-  range that includes 0 does not establish a direction.
+  a weight comparing the observed calibrated prediction with substituted
+  feature values, with a range (panel 2). For a probability output, +0.20
+  means 20 percentage points, not a 20% relative increase. A range crossing
+  zero covers both directions; excluding zero is not a significance test.
 - **Alternative explanation.** What the calibrated prediction would be if one
   feature had a value in a different range (panel 3).
 
@@ -105,7 +120,9 @@ data leakage and how to avoid it.
 
 - **Data and protocol.** Calibration and new cases must be *exchangeable*:
   reordering them leaves their joint distribution unchanged. Independent
-  samples from one stable population are an example. Keep the predictive
+  samples from one stable population are an example. A shift in the population
+  or time-dependent drift can violate this assumption even when new cases
+  look superficially similar. Keep the predictive
   model and fitted preprocessing fixed before calibration; the full
   method-specific prerequisites are in the semantics reference. An empirical
   calibration check alone cannot establish these conditions.

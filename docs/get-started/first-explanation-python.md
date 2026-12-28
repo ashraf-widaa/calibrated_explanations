@@ -59,8 +59,11 @@ from sklearn.model_selection import train_test_split
 from calibrated_explanations import WrapCalibratedExplainer
 ```
 
-`WrapCalibratedExplainer` wraps any scikit-learn-style model. It adds calibration,
-predictions with uncertainty and explanations; the model itself is trained as usual.
+`WrapCalibratedExplainer` wraps compatible scikit-learn-style models. It adds
+calibration, predictions with uncertainty and explanations; the model itself
+is trained as usual. The estimator must accept CE's input format, and a
+classifier must implement `predict_proba`. For fitted pipelines and preprocessing
+requirements, see {doc}`Integrate with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>`.
 
 (try-step-1)=
 ## Step 4. Load a dataset

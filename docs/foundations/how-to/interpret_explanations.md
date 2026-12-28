@@ -10,7 +10,7 @@ For numerical predictions or threshold events, see {ref}`Regression outputs <int
 
 ## Factual and alternative explanations at a glance
 
-CE can generate factual and alternative explanations for classification, interval regression, and probabilistic regression. A factual explanation describes the contribution of the case’s observed feature conditions. An alternative shows what the calibrated model predicts under a changed feature condition.
+CE can generate factual and alternative explanations for classification, interval regression, and probabilistic regression. A factual explanation describes the contribution of the case’s observed feature conditions. An alternative shows what the calibrated model predicts under a changed feature condition; it may change, confirm or strengthen the prediction.
 
 The figure uses the breast-cancer case in {doc}`CE by Example <../../get-started/ce-by-example>`. The interactive browser example and the first Python tutorial use Diabetes. The same reading steps apply to both datasets.
 
@@ -54,7 +54,7 @@ case. The figure above illustrates the same reading process for `P(benign)`.
 Keep your own result open as you go through these steps. The annotated breast-cancer figure illustrates the same steps with a different case.
 
 1. **Name the output.** Identify the explained class, the numerical target, or the threshold event. For classification, check the predicted label separately from the class whose probability is displayed.
-2. **Read the uncertainty in the right units.** A probability and its bounds are on a probability scale. A numerical prediction interval uses the target’s units. A factual weight range describes a feature rule, and a range that crosses zero spans both directions.
+2. **Read the uncertainty in the right units.** For binary classification and threshold events, read the probability and its bounds on a probability scale. Default multiclass normalization may rescale bounds beyond 1; use the mode-specific semantics. A numerical prediction interval uses the target’s units. A factual weight range describes a feature rule, and a range that crosses zero spans both directions.
 3. **Read one factual rule.** Identify the feature condition and the sign of its weight. A positive weight contributes towards a higher explained output, and a negative weight contributes towards a lower one. Read its bounds separately from the prediction’s uncertainty.
 4. **Compare one alternative with the original.** Read the changed condition, then compare the calibrated prediction and its uncertainty with the original result. This comparison describes the model’s response to the alternative condition.
 
@@ -72,7 +72,7 @@ Start by reading the quantity and scale shown on each axis.
 2. **Colour** indicates direction. With the default plot style, classification and
    probabilistic-regression plots draw contributions that raise the prediction in red
    and those that lower it in blue; plain regression plots swap the two (raise in blue,
-   lower in red). The colours come from the plot style configuration and can be changed.
+   lower in red). The colours come from the plot style configuration and can be changed; browser and Python renderers need not use the same colours. Read the sign, explained quantity and axis rather than colour alone.
 3. **Dark and light portions.** In the default factual uncertainty plot,
    the dark portion runs from zero to the range endpoint nearest zero. The
    remaining range is light; a range crossing zero has no dark portion.

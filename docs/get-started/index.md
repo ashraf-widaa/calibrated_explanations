@@ -22,21 +22,21 @@ CE helps you answer three questions about a model’s predictions: Are the proba
 
 ### Calibration · Are the predicted probabilities reliable?
 
-If a model assigns a probability of about 70% to many cases, the event should occur in about 70% of those cases. **Probability calibration** aims to bring predicted probabilities into agreement with observed outcome frequencies. CE calibrates the model’s outputs using labelled data held out from training, then uses those outputs to explain individual predictions.
+If a model assigns a probability of about 70% to many cases, the event should occur in about 70% of those cases. **Probability calibration** aims to bring predicted probabilities into agreement with observed outcome frequencies. CE calibrates the model’s outputs using labelled data held out from training, then uses those outputs to explain individual predictions. Calibration is not the same as prediction accuracy; see {ref}`Calibration is not accuracy <calibration-vs-accuracy>`.
 
 ### Uncertainty · How much does the prediction tell us?
 
-**Predictive uncertainty** helps you interpret a prediction beyond its point estimate. CE reports it in a form that matches your question:
+**Predictive uncertainty** helps you interpret a prediction beyond its point estimate. When requested (with `uq_interval=True` for Python prediction calls), CE reports it in a form that matches your question:
 
-- **How likely is a class or event?** CE reports an estimated probability with lower and upper bounds. For example, an estimate of 70% with bounds of 45% and 85% spans both sides of a 60% decision threshold.
+- **How likely is a class or event?** For example, a binary class probability of 70% with bounds of 45% and 85% spans both sides of a 60% decision threshold. Identify the class whose probability is explained, separately from the predicted class label. Default multiclass normalisation can rescale the bounds, and an upper bound can exceed 1. See {doc}`mode-specific semantics <../foundations/concepts/calibrated_interval_semantics>`.
 - **What numerical outcome should I expect?** CE reports a prediction interval in the same units as the outcome. For example, a house value prediction of $300,000 might come with an interval of $260,000 to $350,000.
 
 ### Explanations · What drives the prediction?
 
 **Global explanations** describe patterns across many cases, such as how a model’s average prediction varies with a feature. **Local explanations** focus on one prediction. CE provides two complementary types of local explanation:
 
-- **Factual explanations** show how the observed feature conditions contribute to the calibrated prediction. A signed rule weight indicates the direction of each contribution and comes with uncertainty bounds.
-- **Alternative explanations** show what the calibrated model predicts under a different feature condition and report the associated uncertainty.
+- **Factual explanations** show how the observed feature conditions contribute to the calibrated prediction. A signed rule weight compares the observed calibrated output with outputs for substituted feature values, and comes with a range. A weight of +0.20 on a probability scale is 20 percentage points, not a 20% relative increase. Excluding zero from the weight range is not a statistical significance test.
+- **Alternative explanations** show what the calibrated model predicts under a different feature condition and report the associated uncertainty. The changed condition may change, confirm or strengthen a model prediction; it is not evidence of a causal effect.
 
 See {doc}`Comparison with other methods <../compare>` for how CE relates to calibration, conformal prediction, and local explanation methods.
 
@@ -57,7 +57,7 @@ Follow the Diabetes example. Read a class probability and its bounds, then compa
 :link: decision-lab-mission-control
 :link-type: ref
 
-Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do.
+Follow Mission Control. Use the prediction, uncertainty, and explanations to decide what you would do. This teaching game uses CE Enterprise; do not assume the same guarantees as the open-source library (wording under author review).
 :::
 
 ::::
@@ -65,6 +65,8 @@ Follow Mission Control. Use the prediction, uncertainty, and explanations to dec
 {ref}`Browse the examples by prediction mode <qs-path-a>` or {doc}`read a worked example without opening an app <ce-by-example>`.
 
 ### Continue in Python
+
+If you followed a browser example, {ref}`read your first result <first-result-interpretation-checklist>` next; no Python setup is required.
 
 {doc}`Install CE <installation>` to run a guided example. If CE and its plotting extra (`viz`) are already installed, {ref}`skip to the Python tutorial imports <first-python-imports>`.
 

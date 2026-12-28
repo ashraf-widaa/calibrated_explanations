@@ -13,8 +13,9 @@ See when uncertainty matters and how CE compares with other explanation methods.
 
 Probability calibration addresses whether forecast probabilities agree with observed outcome frequencies. Local explanation methods describe a model output for one case. Methods such as LIME and SHAP can work with calibrated predictions when supplied with a calibrated prediction function.
 
-CE first calibrates the model's outputs on held-out labelled data, then
-explains the calibrated output. Prediction calls can return uncertainty
+CE adds calibration and uncertainty-aware local explanations to an existing
+supervised model: it first calibrates the model's outputs on held-out labelled
+data, then explains the calibrated output without retraining the fitted model. Prediction calls can return uncertainty
 information, and explanations report ranges for their feature weights. These
 ranges describe different quantities; they do not establish cause and
 effect, and their statistical meaning requires stated assumptions.
@@ -25,7 +26,8 @@ playbook (in *CE in Practice*) examines that relationship; it is not evidence
 of compliance, and its compliance wording remains under review.
 
 1. {doc}`Why CE <../get-started/why-ce>`: why uncertainty matters, and how a
-   machine-learning workflow changes when CE is added.
+   machine-learning workflow changes when CE is added, including the distinction
+   between calibration and accuracy.
 2. {doc}`Predictive tasks, CE modes and capabilities <../get-started/ce-tasks-and-modes>`:
    classification, interval regression and probabilistic (thresholded)
    regression, and the question each answers.
