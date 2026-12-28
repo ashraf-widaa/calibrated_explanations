@@ -32,8 +32,10 @@ and exact signatures in the {doc}`API reference <../../api/index>`.
 
 - {doc}`../../practitioner/advanced/reject-policy`: reject-aware predictions
   and explanations.
-- {doc}`../../practitioner/playbooks/ensured-explanations`: reduce epistemic
-  uncertainty in alternative explanations.
+- {doc}`../../practitioner/playbooks/ensured-explanations`: filter alternative
+  explanations using CE's ensured-explanation criteria. See the
+  {doc}`mode-specific semantics <../concepts/calibrated_interval_semantics>`
+  for limitations and open scientific questions.
 - {doc}`../../practitioner/playbooks/decision-policies`: turn uncertainty into
   accept, reject or defer policies.
 

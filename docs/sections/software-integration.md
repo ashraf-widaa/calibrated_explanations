@@ -4,9 +4,13 @@
 
 <span id="ce-software-integration"></span>
 
-Find the architecture, API reference, output formats, and plugin interfaces.
+Understand what the CE package provides, how its components interact, and how
+to integrate it into software. For current functionality and supported modes,
+start with {doc}`Tasks and capabilities <../tasks/index>`; for versions and
+compatibility, see {doc}`Software Overview & Versions <software-overview-versions>`.
 
-Use **Integrate CE** to call the library from an application or pipeline. Use **Understand and extend CE** to find the architecture and plugin contracts.
+Use **Integrate CE** for model and application integration, or **Understand
+and extend CE** for architecture and extension interfaces.
 
 <span id="software-foundations"></span><span id="development-integration"></span><span id="configuration-operations"></span>
 
@@ -50,6 +54,7 @@ The API reference describes Python calls and their return values. Explanation Sc
 | Task | Page |
 |---|---|
 | See the main calls on one page | {doc}`Quick API <../get-started/quick_api>` |
+| Look up inputs, return types and array dimensions | {ref}`Prediction and explanation contracts <ce-api-output-contracts>` |
 | Look up a class, method or exception | {doc}`API Reference <../api/index>` |
 | Check every parameter and its default | {doc}`Parameter reference <../foundations/concepts/parameter-reference>` |
 | Read or validate the JSON output schema | {doc}`Explanation Schema v1 <../schema_v1>` |
@@ -78,12 +83,13 @@ contribute a change.
 
 | Task | Page |
 |---|---|
-| Make your first contribution | {doc}`Contribute in 4 steps <../contributor/index>` |
 | Understand the components and execution flow | {doc}`Architecture <../foundations/concepts/architecture>` |
 | Write or register a plugin | {doc}`Plugin contract <../contributor/plugin-contract>` and {doc}`extending guides <../contributor/extending/guides/index>` |
 | Configure advanced plugin wiring | {doc}`Advanced plugin wiring <../contributor/extending/plugin-advanced-contract>` |
-| Follow the pull request and test policy | {doc}`Pull request guide <../foundations/governance/pr_guide>` and {doc}`test policy <../foundations/governance/test_policy>` |
-| Understand project governance | {doc}`Governance & support <../foundations/governance/index>` (under *Project*) |
+| Make a contribution or review development policies | {doc}`Contribute in 4 steps <../contributor/index>`; {doc}`Project & Resources <project-evolution>` |
+
+The statistical meaning of predictions and explanation ranges is mode-specific;
+see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
 
 The source (`src/calibrated_explanations`) and tests (`tests/`) are on
 [GitHub](https://github.com/Moffran/calibrated_explanations/tree/main).

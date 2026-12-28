@@ -1,13 +1,9 @@
 # More concepts
 
-Understand the theory powering calibrated explanations across binary and
-multiclass classification plus probabilistic and interval regression.
-Start with interpretation and alternatives, then follow the architecture
-threads that keep calibration guarantees intact.
-
-For proofs, benchmarks, and citations that underpin these concepts,
-visit the {doc}`../../researcher/index` hub before diving into individual
-guides.
+Read these concept guides after {doc}`How CE Works <../../sections/how-ce-works>`.
+They develop specific scientific concepts rather than repeat the general
+workflow. For research papers and experimental evidence, consult
+{doc}`Theory and literature <../../researcher/advanced/theory_and_literature>`.
 
 Short definitions of the terms used in these guides are in the {doc}`Scientific & Theoretical Glossary <../../glossary/science>`.
 

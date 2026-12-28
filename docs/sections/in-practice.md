@@ -6,49 +6,43 @@
 
 <span id="ce-in-practice-explore-apply"></span>
 
-Use CE in Python, interpret its outputs, and adapt the workflow to your own data. If you have yet to run an example, start with {doc}`First explanation in Python <../get-started/first-explanation-python>`.
-
-## Continue after your first example
-
-| What you want to do | Where to go |
-|---|---|
-| Follow a sequence of examples, then use your own data | {doc}`Practitioner Hub <../practitioner/index>` |
-| Read a calibrated prediction, a factual rule, or an alternative | {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` |
-| Adapt the workflow to your model and data | {doc}`Apply CE to Your Own Data <../get-started/apply-to-your-data>` |
+Use CE to inspect individual predictions, learn the Python workflow, or apply
+it to your own model and data. Researchers can use these workflows to evaluate
+CE outputs; practitioners can adapt them to a supervised prediction task.
+Explanations describe the model's response, not the causal effect of actions
+or proof of regulatory compliance.
 
 <span id="expert-hub-inspect-ce-in-the-browser"></span>
 <span id="decision-lab-decide-under-uncertainty"></span>
 <span id="practitioner-hub-run-and-apply-ce"></span>
 <span id="explore-in-the-browser"></span>
-
 <span id="run-ce-in-python"></span><span id="apply-and-evaluate"></span>
 
-## Python tutorials and task pages
+<span id="continue-after-your-first-example"></span>
+<span id="python-tutorials-and-task-pages"></span>
+<span id="how-to-guides-by-goal"></span>
 
-- {doc}`Python tutorials <../tutorials/index>`: executable tutorials for
-  classification, numerical regression, probabilistic regression, and guarded explanations.
-- {doc}`Tasks and capabilities <../tasks/index>`: one page per task, with
-  the API calls and a capability map.
-- [Example notebooks](https://github.com/Moffran/calibrated_explanations/tree/main/notebooks)
-  on GitHub: binary and multiclass classification, regression, probabilistic
-  regression and advanced topics.
+## Choose your route
 
-## How-to guides by goal
-
-{doc}`How-to guides <../foundations/how-to/index>` give prerequisites, steps
-and expected output for one task each, grouped by what you want to achieve:
-
-| Goal | Guides |
+| Goal | Start here |
 |---|---|
-| **Explain and visualize** | interpretation, plots, narratives, export |
-| **Calibrate and evaluate** | Mondrian (conditional) calibration, normalization, evaluation on held-out data |
-| **Make decisions** | reject policies, ensured explanations, decision policies |
-| **Deploy and operate** | pipelines, safe defaults, runtime configuration, performance, parallel execution, telemetry, plugins |
-| **Consult compliance playbooks** | EU AI Act, EU data and liability regulation |
+| Inspect a worked prediction without installation | {doc}`Try CE in your browser <../get-started/try-in-browser>` |
+| Learn the Python workflow step by step | {doc}`Practitioner Hub <../practitioner/index>` |
+| Choose an executable example for your task | {doc}`Python tutorials <../tutorials/index>` |
+| Read a prediction and its explanations | {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` |
+| Apply CE to an existing model and data | {doc}`Apply CE to Your Own Data <../get-started/apply-to-your-data>` |
+| Check performance on separate test data | {doc}`Evaluate CE <../practitioner/evaluate_ce>` |
+| Solve a specific practical problem | {doc}`How-to guides <../foundations/how-to/index>` |
 
-For the assumptions behind a prediction interval or probability bound, see {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
+The how-to guides cover visualisation, conditional calibration, explanation
+filtering, decision policies, deployment and regulatory context. Use {doc}`Tasks and capabilities <../tasks/index>` for task-specific API
+examples, and {doc}`Comparison with other methods <../compare>` when selecting
+a method. For API integration, use {doc}`Software Architecture & Integration <software-integration>`.
 
-**Ready to integrate CE into software?** See {doc}`Software Architecture & Integration <software-integration>`.
+For statistical assumptions and limitations, see {doc}`Guarantees and limits
+by mode <../foundations/concepts/calibrated_interval_semantics>`.
+Additional executable examples are maintained in the
+[repository notebooks](https://github.com/Moffran/calibrated_explanations/tree/main/notebooks).
 
 ```{toctree}
 :hidden:

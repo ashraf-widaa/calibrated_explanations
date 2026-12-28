@@ -135,33 +135,17 @@ alternatives = explainer.explore_alternatives(X_query)
 
 ## Prediction return shapes
 
-For calibrated calls with rejection disabled, let `n` be the number of input
-rows and `k` the number of classes. By default the call returns the NumPy array
-in the second column. With `uq_interval=True` it returns `(output, (low, high))`.
-
-| Prediction call | Output shape | Shape of each endpoint | What the endpoints describe |
-|---|---|---|---|
-| Binary classification, `predict_proba(X)` | `(n, 2)` | `(n,)` | Venn–Abers lower and upper values for the positive class in column 1 |
-| Multiclass classification, `predict_proba(X)` | `(n, k)` | `(n, k)` | Bounds by class, subject to the selected normalization |
-| Interval regression, `predict(X)` | `(n,)` | `(n,)` | Prediction interval in the target units |
-| Thresholded regression, `predict_proba(X, threshold=t)` | `(n, 2)` | `(n,)` | Probability bounds for the event `Y <= t` in column 1. Column 0 gives the complement |
-
-See {doc}`interval semantics <../foundations/concepts/calibrated_interval_semantics>`
-for interpretation and multiclass normalization. Explanation methods return
-collections of explanation objects. See the
-{doc}`interpretation guide <../foundations/how-to/interpret_explanations>` for
-their rules and weights.
+Calibrated prediction calls return only the output by default, or
+`(output, (low, high))` with `uq_interval=True`. For the mode-specific array
+shapes, explanation collection types and input contract, see
+{ref}`Prediction and explanation contracts <ce-api-output-contracts>` in the
+API reference.
 
 ## Reject-aware prediction note
 
-When `predict(...)` or `predict_proba(...)` is called with a non-`NONE`
-`reject_policy`, the return value is a `RejectResult` envelope. For
-`ONLY_ACCEPTED` and `ONLY_REJECTED`, `result.prediction` remains full-batch;
-use `result.metadata["source_indices"]` and `result.metadata["matched_count"]`
-to identify the matched subset. Reject-enabled `explain_factual(...)` and
-`explore_alternatives(...)` return reject-aware collections
-(`RejectCalibratedExplanations` / `RejectAlternativeExplanations`), not a
-`RejectResult` envelope.
+An effective non-`NONE` reject policy changes the return type. See the same
+{ref}`API contract <ce-api-output-contracts>` for the envelope and collection
+formats.
 
 ## Classification
 

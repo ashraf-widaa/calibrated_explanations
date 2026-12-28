@@ -7,6 +7,8 @@ This section contains the API reference for the public classes and methods of th
 `calibrate`, then predict or explain. The {doc}`Quickstart <../get-started/quickstart>`
 runs the whole lifecycle with real output, and the
 {doc}`Quick API <../get-started/quick_api>` lists the calls by task.
+For inputs, return types and array dimensions across prediction modes, see
+{ref}`Prediction and explanation contracts <ce-api-output-contracts>`.
 When a call fails, {doc}`exceptions` lists what CE raises and why.
 Choose the question in {doc}`../get-started/ce-tasks-and-modes`, then use
 this reference for signatures, parameters and return types.

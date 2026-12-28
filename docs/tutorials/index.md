@@ -1,8 +1,9 @@
 # Python tutorials
 
-Executable, step-by-step tutorials for the CE Python library. Every code block
-on these pages runs as shown, and every printed output is the real output,
-checked by the documentation tests.
+Step-by-step tutorials for learning the CE Python library through worked
+examples. Follow the version and environment notes on each tutorial when
+comparing captured outputs; these are not guarantees of identical results on
+other releases.
 
 **Versions.** These pages document CE 1.1.2
 (`pip install calibrated-explanations==1.1.2`). The outputs shown were first
@@ -19,6 +20,7 @@ tests were re-run against 1.1.2.
 
 | Tutorial | Who it is for | You will be able to |
 |---|---|---|
+| {doc}`Ten-minute classification example <../get-started/quickstart>` | Readers who prefer a short runnable example | Calibrate and explain one binary classification case |
 | {doc}`Python walkthrough <../get-started/quickstart_walkthrough>` | Anyone learning CE with code, step by step | Follow one binary-classification case from data to calibrated probabilities, explanations and alternatives, and know what you can and cannot conclude; a notebook is available |
 | {doc}`Classification tutorial <../get-started/quickstart_classification>` | Practitioners with a classifier | Calibrate a classifier and read calibrated probabilities, their ranges, factual explanations and alternatives (multiclass example) |
 | {doc}`Regression tutorial <../get-started/quickstart_regression>` | Practitioners with a regression model | Get prediction intervals (interval regression) and threshold probabilities (probabilistic regression) from one calibrated model |

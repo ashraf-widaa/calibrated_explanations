@@ -23,23 +23,21 @@ def test_landing_pages_have_no_audit_wording(page: str) -> None:
         assert phrase not in text, f"{page}: {phrase!r}"
 
 
-def test_in_practice_cards_point_to_verified_destinations() -> None:
+def test_in_practice_routes_point_to_existing_destinations() -> None:
     text = (SECTIONS / "in-practice.md").read_text(encoding="utf-8")
-    links = re.findall(r"^:link: (\S+)$", text, flags=re.MULTILINE)
-    # 2026-11-19 redesign: Quick Start, Decision Lab, Expert Lab, Practitioner Hub, in order;
-    # the Quick Start card leads to the same canonical page as Get started.
-    assert links == [
+    for route in (
         "../get-started/try-in-browser",
-        "try-decision-lab",
-        "qs-expert-lab",
         "../practitioner/index",
-    ]
-    assert re.findall(r"^:::\{grid-item-card\} (.+)$", text, flags=re.MULTILINE) == [
-        "1. Quick Start", "2. Decision Lab", "3. Expert Hub", "4. Practitioner Hub",
-    ]
-    assert "Expert Hub" in text, "the demo's own label is named once"
-    assert "Decision Labs" not in text
-    assert "not real-world guarantees" in text
+        "../tutorials/index",
+        "../foundations/how-to/interpret_explanations",
+        "../get-started/apply-to-your-data",
+        "../practitioner/evaluate_ce",
+        "../foundations/how-to/index",
+    ):
+        assert f"<{route}>`" in text
+        assert (SECTIONS / f"{route}.md").is_file()
+    assert "not the causal effect" in text
+    assert "proof of regulatory compliance" in text
 
 
 def test_api_overview_links_rendered_signatures_instead_of_broken_autodoc() -> None:
@@ -58,7 +56,10 @@ def test_api_overview_links_rendered_signatures_instead_of_broken_autodoc() -> N
 
 def test_software_versions_page_states_release_and_python() -> None:
     text = (SECTIONS / "software-overview-versions.md").read_text(encoding="utf-8")
-    assert "**Latest release:** 1.1.2" in text
+    assert "**Documentation baseline:** CE 1.1.2" in text
+    assert "**Published releases:**" in text
+    assert "https://github.com/Moffran/calibrated_explanations/releases" in text
+    assert "**Latest release:** 1.1.2" not in text
     assert "**Python:** 3.10 or later" in text
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'requires-python = ">=3.10"' in pyproject
@@ -88,12 +89,16 @@ def test_project_landing_routes_to_readme_and_feedback() -> None:
     assert "No dedicated page yet" not in text
     assert "(https://github.com/Moffran/calibrated_explanations#readme)" in text
     assert "(https://github.com/Moffran/calibrated_explanations/issues)" in text
-    # Project order (2026-11-19 redesign) ends with the license and commercial services.
+    # Project resources group citation and licensing without mixing commercial services.
     headings = re.findall(r"^## (.+)$", text, flags=re.MULTILINE)
     assert headings == [
-        "Research and publications", "How to cite CE", "Roadmap",
-        "Governance and support", "License", "Commercial services",
+        "Research and publications", "Release history and roadmap",
+        "Contribute and extend CE", "Governance and support",
+        "Project Resources", "Commercial services",
     ]
+    resources = text.split("## Project Resources", 1)[1].split("## Commercial services", 1)[0]
+    assert "### How to cite Calibrated Explanations" in resources
+    assert "### License" in resources
     assert "https://grejna.ai/#kontakt" in text
     assert "https://github.com/ashraf-widaa/calibrated-explanations-docs-dev/issues" in text
 
@@ -110,3 +115,16 @@ def test_landing_pages_are_sidebar_overviews_not_orphans(name: str) -> None:
     assert "```{toctree}" in (SECTIONS / f"{name}.md").read_text(encoding="utf-8"), name
     page = (SECTIONS / f"{name}.md").read_text(encoding="utf-8")
     assert not page.startswith("---\norphan: true")
+
+
+def test_prediction_contract_has_one_canonical_reference() -> None:
+    api = (ROOT / "docs" / "api" / "calibrated_explainer.md").read_text(encoding="utf-8")
+    quick = (ROOT / "docs" / "get-started" / "quick_api.md").read_text(encoding="utf-8")
+    integration = (SECTIONS / "software-integration.md").read_text(encoding="utf-8")
+    assert "(ce-api-output-contracts)=" in api
+    assert "(ce-api-output-contracts)=" not in quick
+    assert "Shape of each endpoint" in api
+    assert "Shape of each endpoint" not in quick
+    for page in (quick, integration):
+        assert "<ce-api-output-contracts>`" in page
+    assert "not a statistical guarantee" in api

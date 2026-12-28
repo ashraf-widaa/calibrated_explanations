@@ -2,10 +2,13 @@
 
 This page summarises the software status and links to release references.
 
-- **Latest release:** 1.1.2 (2026-12-04); install with `pip install calibrated-explanations==1.1.2`. See the [changelog](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md) and
-  [GitHub releases](https://github.com/Moffran/calibrated_explanations/releases).
-- **This documentation** is built from the v1.1.2 release sources and describes
-  that release.
+- **Documentation baseline:** CE 1.1.2 (2026-12-04). Many examples describe this
+  release; some onboarding instructions target CE 1.1.3. Follow the specific
+  tutorial's version and verification notes when reproducing outputs.
+- **Published releases:** see the [changelog](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md)
+  and [GitHub releases](https://github.com/Moffran/calibrated_explanations/releases)
+  for the current release and version-specific changes. For installation,
+  see {doc}`../get-started/installation`.
 - **Python:** 3.10 or later; the package is tested on 3.10 to 3.13.
 
 - {doc}`../tasks/capabilities`

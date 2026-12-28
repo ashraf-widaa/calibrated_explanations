@@ -8,16 +8,9 @@ Use {doc}`Install CE <../get-started/installation>` for supported environments a
 
 ## 2. Run the worked examples
 
-| Example | What you get |
-|---|---|
-| {doc}`First explanation in Python <../get-started/first-explanation-python>` | Your first calibrated prediction, factual explanation, and alternatives. Continue to regression after the first-result checkpoint. |
-| {doc}`Ten-minute classification example <../get-started/quickstart>` | A shorter, single classification example (breast-cancer data), in about 10 minutes |
-| {doc}`Classification tutorial <../get-started/quickstart_classification>` | Binary and multiclass classification, probabilities and their ranges, factual and alternative explanations |
-| {doc}`Regression tutorial <../get-started/quickstart_regression>` | Prediction intervals (interval regression) and threshold probabilities (thresholded regression) from one model |
-| {doc}`Guarded explanations tutorial <../get-started/quickstart_guarded>` | Explanations restricted to typical feature values |
-
-All tutorials are listed, with a suggested order, in
-{doc}`Python tutorials <../tutorials/index>`.
+Start with {doc}`First explanation in Python <../get-started/first-explanation-python>`.
+Then choose the appropriate example from {doc}`Python tutorials
+<../tutorials/index>`, which holds the complete tutorial sequence.
 
 <span id="core-path"></span><span id="optional-tools"></span>
 
@@ -35,16 +28,10 @@ After generating your first explanation, {doc}`interpret the result <../foundati
 
 ## Recipes
 
-| I want to… | Recipe |
-|---|---|
-| Generate "what if" alternatives | {doc}`../foundations/concepts/alternatives` |
-| Plot an explanation and read the plot | {doc}`../foundations/how-to/plot_with_plotspec`, {doc}`../foundations/how-to/interpret_explanations` |
-| Turn an explanation into text | {doc}`../foundations/how-to/to_narrative` |
-| Export explanations to JSON or a table | {doc}`../foundations/how-to/export_explanations` |
-| Calibrate per group | {doc}`../practitioner/playbooks/mondrian-calibration` |
-| Deploy in a pipeline | {doc}`../foundations/how-to/integrate_with_pipelines` |
-
-Every recipe is listed by goal in the {doc}`How-to guides <../foundations/how-to/index>`.
+For individual tasks, browse the {doc}`How-to guides <../foundations/how-to/index>`.
+They cover interpretation, calibration, visualisation, decision policies and
+deployment. For other audiences and entry points, see {doc}`CE in Practice
+<../sections/in-practice>`.
 Semantics and non-guarantees are documented in
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
 

@@ -89,6 +89,62 @@ explanations = explainer.explain_factual(x_test[:1])
 
 Full signatures, methods and parameters: {doc}`CalibratedExplainer API reference <../_autosummary/calibrated_explanations.core.CalibratedExplainer>`.
 
+(ce-api-output-contracts)=
+## Prediction and explanation contracts
+
+### Input contract
+
+Provide one row per instance and one column per feature, in the same order used
+during training and calibration. Directly wrapped estimators must accept the
+array input CE supplies; a fitted pipeline requiring named DataFrame columns
+needs a compatible adaptation or the configured preprocessing route. See
+{doc}`Integrate with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>`.
+A classifier must provide `predict_proba`; a regressor must provide `predict`.
+Labelled data are required for calibration (and for fitting when needed), not
+for prediction or explanation of new feature rows.
+
+### Prediction return shapes
+
+For standard calibrated calls with rejection disabled, let `n` be the number
+of input rows and `k` the number of classes. Without `uq_interval=True`, the
+calls in the table return only the prediction or probability array. With it,
+they return `(output, (low, high))`; the endpoint shapes below refer to that
+second element. Classification `predict(X)` gives one class label per instance;
+use `predict_proba(X)` for probabilities.
+
+| Prediction call | Output shape | Shape of each endpoint | What the endpoints describe |
+|---|---|---|---|
+| Binary classification, `predict_proba(X)` | `(n, 2)` | `(n,)` | Venn–Abers lower and upper values for the positive class in column 1 |
+| Multiclass classification, `predict_proba(X)` | `(n, k)` | `(n, k)` | Bounds by class, subject to the selected normalization |
+| Interval regression, `predict(X)` | `(n,)` | `(n,)` | Prediction interval in the target units |
+| Thresholded regression, `predict_proba(X, threshold=t)` | `(n, 2)` | `(n,)` | Probability bounds for the event `Y <= t` in column 1. Column 0 gives the complement |
+
+See {doc}`interval semantics <../foundations/concepts/calibrated_interval_semantics>`
+for interpretation and multiclass normalization. The return shape is a software
+contract, not a statistical guarantee.
+
+### Explanation return types
+
+| Standard call (rejection disabled; all-class extensions excluded) | Return type | Contents |
+|---|---|---|
+| `explain_factual(X)` | `CalibratedExplanations` | One factual explanation per input case |
+| `explore_alternatives(X)` | `AlternativeExplanations` | One alternative-explanation object per input case, containing alternative rules |
+
+For thresholded regression pass the same `threshold` to the probability and
+explanation calls. See the {doc}`interpretation guide
+<../foundations/how-to/interpret_explanations>` for reading rules and weights.
+
+### Reject-aware prediction note
+
+When `predict(...)` or `predict_proba(...)` uses an effective non-`NONE`
+`reject_policy` (configured or passed per call), the return value is a `RejectResult` envelope. For
+`ONLY_ACCEPTED` and `ONLY_REJECTED`, `result.prediction` remains full-batch;
+use `result.metadata["source_indices"]` and `result.metadata["matched_count"]`
+to identify the matched subset. Reject-enabled `explain_factual(...)` and
+`explore_alternatives(...)` return reject-aware collections
+(`RejectCalibratedExplanations` / `RejectAlternativeExplanations`), not a
+`RejectResult` envelope.
+
 ## Explanation Containers
 
 When you request explanations for a set of instances, the result is returned in a `CalibratedExplanations` object. This collection holds the individual explanations and provides methods for visualization and export.
