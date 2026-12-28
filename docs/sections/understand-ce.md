@@ -4,7 +4,7 @@
 
 <span id="understand-ce"></span>
 
-Use this page to decide when calibrated predictions and local explanations are useful. To try CE, start with {doc}`QuickStart <../get-started/overview>`.
+Use this page to decide when calibrated predictions and local explanations are useful. To try CE, start with {doc}`QuickStart <../get-started/index>`.
 
 (ce-what-why)=
 ## Calibrated Explanations: What & Why
@@ -36,10 +36,10 @@ Continue to {ref}`How CE Works <how-ce-works>` for calibration methods, explanat
 
 ## Context and foundations
 
-7. {doc}`Comparison with other methods <../compare>`: what CE answers that
+- {doc}`Comparison with other methods <../compare>`: what CE answers that
    attribution methods, counterfactual methods and conformal prediction
    alone do not.
-8. {doc}`ML and statistical foundations <../foundations/index>`: features,
+- {doc}`ML and statistical foundations <../foundations/index>`: features,
    targets, training, calibration and evaluation data, starting from the
    {doc}`machine-learning essentials <../get-started/ml-foundations>` for
    readers new to machine learning.
@@ -52,7 +52,7 @@ the {doc}`Scientific & Theoretical Glossary <../glossary/science>`.
 Software components and execution flow are described separately, under
 {doc}`Software Architecture & Integration <software-integration>`.
 
-**Continue by goal.** Study the methods and assumptions in {ref}`How CE Works <how-ce-works>`, or choose a guided example in {doc}`QuickStart <../get-started/overview>`.
+**Continue by goal.** Study the methods and assumptions in {ref}`How CE Works <how-ce-works>`, or choose a guided example in {doc}`QuickStart <../get-started/index>`.
 
 ```{toctree}
 :hidden:

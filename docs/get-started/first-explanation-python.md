@@ -568,5 +568,5 @@ the ranges to behave differently for defined groups, see
 - {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` and
   {doc}`Understand CE <../sections/understand-ce>`.
 
-Back to {doc}`QuickStart <overview>`.
+Back to {doc}`QuickStart <index>`.
 

@@ -2,7 +2,7 @@
 
 <span id="why-ce-from-a-conventional-to-a-ce-workflow"></span>
 
-For the workflow figure and the two ways to try CE, start with {doc}`QuickStart <overview>`.
+For the workflow figure and the two ways to try CE, start with {doc}`QuickStart <index>`.
 
 A conventional workflow trains and evaluates a predictive model. CE adds
 calibration and explanations of model responses to that workflow. The
@@ -29,7 +29,7 @@ remain open:
 
 <span id="the-ce-workflow"></span>
 
-See {doc}`QuickStart <overview>` for the workflow diagram and the roles of the training, calibration and test sets. The {doc}`CE workflow <../foundations/concepts/ce_workflow>` explains how the calibrated output is used to construct explanations.
+See {doc}`QuickStart <index>` for the workflow diagram and the roles of the training, calibration and test sets. The {doc}`CE workflow <../foundations/concepts/ce_workflow>` explains how the calibrated output is used to construct explanations.
 
 ## What Calibrated Explanations gives you: one example
 

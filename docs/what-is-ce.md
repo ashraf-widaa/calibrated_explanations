@@ -7,7 +7,7 @@ orphan: true
 <span id="get-the-big-picture"></span>
 <span id="what-ce-is-and-what-it-adds"></span>
 
-The CE overview is now part of {doc}`Get Started <get-started/overview>`. Use the links below to find the workflow, worked case, and statistical details.
+The CE overview is now part of {doc}`Get Started <get-started/index>`. Use the links below to find the workflow, worked case, and statistical details.
 
 <span id="the-ce-workflow"></span>
 <span id="the-problem-a-prediction-and-an-explanation-are-not-enough"></span>
@@ -23,7 +23,7 @@ The CE overview is now part of {doc}`Get Started <get-started/overview>`. Use th
 (wic-fit)=
 ## The workflow and worked case
 
-Read [What CE adds to a machine-learning workflow](get-started/overview.md#what-ce-adds-to-a-machine-learning-workflow), then follow {doc}`one worked prediction <get-started/ce-by-example>`.
+Read [What CE adds to a machine-learning workflow](get-started/index.md#what-ce-adds-to-a-machine-learning-workflow), then follow {doc}`one worked prediction <get-started/ce-by-example>`.
 
 <span id="what-calibrated-explanations-guarantees-and-what-it-does-not"></span>
 <span id="what-ce-guarantees-and-what-it-does-not"></span>
@@ -42,4 +42,4 @@ See {doc}`Guarantees and limits by mode <foundations/concepts/calibrated_interva
 (wic-compare)=
 ## Comparison and next steps
 
-Read [How CE relates to other methods](get-started/overview.md#how-ce-relates-to-other-methods) or go to {ref}`Read explanation plots <reading-explanation-plots>`.
+Read [How CE relates to other methods](get-started/index.md#how-ce-relates-to-other-methods) or go to {ref}`Read explanation plots <reading-explanation-plots>`.
