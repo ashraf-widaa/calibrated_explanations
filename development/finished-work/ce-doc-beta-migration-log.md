@@ -268,3 +268,9 @@ This register records beta design decisions requiring confirmation before a futu
 - **Saved design:** [Information Architecture v0.3.13, Section S](ce-doc-information-architecture.md#s-user-approval--sidebar-mirrors-homepage). Overall root navigation/homepage working design approved, deeper page maps/layouts still pending.
 - **Open future PR gates:** PR-CONF-01 and PR-CONF-02 remain OPEN. Approval is beta design only, not STD-004 compliance or official maintainer approval.
 - **Next gate:** Get Started layout and content. No public page changes, assets or source-folder moves, runtime changes, RTD deployment or official PR.
+
+## Stage 2.3 — Get Started objective-based exploration and PR-CONF-02 update
+
+- **User direction:** No direct audience-hub links in Get Started exploration section; present distinct practical options for exploring/using CE. Supersedes earlier planned direct Get Started hub shortcuts; keep audience hubs within their respective pillars and relevant contextual links there.
+- **PR-CONF-02 update (OPEN):** Given the additional decision not to present direct audience-hub links in Get Started, the planned removal of early audience navigation cannot be treated as meeting STD-004 §4.1/§7.6. Before official PR, confirm rendered reader routes and obtain maintainer decision: restore early audience order/access or obtain explicit exception/standard revision. PR-CONF-01 remains OPEN. No official standards change or verification claim.
+- **Draft design:** [Information Architecture v0.3.14, Section T](ce-doc-information-architecture.md#t-get-started-review--software-overview-and-objective-based-exploration). Section 3 five functional software areas, Section 4 four objective-oriented practical options, proposals for user review. No public page changes, assets or source-folder moves, runtime changes, RTD deployment or official PR.
