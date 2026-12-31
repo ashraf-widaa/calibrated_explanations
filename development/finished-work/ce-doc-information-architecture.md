@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.16 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.17 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -412,6 +412,20 @@ Commercial Services
 ### V. User correction — remove Get Started Section 3 and consolidate in Pillar 2
 
 **Controlling decision (supersedes Section U and the five-area Get Started proposal in Section T):** Remove the standalone CE Software Overview section from Get Started altogether. Consolidate its five functional areas and all associated software details in **CE Library Capabilities & Architecture** (Pillar 2), with progressive disclosure from capability overview to technical detail. Get Started contains three sections: (1) What does CE provide? (2) What CE adds to a machine-learning workflow; (3) Explore and Use CE (formerly Section 4, detailed layout still for review). Section 2 retains the introductory workflow, including the approved static figure, task/mode distinction and concise core/optional operations as necessary for understanding the workflow. A contextual link from Section 2 leads to Pillar 2 for the software capabilities and architecture; do not retain a separate overview heading, cards or duplicate capability map. Preserve legacy anchors/URL compatibility at implementation. No direct audience-hub links. Homepage, sidebar, Pillar 2 ownership and open PR-CONF-01/02 are unchanged. This corrects the earlier interpretation of the user's instruction; no public documentation edits have occurred in this design review.
+
+### W. User approval — three high-level Get Started exploration routes
+
+**Controlling decision:** User approved the three routes below and requested only high-level details on Get Started, with contextual links to the relevant pillar where necessary. This supersedes the earlier two- and four-option sketches and completes the Get Started user-facing design checkpoint (implementation and verification still pending).
+
+| Card | Concise reader-facing purpose | Canonical destination in Pillar 3 — Using & Integrating CE |
+|---|---|---|
+| Try CE without installation | Explore what CE provides through worked examples and interactive demonstrations. | Worked examples, browser demonstrations (Expert Hub and separately qualified Decision Lab companion), result interpretation. |
+| Learn to install and use CE | Set up the Python library and learn its capabilities through guided, runnable tutorials. | Installation/verification, first explanation, task-specific tutorials, supported optional capability tutorials. |
+| Adopt and integrate CE | Build on existing experience with ML, explainable AI or uncertainty quantification to incorporate CE into an existing or new workflow. | Transition from existing approaches (existing Coming from SHAP or LIME page; proposed calibration/conformal transition guidance subject to content audit), select capabilities, own-data implementation, evaluation and practical integration. |
+
+Present all three as independent choices, using the existing card layout style, not mandatory steps or audience categories. Keep card text concise; do not render the detailed navigation trees, tutorials, API details, or scientific comparisons on Get Started. Link to the corresponding canonical practical route within Pillar 3; contextual links to Pillar 1 for method comparisons and mode-specific semantics, Pillar 2 for software capabilities/interfaces/architecture, and Pillar 4 only where project evolution or contribution is relevant. Retain the required Get Started mode-specific semantics pointer and companion-tool qualification at the appropriate location. No direct Practitioner, Researcher or Contributor Hub links in Get Started. Preserve existing URLs and legacy anchors during implementation.
+
+**Approved page structure:** (1) What does CE provide? (2) What CE adds to a machine-learning workflow (approved static workflow figure, supported task/mode distinction, high-level core/optional operations, contextual Pillar 2 link) (3) Explore and Use CE (three cards above). Remove standalone CE Software Overview and redundant Further reading list; redistribute useful links contextually rather than deleting useful material. Pillar 2 owns the former software overview. Pillar 3 owns the detailed practical navigation, which remains to be reviewed; proposed transition pages are not yet approved as new files or assumed to exist. PR-CONF-01 and PR-CONF-02 remain OPEN.
 
 ## 1. Purpose and design authority
 
