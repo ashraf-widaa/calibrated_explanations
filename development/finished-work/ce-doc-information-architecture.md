@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 all four pillars' working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.5 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.6 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -284,6 +284,12 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **Existing evidence and reconciliation:** Read current branch sources `docs/tasks/capabilities.md`, `docs/get-started/ce-tasks-and-modes.md`, `docs/get-started/index.md`, `docs/get-started/quick_api.md`, `docs/get-started/apply-to-your-data.md`, `docs/foundations/concepts/ce_workflow.md`, `docs/software/index.md`, `docs/software/architecture/index.md` and parameter reference. Existing manifest mixes guarding and optional plugins into a core table; the tasks-and-modes page describes optional operations and a clearer lifecycle. Reconcile one canonical capability map and preserve existing URLs. Source descriptions inspected, not new runtime validation; verify current version-specific optional behavior against source and tests before implementation. Reviewer 1 scientific consistency and Reviewer 3 model/data and output-contract requirements remain open for verification.
 
 **Status:** Shared content requirement recorded; exact page layout and source mapping pending; four pillar working identities remain approved. No public page change authorized here.
+
+### L. User confirmation — shared capability framework
+
+**Decision:** User confirmed saving the framework in Section K as the agreed content requirement for Pillars 1 and 2, including the distinction between prerequisites, model preparation, core CE methodology, optional scientific methods and supporting software capabilities, data roles, model fitting/wrapping and calibration by mode.
+
+**Scope:** This confirms the design content, not version-specific functionality verification, exact page layouts, technical migration or reviewer closure. Use Section K as a design input for subsequent Get Started, scientific and software page reviews. All four pillar identities remain approved; remaining navigation/layout decisions are pending.
 
 ## 1. Purpose and design authority
 
