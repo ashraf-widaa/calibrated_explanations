@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 overall navigation design saved for review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.1 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.2 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -212,6 +212,21 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **Audience links: user has raised a question, not decided to remove them.** Recommend avoiding a separate audience-links block on the homepage if it crowds the main conceptual routes. Retain the audience identities and direct access through the audience-first sidebar (STD-004 §4) and contextual entry points: Practitioner Hub within practice; Researcher and Contributor Hubs within Project & Resources; Engineer/integrator via Pillar 2 and API Reference. Do not delete hub pages or change sidebar paths during design. Reviewer 1 asks for clear starting points; Reviewer 3 values engineering and contribution access. Review homepage direct audience links explicitly in Stage 2.2 and decide sidebar presentation before accepting Stage 2.1. The earlier proposed sidebar order remains a draft, not an approved change.
 
 **Status:** Single Get Started entry decision recorded; detailed pillar wording, number of visible scientific cards, audience-link presentation, and sidebar refinement require user review. Stage 1 scope otherwise remains approved. DR-01 amendment is specific to the homepage Quick Start action; DR-02/03/06/07/11/13/14/15 remain applicable. No public page changes, removals, RTD deployment or technical migration authorized here.
+
+### H. User review amendment — practical integration versus project contribution (31 December 2026)
+
+**User-directed scope refinement:** Pillar 3 is about using CE and integrating the existing library into the reader's workflow. Pillar 4 is about contributing to CE, framed by how the project has evolved, its current state, and how to contribute. This amendment takes precedence over earlier descriptions where practical integration was assigned primarily to Pillar 2. Final reader-facing titles and page group order remain proposals.
+
+| Pillar | Candidate title | Responsibility |
+|---|---|---|
+| 1 | Scientific Foundations of CE | Motivation, scientific foundations, methods, assumptions and guarantees. |
+| 2 | CE Library Capabilities & Architecture | Capability map, current supported interfaces, architecture and technical contracts, including integration and extension mechanisms. |
+| 3 | Using & Integrating CE | Practical objectives, guided browser/Python exploration, Expert Hub/Decision Lab/Practitioner Hub, own-data workflows, task-oriented integration with existing ML pipelines/applications and interpretation/evaluation. |
+| 4 | CE Evolution & Contribution | How CE has evolved (scientific publications and software milestones), where it stands today (maturity, limitations, open questions and roadmap), and how to contribute (research/reproducibility and software development through the Researcher and Contributor Hubs), plus project resources. |
+
+**Canonical ownership rule:** Pillar 2 describes what integration/extension interfaces are and their contracts; Pillar 3 owns the reader's practical adoption tasks, including use of existing plugins, pipelines, application integration and consuming outputs; Pillar 4 owns contributing changes to the CE project, including research extensions, new plugins and software contributions. Cross-link shared technical contracts instead of repeating them. An integration guide is primarily a Pillar 3 how-to, even if accessible from Pillar 2; retain physical sources and URLs until the technical architecture mapping is reviewed. Pillar 4 current-state narrative links to the current capability map (Pillar 2), canonical scientific limitations (Pillar 1) and practical constraints (Pillar 3), rather than duplicating them. Do not equate illustrative companion examples with open-source CE functionality or infer validated deployment, causal effects or roadmap commitments.
+
+**Status:** User-directed scope recorded; exact labels, page maps, homepage layout and audience-link presentation await review. No source-folder relocation, implementation or upstream PR authorized by this amendment. Stage 1 remains approved; Stage 2.1 remains in review.
 
 ## 1. Purpose and design authority
 
