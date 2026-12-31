@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.29 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.30 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -566,6 +566,30 @@ For example, factual rule methodology and weights belong to Pillar 1; CE's featu
 **Evidence boundary:** Detailed shared-mechanism presentation and numeric benign-probability worked example (0.286 original, 0.476 substituted, weight -0.190; alternative range 0.333–0.600) are from the beta's CE workflow, not claimed to be an existing official RTD example. Label as documented beta example and verify data/version/output against source/tests before publication. Source inspection at beta 53d17c6f44e7ad4417adba4ace5f8b83ae4ff6c8 confirmed wrapper names, multi_labels_enabled, interval_summary, orchestrator/discretizer and explanation classes. Interval-summary eligibility, FAST/guarded/reject combinations, categorical alternative affected-version behavior and precise weight/range computation still require focused source/test review. No new statistical claims or reviewer closure; no live official RTD version verification. Preserve official terminology and newcomer quality controls (AD–AG).
 
 **Next review:** Result Inspection and Refinement. No public page changes, assets, runtime changes, RTD deployment or official PR.
+
+## AJ. User approval — Result inspection and refinement; cross-pillar notebook-style examples
+
+**Decision (31 December 2026):** Proceed with the previously reviewed inspection/refinement page and carry the notebook-style code execution approach across all four pillars. Maintain the existing requirements on newcomer readability, progressive detail, official CE terminology, correctness, completeness, briefly interpreting outputs, and canonical ownership. The executable presentation is a cross-pillar content pattern, not an additional navigation route or a requirement to add code to every page.
+
+**Result inspection/refinement (Pillar 2):** Present the collection and individual explanation object first, then inspecting stored rule data, eligible conjunctions, rule filters/ranking, plots and narrative outputs. Use exact version-supported public calls and explain assumptions, returned objects, mutation/copy behavior, and a short interpretation. Verify `get_rules()` actual dictionary of aligned fields against its inconsistent list-oriented docstring; distinguish normalized `list_rules` where supported. Verify `add_conjunctions(n_top_features=5, max_rule_size=2)` mutation/return semantics and do not infer conjunction weights by adding individual weights. Cover `ensured_explanations`, `super_explanations`, `semi_explanations`, `counter_explanations`, `pareto_explanations`, ranking and display-only selection only where eligible; do not imply causal actionability. Preserve PlotSpec and narrative/renderer distinctions. Open source reconciliation: ensured playbook wording "narrower" versus inclusive "no wider" in implementation documentation (check equality boundary); preserve official narrative selection/ranking details absent in beta guide; older PlotSpec opt-in language versus newer default claims (check version/renderer/type). No new API or mathematical claims accepted without execution/source tests.
+
+**Notebook-style example pattern across reader routes:**
+
+| Route | Purpose | Example scale |
+|---|---|---|
+| Get Started | A first outcome, optional link to executable example | One simple preview; no mandatory code or extra navigation group |
+| Pillar 1 — Scientific Foundations | Illustrate concepts, assumptions and scientific contributions | Short experiment with controlled inputs, observed output and scientific interpretation; not proof of guarantees |
+| Pillar 2 — CE Library Capabilities & Architecture | Trace public calls, generation and output objects | Small cell sequence for each substantive core/optional capability where runnable; mark mode and eligible settings; link to full tutorial |
+| Pillar 3 — Using & Integrating CE | Learn, adopt and integrate CE for practical objectives | Complete guided notebook from input/data split to interpretation/evaluation/integration |
+| Pillar 4 — CE Evolution & Contribution | Reproducibility, investigation, testing and extension | Paper experiment, regression test or plugin example with expected behavior and version scope |
+
+Each suitable example has a short question/objective, setup and inputs, code cell(s), genuine executed output (text, table or figure), concise interpretation and onward links. Interactive execution is a desired beta presentation capability, not a claim that RTD currently provides a Python runtime. Prefer a light in-page code/output preview, accessible precomputed fallback, downloadable executable notebook, and evaluate optional browser/hosted execution separately. Do not add code to pure orientation/reference material merely for consistency. Reuse canonical notebooks/functions and generated outputs rather than copy full notebooks between pillars. Keep no-install exploration available independently of optional execution provider.
+
+**Version rule:** For newest stable documentation, target latest verified *official released* CE version; historical versioned docs use their matching release, and development previews explicitly identify the commit/version. Never install an unpinned moving latest release behind a historical page or silently mix API/output versions. At review, official GitHub latest release is v1.1.3 (2026-12-12), official main metadata is 1.1.4-dev and beta metadata is 1.1.2. This is GitHub evidence, not PyPI/live RTD verification. Plan release alignment as a separate verified step, not an automatic package/source upgrade. Show tested CE version and pin/record environment; execute in clean environment, regenerate output and verify before promoting an updated release. Label stale/unverified/skipped examples accurately.
+
+**Existing evidence and technical adoption:** Official and beta trees already contain `notebooks/` (quickstarts, core classification/regression, advanced conditional/reject/narrative and developer plugins/internals, paper-based examples), `docs/contributor/notebook_policy.md`, `scripts/docs/run_notebooks.py`, and `nbsphinx` configuration. Official ADR-012 governs example build/release gates; ADR-010 governs extras. Both conf files disable nbsphinx execution on RTD and linkcheck; build-time rendering is distinct from live interactive execution. Beta additionally has `scripts/docs/build_quickstart_walkthrough.py`, which executes canonical cells with nbclient and generates the walkthrough, code-free companion, images and downloadable notebook. Reuse/adapt this verified source pattern after auditing version and generation provenance. See companion technical architecture §9. Preserve notebook contribution policy, seeded headless runs, light data, optional dependencies, explicit skip/failure reporting. No provider, hosting, dependencies, runtime, public page or official policy changes authorized by this design approval.
+
+**Next review:** Output Handling and Integration Interfaces, with the notebook-style pattern applied. 
 
 ## 1. Purpose and design authority
 

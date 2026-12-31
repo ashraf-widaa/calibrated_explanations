@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1 — 28 December 2026  
+**Version/date:** 0.1.1 — 31 December 2026 (notebook delivery amendment)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -147,3 +147,14 @@ Use appropriate repository checks for any edited policy/index surfaces; do not e
 ## 8. Maintenance contract for subsequent beta stages
 
 Each completed slice updates [migration log](ce-doc-beta-migration-log.md) with commit, affected paths, old-to-new mapping, adopted standards/design IDs, reviewer disposition, evidence and residual issues. Update these design records when an approved design decision changes; use Git history instead of duplicating implementation details. Explicitly label target vs implemented state. Design acceptance depends on verification, not just standard references.
+
+
+## 9. Cross-pillar executable examples — approved presentation, proposed delivery architecture
+
+User-facing decision: IA §AJ. Use one canonical example source per example, linked or rendered into suitable pages across all pillars. Public page layout remains independent of physical notebook location. Preserve root `notebooks/`, reuse existing notebook driver and policy, and audit the beta walkthrough generator before extending its pattern; exact directories, manifests and generators remain implementation design decisions. Existing generated beta notebook under `docs/_static/notebooks/` is a downloadable artifact, not a second canonical editable source. Avoid manual edits to generated outputs.
+
+Proposed pipeline: canonical notebook/cells + explicit dependency and CE version metadata → clean seeded headless execution → actual output, plot and notebook artifacts → Sphinx page snippets/downloads/static fallback → optional live execution route if separately validated. Check all generated page links, mobile/keyboard access, accessible text output, clean-kernel run order, correct scope of mode/optional APIs and matching output provenance. Browser execution is not provided by static RTD builds; evaluate compatible isolated sandbox or hosted notebook only after feasibility, dependency support, privacy, security, cost and availability review. No execution of arbitrary code on the RTD server, no user data required for demonstrations, no core dependency expansion. Keep download/local execution and static output usable without external provider.
+
+Official `docs/contributor/notebook_policy.md` governs `notebooks/`: headless execution, fixed seeds, light data loading (≤5 s), [notebooks,viz] extras, default 30 s/cell and 300 s/notebook driver ceilings; ADR-012 separately specifies example runtime and advisory mainline vs blocking release gates. Respect both, do not redefine them. Reuse `scripts/docs/run_notebooks.py` structured status/skip report, with separate validation for generated snippets outside its scope; do not count skipped notebooks as passes. RTD and linkcheck disable nbsphinx execution in both checked conf.py files; do not infer real-time execution from rendered cells. Beta walkthrough generator uses nbclient and generates paired page and notebook from executed cells; validate its versions and outputs before reuse.
+
+Version-matched execution: verified GitHub latest official release v1.1.3, official main 1.1.4-dev, beta pyproject 1.1.2 as at 31 December 2026. Preserve historical version builds and pin released dependency/environment per docs release; development content identifies commit and version. Latest-stable route updates only after version alignment, regression/CI execution and published-output verification; separate upgrade review required. No package upgrade, RTD deployment or provider implementation in this amendment. TA-07 remains open; extend its evidence with per-example source/version, run status, generated artifact hashes or equivalent traceability, and rendered fallback/execution check.
