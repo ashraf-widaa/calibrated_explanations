@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 overall navigation design saved for review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3 — 31 December 2026 (Stage 2.1 draft; Stage 1 v0.2 approved; prior design v0.1 retained)  
+**Version/date:** 0.3.1 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -193,6 +193,25 @@ Reviewer 1 R1-A/F/J: distinct starting points and consistent learning-path conti
 ### F. Next review sequence
 
 After user approval of Stage 2.1, review and save separately: 2.2 homepage (preserve exact approved source and layout); 2.3 Get Started and both beginner routes; 2.4 scientific pillar, including both entry pages; 2.5 software pillar; 2.6 practical pillar; 2.7 project evolution and resources; 2.8 cross-pillar links and audience hubs. Each review captures page purpose, audience, required content, actual and intended layout, child-page map, sources, reviewer mapping, type/tier, acceptance and open issues. Stage 3 file mapping/migration remains paused until user-facing design is reviewed. No source relocation or rendered re-layout was attempted here.
+
+### G. User review amendment — single onboarding entry and clearer pillar identity (31 December 2026)
+
+**Decision confirmed by user:** Remove Quick Start as a separate homepage entry point and retain Get Started as the single primary onboarding route. This is a narrow, explicit exception to the previously approved homepage-preservation requirement DR-01. The rest of the approved homepage layout/style is preserved unless separately agreed. This changes presentation/navigation, not the underlying tutorial content or published legacy routes: retain browser-first guidance and Python exploration within Get Started, preserve compatibility and route to the same canonical material. Exact Get Started content and layout are to be agreed in Stage 2.3; exact homepage button wording/layout in Stage 2.2. Do not remove an existing quickstart page, anchor or external route from the technical sources during this design checkpoint.
+
+**Pillar purpose refinement:** The following reader-facing questions and candidate title directions are for review, not final card labels. Scientific and software identity remain complementary. The capability map is central to Pillar 2, not a second API reference or a replacement for architecture.
+
+| Pillar | Central question / proposed title direction | Ownership and boundary |
+|---|---|---|
+| 1 — Understanding the theoretical foundations behind CE | Why does CE exist, and what scientific principles make it work? | Motivation, gaps, contributions, theoretical/mathematical foundations, calibration and explanation methodology, assumptions/guarantees/limits. Preserve What & Why and How CE Works as two current homepage entry routes unless user later approves combining/renaming them. |
+| 2 — CE library capabilities and architecture | What does the CE library provide, and how are those capabilities realized? | Capabilities map by task/mode, core/optional operations, public interfaces, technical contracts, architecture, integration/configuration/extensions. Link scientific semantics and practical guide, not duplicate them. |
+| 3 — How can the CE library be used? | Who can use CE, for which practical objectives, and how? | Guided learning and applications, objectives, tutorials/how-to, interpreting and communicating outputs, own-data adaptation and evaluation. Use authoritative capabilities/semantics links. |
+| 4 — CE research and software development journey | How has CE evolved, what remains unresolved, and how can we contribute? | Scientific and software history, open questions, roadmap, research/contribution paths, governance and project resources. Keep commercial services separately identified. |
+
+Example: a factual explanation is described scientifically in pillar 1, technically as an operation and output in pillar 2, applied/interpreted in pillar 3, and discussed in terms of open research/development in pillar 4. One canonical detailed source per perspective; no duplicate content.
+
+**Audience links: user has raised a question, not decided to remove them.** Recommend avoiding a separate audience-links block on the homepage if it crowds the main conceptual routes. Retain the audience identities and direct access through the audience-first sidebar (STD-004 §4) and contextual entry points: Practitioner Hub within practice; Researcher and Contributor Hubs within Project & Resources; Engineer/integrator via Pillar 2 and API Reference. Do not delete hub pages or change sidebar paths during design. Reviewer 1 asks for clear starting points; Reviewer 3 values engineering and contribution access. Review homepage direct audience links explicitly in Stage 2.2 and decide sidebar presentation before accepting Stage 2.1. The earlier proposed sidebar order remains a draft, not an approved change.
+
+**Status:** Single Get Started entry decision recorded; detailed pillar wording, number of visible scientific cards, audience-link presentation, and sidebar refinement require user review. Stage 1 scope otherwise remains approved. DR-01 amendment is specific to the homepage Quick Start action; DR-02/03/06/07/11/13/14/15 remain applicable. No public page changes, removals, RTD deployment or technical migration authorized here.
 
 ## 1. Purpose and design authority
 
