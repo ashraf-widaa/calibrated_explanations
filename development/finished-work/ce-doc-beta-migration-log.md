@@ -298,3 +298,9 @@ This register records beta design decisions requiring confirmation before a futu
 - **Decision:** User approved logical scientific hierarchy: CE: What & Why and How CE Works, with progressive conceptual-to-mathematical depth. Retain canonical scientific claims and author-review qualifications, distinct software/practical/project ownership, existing assets and URL compatibility. Consolidate redundant scientific entry content and classify the mixed Shared Foundations pages by purpose rather than preserve a parallel primary route.
 - **Saved design:** [Information Architecture v0.3.18, Section X](ce-doc-information-architecture.md#x-user-approval--pillar-1-scientific-navigation-hierarchy). Exact entry page layout/content, per-file mapping and verification remain pending.
 - **Next gate:** CE: What & Why entry layout, then How CE Works. No public source edits, RTD deployment or official PR.
+
+## Stage 2.4.1 — CE: What & Why entry-page design approved
+
+- **Decision:** User approved four sections (motivation and gaps; contributions; scope and applicability; related methods), conceptual card/table layout and onward links. Retain mode-specific semantics pointer, academic concision and canonical ownership; no repeated Get Started workflow or software capability map.
+- **Saved design:** [Information Architecture v0.3.19, Section Y](ce-doc-information-architecture.md#y-user-approval--ce-what--why-entry-page-layout). Final wording, evidence, render and migration verification are pending.
+- **Next gate:** How CE Works entry-page layout. No public source edits, RTD deployment or official PR.

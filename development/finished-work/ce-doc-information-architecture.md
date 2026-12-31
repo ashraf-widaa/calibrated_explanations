@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.18 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.19 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -437,6 +437,19 @@ Present all three as independent choices, using the existing card layout style, 
 - Reconcile existing Why CE, ML essentials, CE workflow, calibration methods, alternatives, comparison, concepts and theory/literature pages. Shared Foundations should no longer function as parallel primary navigation; classify its content by actual purpose, preserve URLs/anchors and decide physical moves only during technical architecture review. No claims of new guarantees or closure of author/reviewer questions.
 
 **Next review:** exact CE: What & Why entry-page content and visual layout, then How CE Works. No public page changes, assets, technical folder moves, runtime changes or RTD deployment.
+
+### Y. User approval — CE: What & Why entry-page layout
+
+**Decision:** User approved the conceptual scientific entry page, with four main content sections, brief introductory definition and contextual onward routes:
+
+1. Motivation and research gaps: use three compact conceptual cards (prediction reliability, predictive uncertainty, explainability); distinguish scientific problem formulation from Get Started orientation.
+2. Scientific contributions: concise contribution-to-observable-output mapping for calibration and uncertainty, factual and alternative explanation construction, and supported advanced methods; separate scientific principles from software internals and empirical evidence. Link deeper methodology and original research.
+3. Scope and applicability: concise table distinguishing binary classification, multiclass classification, interval regression and probabilistic regression by question. Link the software capability map for version-specific support; keep scientific assumptions and guarantee qualifications in the canonical semantics source.
+4. Relationship to other methods: high-level relationship to SHAP, LIME, counterfactual explanations, probability calibration and conformal prediction; link the canonical comparison rather than reproduce it. No performance-ranking or novelty claim without supporting evidence.
+
+Finish with contextual onward links to How CE Works and CE Library Capabilities & Architecture, and a concise Tier 1 internal mode-specific semantics pointer. Do not copy the Get Started workflow figure, interactive capability explorer, derivations, API details, or full comparison tables into this page. No independent audience links. Preserve existing layout style and legacy anchors/URLs during implementation; verify claims against cited research and release-specific behavior and preserve author-review qualifications.
+
+**Status:** Entry-page design approved; exact final wording, rendered accessibility, citations and source implementation still to be verified. Next review How CE Works entry-page layout. No public page changes, assets, technical folder moves, runtime changes or RTD deployment.
 
 ## 1. Purpose and design authority
 
