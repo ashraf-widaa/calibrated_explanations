@@ -197,3 +197,10 @@ User requested restarting systematically, saving each stage and explicitly consi
 - **Saved design:** [Information Architecture v0.3.3, Section I](ce-doc-information-architecture.md#i-user-approval--pillars-2-3-and-4-31-december-2026), superseding the provisional scope status in [cd34e18](https://github.com/ashraf-widaa/calibrated_explanations/commit/cd34e186ac249b1c5df93c4b8409d3dce1f69af4). Content directions and canonical ownership rules retained; exact public labels, detailed page trees and homepage/sidebars remain for review.
 - **Next gate:** Review Pillar 1; complete overall navigation then review homepage and Get Started. No approval inferred for Pillar 1.
 - **Scope:** Internal records only. No public page changes, folder moves, runtime or site changes, official PR, RTD deployment or new build/test claims.
+
+## Stage 2.1 — Pillar 1 approval and scientific-to-software connection (31 December 2026)
+
+- **Decision:** User explicitly approved Pillar 1 and requested that its scientific contributions explain how CE's theory is implemented in the library. All four pillars' working identities/content scopes are approved.
+- **Saved design:** [Information Architecture v0.3.4, Section J](ce-doc-information-architecture.md#j-user-approval--pillar-1-and-scientific-to-software-connection-31-december-2026). Retain What & Why and How CE Works as complementary conceptual/scientific routes. Explain research contributions through their conceptual realization and observable outputs, linking deeper software architecture/API detail to Pillar 2. Preserve reviewer qualifications and canonical mode-specific semantics.
+- **Next gate:** Finalize remaining Stage 2.1 navigation decisions; review homepage layout and Get Started separately. Exact public labels and detailed page layouts remain pending.
+- **Scope:** Internal records only. No public documentation, folders, runtime, official PR, site or RTD changed; no new tests or reviewer closure claimed.

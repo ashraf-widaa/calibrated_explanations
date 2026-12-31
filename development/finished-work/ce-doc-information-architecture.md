@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
-**Status:** Stage 1 requirements approved; Stage 2.1 Pillars 2–4 working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.3 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Status:** Stage 1 requirements approved; Stage 2.1 all four pillars' working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
+**Version/date:** 0.3.4 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -247,6 +247,23 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **Non-duplication rule:** Pillar 2 owns technical explanations and contracts, Pillar 3 task-oriented use and integration instructions, Pillar 4 scientific and software contribution instructions. All three link to Pillar 1 for scientific rationale and guarantees, and cross-link canonical details where needed. Retain the approved requirements, reviewer traceability, existing URLs and scope restrictions. This is a design agreement, not a verification of current capabilities or reviewer issue closure.
 
 **Next gate:** Review Pillar 1 identity before finalizing Stage 2.1; then review homepage and Get Started layout. Technical mapping and physical implementation remain paused.
+
+### J. User approval — Pillar 1 and scientific-to-software connection (31 December 2026)
+
+**Decision:** User explicitly approved Pillar 1, Scientific Foundations of CE, with a refinement: scientific contributions should also explain how they are realized in the CE library. All four pillars now have approved working identities and content scope. This does not approve their exact public labels, page layouts, sidebar presentation, or source reorganization.
+
+**Pillar 1 entry-point design:** Retain the two complementary existing scientific entry routes, subject to exact homepage layout review:
+
+- **CE: What & Why:** background and motivation; research gaps; scientific contributions and their realization in the CE library; scope and applicability; relationship to existing methods. Conceptual explanations should be understandable without advanced mathematics.
+- **How CE Works:** machine-learning and statistical foundations; CE methodology and conceptual workflow; calibration methods; construction of factual and alternative explanations; advanced scientific concepts; assumptions, guarantees and limitations. Progressively introduce notation, equations, worked examples and original research references. Preserve mode-specific semantics and author-review qualifications.
+
+**Revised content requirement — scientific contributions:** Explain CE's main scientific contributions and how the underlying methods are realized in the CE library to provide calibrated predictions and uncertainty-aware factual and alternative explanations. Establish a conceptual research-to-software mapping: method → role in CE workflow → observable capability/output. For example, connect the Venn–Abers and conformal predictive-system constructions to their distinct supported prediction modes, and explanation methodology to the corresponding factual and alternative outputs. Verify current behavior against the documented release and distinguish published results, current implementation and experimental/proposed capabilities. No claim of formal feature-level coverage, causal effects or universally applicable guarantees.
+
+**Boundary with Pillar 2:** Pillar 1 explains the algorithm and mathematical principles, including how they are applied conceptually in the library; Pillar 2 owns the current capability map, software components, execution paths, architecture, API contracts and technical implementation detail. Pillar 3 owns runnable use and integration guidance; Pillar 4 owns research/software evolution and contribution. Add contextual cross-links at the point of need rather than duplicate method derivations or API details.
+
+**Existing beta content:** Retain and reconcile the two scientific landing routes, motivation and ML essentials, CE workflow, calibration methods, factual/alternative concept guides, canonical calibrated interval semantics and advanced concepts; link to literature and replication sources. Review the mixed Shared Foundations landing role and overlap with Get Started, practical guides and technical references. Preserve existing source paths, aliases and anchors pending technical mapping. Keep worked mathematical examples in Pillar 1 and operational how-to steps in Pillar 3; retain traceability to Reviewer 1 and Reviewer 3 requirements. No reviewer item closed by this decision.
+
+**Next gate:** All four pillar identities/content scopes agreed. Complete remaining Stage 2.1 navigation decisions and review exact homepage (Stage 2.2) and Get Started (Stage 2.3) designs, with detailed layouts and physical mapping separately approved. No public page changes or technical migration authorized here.
 
 ## 1. Purpose and design authority
 
