@@ -280,3 +280,9 @@ This register records beta design decisions requiring confirmation before a futu
 - **Decision:** User confirms Get Started Section 3 completed and requests onward progression to the related pillar for clear detailed explanation. Keep Section 3 a concise conceptual software overview with contextual Pillar 2 link, rather than duplicate the detailed capability and architecture documentation.
 - **Saved design:** [Information Architecture v0.3.15, Section U](ce-doc-information-architecture.md#u-user-approval--get-started-section-3-and-transition-to-software-pillar). Pillar 2 entry-page sequence is a working proposal; Section 4 remains pending approval. Existing no-direct-audience-links decision and PR-CONF-01/02 remain unchanged.
 - **Scope:** Design approval only; no public documentation edits, asset changes, official PR, standards changes, runtime changes or RTD deployment.
+
+## Stage 2.3 — Correction: remove standalone software overview from Get Started
+
+- **User correction:** Remove Section 3 entirely, rather than keep a brief software overview. All five functional areas and associated software details belong in Pillar 2. Supersedes the preceding Section 3 approval interpretation; retain the workflow introduction and contextual Pillar 2 link within Section 2. Former Section 4 becomes Section 3, Explore and Use CE, still under review. No direct audience-hub links.
+- **Saved design:** [Information Architecture v0.3.16, Section V](ce-doc-information-architecture.md#v-user-correction--remove-get-started-section-3-and-consolidate-in-pillar-2). Maintain legacy anchor compatibility when implementing. PR-CONF-01/02 remain open.
+- **Scope:** design only; no public source changes, RTD deployment or official PR.

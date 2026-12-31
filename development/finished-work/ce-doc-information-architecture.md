@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.15 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.16 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -408,6 +408,10 @@ Commercial Services
 **Decision:** Get Started Section 3 (CE Software Overview) is complete at the design level. Retain the five conceptual functional areas in Section T as a brief newcomer orientation, with a clear contextual link to **CE Library Capabilities & Architecture** for full explanation. Do not copy the detailed capability map, internal architecture, API contracts or extension mechanics into Get Started. Section 2 remains the workflow view; Section 3 is the software view. This is approval of Section 3 only; Section 4 remains proposed for review and the full Get Started stage is not yet closed.
 
 **Next review — Pillar 2 entry page (working proposal, not approved):** use progressive disclosure: (1) library scope, supported capabilities and interactive capability map (core/optional/supporting functions, grouped in the five conceptual areas); (2) public lifecycle and interfaces (model preparation, separate calibration and prediction/explanation requests); (3) architecture and component responsibilities (link existing six architectural views); (4) results and software contracts (objects, plotting, serialization, persistence, API and schema reference); (5) configuration and extension points (supported plugins and technical contracts). Link practical implementation and integration tasks to Pillar 3 and contribution/development procedures to Pillar 4; link scientific methods and semantic qualifications to Pillar 1. Keep the existing software overview, versions, architecture, reference pages and anchors as migration inputs. Exact page tree, labels, layout and source ownership still require user review. No implementation or reviewer closure is inferred.
+
+### V. User correction — remove Get Started Section 3 and consolidate in Pillar 2
+
+**Controlling decision (supersedes Section U and the five-area Get Started proposal in Section T):** Remove the standalone CE Software Overview section from Get Started altogether. Consolidate its five functional areas and all associated software details in **CE Library Capabilities & Architecture** (Pillar 2), with progressive disclosure from capability overview to technical detail. Get Started contains three sections: (1) What does CE provide? (2) What CE adds to a machine-learning workflow; (3) Explore and Use CE (formerly Section 4, detailed layout still for review). Section 2 retains the introductory workflow, including the approved static figure, task/mode distinction and concise core/optional operations as necessary for understanding the workflow. A contextual link from Section 2 leads to Pillar 2 for the software capabilities and architecture; do not retain a separate overview heading, cards or duplicate capability map. Preserve legacy anchors/URL compatibility at implementation. No direct audience-hub links. Homepage, sidebar, Pillar 2 ownership and open PR-CONF-01/02 are unchanged. This corrects the earlier interpretation of the user's instruction; no public documentation edits have occurred in this design review.
 
 ## 1. Purpose and design authority
 
