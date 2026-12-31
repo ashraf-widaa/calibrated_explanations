@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.23 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.24 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -506,6 +506,16 @@ For example, factual rule methodology and weights belong to Pillar 1; CE's featu
 **Approved page structure:** Data Roles and Requirements; Compatible Predictive Models; Model Wrapping and Training (delegated fit or fitted model reuse); Preprocessing and Feature Representation; Public Interfaces and Configuration; Prepare for Calibration. Two preparation routes illustrated; result is fitted wrapper ready for calibration in ordinary lifecycle. Contextual links to scientific data roles, next calibration stage and practical pipeline guide. No duplicate tutorial or extra physical files committed. Keep corrections consistent with glossary and Get Started; no layout change.
 
 **Next review:** Calibration. Source-level facts above are checked statically, not a claim that all examples ran or all version-specific combinations were validated. No public page changes, assets, runtime changes, RTD deployment or official PR.
+
+### AD. User requirement — adopt authoritative official CE terminology across all documentation
+
+**Controlling requirement:** User requires terminology consistent with official CE documentation (official RTD and the corresponding official GitHub documentation source) in all four pillars, homepage, Get Started, navigation, figures, examples, API references and glossary. Official terminology pages and accepted ADRs are authoritative for naming; exact class, method, parameter and result identifiers are governed by the documented release's source/API contracts. Use explicit version context if RTD/source versions differ; flag a conflict or ambiguous term for maintainer review, rather than invent or silently change an official technical term. Generic plain-language descriptions and explanatory aliases are allowed where useful, but not new formal terminology without justification and approval. Apply this review to every subsequent page and the final terminology audit.
+
+**Correction to Section AC:** Do not adopt “query instances” as a preferred formal term. At official main commit c0e336558687d81cee6e24237a1248c4fbaddb28, all 121 docs/ Markdown/RST files were inspected: the exact phrase “query instance(s)” was absent; “test instance(s)” and “new instance(s)” were present; Quick API and Alternatives examples use X_query. Use "new instances" or descriptive "instances to predict or explain" for general prose, "test instances" for instances from the test set; retain X_query where appropriate in illustrative code and exact API parameter names in reference. A query is not a mandatory separate fourth dataset. Proper training set/split, held-out calibration set/split and test set remain appropriate; independent describes the evaluation separation rather than a new formal term.
+
+**Official explicit nomenclature:** Official [Terminology Standardization](https://github.com/Moffran/calibrated_explanations/blob/c0e336558687d81cee6e24237a1248c4fbaddb28/docs/foundations/concepts/terminology.md), [Terminology: thresholded vs probabilistic regression](https://github.com/Moffran/calibrated_explanations/blob/c0e336558687d81cee6e24237a1248c4fbaddb28/docs/foundations/concepts/terminology_thresholded_vs_probabilistic_regression.md) and ADR-021 specify **probabilistic regression** as the canonical user-facing term and allow **thresholded regression** for the implementation mechanism; never describe them as separate modes. Preserve exact public threshold-related parameters/methods. Check each release's actual API behavior separately from naming. This is a terminology control, not new scientific or software claims.
+
+**Acceptance check:** compare changed headings, prose, tables, figure labels/alt text, glossary, code and references against official terminology sources and relevant version-specific API; record proposed deviations or ambiguities for review before official integration. Current check used official GitHub main source, not a live RTD version verification. No public page changes, assets, runtime changes, RTD deployment or official PR.
 
 ## 1. Purpose and design authority
 
