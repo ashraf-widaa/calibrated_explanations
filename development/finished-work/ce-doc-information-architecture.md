@@ -1,9 +1,102 @@
 # CE beta documentation information architecture
 
-**Status:** Working design baseline, agreed direction; implementation partial and verification open.  
-**Version/date:** 0.1 — 28 December 2026  
+**Status:** Controlled redesign restart; Stage 1 draft saved for user review. Prior working design retained below; implementation partial.  
+**Version/date:** 0.2 — 31 December 2026 (prior design v0.1 — 28 December 2026)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
+
+## 0. Controlled redesign restart — Stage 1: documentation requirements
+
+**Checkpoint:** 31 December 2026; saved for user review, not yet accepted.  
+**Mode:** Documentation design only (no public source migration, runtime change, or release scope change).  
+**Implementation baseline:** [cd8fc6b](https://github.com/ashraf-widaa/calibrated_explanations/commit/cd8fc6b76463661dad06de0583da2340a2f3463a) on the beta branch. Historical official audit: [c0e3365](https://github.com/Moffran/calibrated_explanations/commit/c0e336558687d81cee6e24237a1248c4fbaddb28), not assumed to be current upstream.
+
+Earlier sections below remain the preserved working design (v0.1); they are inputs, not evidence that all layouts have been accepted or implemented. Restart means re-review and control the design, not reset Git history or discard verified beta changes. The user expressly requires the current approved homepage layout and wording to be retained; only necessary destinations may change without a new visual-design decision.
+
+### 0.1 Purpose and boundaries
+
+CE is both a scientific methodology and an open-source Python software project. Documentation must communicate the scientific motivation, methods, gaps/contributions and limitations; the current package, capabilities, interfaces and implementation; practical learning and use; and research/software evolution and participation. Treat these as four dimensions of the same project, with independent reader journeys and contextual cross-links. Do not equate the four CE pillars with four Diátaxis page types.
+
+Scope: `docs/` and necessary documentation-related verification/dependencies on the named beta branch. Exclude official upstream changes, PR preparation/submission, Python runtime changes, `site/` or RTD administration changes. Use root code, examples, notebooks, configuration, release history, research references and standards as authoritative source material, not parallel manually maintained copies. No new engineering policy, release plan, capability registry or commitment is created here.
+
+### 0.2 Sources and evidence hierarchy
+
+- User decisions: preserve current homepage, prior Get Started direction, dual CE identity, four independent pillars, retain API reference and audience identities, separate reader-facing and technical source structure, incremental saved review gates. These are beta design constraints, not upstream approval.
+- Original Reviewer 1 report: *Review Report: New Beta Version of the Calibrated Explanations Documentation*, dated 18 December 2026, 11 pages, reviewed `docs-two-path-fixes-20261127` (reported v1.1.0.dev0). The reviewer executed the classification path using CE 1.1.3, reviewed other modes and captured Expert Hub examples without executing them independently.
+- Original Reviewer 3 feedback, initial and extended assessment, 10 December 2026, five pages: engineering and reproducibility focus. Documented classification execution with CE 1.0.2 and scikit-learn 1.8.0; extended message reports numerical agreement across core modes. Initial detailed execution explicitly did not run the full regression walkthrough. Do not infer comprehensive validation.
+- Both originals were read from the user's saved files for this checkpoint. The summaries below are paraphrased; personal correspondence and screenshots are not copied into Git. Reviewer page references are to the original reports, not the current RTD build.
+- CE governing constraints: [STD-004](../standards/STD-004-documentation-audience-standard.md), [ADR-021](../adrs/ADR-021-calibrated-interval-semantics.md), [ADR-012](../adrs/ADR-012-documentation-and-gallery-build-policy.md), and repository contributor rules. External methods: [ISO/IEC/IEEE 26514:2022](https://www.iso.org/standard/77451.html) (public scope only), [Diátaxis](https://diataxis.fr/), [Docs as Code](https://www.writethedocs.org/guide/docs-as-code/). Existing CE authority takes precedence.
+
+### 0.3 Audience needs
+
+| Audience | Required outcome |
+|---|---|
+| Newcomer | Understand what CE adds, how calibration differs from accuracy, the basic workflow and first example without assuming statistical expertise. |
+| Practitioner | Choose a task/mode, run CE, read the output, apply it to own data and evaluate results with prerequisites and limits. |
+| Researcher | Understand motivation, research gaps/contributions, mathematics and mode-specific assumptions/limits; find papers, reproducibility resources and open questions. |
+| Engineer/integrator | Select compatible model/input/interface, integrate CE into pipelines/applications, inspect output shape/schema, configure/diagnose safely. |
+| Contributor | Understand software and research evolution, extension boundaries, governance, setup, verification and contribution process. |
+
+Roles may overlap. Preserve direct audience hubs and support readers entering any pillar independently.
+
+### 0.4 Documentation design requirements (beta-local traceability)
+
+These IDs track documentation design needs only; they are not CE capability requirements or replacements for engineering standards.
+
+| ID | Requirement | Evidence source | Acceptance evidence to collect |
+|---|---|---|---|
+| DR-01 | Preserve the current homepage visual design, approved wording, card order, Quick Start, audience and project/resource links, and separate Commercial Services. Explicit approval for visible changes. | User; R1 pp. 1, 11; R3 p. 5 | Source/render comparison with baseline; test destinations and select audience start routes. |
+| DR-02 | Four standalone subject journeys, distinct page responsibilities and canonical detail. Link between pillars only where useful. | User; R1 pp. 6–8; Diátaxis; STD-004 | Reviewed navigation map and content ownership; no competing detailed sources. |
+| DR-03 | Get Started introduces value, functional lifecycle, conceptual software capabilities and separate browser/Python routes. Distinguish core vs optional operations and task/mode/capability. | User; R1 pp. 1–3, 7–8, 11 | Approved entry-page layout; reader can choose route and reach first result. |
+| DR-04 | Scientific explanations distinguish calibration, accuracy, binary/multiclass bounds, interval regression, threshold-event probabilities, weight ranges and limitations; no causal or statistical significance overclaim. | R1 pp. 1–7, 10–11; STD-004; ADR-021 | Mode-specific canonical semantic review; author decisions and concise contextual pointers. |
+| DR-05 | Show data/label prerequisites and independent evaluation; fit preprocessing only on training data, calibrate on separate labelled data, pass feature rows for prediction/explanation. | R1 pp. 2–5; R3 pp. 1–4 | Correct workflow diagram and validated examples; distinguish evaluation from inference labels. |
+| DR-06 | Preserve example and learning-path continuity, first-use definitions, readable annotated visuals and no-code interpretation; align sidebar, page steps and next links. | R1 pp. 2–8, 10–11; R3 p. 5 | Browser/Python walkthroughs including installation-to-first-example-to-interpretation, focused screenshots and mobile/readability review. |
+| DR-07 | Clarify output semantics, explained class, threshold arguments, original prediction vs feature weights/perturbed predictions, and contracts for fields/array shapes/units/schema. | R1 pp. 2–6; R3 p. 1 | Verify public API examples and consolidated reference against stated version. |
+| DR-08 | Explain supported estimator interfaces, array vs named DataFrame pipeline restrictions, fitted pipeline check and configured preprocessing adaptation. | R3 pp. 1–3 | Reproduce supported and unsupported cases; verify diagnostics, preserve column order. |
+| DR-09 | Supply reproducible runnable examples, pinned tested environment and immutable data, checks for rows/outputs, downloadable code where useful; separate latest release from reproduced capture. | R1 pp. 4–5, 8–11; R3 pp. 1, 3–4; ADR-012 | Run version-specific examples, retain observed outputs and note untested modes/warnings. |
+| DR-10 | Correct blocking alternative plot call; qualify renderer colors, optional plotting extras, fonts/warnings and headless behavior. | R1 pp. 3–6, 10; R3 p. 4 | Reproduce supported plotting on intended versions; regression tests and visual check. |
+| DR-11 | Make integration, serialization, configuration, telemetry, safe defaults, extension contracts and troubleshooting findable without duplicating public reference. | R3 pp. 1, 5; user | Engineer task review, link checks, validate output/telemetry contracts and failure behavior. |
+| DR-12 | Distinguish companion browser/enterprise experiences, illustrated cases, scientific claims, optional plugins and actual OSS capabilities; obtain author review where required. | R1 pp. 3, 5–7, 11; user | Qualified lab and categorical/alternative examples; preserve open scientific questions; no unsupported deployment, causal or compliance claims. |
+| DR-13 | Maintain scholarly, concise, audience-first documentation: page-purpose/type/tier, progressive disclosure, cross-references, glossary and accessible layouts. | STD-004; ISO public scope; Diátaxis; R1/R3 | Page design review against all applicable STD-004 §7 criteria with source/reader checks. |
+| DR-14 | Separate user-facing routes from canonical physical file organization; preserve old URLs/anchors and dependency integrity. | User; Docs as Code; ADR-012 | Technical design traceability, dependency scan, strict render, URL/anchor/redirect checks. |
+| DR-15 | Record each stage, user review decision, changed files, original comment disposition and verification evidence. Do not mark untested items as resolved. | User; Docs as Code; ADR-012 | Versioned checkpoint and migration log; clean checkout/RTD and full conformance reviewed before future PR. |
+
+### 0.5 Original reviewer feedback traceability — grouped by concern
+
+All groups are **review inputs, verification pending in the restarted process**. Prior implementation evidence in the migration log is retained, but a group is not closed automatically. Detailed item-level dispositions can be refined during page review.
+
+| Group | Reviewer evidence (original pages) | Required response and mapping |
+|---|---|---|
+| R1-A | Homepage clarity and next actions (p. 1); retain overall beta structure (p. 11) | Preserve homepage layout; make next steps evident in Get Started and connected routes. DR-01–03. |
+| R1-B | Calibration intuition; workflow diagram and test set; core before optional features (pp. 1–2, 7) | Intro probability example and train/calibration/evaluation separation; use consistent task/mode/capability. DR-03–05. |
+| R1-C | Binary vs multiclass bounds, explained class, probabilistic regression threshold args (p. 2) | Mode-specific descriptions, public API calls and explicit class/threshold semantics. DR-04, DR-07. |
+| R1-D | Expert Hub feature abbreviations, Venn–Abers, ensured/Pareto concepts, screenshot crops, color convention and enterprise Decision Lab qualification (pp. 2–3) | Explain at first use, focus images, distinguish renderer sign and lab guarantees; author review lab wording. DR-06, DR-10, DR-12–13. |
+| R1-E | Feature substitution reference and percentage-point interpretation; exchangeability/fixed model and preprocessing (p. 3) | Interpret actual quantity, distinguish assumptions; link canonical semantics. DR-04–05, DR-07. |
+| R1-F | Conflicting next steps, installation before first example, pin environment/data, preprocessing/zero missing values, case-slice rationale (p. 4) | Separate browser and Python paths; reproducibility and data/shape explanations. DR-05–06, DR-08–09. |
+| R1-G | Font/plot warning; categorical encoding; example switch; alternatives may confirm prediction; no-code vs Python collections and variable reuse (p. 5) | Correct visual/code continuity, qualify categorical encoding and alternatives. DR-04, DR-06–10, DR-12. |
+| R1-H | Prediction-value metadata, **blocking** unregistered alternative plot style, weight range not significance, `uq_interval=True`, point estimate vs class change, repetitive onboarding/motivation (p. 6) | Verify public fields, use tested plotting call, mode-specific terminology and canonical ownership. DR-02, DR-04, DR-07, DR-10. |
+| R1-I | Author confirmation of Venn–Abers, CPS, multiclass normalization, threshold-event and feature-weight statements (p. 7) | Maintain canonical semantics and explicit unresolved questions; no formal scientific approval inferred. DR-04, DR-12. |
+| R1-J | Positive classification execution evidence, captured outputs, script/notebook, limits of testing; font/cropped figure and sequence feedback (pp. 8–11) | Preserve reproducibility and separate executed/not executed cases; review reader routes and display. DR-06, DR-09–10, DR-13, DR-15. |
+| R3-A | **Blocking** fitted named-DataFrame pipeline case, recommended array compatibility probe and positional selectors (pp. 1–3) | Document compatible inputs and verified adaptation, not unconditional pipeline support. DR-05, DR-08. |
+| R3-B | Quick API wording about three labelled parts (p. 3) | Explicitly distinguish labels required for training/calibration/evaluation from feature-only inference. DR-05. |
+| R3-C | Version-pinned optional install, immutable dataset and row count checks, version-specific plotting warnings (pp. 1, 3–4) | Pin environment/data for reproducibility; qualify warnings, optional viz and outputs. DR-09–10. |
+| R3-D | Supported model interfaces, consolidated return types/array dimensions/uncertainty, unresolved pipeline telemetry link (p. 1) | Verify engineering contract and cross-reference routing. DR-07–08, DR-11, DR-14. |
+| R3-E | Positive engineering route, same-case outputs, contributor checklist; readable classification alternatives figure (pp. 4–5) | Retain approved entry routes and reproducible coherent cases. DR-01–03, DR-06, DR-09, DR-15. |
+
+Two reviewers' blocking findings may already have beta corrections; this checkpoint records the original severity and requires current-version confirmation. Do not confuse their test versions or treat either review as formal validation of all scientific guarantees.
+
+### 0.6 Controlled stage sequence and approval gates
+
+| Stage | Saved deliverable | Current status |
+|---|---|---|
+| 1 — Requirements | Section 0 of this specification and traceability groups | Draft saved; user review required |
+| 2 — Information architecture | Revise sections below: navigation map, each entry/child page purpose, audience, type/tier, exact layout, content, cross-pillar links and acceptance checks. Save approved decisions after each page group. | Not restarted yet; prior work retained |
+| 3 — Technical architecture | Update companion technical design with approved source ownership, file map, dependencies, URL/version/build rules. | Prior draft retained; restart pending |
+| 4 — Gap analysis | Compare official, current beta and approved design; map reviewer disposition and missing content. | Prior audit retained; refresh pending |
+| 5 — Implementation | Small verified commits and evidence entries; no uncontrolled moves. | Paused after previous slice |
+| 6 — Acceptance | Reader tasks, standards checks, verified RTD preview and clean-checkout evidence, unresolved review list. | Pending |
+
+Review Stage 1 with user before moving into Stage 2. Maintain Git history and append a stage checkpoint to the migration log after every saved design/review or implementation stage. Do not call a draft approved merely because it is committed. Record approval or requested changes separately. No public page change is part of this checkpoint.
 
 ## 1. Purpose and design authority
 
