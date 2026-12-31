@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.17 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.18 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -426,6 +426,17 @@ Commercial Services
 Present all three as independent choices, using the existing card layout style, not mandatory steps or audience categories. Keep card text concise; do not render the detailed navigation trees, tutorials, API details, or scientific comparisons on Get Started. Link to the corresponding canonical practical route within Pillar 3; contextual links to Pillar 1 for method comparisons and mode-specific semantics, Pillar 2 for software capabilities/interfaces/architecture, and Pillar 4 only where project evolution or contribution is relevant. Retain the required Get Started mode-specific semantics pointer and companion-tool qualification at the appropriate location. No direct Practitioner, Researcher or Contributor Hub links in Get Started. Preserve existing URLs and legacy anchors during implementation.
 
 **Approved page structure:** (1) What does CE provide? (2) What CE adds to a machine-learning workflow (approved static workflow figure, supported task/mode distinction, high-level core/optional operations, contextual Pillar 2 link) (3) Explore and Use CE (three cards above). Remove standalone CE Software Overview and redundant Further reading list; redistribute useful links contextually rather than deleting useful material. Pillar 2 owns the former software overview. Pillar 3 owns the detailed practical navigation, which remains to be reviewed; proposed transition pages are not yet approved as new files or assumed to exist. PR-CONF-01 and PR-CONF-02 remain OPEN.
+
+### X. User approval — Pillar 1 scientific navigation hierarchy
+
+**Decision:** User approved the proposed Pillar 1 logical hierarchy. Keep two complementary homepage/entry routes, **CE: What & Why** and **How CE Works**, within one Scientific Foundations pillar. This approval concerns the logical navigation and thematic scope, not the exact individual page layouts, physical file organization or scientific validation.
+
+- CE: What & Why: motivation/problem formulation and research gaps; scientific contributions and conceptual realization in CE; scope/applicability; comparison with related methods.
+- How CE Works: theoretical foundations; CE methodology/workflow; calibration methods (Venn–Abers, conformal predictive systems, probabilistic regression); factual and alternative explanation methodology; advanced scientific methods (conditional calibration, difficulty normalization, guarding, rejection, conjunctions and filtering where applicable); statistical properties (assumptions, mode-specific guarantees, limitations and non-guarantees).
+- Maintain progressive depth, direct entry into either route, and canonical scientific semantics at the existing calibrated interval semantics page. Figures: existing canonical scientific workflow and three-output-types figure remain as agreed in Section N; output-reading figure belongs to practical guidance. Separate scientific research evidence from project evolution/replication (Pillar 4); implementation and API belong to Pillar 2, procedural guides/interpretation tasks to Pillar 3. Preserve links to canonical content rather than duplicate it.
+- Reconcile existing Why CE, ML essentials, CE workflow, calibration methods, alternatives, comparison, concepts and theory/literature pages. Shared Foundations should no longer function as parallel primary navigation; classify its content by actual purpose, preserve URLs/anchors and decide physical moves only during technical architecture review. No claims of new guarantees or closure of author/reviewer questions.
+
+**Next review:** exact CE: What & Why entry-page content and visual layout, then How CE Works. No public page changes, assets, technical folder moves, runtime changes or RTD deployment.
 
 ## 1. Purpose and design authority
 
