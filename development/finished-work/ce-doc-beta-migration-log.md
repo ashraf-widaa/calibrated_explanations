@@ -222,3 +222,10 @@ User requested restarting systematically, saving each stage and explicitly consi
 - **Evidence:** Original static assets audited at [e7d1628](https://github.com/ashraf-widaa/calibrated_explanations/commit/e7d16282c0ce692678939d6ae7559e39857b4249); preview [CE_Beta_Figure_Review.pdf](https://chatgpt.com/library?file_id=libfile_d9d346fa1d748191b2dd97e58bb0c846&account_id=personal), including 28 original non-decorative static images. Checked existing Sphinx extensions/templates/static JS/CSS for possible future interaction.
 - **Saved design:** [Information Architecture v0.3.7, Section M](ce-doc-information-architecture.md#m-figure-design-checkpoint--approved-placement-and-interactive-capability-map-proposal). Placement/consolidation direction agreed; interactive capability explorer and future figure-type physical organization proposed, exact layout/implementation pending review.
 - **Scope:** Internal records only. No figure deletion, relocation, public documentation or runtime changes, upstream PR, live RTD render or new runtime validation.
+
+## Stage 2.1 — figure design and interactive capability explorer approval
+
+- **Decision:** User approved the figure design and demonstrated interactive capability explorer as the working design, explicitly open to adjustment later.
+- **Saved design:** [Information Architecture v0.3.8, Section N](ce-doc-information-architecture.md#n-user-approval--figure-design-and-interactive-capability-explorer). Records the complete map, mode/model preparation selection, selectable capability nodes, detail panel, static accessibility fallback, figure ownership and logical organization direction. Earlier figure audit and proposed placement retained in Section M.
+- **Scope:** Approval of working design only. Exact public layout, version-specific capability eligibility/API verification, physical figure organization and implementation remain to be reviewed. No public page changes, assets deleted/moved, runtime changes, RTD deployment or official PR.
+- **Next gate:** Complete remaining overall navigation/homepage design and Get Started review before physical migration.
