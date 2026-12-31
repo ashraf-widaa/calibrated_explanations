@@ -204,3 +204,9 @@ User requested restarting systematically, saving each stage and explicitly consi
 - **Saved design:** [Information Architecture v0.3.4, Section J](ce-doc-information-architecture.md#j-user-approval--pillar-1-and-scientific-to-software-connection-31-december-2026). Retain What & Why and How CE Works as complementary conceptual/scientific routes. Explain research contributions through their conceptual realization and observable outputs, linking deeper software architecture/API detail to Pillar 2. Preserve reviewer qualifications and canonical mode-specific semantics.
 - **Next gate:** Finalize remaining Stage 2.1 navigation decisions; review homepage layout and Get Started separately. Exact public labels and detailed page layouts remain pending.
 - **Scope:** Internal records only. No public documentation, folders, runtime, official PR, site or RTD changed; no new tests or reviewer closure claimed.
+
+## Stage 2.1 refinement — shared capability framework
+
+- **User requirement:** Pillars 1 and 2 must clearly cover scientific/core contributions, optional capabilities, data splits, wrapper-based fitting or pretrained use, and calibration by mode.
+- **Design:** [Information Architecture v0.3.5, Section K](ce-doc-information-architecture.md#k-user-directed-refinement--capability-framework-shared-across-pillars-1-and-2). Distinguish conventional ML prerequisites, preparation, core CE methodology, optional scientific methods and supporting software capabilities; separate scientific explanation from technical contract and practical use. Reconcile existing capability manifest and tasks/modes material rather than duplicate them.
+- **Evidence and limits:** Inspected current beta documentation sources; no fresh runtime verification, public source changes, technical migration, upstream PR, RTD deployment or reviewer closure. Four pillar identities remain approved; exact page layouts and mapping pending.

@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 all four pillars' working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.4 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.5 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -264,6 +264,26 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **Existing beta content:** Retain and reconcile the two scientific landing routes, motivation and ML essentials, CE workflow, calibration methods, factual/alternative concept guides, canonical calibrated interval semantics and advanced concepts; link to literature and replication sources. Review the mixed Shared Foundations landing role and overlap with Get Started, practical guides and technical references. Preserve existing source paths, aliases and anchors pending technical mapping. Keep worked mathematical examples in Pillar 1 and operational how-to steps in Pillar 3; retain traceability to Reviewer 1 and Reviewer 3 requirements. No reviewer item closed by this decision.
 
 **Next gate:** All four pillar identities/content scopes agreed. Complete remaining Stage 2.1 navigation decisions and review exact homepage (Stage 2.2) and Get Started (Stage 2.3) designs, with detailed layouts and physical mapping separately approved. No public page changes or technical migration authorized here.
+
+### K. User-directed refinement — capability framework shared across Pillars 1 and 2
+
+**Requirement:** Explain the scientific contributions and core capabilities, optional capabilities, data roles/splitting, training through the wrapper versus wrapping a fitted estimator, and calibration by mode consistently in Pillars 1 and 2. Get Started introduces these concepts briefly; Pillar 3 provides practical how-to guidance and Pillar 4 research/software contribution paths.
+
+| Category | Content |
+|---|---|
+| Prerequisites and conventional ML | User prepares compatible supervised estimator and feature representation, separate training and held-out labelled calibration sets, and independent test data for evaluation. Data splitting is the user's responsibility in the recommended workflow. Fit preprocessing on training data only. |
+| Model preparation | Wrap an unfitted compatible estimator and delegate fitting via wrapper fit, or wrap an already fitted compatible estimator without retraining. CE is not a new supervised-learning algorithm. |
+| Core CE methodology | Calibrate outputs using labelled calibration data; request calibrated predictions and task-specific uncertainty, factual explanations or alternative explanations. These post-calibration operations are independently requested, not mandatory successive calls. |
+| Optional scientific capabilities | Conditional/Mondrian calibration, difficulty normalization, guarding, rejection, conjunctions and alternative filtering; distinguish stages, eligibility, scope and experimental/version-specific status. Not every operation is applicable to every mode or configuration. |
+| Supporting software capabilities | Wrapper lifecycle, visualization, result access/export/serialization, runtime configuration, plugin mechanisms and integration interfaces. Distinguish supporting software functionality from scientific contributions. |
+
+**Mode mapping:** classification (binary/multiclass) → Venn–Abers → class probability estimate and reported bounds; interval regression → CPS → numerical prediction and requested percentile interval; probabilistic regression → CPS plus Venn–Abers → probability estimate and reported bounds for a defined target event. The latter two can use the same fitted regressor; distinguish task, semantic mode, calibration method and capability. Keep mode-specific qualifications (including pair vs merged probability and multiclass normalization), exchangeability/data conditions and author-review flags in the canonical semantics source. Do not equate reported explanation ranges with formal feature-level coverage.
+
+**Ownership:** Pillar 1 explains why separate data are needed, the theoretical workflow, scientific contributions, method selection, mathematical construction, interpretation and limitations; Pillar 2 explains compatible model/data interfaces, wrapper lifecycle and delegated training, current supported capability map, calibrator/runtime selection, API/output contracts and optional configuration. Pillar 3 owns executable task-focused workflows, visual interpretation and integration; Pillar 4 owns research and software contributions. Get Started visually introduces the common workflow. The capability map should classify operations by workflow stage, task/mode, core/optional/supporting status and eligibility; link to canonical science, technical references and use instructions rather than duplicate them.
+
+**Existing evidence and reconciliation:** Read current branch sources `docs/tasks/capabilities.md`, `docs/get-started/ce-tasks-and-modes.md`, `docs/get-started/index.md`, `docs/get-started/quick_api.md`, `docs/get-started/apply-to-your-data.md`, `docs/foundations/concepts/ce_workflow.md`, `docs/software/index.md`, `docs/software/architecture/index.md` and parameter reference. Existing manifest mixes guarding and optional plugins into a core table; the tasks-and-modes page describes optional operations and a clearer lifecycle. Reconcile one canonical capability map and preserve existing URLs. Source descriptions inspected, not new runtime validation; verify current version-specific optional behavior against source and tests before implementation. Reviewer 1 scientific consistency and Reviewer 3 model/data and output-contract requirements remain open for verification.
+
+**Status:** Shared content requirement recorded; exact page layout and source mapping pending; four pillar working identities remain approved. No public page change authorized here.
 
 ## 1. Purpose and design authority
 
