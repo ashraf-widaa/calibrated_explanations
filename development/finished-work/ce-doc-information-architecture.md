@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
-**Status:** Stage 1 requirements approved; Stage 2.1 all four pillars' working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.12 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
+**Version/date:** 0.3.13 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -367,6 +367,31 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **API Reference source review:** `docs/api/index.md` is a reference entry point, with seven directly stored files (including index) in `docs/api/`: calibrated_explainer, exceptions, cli, plugins, serialization and visualization pages. It also exposes generated autosummary class/method reference, a foundations reference index, Quick API, Parameter Reference, Output Schema v1 and Errors & Validation. Its main explainer page documents public wrapper/runtime classes, input and prediction contracts, output shapes, explanation objects and reject-aware returns. Some references are physically stored outside `api/`; the sidebar title is not a storage map. The current content was inspected; runtime contract parity and historical/duplicate material require a later version-aware review.
 
 **Recommendation for review:** Do not create a separate primary Shared Documentation Reference or Reference group solely because Diátaxis recognizes reference content. The approved homepage principal routes remain Get Started and the four pillars plus Project & Resources/Commercial Services. Make the API Reference a directly discoverable child of Pillar 2 (capabilities, architecture, public interface reference, configuration/extensions) and contextual link from capability explorer, tutorials and contributor guidance. Deliberately retain physical `docs/api/` path; no relocation. Keep Glossary as a shared cross-pillar reference with its approved homepage shortcut and accessible contextual links, not a subject owned by Pillar 4. Whether a distinct sidebar Glossary shortcut is retained or placed alongside homepage resources remains for exact sidebar review. No new reference landing page required. Exact sidebar layout and titles await user agreement; no public changes.
+
+### S. User approval — sidebar mirrors homepage
+
+**Decision:** User approved the revised sidebar and explicitly requires it to resemble the homepage. The overall user-facing root navigation and homepage working design are now approved, subject to future adjustments and the open STD-004 confirmation items. Sidebar headings and link labels mirror homepage groupings; child routes reveal depth rather than introduce alternative root taxonomies.
+
+```text
+Home
+Get Started
+Learn Calibrated Explanations
+  CE: What & Why
+  How CE Works
+  CE Library Capabilities & Architecture
+  Using & Integrating CE
+Project & Resources
+  CE Evolution & Contribution
+  Citing CE
+  Glossary & Terminology
+  GitHub Repository (external)
+Commercial Services
+  Contact Grejna AB (external)
+```
+
+**Consistency decisions:** Homepage and sidebar use matching primary labels and order. The two scientific entry cards remain routes into Pillar 1. Pillar 4 remains in Project & Resources. Rename the approved homepage Glossary shortcut and sidebar entry consistently to Glossary & Terminology; preserve existing A–Z, scientific and software glossary pages, and link the existing version-specific terminology guide; distinguish short definitions, preferred terminology/aliases and technical API contracts. Keep API Reference as a directly discoverable Pillar 2 child, with contextual links elsewhere; retain physical `docs/api/`. No independent Reference or Explore by Audience root group. Primary hub routes: Practitioner Hub under Pillar 3, Researcher and Contributor Hubs under Pillar 4; direct Get Started contextual audience links. Plugins, workflows, upgrade/migration, seminars/semantics and other references remain accessible through their owning topics; existing paths and anchors preserved pending mapping. Commercial Services stays separate and external. Compact homepage license/release shortcuts need not add root sidebar entries; they remain available from project pages.
+
+**Approval and standards:** This is the agreed working beta user-facing navigation, not a rendered sidebar, implementation, official standards exception or proof of compliance. PR-CONF-01 and PR-CONF-02 remain OPEN; verify/resolve before upstream integration. Further child-page trees, exact layouts, responsive behaviour, technical source hierarchy and dependencies are reviewed separately. Next stage: exact Get Started layout and content.
 
 ## 1. Purpose and design authority
 

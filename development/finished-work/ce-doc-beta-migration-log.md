@@ -261,3 +261,10 @@ This register records beta design decisions requiring confirmation before a futu
 - **Design context:** [Information Architecture v0.3.12, Section R](ce-doc-information-architecture.md#r-sidebar-review--audience-order-and-api-reference-ownership). STD-004 wording inspected directly. No claim that proposed navigation already passes. Exact sidebar remains pending.
 - **Reference proposal:** API Reference belongs to Pillar 2 as technical lookup, links from other routes, retain physical `docs/api/`. Glossary remains a shared reference and homepage shortcut. Do not create a separate primary reference group merely to classify reference content; user review pending.
 - **Scope:** Internal records only. No official PR, STD-004 alteration, public documentation edit, runtime change, source movement or RTD deployment.
+
+## Stage 2.1/2.2 — sidebar approval and homepage correspondence
+
+- **Decision:** User approved sidebar that resembles homepage. Root structure: Home; Get Started; Learn Calibrated Explanations (four learning cards); Project & Resources (CE Evolution & Contribution, Citing CE, Glossary & Terminology, GitHub Repository); Commercial Services (Contact Grejna AB). Match homepage labels/order, including Glossary & Terminology. Remove independent audience and Reference group in proposed beta; API Reference under Pillar 2; retain direct Get Started audience shortcuts and contextual links to hubs in Pillars 3/4. Commercial Services is external and separate.
+- **Saved design:** [Information Architecture v0.3.13, Section S](ce-doc-information-architecture.md#s-user-approval--sidebar-mirrors-homepage). Overall root navigation/homepage working design approved, deeper page maps/layouts still pending.
+- **Open future PR gates:** PR-CONF-01 and PR-CONF-02 remain OPEN. Approval is beta design only, not STD-004 compliance or official maintainer approval.
+- **Next gate:** Get Started layout and content. No public page changes, assets or source-folder moves, runtime changes, RTD deployment or official PR.
