@@ -215,3 +215,10 @@ User requested restarting systematically, saving each stage and explicitly consi
 
 - **Decision:** User confirmed saving the content requirement in [Information Architecture v0.3.5, Section K](https://github.com/ashraf-widaa/calibrated_explanations/blob/ee53d8a5790d4bd28f9e700062f2440d4aca6c8f/development/finished-work/ce-doc-information-architecture.md#k-user-directed-refinement--capability-framework-shared-across-pillars-1-and-2). Recorded approval in v0.3.6, Section L.
 - **Scope:** Content design agreement only; retain all four approved pillar identities. Detailed navigation and layouts, version-specific capability verification and technical mapping remain pending. No public page changes, repository source migration, runtime change, RTD deployment or upstream PR.
+
+## Stage 2.1 — figure review agreement and interactive map proposal
+
+- **User decision:** Agreed with figure placement recommendations; remove visual redundancy and organize figures by type. Consider interactive software capability and workflow diagrams alongside static conceptual/scientific diagrams.
+- **Evidence:** Original static assets audited at [e7d1628](https://github.com/ashraf-widaa/calibrated_explanations/commit/e7d16282c0ce692678939d6ae7559e39857b4249); preview [CE_Beta_Figure_Review.pdf](https://chatgpt.com/library?file_id=libfile_d9d346fa1d748191b2dd97e58bb0c846&account_id=personal), including 28 original non-decorative static images. Checked existing Sphinx extensions/templates/static JS/CSS for possible future interaction.
+- **Saved design:** [Information Architecture v0.3.7, Section M](ce-doc-information-architecture.md#m-figure-design-checkpoint--approved-placement-and-interactive-capability-map-proposal). Placement/consolidation direction agreed; interactive capability explorer and future figure-type physical organization proposed, exact layout/implementation pending review.
+- **Scope:** Internal records only. No figure deletion, relocation, public documentation or runtime changes, upstream PR, live RTD render or new runtime validation.

@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 all four pillars' working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.6 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.7 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -290,6 +290,25 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **Decision:** User confirmed saving the framework in Section K as the agreed content requirement for Pillars 1 and 2, including the distinction between prerequisites, model preparation, core CE methodology, optional scientific methods and supporting software capabilities, data roles, model fitting/wrapping and calibration by mode.
 
 **Scope:** This confirms the design content, not version-specific functionality verification, exact page layouts, technical migration or reviewer closure. Use Section K as a design input for subsequent Get Started, scientific and software page reviews. All four pillar identities remain approved; remaining navigation/layout decisions are pending.
+
+### M. Figure design checkpoint — approved placement and interactive capability-map proposal
+
+**User decision:** User agreed with the figure-review recommendations and requested removal of visual redundancy, organization by figure type and consideration of interactive capability/execution figures. This approves the working placement and consolidation direction, not deletion of existing assets or immediate implementation. Preserve public URLs, anchors and existing figures pending physical migration and verification.
+
+**Evidence:** The beta figure audit at commit `e7d16282c0ce692678939d6ae7559e39857b4249` inspected all 156 Markdown/RST documentation files, six conceptual illustrations, four mobile variants, nine library-output plots, nine browser screenshots and eight inline Mermaid diagrams. Static originals are collected in [CE_Beta_Figure_Review.pdf](https://chatgpt.com/library?file_id=libfile_d9d346fa1d748191b2dd97e58bb0c846&account_id=personal); mobile variants count as the same conceptual figure. The review did not regenerate plots, render Mermaid diagrams or verify live RTD. The `ce-at-a-glance` figure was not referenced in the scanned Markdown/RST pages; check other repository references before removal.
+
+| Figure class | Approved working placement | Consolidation direction |
+|---|---|---|
+| Introductory ML/CE workflow | Get Started, what CE adds | Retain and refine `ce-adds-to-workflow`; show delegated fitting or pretrained estimator and independent calibrated operations. |
+| Scientific workflow, methods and statistical outputs | Pillar 1 | Retain `ce-in-ml-workflow` with data roles/mode-specific methods and `ce-output-types` with canonical semantics; avoid duplicate introductory message. Retain mode-specific qualifications. |
+| Capability map and software architecture | Pillar 2 | Refine `ce-capability-map`; keep separate public lifecycle, ownership, ordinary inference, reject execution, plugin/configuration and optional/downstream architecture views. |
+| Interpretation and practical examples | Pillar 3 | Canonical `ce-reading-an-output` in interpretation; link from scientific motivation rather than repeat full figure. Keep actual tutorial plots and browser screenshots near corresponding tasks; retain companion limitations. |
+| Evolution and contribution | Pillar 4 | Candidate new timeline and/or contribution pathway, supported by verified research and release evidence; not yet existing or approved as exact figures. |
+| Redundant compact workflow | `ce-at-a-glance` | Avoid adding as another primary figure; assess legacy links and archive/retain as appropriate. Do not delete until impact reviewed. |
+
+**Interactive map proposal for review:** Maintain static scientific workflow diagrams, add an optional interactive capability explorer in Pillar 2 with mode selector (classification, interval regression, probabilistic regression) and selectable workflow stages (model/data preparation, calibration, independently requested prediction and explanation, optional refinement, result access/visualization/serialization/integration). Optional calibration operations belong at the calibration stage; optional inference/refinement functions are not mandatory successive calls. Each node may reveal a short explanation, category, applicability, interface, prerequisites, limitations, and contextual links to Pillars 1 and 3/API reference. Mode/stage selection changes documentation content only; it does not execute CE. A real executable workflow or live result generation belongs in a separately scoped Pillar 3 learning environment. Prefer accessible inline expansion for substantive details and short popovers for definitions; no hover-only content. Never hide all essential content behind JS. Keep a static/text equivalent with descriptive headings, keyboard access, focus handling and mobile behavior; verify no-script and Sphinx/RTD rendering and avoid duplicate canon. Use version-specific source/test evidence for mode eligibility and API behavior. The beta already includes `sphinx_design`, `sphinxcontrib.mermaid`, CSS and custom JS via its template; this demonstrates possible implementation infrastructure, not an implemented or tested interactive map. Exact interaction, layout and implementation stack remain pending review.
+
+**Future technical figure organization:** Group sources by figure type/purpose in the technical documentation design, with stable canonical asset names, responsive variants paired, and plot/screenshot provenance/version and generation metadata where available. Keep inline Mermaid diagrams with their owning explanation pages unless a justified reusable source is needed. Inspect existing figure generation scripts, references, static path and build constraints before any file move; preserve redirects/compatibility where required. No extra figure repository or runtime dependency assumed.
 
 ## 1. Purpose and design authority
 
