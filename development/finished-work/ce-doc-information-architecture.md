@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 all four pillars' working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.8 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.9 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -323,6 +323,24 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 - **Technical organization direction:** Group figure assets logically by type (workflows, scientific, capabilities, architecture, outputs, screenshots, project) with canonical naming, responsive pairs, provenance and compatibility. Exact folder paths and migration remain subject to technical design, reference inventory and verification.
 
 **Approval boundary:** User-approved working design, revisable after review. Not a claim that the prototype exists in the beta, all optional API combinations are valid, or that detailed implementation, page layouts, folder migration, reviewer closure, upstream PR or deployment are approved. Preserve four pillar identities, Stage 1 requirements and capability semantics. Proceed with remaining user-facing navigation/homepage design before physical migration.
+
+### O. Homepage review — partial approval and Project & Resources discussion
+
+**User decision:** Approves proposed homepage sections except the content of Project & Resources, which requires separate discussion. Requests removal of the standalone homepage sentence “Guarantees are mode-specific. See Calibrated interval semantics” and asks for semantics at the appropriate pillar/pages. Retain the current visual arrangement and accepted introduction, single Get Started entry, four learning cards (two scientific, one software, one practice), distinct Commercial Services area. Remove the separate direct-audience-links row from the proposed homepage; retain accessible audience hubs in navigation and contextual routes. This approval does not yet finalize Project & Resources content, exact sidebar grouping or page layout implementation.
+
+| Homepage area | Approved working content |
+|---|---|
+| Introduction | Existing agreed wording about open-source Python library, calibration, predictive uncertainty, local explanations, compatible supervised ML models, and interfaces for prediction, explanation, visualization and integration. |
+| Onboarding | Get Started only; no separate Quick Start homepage action. |
+| Learning cards | CE: What & Why (motivation, research gaps, scientific contributions); How CE Works (theory, calibration and explanation methodology); CE Library Capabilities & Architecture (capabilities, implementation, technical interfaces); Using & Integrating CE (practical objectives, workflow integration). Preserve current four-card arrangement. |
+| Project & Resources | Content pending a distinct review; include Pillar 4 entry and direct resource access, no final card/link inventory yet. |
+| Commercial Services | Separate Grejna AB section, distinguish from open-source library and license. |
+
+**STD-004 constraint:** Existing homepage is Tier 1 and STD-004 §5.2 explicitly requires a one-to-three-line pointer identifying mode-specific guarantees and naming/linking the internal RTD semantics page. User requests removal of the prominent standalone sentence; recommend retaining a less intrusive contextual mode-specific pointer rather than deleting the requirement entirely. Exact wording/placement remains unresolved; removal of all homepage pointer text would require an explicit standards exception and future maintainer review. No exception inferred, no STD-004 change. Keep canonical full semantics under Pillar 1, scoped interpretation in Get Started and Pillar 3, output-contract links in Pillar 2, limitations/open research in Pillar 4. Tier 2 and Tier 3 requirements remain unchanged.
+
+**Project & Resources proposal (not approved):** Distinguish the Pillar 4 narrative and participation route (CE Evolution & Contribution, scientific/software journey, state, limitations, roadmap, research/software contribution, governance/community) from direct project-reference access. Preserve four existing resource-card slots but propose CE Evolution & Contribution, Citing CE (instead of duplicate Contribute shortcut), Glossary, GitHub Repository, plus license and release/changelog links. Retain Contributor Hub in sidebar and Pillar 4. Review whether publications/citation, license, releases, issues and support should be direct or contextual; retain plugin, replication, upgrade/migration routes under appropriate owning pillars, with access wherever useful. The recommendation is not authorization to remove existing links/URLs. Commercial services stays separate. Existing Project & Resources source was reviewed, including research/software journey, future directions, two hubs, governance/support, project resources and commercial link.
+
+**Next gate:** Discuss and agree Project & Resources homepage content and resolve mode-specific pointer placement; confirm remaining sidebar/navigation details separately. No public page change or physical migration authorized here.
 
 ## 1. Purpose and design authority
 
