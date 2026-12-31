@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.20 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.21 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -466,6 +466,25 @@ Finish with contextual links to Pillar 2 for software realization and Pillar 3 f
 
 **Status:** Both Pillar 1 entry-page designs approved (Sections X–Z). No scientific reviewer closure, final claim verification, rendered-page acceptance or physical migration implied. Next gate: Pillar 2 CE Library Capabilities & Architecture, starting with capability map and logical entry hierarchy. No public page changes, assets, technical folder moves, runtime changes or RTD deployment.
 
+### AA. User approval — lifecycle-based functional implementation and cross-pillar reconciliation
+
+**Decision:** Adopt the lifecycle-based Pillar 2 organization as controlling design: Library Overview (including capability/interface explorer), CE Functional Implementation, Software Architecture, Configuration & Extensibility, API Reference. Explain each lifecycle stage through scientific principle (brief contextual link to Pillar 1), implementation mechanism, core capability, eligible optional capabilities, public class/method/configuration, inputs/outputs, version-specific limits and contextual links to architecture/reference and Pillar 3 practical guides. Use short implementation-oriented code fragments, not replicated runnable tutorials. Stages: model/data preparation and delegated fit or wrapping a fitted estimator; calibration; independently requested prediction and explanation; explanation refinement; result access/visualization; output handling/persistence. Interpretation, evaluation and application decisions remain user/application activities. Do not depict optional functions as mandatory stages.
+
+**Figure refinement:** Retain approved interactive capability explorer, augment selected detail with concrete public method/component/output, prerequisites and optional eligibility. Retain the existing public lifecycle, ownership, ordinary inference, reject, plugin/configuration and optional/downstream views. Candidate new API/result relationship figure and any implementation-flow subfigures must answer distinct technical questions and be checked against current code; no duplicate workflow figures or automatic execution claims. Figure messages/placement approved as working direction; exact render, asset creation and verified API combinations remain pending.
+
+| Capability perspective | Canonical ownership |
+|---|---|
+| Scientific motivation, mathematical construction, assumptions and interpretation of statistical quantities | Pillar 1 |
+| Realization of theory as software algorithms and lifecycle operations; exact supported interfaces, runtime/objects and configuration | Pillar 2 |
+| Runnable examples, task-based workflows, interpretation in context, empirical evaluation and actual application integration | Pillar 3 |
+| Research/software development journey, open questions, extension development, testing and contribution processes | Pillar 4 |
+
+For example, factual rule methodology and weights belong to Pillar 1; CE's feature partitions, substitution, calibrated internal evaluations, rule construction and returned objects belong to Pillar 2; generating and interpreting those results for a task belongs to Pillar 3; research or code improvements belong to Pillar 4. Keep mathematical formulas in science unless a minimal contextual equation is needed to explain code behavior. Verify current implementations against source and tests; preserve author-review qualifications and do not infer formal feature-level guarantees or causality. Extension contracts belong to Pillar 2, using supported plugins to Pillar 3, developing/testing/contributing extensions to Pillar 4. Retain distinct canonical owners and link at point of need.
+
+**Get Started impact review:** The existing beta public source at commit ae3d8cb43cd910af584125fa2c5ea69c1a5a325e still contains the legacy software overview, two-route Explore CE block and Further reading list; their replacement/removal was already approved in Sections V/W, not yet implemented. No additional section or new card is needed. Keep the approved three-section design. In Section 1 link to What & Why for scientific motivation rather than repeat it. In Section 2 align the approved static workflow and short operations summary with the lifecycle: prepare data/model, calibrate, then independently request prediction and/or explanation; briefly distinguish optional operations from core ones (including conditional calibration/difficulty normalization, guarding/rejection, conjunctions/filtering only where supported), and optionally inspect/visualize results without implying automatic processing. User handles separate training/calibration/evaluation data, interpretation and decisions. Retain supported task/mode distinction and concise canonical semantics pointer. Add contextual links to How CE Works for theory and CE Functional Implementation/capability explorer for software realization; do not duplicate API methods, implementation steps or the interactive map on Get Started. Section 3 preserves exactly three approved high-level routes to Pillar 3, with no direct audience hub links. Preserve old URLs/anchors and reconcile contextual links at implementation. Homepage/root sidebar remain unchanged. No new homepage scientific-pointer or audience-order exception; PR-CONF-01/02 remain OPEN.
+
+**Status:** Cross-pillar content ownership and lifecycle direction approved. Pillar 2 detailed entry layout and per-page hierarchy, verified source/API details and physical migration remain to be reviewed. No public page changes, assets, runtime changes, RTD deployment or official PR.
+
 ## 1. Purpose and design authority
 
 Define the reader-facing information structure and page patterns for CE as both a scientific methodology and an open-source Python library. The aim is to help each audience understand, use, integrate or contribute to CE without navigating duplicate or unnecessarily deep explanations.
@@ -510,10 +529,9 @@ Current root sidebar at the verified implementation baseline `b682b1a`: Start he
 
 ### 3.1 Get started: approved layout
 
-1. **What does CE provide?** Calibration, uncertainty and local explanations; distinguish reliability from predictive accuracy.
-2. **What CE adds to a machine-learning workflow.** User prepares data and holds out labelled calibration/evaluation data; wrap a fitted model or fit a compatible estimator; calibrate, then predict or request factual/alternative explanations; introduce optional operations by supported mode. CE does not automatically split the data or guarantee causality.
-3. **CE Software Overview.** Introduce public wrapper/runtime, result access and visualization, integration/serialization, configuration and extensions conceptually; distinguish optional operations from core ones. Actual object signatures, runtime ownership and execution paths belong in Pillar 2.
-4. **Explore CE.** Clear browser/no-install and Python routes; reach interpretation, own data and evaluation through the practical pillar. Further reading is contextual, not a prerequisite chain.
+1. **What does CE provide?** Calibration, uncertainty and local explanations; distinguish reliability from predictive accuracy. Contextual link to What & Why.
+2. **What CE adds to a machine-learning workflow.** User prepares data and holds out labelled calibration/evaluation data; wrap a fitted model or fit a compatible estimator; calibrate, then independently request prediction and/or factual/alternative explanations; introduce eligible optional operations and result inspection only at high level. Retain approved static workflow figure, task/mode distinction and canonical semantics pointer. Link to How CE Works for theory and Pillar 2 functional implementation/capability map for software. CE does not automatically split the data, execute all optional operations or guarantee causality.
+3. **Explore and Use CE.** Three concise independent routes: Try CE without installation, Learn to install and use CE, Adopt and integrate CE. Link to canonical Pillar 3 routes, no direct audience hub links. Remove standalone CE Software Overview and redundant Further reading list during implementation; preserve useful contextual links and legacy anchors/URLs (Sections V/W/AA).
 
 ### 3.2 Pillar 1 — scientific route
 
@@ -521,7 +539,7 @@ What & Why → motivation and research contributions → supported questions/sco
 
 ### 3.3 Pillar 2 — software route
 
-Overview/version and capabilities → conceptual architecture → component and lifecycle views → API/output/schema contracts → integration tasks → runtime configuration, plugins and extensions. Get started gives orientation; Pillar 2 owns deep technical details. Keep ordinary prediction/explanation distinct from optional rejection, plotting and serialization.
+Library overview and interactive capability/interface map → lifecycle-based functional implementation (model/data preparation, calibration, prediction, explanation, refinement, result access/visualization, output handling/persistence) → software architecture and execution paths → configuration/extensibility → API and output contracts (Section AA). Each implementation page maps the scientific principle to software mechanism, core and optional capabilities, public calls and results. Get Started gives orientation; Pillar 1 owns scientific derivations; Pillar 3 owns practical learning, evaluation and integration; Pillar 4 owns extension development and contribution. Keep ordinary prediction/explanation distinct from optional rejection, plotting and serialization.
 
 ### 3.4 Pillar 3 — practical route
 
