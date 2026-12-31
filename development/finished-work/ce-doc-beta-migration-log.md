@@ -304,3 +304,9 @@ This register records beta design decisions requiring confirmation before a futu
 - **Decision:** User approved four sections (motivation and gaps; contributions; scope and applicability; related methods), conceptual card/table layout and onward links. Retain mode-specific semantics pointer, academic concision and canonical ownership; no repeated Get Started workflow or software capability map.
 - **Saved design:** [Information Architecture v0.3.19, Section Y](ce-doc-information-architecture.md#y-user-approval--ce-what--why-entry-page-layout). Final wording, evidence, render and migration verification are pending.
 - **Next gate:** How CE Works entry-page layout. No public source edits, RTD deployment or official PR.
+
+## Stage 2.4.2 — How CE Works and Pillar 1 entry-page design approved
+
+- **Decision:** User approved the six-section methodology entry page, progressive scientific depth, canonical semantics link and figure allocation. Both scientific entry-page layouts now approved; detailed scientific content verification and physical source mapping remain pending.
+- **Saved design:** [Information Architecture v0.3.20, Section Z](ce-doc-information-architecture.md#z-user-approval--how-ce-works-entry-page-layout). Preserve distinction between theory, software interfaces and practical tasks; maintain author-review qualifications and legacy anchors/URLs.
+- **Next gate:** Pillar 2 CE Library Capabilities & Architecture user-facing entry hierarchy and layout. No public source edits, RTD deployment or official PR.

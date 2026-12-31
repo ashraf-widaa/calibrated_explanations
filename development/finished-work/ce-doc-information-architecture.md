@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.19 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.20 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -450,6 +450,21 @@ Present all three as independent choices, using the existing card layout style, 
 Finish with contextual onward links to How CE Works and CE Library Capabilities & Architecture, and a concise Tier 1 internal mode-specific semantics pointer. Do not copy the Get Started workflow figure, interactive capability explorer, derivations, API details, or full comparison tables into this page. No independent audience links. Preserve existing layout style and legacy anchors/URLs during implementation; verify claims against cited research and release-specific behavior and preserve author-review qualifications.
 
 **Status:** Entry-page design approved; exact final wording, rendered accessibility, citations and source implementation still to be verified. Next review How CE Works entry-page layout. No public page changes, assets, technical folder moves, runtime changes or RTD deployment.
+
+### Z. User approval — How CE Works entry-page layout
+
+**Decision:** User approved the scientific methodology entry-page layout and completes the Pillar 1 user-facing entry design checkpoint. Use six progressively ordered content sections:
+
+1. Theoretical foundations: machine-learning foundations and statistical foundations (including calibration, predictive uncertainty, probability distributions and exchangeability).
+2. CE methodology and workflow: conceptual role of compatible model, separate held-out labelled calibration data, mode-specific prediction and independently requested explanation operations. Use the existing canonical scientific workflow figure; the simplified chat diagram was only a layout preview, not a replacement asset or new execution graph.
+3. Calibration methods: concise comparison of classification (Venn–Abers), interval regression (CPS), probabilistic regression (CPS plus Venn–Abers); link deeper mathematical constructions.
+4. Explanation methodology: factual conditions, weights and uncertainty ranges; alternative conditions, calibrated predictions and associated uncertainty. No equivalence to causal effects or feature-level formal coverage.
+5. Advanced scientific methods: conditional calibration/difficulty normalization, guarding/rejection, conjunctions/filtering where supported. Verify scientific scope and version-specific eligibility; do not imply common guarantees or mandatory execution.
+6. Statistical properties and limitations: link the canonical calibrated interval semantics source and retain explicit mode-specific assumptions, guarantees, non-guarantees and outstanding author-review qualifications.
+
+Finish with contextual links to Pillar 2 for software realization and Pillar 3 for practical use. Detailed notation, derivations, worked mathematical examples, research evidence and references belong to deeper pages. Retain the approved figure allocation: Get Started uses ce-adds-to-workflow; scientific methodology uses ce-in-ml-workflow; semantics uses ce-output-types; interactive capability explorer belongs to Pillar 2; output-reading/plot examples belong to Pillar 3. Preserve existing URLs/anchors and accessible static figures.
+
+**Status:** Both Pillar 1 entry-page designs approved (Sections X–Z). No scientific reviewer closure, final claim verification, rendered-page acceptance or physical migration implied. Next gate: Pillar 2 CE Library Capabilities & Architecture, starting with capability map and logical entry hierarchy. No public page changes, assets, technical folder moves, runtime changes or RTD deployment.
 
 ## 1. Purpose and design authority
 
