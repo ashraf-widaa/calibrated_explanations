@@ -1,13 +1,13 @@
 # CE beta documentation information architecture
 
-**Status:** Controlled redesign restart; Stage 1 draft saved for user review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.2 — 31 December 2026 (prior design v0.1 — 28 December 2026)  
+**Status:** Stage 1 requirements approved by the beta documentation owner on 31 December 2026; Stage 2 design review authorized. Prior working design retained below; implementation partial.  
+**Version/date:** 0.2 — 31 December 2026 (requirements approved; prior design v0.1 — 28 December 2026)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
 ## 0. Controlled redesign restart — Stage 1: documentation requirements
 
-**Checkpoint:** 31 December 2026; saved for user review, not yet accepted.  
+**Checkpoint:** 31 December 2026; requirements approved as the beta design baseline in user review. Approved source revision: [e67bdaa](https://github.com/ashraf-widaa/calibrated_explanations/commit/e67bdaa2dc19543c16fa8ca9a80e4cc626139b62). Approval applies to DR-01–DR-15 and reviewer traceability as design inputs, not to individual reviewer issue closure, implementation or official maintainer acceptance.  
 **Mode:** Documentation design only (no public source migration, runtime change, or release scope change).  
 **Implementation baseline:** [cd8fc6b](https://github.com/ashraf-widaa/calibrated_explanations/commit/cd8fc6b76463661dad06de0583da2340a2f3463a) on the beta branch. Historical official audit: [c0e3365](https://github.com/Moffran/calibrated_explanations/commit/c0e336558687d81cee6e24237a1248c4fbaddb28), not assumed to be current upstream.
 
@@ -89,14 +89,14 @@ Two reviewers' blocking findings may already have beta corrections; this checkpo
 
 | Stage | Saved deliverable | Current status |
 |---|---|---|
-| 1 — Requirements | Section 0 of this specification and traceability groups | Draft saved; user review required |
-| 2 — Information architecture | Revise sections below: navigation map, each entry/child page purpose, audience, type/tier, exact layout, content, cross-pillar links and acceptance checks. Save approved decisions after each page group. | Not restarted yet; prior work retained |
+| 1 — Requirements | Section 0 of this specification and traceability groups | Approved by user, 31 December 2026 |
+| 2 — Information architecture | Revise sections below: navigation map, each entry/child page purpose, audience, type/tier, exact layout, content, cross-pillar links and acceptance checks. Save approved decisions after each page group. | Authorized to begin; prior work retained |
 | 3 — Technical architecture | Update companion technical design with approved source ownership, file map, dependencies, URL/version/build rules. | Prior draft retained; restart pending |
 | 4 — Gap analysis | Compare official, current beta and approved design; map reviewer disposition and missing content. | Prior audit retained; refresh pending |
 | 5 — Implementation | Small verified commits and evidence entries; no uncontrolled moves. | Paused after previous slice |
 | 6 — Acceptance | Reader tasks, standards checks, verified RTD preview and clean-checkout evidence, unresolved review list. | Pending |
 
-Review Stage 1 with user before moving into Stage 2. Maintain Git history and append a stage checkpoint to the migration log after every saved design/review or implementation stage. Do not call a draft approved merely because it is committed. Record approval or requested changes separately. No public page change is part of this checkpoint.
+Stage 1 user review completed on 31 December 2026. Proceed to Stage 2 (information architecture design review), starting with the overall navigation map; save each reviewed page group before continuing. Maintain Git history and append a stage checkpoint to the migration log after every saved design/review or implementation stage. Do not call a draft approved merely because it is committed. Record approval or requested changes separately. No public page change is part of this checkpoint.
 
 ## 1. Purpose and design authority
 
