@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
-**Status:** Stage 1 requirements approved by the beta documentation owner on 31 December 2026; Stage 2 design review authorized. Prior working design retained below; implementation partial.  
-**Version/date:** 0.2 — 31 December 2026 (requirements approved; prior design v0.1 — 28 December 2026)  
+**Status:** Stage 1 requirements approved; Stage 2.1 overall navigation design saved for review. Prior working design retained below; implementation partial.  
+**Version/date:** 0.3 — 31 December 2026 (Stage 2.1 draft; Stage 1 v0.2 approved; prior design v0.1 retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -90,13 +90,109 @@ Two reviewers' blocking findings may already have beta corrections; this checkpo
 | Stage | Saved deliverable | Current status |
 |---|---|---|
 | 1 — Requirements | Section 0 of this specification and traceability groups | Approved by user, 31 December 2026 |
-| 2 — Information architecture | Revise sections below: navigation map, each entry/child page purpose, audience, type/tier, exact layout, content, cross-pillar links and acceptance checks. Save approved decisions after each page group. | Authorized to begin; prior work retained |
+| 2 — Information architecture | Revise sections below: navigation map, each entry/child page purpose, audience, type/tier, exact layout, content, cross-pillar links and acceptance checks. Save approved decisions after each page group. | Stage 2.1 draft saved for user review; prior work retained |
 | 3 — Technical architecture | Update companion technical design with approved source ownership, file map, dependencies, URL/version/build rules. | Prior draft retained; restart pending |
 | 4 — Gap analysis | Compare official, current beta and approved design; map reviewer disposition and missing content. | Prior audit retained; refresh pending |
 | 5 — Implementation | Small verified commits and evidence entries; no uncontrolled moves. | Paused after previous slice |
 | 6 — Acceptance | Reader tasks, standards checks, verified RTD preview and clean-checkout evidence, unresolved review list. | Pending |
 
 Stage 1 user review completed on 31 December 2026. Proceed to Stage 2 (information architecture design review), starting with the overall navigation map; save each reviewed page group before continuing. Maintain Git history and append a stage checkpoint to the migration log after every saved design/review or implementation stage. Do not call a draft approved merely because it is committed. Record approval or requested changes separately. No public page change is part of this checkpoint.
+
+## Stage 2.1 — Overall user-facing navigation architecture (draft checkpoint)
+
+**Date:** 31 December 2026. **Status:** proposed for user review, not yet approved or implemented.  
+**Stage 1 authority:** approved requirements DR-01–DR-15, [approval commit 0c88b57](https://github.com/ashraf-widaa/calibrated_explanations/commit/0c88b579032c68df0a59c63cc3d964d4d2b71879).  
+**Current source baseline:** same commit. Read current homepage, seven entry routes and audience hubs, foundations/tasks/API references, installation/browser routes and maintenance page; this is a source review, not a live RTD screenshot or browser test.
+
+### A. Design distinction
+
+Three independent navigation mechanisms serve one canonical content collection:
+1. Homepage: approved visual layout, wording and card arrangement are locked; only necessary destinations may change after dependency verification.
+2. Sidebar: persistent orientation and direct entry routes; keep it concise and audience-first under STD-004. A sidebar group caption is not necessarily a page or physical directory.
+3. Page-local navigation and contextual links: expose internal sections, child topics and links across pillars. A journey is not a mandatory ordered sequence through all pillars. One topic has one intended sidebar parent and can be linked from many other entry points.
+
+The reader-facing map below does not prescribe physical paths or renames. Exact leaf-page ownership, title, page layout and depth will be reviewed during subsequent page-group checkpoints. The technical design is separate.
+
+### B. Observed current root sidebar (source, not render)
+
+| Group | Entries in current order |
+|---|---|
+| Start here | Get started; Practitioner Hub; Research and Reproducibility; Contributor hub |
+| Learn Calibrated Explanations | CE: What & Why; How CE Works; CE Software Architecture & Integration; CE in Practice |
+| Core references | Shared Foundations; Tasks and capabilities; API Reference |
+| Companion projects | Plugins |
+| Migration and project docs | Project & Resources; Migration; Upgrade; Documentation maintenance |
+
+The homepage has four learning cards, with two belonging to the scientific pillar, one software and one practice. The Project card is under Project & Resources, not a fifth learning card. Commercial Services stays in its own homepage area (external link). Quick Start directly reaches the browser learning route; Get Started is the overall onboarding entry; Python can be chosen without completing the browser route.
+
+### C. Proposed navigation map (logical reader-facing design, not sidebar rendering)
+
+```text
+Home [existing layout retained]
+  Get Started [introductory orientation]
+    Browser route -> worked example -> interpretation
+    Python route -> installation or skip if ready -> first explanation -> interpretation
+    Contextual next choices -> practical application, science, software or project
+
+  Pillar 1: CE: What & Why / How CE Works
+    What & Why -> motivation, gaps/contributions, scope, related methods
+    How CE Works -> scientific prerequisites, workflow, calibration by task,
+                    explanation methodology, advanced concepts, semantics and limits
+
+  Pillar 2: CE Software Architecture & Integration
+    Overview and capabilities -> architecture and implementation ->
+    interfaces/contracts -> integration -> configuration/operations -> extensibility
+    API Reference is a direct shared lookup route, not a competing copy
+
+  Pillar 3: CE in Practice
+    Explore via Expert Hub, Practitioner Hub or Decision Lab (qualified companion)
+    Practical objectives -> tutorials/how-to -> interpretation -> own data/evaluation
+    Applications and illustrative use cases
+
+  Pillar 4: Project & Resources
+    Scientific and software development journeys
+    Limitations, research questions and roadmap
+    Researcher Hub and Contributor Hub
+    Governance, support, citations, glossary, releases, source and license
+
+  Direct audience routes: Practitioner Hub, Researcher Hub, Contributor Hub
+  Core reference routes: foundations, tasks/capabilities, API
+  Companion projects: plugins and qualified linked resources
+  Commercial Services [separate external route, not a pillar]
+```
+
+Arrows denote a possible reading sequence, not a required prerequisite or extra page. The labels for pillar 1's two visible cards and the other existing cards remain unchanged. The four dimensions remain standalone, with Home and Get Started as orientation rather than a fifth pillar. Audience hubs remain discoverable early; their role is curation, not duplicated subject content.
+
+### D. Candidate persistent sidebar refinement — decision required
+
+Recommend maintaining the approved homepage and current order of learning cards and audience entries, while making project evolution visible as a primary navigation group rather than burying it in a migration-labelled group. Proposed root sidebar group order (headings only; no implementation yet):
+
+| Group | Entries | Proposed change and reason |
+|---|---|---|
+| Start here | Get started; Practitioner Hub; Research and Reproducibility; Contributor hub | Retain audience-first entry order (STD-004). Quick Start remains homepage direct action and a route from Get Started. |
+| Learn Calibrated Explanations | CE: What & Why; How CE Works; CE Software Architecture & Integration; CE in Practice | Preserve existing order and names; readers can enter any route. |
+| Project & Resources | Project (existing Project & Resources landing); Migration; Upgrade | Bring pillar 4 forward and use a descriptive group name; migration/upgrade remain accessible prior to detailed placement review. |
+| Core references | Shared Foundations; Tasks and capabilities; API Reference | Retain direct shared lookup routes; no duplicate topic copies. |
+| Companion projects | Plugins | Preserve existing companion route, not a fifth pillar. |
+
+Documentation maintenance remains accessible under Contributor Hub through a contextual link (candidate change from its current root slot); no content, legacy path or link retirement authorized. Review whether migration and upgrade should remain direct within Project & Resources or be accessed from its maintenance/support section when designing that page. Commercial Services remains separate on the homepage and relevant project context; no added commercial sidebar group proposed. Alternate option: retain current sidebar grouping exactly. The recommendation is a limited sidebar refinement, not a homepage visual edit, and requires user approval. Existing links remain in place until an approved implementation.
+
+### E. Navigation rules and acceptance checks
+
+| Stage 1 requirement | Navigation decision / check |
+|---|---|
+| DR-01 | Compare approved homepage source and rendered layout; no visible change without user decision. |
+| DR-02 | Four pillar dimensions have entry routes; no duplicated detailed page to give it another route; each audience reaches its goal without unrelated reading. |
+| DR-03, DR-05, DR-06 | Quick Start vs Get Started vs Practice distinct. Browser and Python can follow their own routes until interpretation; installation leads to first example, not interpretation of a nonexistent result. Keep task/mode/capability identity consistent. |
+| DR-04, DR-07–12 | Canonical scientific semantics and software/API routes accessible by contextual links; user can navigate directly to tasks, integration, output details, limitations and qualified companion experiences. |
+| DR-13 | STD-004 Tier 1–3 depth is independent of sidebar depth; Diátaxis page type independent of pillar. Audience hubs above deep architecture; labels/links describe destination. |
+| DR-14–15 | Canonical ownership, compatibility and dependency checks performed before source moves; record each reviewed and saved group explicitly. |
+
+Reviewer 1 R1-A/F/J: distinct starting points and consistent learning-path continuity; Reviewer 3 R3-A/D/E: engineering entry, practical path, and contribution discoverability. These are navigation design responses, not evidence that reviewer findings are resolved. Validate with reader tasks (newcomer, practitioner, researcher, engineer and contributor): find a first browser/Python example, interpretation guide, mode-specific semantics, public API/output contract, integration guidance and contribution steps from their intended entry without unrelated mandatory reading. Check rendered sidebar/next links, mobile navigation, accessibility and old URLs during implementation.
+
+### F. Next review sequence
+
+After user approval of Stage 2.1, review and save separately: 2.2 homepage (preserve exact approved source and layout); 2.3 Get Started and both beginner routes; 2.4 scientific pillar, including both entry pages; 2.5 software pillar; 2.6 practical pillar; 2.7 project evolution and resources; 2.8 cross-pillar links and audience hubs. Each review captures page purpose, audience, required content, actual and intended layout, child-page map, sources, reviewer mapping, type/tier, acceptance and open issues. Stage 3 file mapping/migration remains paused until user-facing design is reviewed. No source relocation or rendered re-layout was attempted here.
 
 ## 1. Purpose and design authority
 
