@@ -248,3 +248,16 @@ User requested restarting systematically, saving each stage and explicitly consi
 - **Decision:** User agreed to homepage including Project & Resources arrangement and shared-reference glossary placement; requested sidebar-only review. Approved four card slots for Project & Resources: CE Evolution & Contribution, Citing CE, Glossary, GitHub Repository; compact license/release references. Retain all other previously agreed homepage sections and existing visual layout.
 - **Saved design:** [Information Architecture v0.3.11, Section Q](ce-doc-information-architecture.md#q-user-approval--homepage-design-and-contextual-references). Sidebar proposal remains under review. Retain beta-only semantics pointer decision and unresolved future PR task in Section P.
 - **Scope:** Working design approval only; no public homepage edit, folder migration, RTD deployment or official PR. Exact implementation and verification pending.
+
+## Future PR confirmation register — STD-004 design deviations and open checks
+
+This register records beta design decisions requiring confirmation before a future upstream documentation PR. It is not a PR preparation/submission or an official standards exception. Resolve each item with evidence and maintainer disposition before claiming compliance.
+
+| ID | Requirement | Beta decision / open risk | Required action before official integration | Status |
+|---|---|---|---|---|
+| PR-CONF-01 | STD-004 §5.2, §7.2 and §7.5: Tier 1 mode-specific internal semantics pointer | User approves removing the prominent homepage sentence, including beta-only permission to omit pointer entirely; contextual semantics remain elsewhere. | Verify actual homepage and restore compliant unobtrusive pointer, or obtain explicit maintainer-approved exception/standard revision. Record evidence and decision. | OPEN |
+| PR-CONF-02 | STD-004 §4.1 and §7.6: getting-started and audience hubs ahead of deep architecture | Independent audience grouping proposed for removal. Hubs retain contextual Get Started shortcuts and primary roles in Pillars 3/4. The standard does not mandate a specific heading, but contextual access alone may not satisfy navigation order. | Review implemented sidebar, accessible navigation and reader routes with maintainer; show early discovery of all three hubs, adjust ordering if required, or obtain explicit approved exception/standard revision. Record confirmation and evidence. | OPEN |
+
+- **Design context:** [Information Architecture v0.3.12, Section R](ce-doc-information-architecture.md#r-sidebar-review--audience-order-and-api-reference-ownership). STD-004 wording inspected directly. No claim that proposed navigation already passes. Exact sidebar remains pending.
+- **Reference proposal:** API Reference belongs to Pillar 2 as technical lookup, links from other routes, retain physical `docs/api/`. Glossary remains a shared reference and homepage shortcut. Do not create a separate primary reference group merely to classify reference content; user review pending.
+- **Scope:** Internal records only. No official PR, STD-004 alteration, public documentation edit, runtime change, source movement or RTD deployment.
