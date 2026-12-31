@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
-**Status:** Stage 1 requirements approved; Stage 2.1 overall navigation design saved for review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.2 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Status:** Stage 1 requirements approved; Stage 2.1 Pillars 2–4 working design approved; overall navigation remains in review. Prior working design retained below; implementation partial.  
+**Version/date:** 0.3.3 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -227,6 +227,26 @@ Example: a factual explanation is described scientifically in pillar 1, technica
 **Canonical ownership rule:** Pillar 2 describes what integration/extension interfaces are and their contracts; Pillar 3 owns the reader's practical adoption tasks, including use of existing plugins, pipelines, application integration and consuming outputs; Pillar 4 owns contributing changes to the CE project, including research extensions, new plugins and software contributions. Cross-link shared technical contracts instead of repeating them. An integration guide is primarily a Pillar 3 how-to, even if accessible from Pillar 2; retain physical sources and URLs until the technical architecture mapping is reviewed. Pillar 4 current-state narrative links to the current capability map (Pillar 2), canonical scientific limitations (Pillar 1) and practical constraints (Pillar 3), rather than duplicating them. Do not equate illustrative companion examples with open-source CE functionality or infer validated deployment, causal effects or roadmap commitments.
 
 **Status:** User-directed scope recorded; exact labels, page maps, homepage layout and audience-link presentation await review. No source-folder relocation, implementation or upstream PR authorized by this amendment. Stage 1 remains approved; Stage 2.1 remains in review.
+
+### I. User approval — Pillars 2, 3 and 4 (31 December 2026)
+
+**Decision:** User requested saving the agreed design for Pillars 2, 3 and 4. Record their identities, purposes and content ownership as the approved working design for this stage; detailed page structures, exact public labels and homepage presentation are to be reviewed separately. Pillar 1 is not included in this approval.
+
+| Pillar | Agreed working name | Approved purpose |
+|---|---|---|
+| 2 | CE Library Capabilities & Architecture | What the existing CE library provides and how its capabilities are realized in software. |
+| 3 | Using & Integrating CE | How users adopt CE for practical objectives and integrate it into their existing workflows. |
+| 4 | CE Evolution & Contribution | How CE has evolved, where it stands today and how readers can contribute to its research and software development. |
+
+**Pillar 2 content direction:** Capability map by supported task/mode, core and optional capabilities, architecture, public interfaces, configuration, integration and extension mechanisms, and API/output contracts.
+
+**Pillar 3 content direction:** Practical objectives; explore CE (Expert Hub and Decision Lab, with companion scope qualifications); use CE in Python (tutorials and Practitioner Hub); apply CE to own data; integrate CE into workflows, ML pipelines and applications; interpret and evaluate results.
+
+**Pillar 4 content direction:** Scientific and software evolution; current state, limitations, open questions and roadmap; research contributions (Researcher Hub, reproduction and evaluation); software contributions (Contributor Hub, development, tests, reporting and extensions); project resources (governance, community, citation, source, licensing and support). Commercial services remain distinct.
+
+**Non-duplication rule:** Pillar 2 owns technical explanations and contracts, Pillar 3 task-oriented use and integration instructions, Pillar 4 scientific and software contribution instructions. All three link to Pillar 1 for scientific rationale and guarantees, and cross-link canonical details where needed. Retain the approved requirements, reviewer traceability, existing URLs and scope restrictions. This is a design agreement, not a verification of current capabilities or reviewer issue closure.
+
+**Next gate:** Review Pillar 1 identity before finalizing Stage 2.1; then review homepage and Get Started layout. Technical mapping and physical implementation remain paused.
 
 ## 1. Purpose and design authority
 

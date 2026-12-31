@@ -190,3 +190,10 @@ User requested restarting systematically, saving each stage and explicitly consi
 - **Design consequence:** Practical integration how-to content belongs to Pillar 3; Pillar 2 retains the capabilities map, architecture and technical interface contracts. Pillar 4 owns research and software contribution instructions and links to canonical details elsewhere. Physical files and existing URLs remain unchanged pending the technical architecture review.
 - **Saved design:** [Information Architecture v0.3.2, Stage 2.1 amendment](ce-doc-information-architecture.md#h-user-review-amendment--practical-integration-versus-project-contribution-31-december-2026). Candidate names and navigation routes remain proposals; overall Stage 2.1, homepage audience-link presentation and exact layouts are not yet approved.
 - **Scope:** Internal records only. No public page change, upstream PR, runtime or site change, RTD deployment or new build/test claim.
+
+## Stage 2.1 — Pillars 2, 3 and 4 approval (31 December 2026)
+
+- **Decision:** User requested saving the agreed working design of Pillars 2, 3 and 4. Approved scope: CE Library Capabilities & Architecture (what the library provides and how it works as software); Using & Integrating CE (practical adoption and integration); CE Evolution & Contribution (history, current state and research/software contribution).
+- **Saved design:** [Information Architecture v0.3.3, Section I](ce-doc-information-architecture.md#i-user-approval--pillars-2-3-and-4-31-december-2026), superseding the provisional scope status in [cd34e18](https://github.com/ashraf-widaa/calibrated_explanations/commit/cd34e186ac249b1c5df93c4b8409d3dce1f69af4). Content directions and canonical ownership rules retained; exact public labels, detailed page trees and homepage/sidebars remain for review.
+- **Next gate:** Review Pillar 1; complete overall navigation then review homepage and Get Started. No approval inferred for Pillar 1.
+- **Scope:** Internal records only. No public page changes, folder moves, runtime or site changes, official PR, RTD deployment or new build/test claims.
