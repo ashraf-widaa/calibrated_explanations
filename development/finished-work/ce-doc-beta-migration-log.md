@@ -465,3 +465,8 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** User approved Coming from Other Methods; Integrate CE with Your Models, Data and Applications (merged own-data and application/pipeline routes); Operate and Maintain CE. Preserve one coherent integration storyline, reuse official/beta implementation sources and link to Pillar 2 for canonical contracts and to practical guidance for interpretation/evaluation. No automatic monitoring or operational guarantee claims. Individual source dispositions and physical mapping remain open.
 - **Saved design:** [IA v0.3.47, §BA](ce-doc-information-architecture.md#ba-user-approval--pillar-3-integration-route-consolidation). No public page changes, assets, runtime, RTD deployment or official PR. Next gate: Guides to Using CE in Practical Cases.
+
+## Stage 2.7.4 — Practical cases and Pillar 3 user-facing design approved (1 January 2027)
+
+- **Decision:** User approved two cards: Use Case Adoption Guides and Use Case Examples, including objective-driven guidance, scenario-driven examples and canonical ownership boundaries. Four-section Pillar 3 layout review complete; implementation and individual page dispositions remain pending. Preserve scientific qualifications and distinguish illustrative cases from validated deployments. Regulatory consolidation subject to author/legal review.
+- **Saved design:** [IA v0.3.48, §BB](ce-doc-information-architecture.md#bb-user-approval--pillar-3-practical-cases-and-design-completion), commit `17d065f6bb3384043ef7e05b7ec209bd1f776726`. No public pages, runtime, assets, RTD deployment or official PR changed. Next gate: Pillar 4 Project & Contribute entry structure.
