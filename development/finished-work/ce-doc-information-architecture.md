@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.52 — 1 January 2027 (Research & Reproducibility approved)
+**Version/date:** 0.3.53 — 1 January 2027 (Current State & Future Directions approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -773,6 +773,12 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 **Decision (1 January 2027):** User approved Section 2 three cards: Theory & Literature; Replication Workflow; Citing Calibrated Explanations, with explicit instruction to avoid repetition in other pillars. One canonical location per substantive topic; use brief contextual introductions and targeted links, not repeated explanations. Pillar 1 owns theory/semantics/guarantees, Pillar 2 implementation/API, Pillar 3 tutorials/adoption, Pillar 4 history, research evidence, replication, citations and future directions. Within Pillar 4 avoid repeating historical narrative or bibliography across cards.
 
 **Source mapping:** Official and beta researcher/index.md, researcher/advanced/index.md, researcher/replication/index.md and citing.md inspected. Repurpose researcher landing, retain and reorganize theory_and_literature.md by contribution, retain replication workflow and canonical citing.md. Consolidate advanced index; review difficulty_normalized_reject.md for theory versus open questions; future_work.md belongs in Section 3. Studies repository (kristinebergs/calibrated-explanations-studies) authoritative for historical versions, environments, datasets, commands and results. Do not upgrade historical replication experiments automatically or equate code availability with successful reproduction. Distinguish published research from supported runtime capabilities. Study availability based on official citing.md, not experiment execution. Exact physical dispositions and implementation pending. Next gate: Current State & Future Directions.
+
+## BG. User approval — Current State & Future Directions
+
+**Decision (1 January 2027):** Three cards approved: Current State; Research Directions; Roadmap. Current State is concise release/status/experimental functionality overview, not a duplicate of Pillars 1–2 or historical releases. Retain official Research Directions five open questions and distinguish research from release commitments. Retain detailed difficulty-normalized reject research under Research Directions with contextual status link; experimental strategies not promoted to stable public NCF. Additional research directions require research team approval. Roadmap retains authoritative root ROADMAP.md and links to issues, milestones, active and completed plans, ADRs, standards and release procedure; no parallel roadmap.
+
+**Source cross-check:** Official and beta researcher/future_work.md, official ROADMAP.md, researcher/advanced/difficulty_normalized_reject.md, foundations/governance/release_notes.md and beta software/overview-versions.md inspected. Corresponding official software/overview-versions.md returned 404; Current State is proposed consolidation. Historical stability statements remain version-specific. Consolidate relevant beta overview content; retain official roadmap wrapper and research pages; review release notes for Software Evolution. Exact physical dispositions and implementation pending. Next gate: Contribute to CE.
 
 ## 1. Purpose and design authority
 
