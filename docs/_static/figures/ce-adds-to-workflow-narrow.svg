@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 860" role="img" aria-labelledby="ce-wn-title ce-wn-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 912" role="img" aria-labelledby="ce-wn-title ce-wn-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
   <title id="ce-wn-title">What CE adds to supervised machine learning</title>
-  <desc id="ce-wn-desc">Top, supervised machine learning, in blue: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Below, Calibrated Explanations, in orange: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.</desc>
+  <desc id="ce-wn-desc">Top, supervised machine learning, in blue: labelled training data is used to train a model, or a model that is already fitted is used; either way there is one fitted predictive model; given the features of a new instance it returns a prediction. Below, Calibrated Explanations, in orange: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. Each output is requested separately: the calibrated prediction with task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation, and alternative explanations. Independent labelled test data is used to evaluate the calibrated outputs.</desc>
   <defs>
     <marker id="wn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
@@ -9,14 +9,15 @@
       <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="360" height="860" rx="14" fill="#ffffff"/>
+  <rect x="0" y="0" width="360" height="912" rx="14" fill="#ffffff"/>
 
   <text x="16" y="28" font-size="16" font-weight="700" fill="#1e3a8a">Supervised machine learning</text>
   <rect x="16" y="40" width="152" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
   <text x="92" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Training data</text>
   <text x="92" y="87" text-anchor="middle" font-size="13" fill="#1e40af">labelled</text>
   <rect x="192" y="40" width="152" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-  <text x="268" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Train ML model</text>
+  <text x="268" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Train the model</text>
+  <text x="268" y="87" text-anchor="middle" font-size="13" fill="#1e40af">or use a fitted one</text>
   <path d="M168,70 H190" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#wn-arrow)"/>
   <rect x="192" y="124" width="152" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
   <text x="268" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Fitted model</text>
@@ -28,8 +29,8 @@
   <path d="M192,154 H170" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#wn-arrow)"/>
 
   <rect x="16" y="208" width="152" height="52" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-  <text x="92" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Instance</text>
-  <text x="92" y="248" text-anchor="middle" font-size="13" fill="#334155">test data / new case</text>
+  <text x="92" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">New instance</text>
+  <text x="92" y="248" text-anchor="middle" font-size="13" fill="#334155">features only</text>
   <path d="M168,222 C190,214 205,200 222,186" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#wn-arrow)"/>
   <path d="M16,234 H6 V400 H14" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#wn-arrow)"/>
   <path d="M344,154 H354 V400 H346" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#wn-arrow)"/>
@@ -47,9 +48,9 @@
   <path d="M180,442 V462" stroke="#ea580c" stroke-width="2.5" fill="none" marker-end="url(#wn-arrow-o)"/>
 
   <rect x="16" y="464" width="328" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="32" y="492" font-size="15" font-weight="700" fill="#7c2d12">1 · Calibrated prediction</text>
+  <text x="32" y="492" font-size="15" font-weight="700" fill="#7c2d12">Calibrated prediction</text>
   <rect x="16" y="518" width="328" height="130" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="32" y="544" font-size="15" font-weight="700" fill="#7c2d12">2 · Uncertainty, by task</text>
+  <text x="32" y="544" font-size="15" font-weight="700" fill="#7c2d12">Uncertainty, by task</text>
   <line x1="36" y1="578" x2="156" y2="578" stroke="#475569" stroke-width="2"/>
   <line x1="36" y1="572" x2="36" y2="584" stroke="#475569" stroke-width="2"/>
   <line x1="156" y1="572" x2="156" y2="584" stroke="#475569" stroke-width="2"/>
@@ -65,12 +66,17 @@
   <circle cx="252" cy="578" r="5" fill="#7c2d12"/>
   <text x="263" y="630" text-anchor="middle" font-size="13" fill="#7c2d12">interval, target units</text>
   <rect x="16" y="658" width="328" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="32" y="686" font-size="15" font-weight="700" fill="#7c2d12">3 · Factual explanation</text>
+  <text x="32" y="686" font-size="15" font-weight="700" fill="#7c2d12">Factual explanation</text>
   <text x="328" y="686" text-anchor="end" font-size="13" fill="#9a3412">why?</text>
   <rect x="16" y="712" width="328" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="32" y="740" font-size="15" font-weight="700" fill="#7c2d12">4 · Alternative explanations</text>
+  <text x="32" y="740" font-size="15" font-weight="700" fill="#7c2d12">Alternative explanations</text>
   <text x="328" y="740" text-anchor="end" font-size="13" fill="#9a3412">what if?</text>
-  <text x="16" y="784" font-size="13" fill="#475569">CE does not retrain the model. Uncertainty</text>
-  <text x="16" y="802" font-size="13" fill="#475569">depends on the task and its assumptions;</text>
-  <text x="16" y="820" font-size="13" fill="#475569">it is not a guarantee for an individual case.</text>
+  <!-- Independent evaluation -->
+  <path d="M180,782 V758" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#wn-arrow)"/>
+  <rect x="16" y="782" width="328" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="806" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Test data</text>
+  <text x="180" y="826" text-anchor="middle" font-size="13" fill="#1e40af">labelled and independent, for evaluation</text>
+  <text x="16" y="864" font-size="13" fill="#475569">CE does not retrain the model. Uncertainty</text>
+  <text x="16" y="882" font-size="13" fill="#475569">depends on the task and its assumptions;</text>
+  <text x="16" y="900" font-size="13" fill="#475569">it is not a guarantee for one case.</text>
 </svg>

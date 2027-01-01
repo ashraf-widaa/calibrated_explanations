@@ -5,10 +5,12 @@
       <a class="reference internal" href="{{ pathto(root_doc) }}"{% if pagename == root_doc %} aria-current="page"{% endif %}>Home</a>
     </li>
   </ul>
-  {% if pagename == "get-started/overview" %}
-    {# Keep the chooser collapsed until the reader opens it. Furo still expands it on child pages. #}
-    {{ furo_navigation_tree | replace('aria-label="Toggle navigation of Get started" checked=""', 'aria-label="Toggle navigation of Get started"') }}
-  {% else %}
-    {{ furo_navigation_tree }}
-  {% endif %}
+  {#- API Reference belongs to CE Library Lifecycle. This adds its approved shortcut
+      under Project Resources without listing the page in two toctrees. -#}
+  {%- set marker = '<span class="caption-text">Project Resources</span></p>\n<ul' %}
+  {%- set head, rest = (furo_navigation_tree ~ "").split(marker) if marker in furo_navigation_tree else (furo_navigation_tree, "") %}
+  {{- head }}
+  {%- if rest %}{{ marker | safe }}{{ rest.split(">", 1)[0] | safe }}>
+    <li class="toctree-l1"><a class="reference internal" href="{{ pathto('api/index') }}">API Reference</a></li>
+  {{ rest.split(">", 1)[1] | safe }}{% endif %}
 </nav>

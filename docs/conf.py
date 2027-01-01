@@ -19,6 +19,7 @@ _REPO_ROOT = _DOCS_DIR.parent
 # Add project directories to sys.path
 # sys.path.insert(0, os.path.abspath('../..'))
 sys.path.insert(0, str(_REPO_ROOT / "src"))
+sys.path.insert(0, str(_DOCS_DIR / "_ext"))
 # sys.path.insert(0, os.path.abspath('../notebooks'))
 # sys.path.insert(0, os.path.abspath('../src/calibrated_explanations'))
 # sys.path.insert(0, os.path.abspath('../src/calibrated_explanations/utils'))
@@ -76,6 +77,7 @@ extensions = [
     "myst_parser",
     "sphinx_design",
     "sphinxcontrib.mermaid",
+    "ce_layout",  # docs/_ext: flow figures, stage navigator and explorers
 ]
 
 # Use the default LaTeX engine to keep Sphinx config validation happy even when we only build HTML
@@ -110,6 +112,7 @@ exclude_patterns = [
     "Thumbs.db",
     ".DS_Store",
     "_shared/**",
+    "_backup/**",  # archived official-origin pages are never built or indexed
     "improvement/ignore",
     "improvement/archived",
     "improvement/adr_mending",
@@ -195,6 +198,8 @@ html_theme = "furo"
 # HTML theme options
 html_theme_options = {
     "sidebar_hide_name": False,
+    "light_css_variables": {"color-brand-primary": "#6d28d9", "color-brand-content": "#5b21b6"},
+    "dark_css_variables": {"color-brand-primary": "#a78bfa", "color-brand-content": "#b79dfb"},
     "footer_icons": [
         {
             "name": "GitHub",
@@ -209,6 +214,7 @@ html_theme_options = {
 if (
     os.environ.get("READTHEDOCS_PROJECT")
     in {"ce-doc-beta", "calibrated-explanations-beta"}
+    or os.environ.get("READTHEDOCS_PROJECT", "").startswith("ce-")
     or os.environ.get("CE_DOCS_BETA", "").lower() == "true"
 ):
     html_theme_options["announcement"] = (
@@ -229,7 +235,8 @@ if (
 
 # Homepage styles
 html_static_path = ["_static"]
-html_css_files = ["ce-home.css", "ce-docs.css"]
+html_css_files = ["ce-home.css", "ce-docs.css", "ce-layout.css"]
+html_js_files = [("ce-explorer.js", {"defer": "defer"})]
 
 # HTML title
 html_title = f"{project} v{release}"

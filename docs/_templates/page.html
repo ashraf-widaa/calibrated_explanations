@@ -1,0 +1,16 @@
+{% extends "!page.html" %}
+{#- Breadcrumb above each page below the homepage; the trail follows the sidebar. -#}
+{% block content %}
+{%- if pagename != root_doc and pagename not in ("search", "genindex", "py-modindex") %}
+<nav class="ce-crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ pathto(root_doc) }}">Home</a></li>
+    {%- for parent in parents %}
+    <li><a href="{{ parent.link|e }}">{{ parent.title }}</a></li>
+    {%- endfor %}
+    <li aria-current="page">{{ title|striptags }}</li>
+  </ol>
+</nav>
+{%- endif %}
+{{ super() }}
+{% endblock %}
