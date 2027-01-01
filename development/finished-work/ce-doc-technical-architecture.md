@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1.4 — 1 January 2027 (future PR release synchronization recommendation)  
+**Version/date:** 0.1.5 — 1 January 2027 (future target-release comprehensive evidence refresh)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -179,3 +179,14 @@ Recommend release-driven, version-aware continuous documentation deployment: det
 Propose release-event checks, affected-example CI on documentation/example changes, weekly freshness checks (reuse existing official advisory notebook workflow where appropriate), and on-demand reruns. The separate beta fork cannot assume automatic receipt of upstream release tags; if ongoing beta synchronization is later desired, review a controlled upstream sync process independently. No automatic upstream merge, package upgrade, tag, branch, CI, RTD setting, deployment or provider changes authorized now. Do not change the existing beta preview URL/default.
 
 References for future implementation review: [RTD versions](https://docs.readthedocs.com/platform/stable/versions.html), [RTD continuous deployment](https://docs.readthedocs.com/platform/stable/continuous-deployment.html), [RTD automation rules](https://docs.readthedocs.com/platform/stable/automation-rules.html), CE ADR-012 and notebook policy. Review actual official RTD integration, release workflow, permissions, build promotion/rollback, version retention, and example provenance with maintainers before implementation. This recommendation is separate from the STD-004 PR confirmation gates.
+
+### 9.4 Future PR recommendation — comprehensive target-release documentation evidence refresh (PR-REC-03)
+
+**Disposition:** User approved recording a future PR recommendation, to be undertaken only when the final target stable CE release is selected and ready. Do not regenerate or publish assets now against merely the current latest version. This is a one-time comprehensive readiness/acceptance exercise, separate from ongoing synchronization PR-REC-01. No upstream PR has been opened.
+
+- Agree exact target release/tag, matching PyPI package, source revision and dependency constraints with maintainers; distinguish development or companion services. Use isolated reproducible environment, record package version/import location, dependencies, datasets, seeds and date.
+- Audit every published code snippet/tutorial, example, notebook, command, API signature, parameter and expected output across relevant docs; reconcile with target source, run applicable code and notebook suites, regenerate numerical tables, results and actual figures from canonical executions, update linked/downloadable notebooks and generated pages together. Label each example/output/figure with version or traceable provenance; differentiate conceptual illustrations from executed results.
+- Recheck Expert Hub and Decision Lab live workflows and capture current screenshots only when deployed product/backend version is verifiable and appropriate. CE Enterprise is a distinct companion product; report its own version and date, not the OSS release. If a browser deployment cannot be aligned to or verified against the target, keep an accurately dated and qualified capture or defer the screenshot, never fabricate or relabel. Review annotations, units, mode-specific semantics, alternative/guard/reject behavior and accessibility.
+- Validate links, anchors, strict Sphinx build, generated API references, tests, rendered visuals, output consistency, reviewer feedback and STD-004. Produce an evidence manifest of source/asset/version/run status and residual exceptions; do not promote failures or unverified outputs as current. Preserve historic release snapshots, beta URL and official PR review boundary.
+
+No public docs, figure/screenshot, CI, package version, deployment or RTD setting changes authorized by this decision. Latest GitHub stable observed v1.1.3 is not a target-version selection. Initial live Expert Hub About page exposed an installed library version check but did not yet provide a verified deployed version during inspection; no version claim or screenshot refresh is made. 
