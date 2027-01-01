@@ -512,3 +512,119 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.3a — Independent RTD beta publication strategy approved
 
 - Update existing GitHub beta fork; create new RTD project before official PRs; preserve existing reviewer RTD preview. Include reviewer feedback traceability in integrated validation. Supersedes prior RTD reuse recommendation. IA §BK commit `0f1dc7de1c0e5e229d79358836a6b72809032ceb`. No RTD project created yet. Next: Stage 3.4 page mapping.
+
+## Stage 3.3b — Redesigned beta implementation branch created
+
+- User approved new branch `docs/redesigned-beta`, created and verified from `RTD_ReviwersFeedback_Integrtaion` at `92c978fe295766524521b3def912b2a848b284bd`. Continue migration mapping and implementation on new branch only. Preserve previous branch. New independent RTD project pending; no public documentation or RTD settings changed.
+
+## Stage 3.4 — Homepage wording refinement approved (1 January 2027)
+
+- User approved four homepage card descriptions emphasizing what/why/how, software capabilities and component interaction, practical adoption, and project evolution/contribution. Exact wording in IA §BL, commit `a7ba8cc7c4c484061350c97aa220816f78b8b577`. Existing beta software landing page inspected. No public page changes; remaining Batch 1 mapping dispositions and implementation pending.
+
+## Stage 3.4 Batch 2 — Approved; initial implementation
+
+- Homepage four cards and root navigation updated in `2a36576`; Understanding CE landing in `cfd46e7`; How CE Works sequence in `b0e0bcf`. Source readback verified. Existing content retained, no deletions. Remaining deep consolidation, orphan/link audit, sidebar customization checks, example tests, Sphinx build and independent RTD deployment pending. No upstream changes.
+
+## Stage 3.4 — Beta-first completion and later official integration
+
+- User confirmed that the redesigned beta should be completed first; official integration and PRs happen later. The beta is the reference design, not a folder tree to copy wholesale. Future changes will be mapped onto the official structure and submitted as focused PRs with source mapping, reviewer traceability and validation evidence. IA §BN commit `14733cf624548ef8fe2d46f941197ab93f4f226a`.
+- Added control records: [official integration crosswalk](official-integration-crosswalk.md) (`a099614`), [official PR plan](official-pr-plan.md) (`7fb374e`), [reviewer feedback traceability](reviewer-feedback-traceability.md) (`08c47e8`), and [integration validation plan](official-integration-validation.md) (`a089ebb`). These are planning frameworks, not completed audits. No official repository or RTD project changed; no PR submitted.
+
+## Pillar entry points — implemented on redesigned beta branch
+
+- Added `docs/sections/library-lifecycle.md` as the curated Pillar 2 landing page, linking to existing canonical software, task, API, configuration and architecture documentation (commit `4189b93`).
+- Added `docs/sections/project-contribute.md` as the curated Pillar 4 landing page, linking to existing research, reproducibility, roadmap, contributor and governance content (commit `cecbcdaf`).
+- Updated homepage cards and hidden root toctree to route Pillars 2 and 4 to the new entry pages (commit `5717f0f`). Pillar 1 and Pillar 3 entry points remain `sections/understand-ce.md` and `sections/in-practice.md`.
+- Updated integration crosswalk with the implemented entry-point pattern (commit `be51a69`) and IA status/version (commit `6750e1c`).
+- Checked 79 MyST `{doc}` references across the four pillar entry pages: no missing local document targets detected by path-level check. This is not a Sphinx build or a full linkcheck. Sphinx build, external links, sidebar rendering, figure and notebook execution remain pending.
+- No official repository changes, PRs or RTD deployment were made.
+
+## Correct physical structure — canonical official-aligned directories (1 January 2027)
+
+User clarified that the four-pillar redesign must be implemented within the existing official CE documentation structure, not in a new permanent `docs/sections/` content area. Corrected the beta accordingly:
+
+- Homepage cards now target existing canonical paths: `foundations/index.md`, `software/index.md`, `practitioner/index.md`, `researcher/index.md` (commit `01cb18c`).
+- Enhanced those four official-aligned landing pages as the four reader-facing pillars (commits `5375465`, `eab1d0c`, `77a818c`, `48f7343`). Contributor instructions remain canonical in `contributor/` and are linked from Project & Contribute.
+- Updated `foundations/concepts/index.md` to remove its dependency on the non-official sections route (commit `48317df`).
+- Updated pipeline integration guidance for named-column DataFrame pipelines and the configured `ExplainerConfig` path (commit `962c4bc`); Quick API now explicitly distinguishes labelled fit/calibration data from unlabelled prediction/explanation inputs (commit `bdb6bd0`).
+- Converted the 12 files under `docs/sections/` into orphaned legacy redirects to canonical official-aligned pages, rather than retaining them as a parallel content structure. This preserves current beta entry URLs; canonical official-origin paths remain unchanged (redirect commits recorded in branch history).
+- Updated future PR plan and integration crosswalk (commits `a962eae`, `fa68ae0`) and expanded Reviewer 1/Reviewer 3 traceability (commit `b9fa371`).
+- Path-level check: 97 local MyST document references across the changed canonical landing pages and selected technical/onboarding pages resolved; no missing local document targets found. This is not a Sphinx build, external link check, anchor check or runtime verification.
+- Reviewer 1 and Reviewer 3 findings are mapped to canonical pages and evidence requirements. Existing beta content is not labelled target-release verified without new execution. Reviewer 1's full regression walkthrough remains independently unverified; Reviewer 3's named-column pipeline blocker requires a fresh run against the selected target release.
+- No official repository changes, PRs or RTD configuration changes were made.
+
+## Homepage introduction — approved and implemented (1 January 2027)
+
+- User approved improving the homepage introduction while retaining the four cards, Project Resources, and overall layout.
+- Updated only the introductory copy and the sentence beneath the Get started button in `docs/index.md` (commit `c0d44a462d335c2c8e1dba87867d0f56c5ed4f07`). The new introduction starts with the questions CE helps answer, then describes the open-source Python library, compatible supervised models, labelled calibration data, calibrated predictions, task-specific uncertainty and local explanations.
+- Four pillar cards, destinations, Project Resources, Commercial Services, CSS, search and hidden toctree were left unchanged.
+- Re-fetched the committed homepage and confirmed the expected copy and retained navigation are present. Full rendered-site/Sphinx validation remains pending.
+
+## Approved IA layout reconciliation (2027-01-01)
+
+User approved restoring the controlling IA Sections X–Z for Pillar 1. What & Why has four continuous content sections (three compact motivation cards only); How CE Works has six continuous content sections, not a navigation-card grid. Preserve approved figure allocation and canonical semantics. Corrective PR crosswalk entry committed as `f7f46e558fe636a11088e4c6c4d90a9cef0c9063`; it supersedes conflicting recent card-layout proposals. Future page reviews must retrieve the exact approved IA and identify genuine gaps before proposing changes. No public page changes or RTD validation in this step. Next review Pillar 2 against its approved IA.
+
+## Migration action taxonomy and preparation review (2027-01-01)
+
+User approved explicit retain/enhance/replace/merge/split/relocate/create/backup/remove classifications and structured crosswalk fields. Model and Data Preparation dispositions recorded in crosswalk commit `e3022b33363e8504d27b11d8fbc5c8bb9c2fadb7`. Existing official pages retained or enhanced; no removal justified; new consolidated page candidate within foundations/concepts subject to final mapping. Retrospective normalization of earlier entries remains pending. No public page changes, runtime tests or official PR. Next: Calibration.
+
+### Calibration layout refinement — 2027-01-01
+
+Calibration five-section layout approved; IA refinement and proposed crosswalk dispositions recorded. No public page changes or runtime validation. Next Prediction, preserve IA AH.
+
+### Approved implementation principle — 2027-01-01
+
+Official CE documentation is the underlying repository and technical structure; approved IA controls user-facing layout, navigation, content sequence and figures. Implement approved designs using existing official and beta content; enhance, replace, merge, split, relocate or create as justified. Avoid redundant pages, not new pages categorically. Preserve reviewer corrections and verify against target release. Do not reopen approved designs without a genuine issue. Resume Prediction content mapping; physical destinations and retirement decisions remain provisional. No public page changes in this decision.
+
+### Approved Prediction content mapping — 2027-01-01
+
+User approved Prediction content mapping under IA AH and the official-base implementation principle. Preserve approved five-section layout: purpose/prerequisites, public interfaces, generation, results/dimensions, optional capabilities. Official tasks/classification.md, regression.md, probabilistic_regression.md: Split + Merge; consolidate scientific semantics in P1, prediction interfaces/results/settings in P2 Prediction, explanation interfaces and multiclass explanation support in P2 Explanation, full examples in P3 mode tutorials, detailed parameters in API Reference. Retain minimal representative output examples in P2. Original task pages are retirement candidates only; decide after Explanation and P3 audits, verify content/dependencies, backup official unused pages before future retirement PR. tasks/capabilities.md Enhance; get-started/quick_api.md Enhance + Relocate; contributor/reject_policy_usage.md Enhance or Replace + Relocate subject to contract verification; beta software/architecture/index.md Split + Enhance; calibrated_interval_semantics.md Retain. Physical mapping pending; no automatic creation of prediction.md. Verify binary/multiclass endpoint dimensions, interval summary, threshold event semantics, reject payload/source_indices and target release behavior. No public page changes, runtime tests or retirement. Next review Explanation under IA AI. This supersedes earlier provisional Prediction dispositions.
+
+## Approved architecture implemented on a clean baseline — 1 January 2027
+
+**Branch:** `docs/approved-architecture-beta` from `92c978fe`. **Documented CE version:** 1.1.2 (unchanged). **Official baseline inspected:** `upstream/main` at `c0e33655`, latest stable v1.1.3.
+
+| Stage | Completed work | Main files |
+|---|---|---|
+| 1 Homepage and sidebar | Four approved cards, one Get started action, four resource cards, mirrored sidebar | `docs/index.md`, `docs/_templates/` |
+| 2 Get started | Three approved sections; refined `ce-adds-to-workflow` in both sizes | `docs/get-started/index.md`, `docs/_static/figures/ce-adds-to-workflow*.svg` |
+| 3 Understanding CE | Landing page, *CE: What & Why* (four sections), *How CE Works* (six sections) | `docs/foundations/` |
+| 4 CE Library Lifecycle | Explorer, six stage pages, architecture with calibration view and component explorer, configuration, API landing page | `docs/software/`, `docs/api/index.md` |
+| 5 CE in Practice | Four sections; tutorials by mode; optional capabilities; integration, operation, adoption and use-case pages | `docs/practitioner/`, `docs/tutorials/` |
+| 6 Project & Contribute | Four sections; scientific and software evolution, current state, extending, community, governance | `docs/researcher/`, `docs/contributor/`, `docs/foundations/governance/index.md` |
+| 7 Shared references | Glossary and citation unchanged and linked; one canonical API reference | |
+| 8 Navigation cleanup | One sidebar parent per page; stale *QuickStart* and journey labels replaced | several |
+
+### Baseline comparison
+
+| | Official `c0e33655` | Reviewer beta `92c978fe` | Approved target | Redesigned preview `69accc5b` (reference only) |
+|---|---|---|---|---|
+| Entry | Audience hubs | Quick Start plus four topic cards | One Get started action and four pillars | Four pillars |
+| Sidebar | By audience and topic | Five caption groups, 16 entries | Mirrors the homepage | Mirrors the homepage, without the GitHub entry |
+| Functional detail | Spread over tasks and how-to pages | Architecture page and task tables | Six lifecycle stages | One overview page |
+| Capability map | Table | Static SVG | Interactive explorer with a static version | Initial explorer |
+| Newcomer material | Limited | Browser guide, CE by Example, walkthrough | Retained and routed | Retained |
+| Version | 1.1.4-dev; 1.1.3 stable | 1.1.2 | Labelled 1.1.2 until PR-REC-03 | 1.1.2 |
+
+### Page dispositions
+
+| Action | Pages |
+|---|---|
+| Create | `foundations/what-and-why`, `foundations/how-ce-works`, `software/functional-implementation/*` (7), `software/configuration-extensibility`, `tutorials/optional-capabilities`, `practitioner/{integrate-ce,operate-and-maintain,adoption-guides,use-case-examples}`, `researcher/{scientific-evolution,software-evolution,current-state}`, `contributor/{community,extending/index}` |
+| Replace in place | `index`, `get-started/index`, `foundations/index`, `software/index`, `api/index`, `practitioner/index`, `tutorials/index`, `researcher/index`, `foundations/governance/index` |
+| Enhance | `software/architecture/index` (six views retained, one added), `get-started/coming-from-shap-lime`, `contributor/index` |
+| Redirect | `sections/{understand-ce,how-ce-works,in-practice,project-evolution}` forward to canonical pages and keep the URL fragment |
+| Relocate (navigation only) | How-to, tutorial, configuration and contributor pages. No file moved. |
+| Backup, Remove | None |
+
+### Findings for maintainers
+
+Observed while running CE 1.1.2. None was changed in the library.
+
+1. `filter_features()` raises `TypeError` in all four modes, for factual and alternative explanations. `explanation.py` is unchanged in v1.1.3.
+2. `examples/use_cases/financial_risk_assessment.py` prints the probability of exceeding a threshold (column 0) beside the bounds for *not* exceeding it. The estimate (0.083) then lies outside the printed range (0.909 to 1.0).
+3. All-class narratives in `iris_multiclass_all_classes.py` name another class ("Class 0" is described as *versicolor*).
+4. Column names of a DataFrame are not adopted by `calibrate()`.
+5. Multiclass bounds above 1 with default normalization were reproduced (SR-13, still open).
+
+Unresolved: public preview, CE-author confirmation of the open scientific statements, and the release refresh (PR-REC-03).

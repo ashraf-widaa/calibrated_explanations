@@ -1,8 +1,8 @@
 # CE beta documentation information architecture
 
-**Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.57 — 1 January 2027 (Beta publication strategy approved)
-**Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
+**Status:** Four-pillar reader architecture approved. Beta now uses the existing official-aligned canonical directories (`foundations/`, `software/`, `practitioner/`, `researcher/`, `contributor/`); `sections/` is redirect-only for beta URL compatibility. Official integration and PRs remain deferred until beta validation.
+**Version/date:** 0.3.62 — 1 January 2027 (Canonical directory correction and reviewer traceability)
+**Scope:** Redesigned beta branch `docs/redesigned-beta`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
 ## 0. Controlled redesign restart — Stage 1: documentation requirements
@@ -796,6 +796,31 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 
 **Decision (1 January 2027):** Inventory approved (official 121, beta 157 source files; 35 identical, 86 modified, 36 beta-only; no official source paths missing). Update existing GitHub beta fork, create a NEW independent RTD project for redesigned beta, preserve existing ce-doc-beta reviewer preview, validate integrated documentation and reviewer feedback before later reviewed PRs to official upstream. Supersedes earlier recommendation to reuse existing RTD project. New RTD slug, implementation branch and credentials/access remain to be confirmed at deployment gate. No official PR or deployment authorized at this design stage. Next: page-level migration mapping.
 
+## BL. User approval — Homepage reader expectations
+
+**Decision (1 January 2027):** Approved final homepage card wording, preserving the four-pillar architecture and existing beta visual layout.
+
+| Card title | Description |
+|---|---|
+| Understanding CE | What is CE, why is it needed, and how does it work? Explore its scientific foundations, methodology and guarantees. |
+| CE Library Lifecycle | What does the CE library provide, how is CE implemented, and how do its components interact? Explore capabilities, architecture, configuration and APIs. |
+| CE in Practice | How can you explore, learn, apply and integrate CE? Follow interactive examples, Python tutorials and practical guides. |
+| Project & Contribute | How has CE evolved, where is it heading, and how can you contribute? Explore research, reproducibility and software development. |
+
+Pillar 2 wording draws on existing beta `docs/software/index.md` and retains five approved areas: Library Overview & Capabilities; Functional Implementation; Software Architecture; Configuration & Extensibility; API Reference. Practical integration primarily belongs to Pillar 3. This is a wording refinement, not a structural change. Implementation pending. Active branch: `docs/redesigned-beta`.
+
+## BM. User approval — Batch 2 Understanding CE migration
+
+Approved 1 January 2027: consolidate CE: What & Why (motivation, contributions, scope, comparison) and How CE Works (theoretical foundations, methodology, calibration, factual/alternative explanations, advanced methods, statistical properties). Preserve canonical semantics, author-review qualifications and scientific sources. Redistribute technical concepts to Pillar 2, practical guides to Pillar 3 and research evidence to Pillar 4. Consolidate overlapping terminology in glossary; retire redundant navigation only after link checks and backup official-origin unused files. Initial implementation on docs/redesigned-beta: homepage `2a36576`, Understanding CE `cfd46e7`, How CE Works `b0e0bcf`. Detailed content consolidation, physical retirement, sidebar reconciliation, tests and RTD build pending.
+
+## BN. User decision — Complete redesigned beta first; defer official integration
+
+**Decision (1 January 2027):** Complete the redesigned beta on `docs/redesigned-beta` before official integration or PR work. The beta is the reference design for the four-pillar reader experience and improved content. At the later integration stage, map each improvement onto the current official CE documentation structure; do not copy the beta folder tree wholesale or assume physical moves are required. Preserve official Sphinx/API infrastructure and canonical pages where useful. Integrate progressively through focused PRs: navigation/entry points, scientific content, software documentation, practical guides, project/contributor content, and cleanup. Each PR must have source mapping, reviewer traceability and validation evidence. The official integration crosswalk, PR plan, reviewer-feedback register and validation checklist are maintained in `development/finished-work/`. No official PRs or upstream changes are part of the current beta implementation.
+
+## BO. User decision — Pillars mapped into official canonical directory structure
+
+**Decision (1 January 2027):** The four pillars are reader-facing entry points, not a requirement for four new physical folders. Complete the beta using the existing official CE documentation directories and canonical pages: Understanding CE → `foundations/`; CE Library Lifecycle → `software/` with `tasks/`, `api/` and relevant `foundations/`; CE in Practice → `practitioner/` with `get-started/` and `tutorials/`; Project & Contribute → `researcher/` with `contributor/` and governance references. Consolidate overlapping content into canonical pages, cross-link rather than duplicate, and preserve useful official URLs/anchors. Keep the beta's former `sections/` URLs as orphaned redirects only; do not make `sections/` a permanent content architecture. Update the integration crosswalk and PR plan incrementally as changes are made. Reviewer 1 (Ghulam) and Reviewer 3 (Sonal Jacob) findings remain acceptance criteria and must be traced to canonical pages and evidence; do not claim target-release verification without execution. Official PRs and integration happen only after the redesigned beta is completed and validated.
+
 ## 1. Purpose and design authority
 
 Define the reader-facing information structure and page patterns for CE as both a scientific methodology and an open-source Python library. The aim is to help each audience understand, use, integrate or contribute to CE without navigating duplicate or unnecessarily deep explanations.
@@ -903,3 +928,25 @@ Orientation landing pages are navigation devices, not a fifth Diátaxis content 
 | IA-08 | CE scope | Separate commercial services and companion limitations, no unverified applicability/deployment/causal claims | Homepage separation and lab qualifications observed; author confirmation pending. |
 
 For a changed page record audience, pillar, primary content type, tier, canonical owner, local links, reviewer issue/disposition, verification and status. Review all seven STD-004 criteria independently before any PR. Record exceptions and evidence in the migration log; no official compliance or maintainer approval is implied.
+
+### Calibration layout refinement — 2027-01-01
+
+User approved refinement of Calibration (AE/AF/AG): five continuous sections: (1) purpose/prerequisites and scientific link; (2) core public call, implementation flow and resulting wrapper/runtime state; (3) calibration mechanisms by underlying task and prediction mode; (4) optional conditional and difficulty capabilities; (5) advanced OOB, recalibration and state management. Link detailed persistence to Output Handling and Integration. No separate interactive calibration explorer; canonical explorer on Pillar 2 landing. Prediction and Explanation independently accessible after calibration. No navigation change; conceptual diagrams and target-release verification pending.
+
+### Approved implementation principle — 2027-01-01
+
+Official CE documentation is the underlying repository and technical structure; approved IA controls user-facing layout, navigation, content sequence and figures. Implement approved designs using existing official and beta content; enhance, replace, merge, split, relocate or create as justified. Avoid redundant pages, not new pages categorically. Preserve reviewer corrections and verify against target release. Do not reopen approved designs without a genuine issue. Resume Prediction content mapping; physical destinations and retirement decisions remain provisional. No public page changes in this decision.
+
+## BP. Implementation on a clean baseline — 1 January 2027
+
+The approved architecture (sections M to BO) was implemented on `docs/approved-architecture-beta`, created from `RTD_ReviwersFeedback_Integrtaion` at `92c978fe`. The branch `docs/redesigned-beta` was used for comparison and for its later approval records only; none of its page content was merged.
+
+All approved homepage, section and card labels are used unchanged and are now fixed by `tests/docs/test_approved_architecture_20270101.py`. No new architecture decision was taken. Three presentation choices were made within the approved design and can be reversed in one file each:
+
+| Choice | Where |
+|---|---|
+| The uniform red outline of the homepage cards became a top edge in each card's own colour | `docs/_static/ce-layout.css`, last block |
+| Interior pages use the homepage's purple accent, CE mark and sidebar width, and show a breadcrumb | `docs/_static/ce-layout.css`, `docs/_templates/page.html` |
+| Process figures are text-based and responsive instead of additional SVG files | `docs/_ext/ce_layout.py` |
+
+PR-CONF-01 and PR-CONF-02 remain OPEN.

@@ -204,3 +204,20 @@ Reviewed beta docs/conf.py at 520cea6: existing exclude_patterns covers _build, 
 ### 10.1 Future PR recommendation PR-REC-04 — reviewed upstream retirement of archived official pages
 
 The beta archive is a review staging and recovery mechanism, not a proposed permanent upstream backup tree. Following agreed consolidation, prepare a separate future PR proposing removal of individually justified unused official-origin pages; attach the archive manifest, original/upstream source comparison, canonical replacements, redirect/anchor plan, link and strict build results, reviewer traceability and standards review. Recheck upstream head at the actual PR stage; preserve currently required resources and seek maintainer approval before upstream removal. Do not create the PR, delete any official or beta page, or change configuration in this recommendation stage.
+
+## Implementation record — 1 January 2027 (`docs/approved-architecture-beta`)
+
+| Element | Location | Notes |
+|---|---|---|
+| Capability inventory | `docs/_data/ce_capabilities.json` | Single source for the lifecycle explorer. States the CE version and check date. |
+| Component inventory | `docs/_data/ce_components.json` | Single source for the component explorer |
+| Directives `ce-flow`, `ce-stages`, `ce-explorer` | `docs/_ext/ce_layout.py` | Write static HTML at build time. An unknown link target is a build warning, so it fails under `-W`. |
+| Explorer selection | `docs/_static/ce-explorer.js` | Enhancement only. Without JavaScript all entries are expandable. |
+| Shared layout | `docs/_static/ce-layout.css` | Homepage styles remain in `ce-home.css` |
+| Breadcrumb, sidebar shortcut | `docs/_templates/` | API Reference has one toctree parent (`software/index`) and a template shortcut under Project Resources |
+| Executable cells | `scripts/docs/run_stage_examples.py` | Runs the stage pages and *Explore Optional Capabilities*, and compares or records outputs |
+| Archive exclusion | `docs/conf.py` | `_backup/**` is excluded. No page has been archived. |
+
+No dependency was added. Theme, API generation, `.readthedocs.yaml` and the library source are unchanged. The Beta notice appears for any Read the Docs project whose name starts with `ce-`.
+
+Physical structure: new pages were added inside the official directories (`foundations/`, `software/`, `tutorials/`, `practitioner/`, `researcher/`, `contributor/`). No directory tree was created for the pillars.
