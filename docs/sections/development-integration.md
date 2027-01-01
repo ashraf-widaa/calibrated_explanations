@@ -2,13 +2,12 @@
 orphan: true
 ---
 
-# Development & Integration
+# Legacy documentation route
 
-Use the API, connect CE to your models and extend it.
+<span id="development-integration"></span>
 
-For short definitions of library terms, see the {doc}`Software & Technical Glossary <../glossary/software>`.
+This beta route is retained for URL compatibility. The canonical documentation is now {doc}`here <../software/index>`.
 
-- {doc}`Quick API <../get-started/quick_api>`
-- {doc}`API & Technical Reference <../api/index>`
-- {doc}`Model & Pipeline Integration <../foundations/how-to/integrate_with_pipelines>`
-- {doc}`Extensions & Customization <../plugins>`
+```{raw} html
+<script>window.location.replace("../software/index.html" + window.location.search + window.location.hash);</script>
+```
