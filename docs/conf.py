@@ -208,7 +208,7 @@ html_theme_options = {
 # preview with CE_DOCS_BETA=true. Official documentation builds are unaffected.
 if (
     os.environ.get("READTHEDOCS_PROJECT")
-    in {"ce-doc-beta", "calibrated-explanations-beta"}
+    in {"ce-doc-beta", "calibrated-explanations-beta", "ce-redesigned-beta"}
     or os.environ.get("CE_DOCS_BETA", "").lower() == "true"
 ):
     html_theme_options["announcement"] = (

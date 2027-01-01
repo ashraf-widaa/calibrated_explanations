@@ -69,3 +69,20 @@ PR groups may be subdivided into smaller independently reviewable PRs. Sequence 
 - Maintainer feedback handled in focused follow-up commits.
 - No official changes are assumed merged until GitHub confirms it.
 
+
+## 2027-01-01 — reviewable redesigned beta checkpoint
+
+User requested autonomous implementation of the agreed reader-facing design, retaining underlying CE documentation and keeping substantive consolidation work as future PRs. The independent RTD project is `ce-redesigned-beta`, configured against fork branch `docs/redesigned-beta`; existing reviewer and official RTD projects are unchanged.
+
+First review candidate: preserve homepage; update the Get Started and four pillar landing pages using the agreed labels; add canonical navigation pages for scientific routes and software functional/configuration routes; use existing detailed pages and existing examples rather than replace them. The lifecycle explorer is an initial interactive preview with task/mode and preparation choices; detailed capability-specific eligibility/API mappings remain future PR work. Existing landing-page wording remains in Git history, and technical source pages, glossary, reviewer notes, code, notebooks, assets and version provenance are retained. No official PRs opened; no pages deleted, archived, relocated, or rewritten in detail.
+
+| Future PR group | Remaining action |
+|---|---|
+| 1 — Navigation | Render, walk through, audit anchors and support routes, reconcile sidebar and review user feedback. |
+| 2 — Understanding CE | Consolidate scientific source content, scientific figures and terminology against the official version; retain reviewer qualifications. |
+| 3 — Library lifecycle | Complete functionality by stage, choice-dependent capability mapping, interface contracts and detailed API-reference ownership/contract checks (six navigation cards are previewed); verify all API and version claims. |
+| 4 — In Practice | Consolidate mode tutorials, optional capabilities, integration and adoption guides; retain captured outputs until the agreed release refresh; curate examples and verify notebook execution later. |
+| 5 — Project & Contribute | Consolidate evolution, research, current state and contribution routes using authoritative sources. |
+| 6 — Cleanup | Audit incoming links and anchors; plan retain/merge/split/relocate/backup/remove decisions in the crosswalk. No retirement or upstream removal until review and preservation. |
+
+PR-REC-02, PR-REC-03 and PR-REC-04 remain future recommendations. No official integration or release readiness claim.

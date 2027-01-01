@@ -1,38 +1,133 @@
-# CE in Practice — Practitioner Hub
+# CE in Practice
 
-Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`Get started <../get-started/index>` and choose the browser or Python route. The browser and Python paths should both lead to the shared interpretation guide after the first result.
+Explore, learn, integrate and apply CE. Start at the route that matches your objective. New to CE? See {doc}`Get started <../get-started/index>`.
 
-## 1. Install
+<span id="explore-in-the-browser"></span><span id="ce-in-practice-explore-apply"></span><span id="use-ce-ce-in-practice"></span><span id="use-calibrated-explanations-in-practice"></span>
 
-Use {doc}`Install CE <../get-started/installation>` for supported environments and optional plotting dependencies. If CE is already installed, choose a worked example below.
+## Explore CE Without Coding
 
-## 2. Explore in the browser or run the worked examples
+::::{grid} 1 1 3 3
+:gutter: 3
 
-- **Browser route:** {doc}`Try CE in your browser <../get-started/try-in-browser>` for guided examples. Expert Hub and Decision Lab are distinct experiences; Decision Lab is a separate enterprise-powered teaching experience, not the open-source CE library. Do not assume they provide identical statistical guarantees.
-- **Python route:** continue with the first explanation below. If CE is already installed, jump to its imports; otherwise follow the installation guide.
+:::{grid-item-card} CE by Example
+:link: ../get-started/ce-by-example
+:link-type: doc
 
-Start with {doc}`First explanation in Python <../get-started/first-explanation-python>`.
-Then choose the appropriate example from {doc}`Python tutorials
-<../tutorials/index>`, which holds the complete tutorial sequence.
+Read a worked example and interpret the outputs.
+:::
 
-<span id="core-path"></span><span id="optional-tools"></span>
+:::{grid-item-card} Expert Hub
+:link: ../get-started/try-in-browser.html#expert-hub-guided-examples
+:link-type: url
 
-After either browser or Python first result, use the shared {doc}`Interpret calibrated explanations <../foundations/how-to/interpret_explanations>` guide. It begins with visual interpretation; Python collection details are optional. Then apply the workflow to your own data.
+Explore guided browser examples by prediction mode.
+:::
 
-## 3. Apply the workflow to your own data
+:::{grid-item-card} Decision Lab
+:link: ../get-started/try-in-browser.html#decision-lab-guided-examples
+:link-type: url
 
-1. {doc}`Apply CE: the practical workflow <../get-started/apply-overview>`:
-   the decisions to make before you write code.
-2. {doc}`Apply CE to your own data <../get-started/apply-to-your-data>`:
-   split, wrap, calibrate, explain, check and save.
-3. {doc}`Evaluate CE on your own data <evaluate_ce>`: check probability calibration and empirical interval coverage on separate test data.
-4. {doc}`Task API comparison <task_api_comparison>`: choose between the
-   wrapper and lower-level calls.
+Explore simulated decisions. Uses CE Enterprise; do not assume the same guarantees as the open-source library.
+:::
 
-## Recipes
+::::
+<span id="run-ce-in-python"></span><span id="core-path"></span>
 
-For individual tasks, browse the {doc}`How-to guides <../foundations/how-to/index>`.
-They cover interpretation, calibration, visualisation, decision policies and
-deployment. This hub is the canonical practical entry point for CE in Practice. For scientific foundations, see {doc}`Understanding CE <../foundations/index>`; for software architecture and interfaces, see {doc}`CE Library Lifecycle <../software/index>`.
-The task–mode–capability distinction is introduced in {doc}`Tasks, modes and capabilities <../get-started/ce-tasks-and-modes>`. Semantics and non-guarantees are documented in
-{doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
+## Learn to Install and Use CE in Python
+
+::::{grid} 1 1 3 3
+:gutter: 3
+
+:::{grid-item-card} Install and Set Up CE
+:link: ../get-started/installation
+:link-type: doc
+
+Prepare a supported Python environment and install CE.
+:::
+
+:::{grid-item-card} Tutorials by Prediction Task and Mode
+:link: ../tutorials/index
+:link-type: doc
+
+Follow a worked Python tutorial for your prediction task and mode.
+:::
+
+:::{grid-item-card} Explore Optional Capabilities
+:link: ../tasks/capabilities
+:link-type: doc
+
+Find optional operations and capability-specific examples.
+:::
+
+::::
+**Tutorials by prediction task and mode:** {doc}`Binary classification <../get-started/quickstart_walkthrough>` (recommended first) · {doc}`Multiclass classification <../get-started/quickstart_classification>` · {doc}`Interval regression <../get-started/quickstart_regression>` · {doc}`Probabilistic regression <../get-started/quickstart_regression>`. Captured outputs retain their original version and verification notes.
+
+<span id="apply-and-evaluate"></span>
+
+## Integrate CE into Your Workflow
+
+::::{grid} 1 1 3 3
+:gutter: 3
+
+:::{grid-item-card} Coming from Other Methods
+:link: ../get-started/coming-from-shap-lime
+:link-type: doc
+
+Understand what changes when adopting CE.
+:::
+
+:::{grid-item-card} Integrate CE with Your Models, Data and Applications
+:link: ../get-started/apply-to-your-data
+:link-type: doc
+
+Wrap, calibrate, evaluate and connect CE to an existing workflow.
+:::
+
+:::{grid-item-card} Operate and Maintain CE
+:link: ../software/configuration-extensibility
+:link-type: doc
+
+Manage settings, performance, upgrades and troubleshooting.
+:::
+
+::::
+Related guides: {doc}`Apply CE: workflow planning <../get-started/apply-overview>` · {doc}`Integrate with pipelines <../foundations/how-to/integrate_with_pipelines>` · {doc}`Consume CE output <../integrate/consume-output>` · {doc}`Upgrade & migration <../upgrade/index>` · {doc}`Troubleshooting <../get-started/troubleshooting>`.
+
+<span id="optional-tools"></span>
+
+## Guides to Using CE in Practical Cases
+
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} Use Case Adoption Guides
+:link: playbooks/index
+:link-type: doc
+
+Choose objective-oriented guides for evaluation, conditional calibration, alternatives and decisions.
+:::
+
+:::{grid-item-card} Use Case Examples
+:link: https://github.com/ashraf-widaa/calibrated_explanations/tree/docs/redesigned-beta/examples/use_cases
+:link-type: url
+
+Browse existing example scripts, including risk, fraud, healthcare, manufacturing and multiclass examples. These are illustrative, not validated deployments.
+:::
+
+::::
+Use {doc}`Interpret calibrated explanations <../foundations/how-to/interpret_explanations>` and {doc}`Evaluate CE on your own data <evaluate_ce>` alongside the examples. {doc}`How-to guides <../foundations/how-to/index>` covers further tasks. Guarantees are mode-specific; see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
+
+Entry-point tier: Tier 1.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+CE by Example <../get-started/ce-by-example>
+Python tutorials <../tutorials/index>
+Apply CE to your own data <../get-started/apply-to-your-data>
+How-to guides <../foundations/how-to/index>
+Playbooks <playbooks/index>
+Evaluate CE <evaluate_ce>
+Advanced topics <advanced/index>
+```

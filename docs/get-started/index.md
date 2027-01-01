@@ -67,7 +67,7 @@ The **task** is what your model predicts: a class or a numerical value. The **mo
 | Regression | Interval | What is the predicted house value, and what range goes with it? | A numerical prediction with a conformal prediction interval in the target’s units |
 | Regression | Probabilistic | How likely is the house value to be at most $300,000? | A calibrated event probability with bounds |
 
-See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
+See {doc}`How CE Works <../foundations/how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
 
 ### Core and optional operations
 
@@ -80,75 +80,51 @@ See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty i
 
 Prediction and explanation can be requested independently after calibration. Optional operations depend on the task, mode and configuration. Interpretation and the final decision policy belong to the user or application. See {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`.
 
+See {doc}`CE Library Lifecycle <../software/index>` for implementation, component responsibilities and optional capabilities. The {doc}`glossary <../glossary/index>` explains the terminology.
+
 <span id="key-capabilities"></span>
-
-## CE Software Overview
-
-This is a user-facing functional view, not an internal component or execution diagram.
-
-| Functional area | What the software provides |
-|---|---|
-| Model interaction and public API | `WrapCalibratedExplainer` is the recommended entry point for using CE with a compatible estimator. |
-| Calibrated prediction and explanation | The lower-level `CalibratedExplainer` maintains the calibrated runtime and supports the operations introduced above. |
-| Result access and visualization | Prediction results and explanation collections can be inspected and, where supported, plotted. Interpretation is a user activity. |
-| Integration and persistence | Use compatible models and pipelines, supported persistence, and structured explanation output for other applications. |
-| Configuration and extensibility | Configure runtime behaviour and use optional plugins and extension interfaces. Companion plugins can be independently installed and versioned. |
-
-Explore the {doc}`software architecture <../software/index>` for component responsibilities and interfaces, the {doc}`API reference <../api/index>` for technical contracts, and {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` for interpreting outputs.
-
+<span id="ce-software-overview"></span>
 (qs-first-browser-examples)=
 <span id="choose-how-to-try-ce"></span>
+<span id="explore-ce"></span>
 
-## Explore CE
+## Explore and Use CE
 
-Choose either route; both lead to interpreting a first explanation.
-
-::::{grid} 1 1 2 2
+::::{grid} 1 1 3 3
 :gutter: 3
 
-:::{grid-item-card} Explore in your browser
-:link: try-in-browser
-:link-type: doc
+:::{grid-item-card} Try CE without installation
+:link: ../practitioner/index.html#explore-ce-without-coding
+:link-type: url
 
-Follow the guided Diabetes example in Expert Hub, or explore a Decision Lab scenario without installing CE. Decision Lab uses CE Enterprise; do not assume the same guarantees as the open-source library (wording under author review).
+Read and interact with guided examples in your browser.
 :::
 
-:::{grid-item-card} Explore in Python
-:link: installation
-:link-type: doc
+:::{grid-item-card} Learn to install and use CE
+:link: ../practitioner/index.html#learn-to-install-and-use-ce-in-python
+:link-type: url
 
-Install CE and run your first explanation. If CE and the plotting extra (`viz`) are already installed, go directly to the first Python example.
+Install CE and follow task- and mode-based Python tutorials.
+:::
+
+:::{grid-item-card} Adopt and integrate CE
+:link: ../practitioner/index.html#integrate-ce-into-your-workflow
+:link-type: url
+
+Connect CE to your own models, data and applications.
 :::
 
 ::::
 
-<span id="continue-in-python"></span>
+<span id="continue-in-python"></span><span id="read-a-first-result"></span><span id="further-reading"></span><span id="how-ce-relates-to-other-methods"></span>
 
-{ref}`Browse browser examples by mode <qs-path-a>` · {doc}`Read a worked example <ce-by-example>` · {ref}`Skip to Python tutorial imports <first-python-imports>`.
-
-After either route, {ref}`interpret your first result <first-result-interpretation-checklist>` and continue to {doc}`CE in Practice <../sections/in-practice>` to apply the workflow to your own data.
-
-
-<span id="read-a-first-result"></span>
-
-## Further reading
-
-- Continue with the {doc}`classification <quickstart_classification>`, {doc}`regression <quickstart_regression>`, or {doc}`guarded explanations <quickstart_guarded>` tutorial. For installation or runtime issues see {doc}`Troubleshooting <troubleshooting>`.
-
-- Use the {doc}`Quick API <quick_api>` for common calls or the {doc}`60-second workflow guide <ce-tasks-and-modes>` to choose a task and mode.
-
-<span id="how-ce-relates-to-other-methods"></span>
-
-- {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
-- {doc}`Integrate CE with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>` and use the {doc}`Task API Comparison <../practitioner/task_api_comparison>` to choose an interface.
-
-Guarantees are mode-specific; see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
+After exploring, {doc}`interpret your results <../foundations/how-to/interpret_explanations>` or {doc}`choose a practical case <../practitioner/index>`. Guarantees are mode-specific; see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
 
 Entry-point tier: Tier 1.
 
 ```{toctree}
 :hidden:
-:maxdepth: 2
+:maxdepth: 1
 
 Try CE in your browser <try-in-browser>
 Install CE <installation>
