@@ -6,7 +6,22 @@
 
 Understand what the CE library provides, how its components interact, and how to use and integrate them. This is the canonical software home for the CE Library Lifecycle pillar. The lifecycle is a conceptual map of library responsibilities; individual applications need not invoke every stage in a fixed order. For current functionality and supported modes,
 start with {doc}`Tasks and capabilities <../tasks/index>`; for versions and
-compatibility, see {doc}`Software Overview & Versions <overview-versions>`.
+compatibility, see {doc}`Software Overview & Versions <overview-versions>`. For the scientific foundations and statistical meaning of outputs, use {doc}`Understanding CE <../foundations/index>`. For worked application routes, use {doc}`CE in Practice <../practitioner/index>`.
+
+## Library overview and capabilities
+
+The library supports supervised classification and regression workflows. The task describes what the model predicts; the CE mode determines the question and output semantics; a capability is an operation requested from the wrapper. The core operations are prediction, factual explanation and alternative exploration. Optional capabilities are introduced after these core operations in {doc}`Tasks and capabilities <../tasks/index>`.
+
+## CE library lifecycle
+
+Use this lifecycle as a conceptual map, not as a mandatory call sequence for every application:
+
+1. **Prepare the model and data.** Check estimator compatibility and keep training, calibration and test data distinct.
+2. **Calibrate.** Fit the calibration component using separate labelled calibration data; see {doc}`Calibration methods <../foundations/concepts/calibration_methods>`.
+3. **Predict.** Select the task-appropriate prediction call and mode; see {doc}`Tasks and capabilities <../tasks/index>`.
+4. **Explain.** Generate factual explanations or explore alternatives for the same query cases; see {doc}`Explanation structures <../foundations/concepts/explanation_structures>`.
+5. **Inspect and refine.** Interpret plots, apply optional filtering or guarding, and evaluate results; see {doc}`Interpret explanations <../foundations/how-to/interpret_explanations>`.
+6. **Integrate outputs.** Use public API and serialization contracts to consume results in applications; see {doc}`API Reference <../api/index>` and {doc}`Explanation Schema v1 <../schema_v1>`.
 
 ## Explore the software
 
