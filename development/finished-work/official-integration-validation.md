@@ -132,6 +132,10 @@ The suite had 56 failures on the baseline. It now has 104 in 499 tests: 55 of th
 
 </details>
 
+## Public preview
+
+Not published yet. `https://ce-redesigned-beta.readthedocs.io/en/docs-approved-architecture-beta/` returned "404 Documentation version not found" on 1 January 2027, because the version has to be activated by a signed-in project owner. Activating it adds a version and leaves `latest` unchanged.
+
 ## Not done
 
 - A strict `-W` build with network access to the crepes inventory.
