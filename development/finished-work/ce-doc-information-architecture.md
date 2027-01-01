@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
-**Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.60 — 1 January 2027 (Beta-first integration strategy)
+**Status:** Four-pillar architecture and homepage wording approved. Redesigned beta implementation in progress on `docs/redesigned-beta`; official integration and PRs deferred until beta validation.  
+**Version/date:** 0.3.61 — 1 January 2027 (Pillar entry points implemented)
 **Scope:** Redesigned beta branch `docs/redesigned-beta`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
