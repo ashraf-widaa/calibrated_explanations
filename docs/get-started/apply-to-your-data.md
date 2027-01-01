@@ -9,13 +9,9 @@ same steps without code are in {doc}`apply-overview`. The
 example uses binary classification on a public dataset, standing in for your
 data; each step says what to change for your problem.
 
-```{raw} html
-<nav class="ce-journey" aria-label="Get started, step 6 of 6"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>What CE is</a></li><li><a href="overview.html"><span class="ce-journey-n">2</span>QuickStart</a></li><li><a href="installation.html"><span class="ce-journey-n">3</span>Install</a></li><li><a href="first-explanation-python.html"><span class="ce-journey-n">4</span>First Python example</a></li><li><a href="../foundations/how-to/interpret_explanations.html"><span class="ce-journey-n">5</span>Read it</a></li><li aria-current="step"><a href="apply-to-your-data.html"><span class="ce-journey-n">6</span>Your data</a></li></ol></nav>
-```
-
-**Get started, step 6 of 6 · about 30 minutes.** After
-{doc}`reading CE explanations <../foundations/how-to/interpret_explanations>`
-(step 5), this page applies CE to your own model. Afterwards,
+**About 30 minutes.** After
+{doc}`reading CE explanations <../foundations/how-to/interpret_explanations>`,
+this page applies CE to your own model. Afterwards,
 {doc}`evaluate it on your held-out data <../practitioner/evaluate_ce>`.
 
 Follow {doc}`Install CE <installation>` for the Python environment and the `viz` plotting extra. If you already have a fitted scikit-learn pipeline, check its input format and preprocessing requirements in {doc}`Integrate with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>` before calibration.

@@ -311,7 +311,7 @@ You now have a calibrated prediction, a factual explanation, and alternatives fo
 
 - {ref}`Interpret your first result <first-result-interpretation-checklist>` to read the prediction and rules.
 - {ref}`Try interval regression <first-python-interval-regression>` to continue the walkthrough with a numerical prediction.
-- {doc}`Apply CE to your own data <apply-to-your-data>` when you are ready to use your model and data. For more examples, visit {doc}`CE in Practice <../sections/in-practice>`.
+- {doc}`Apply CE to your own data <apply-to-your-data>` when you are ready to use your model and data. For more examples, visit {doc}`CE in Practice <../practitioner/index>`.
 
 (first-python-interval-regression)=
 ## Step 11. Explore regression: a value with a prediction interval
@@ -585,9 +585,9 @@ the ranges to behave differently for defined groups, see
   {doc}`evaluate it on held-out data <../practitioner/evaluate_ce>`.
 - The {doc}`classification <quickstart_classification>` and
   {doc}`regression <quickstart_regression>` tutorials, and the
-  {doc}`Practitioner Hub <../practitioner/index>`.
+  {doc}`CE in Practice <../practitioner/index>`.
 - {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` and
-  {doc}`Understand CE <../sections/understand-ce>`.
+  {doc}`Understanding CE <../foundations/index>`.
 
-Back to {doc}`QuickStart <index>`.
+Back to {doc}`Get started <index>`.
 

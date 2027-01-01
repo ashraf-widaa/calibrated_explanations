@@ -12,144 +12,153 @@
 </script>
 ```
 
-CE helps you answer three questions about a model’s predictions: Are the probabilities reliable? How uncertain is the result? What drives this particular prediction?
 
-{ref}`Explore CE <qs-first-browser-examples>` in your browser or in Python.
+<span id="choose-how-to-try-ce"></span><span id="continue-in-python"></span><span id="read-a-first-result"></span><span id="how-ce-relates-to-other-methods"></span><span id="key-capabilities"></span><span id="ce-software-overview"></span><span id="explore-ce"></span>
+
+:::{div} ce-lead
+Calibrated Explanations (CE) helps you judge a single model prediction. It calibrates the prediction, reports how uncertain it is, and explains what drives it.
+:::
 
 <span id="why-calibrate-and-explain-predictions"></span>
 
 ## What does CE provide?
 
-### Calibration · Are the predicted probabilities reliable?
+Suppose a model reports a 90% probability that a customer will leave. Three questions follow, and CE addresses each of them.
 
-If a model assigns a probability of about 70% to many cases, the event should occur in about 70% of those cases. **Probability calibration** aims to bring predicted probabilities into agreement with observed outcome frequencies. CE calibrates the model’s outputs using labelled data held out from training, then uses those outputs to explain individual predictions. Calibration is not the same as prediction accuracy; see {ref}`Calibration is not accuracy <calibration-vs-accuracy>`.
+::::{grid} 1 1 2 3
+:gutter: 3
+:class-container: ce-grid
 
-### Uncertainty · How much does the prediction tell us?
+:::{grid-item-card} Is the probability reliable?
+:class-card: ce-card ce-ic-scale
 
-**Predictive uncertainty** helps you interpret a prediction beyond its point estimate. When requested (with `uq_interval=True` for Python prediction calls), CE reports it in a form that matches your question:
+CE calibrates model outputs against known outcomes.
+:::
 
-- **How likely is a class or event?** For example, a binary class probability of 70% with bounds of 45% and 85% spans both sides of a 60% decision threshold. Identify the class whose probability is explained, separately from the predicted class label. Default multiclass normalisation can rescale the bounds, and an upper bound can exceed 1. See {doc}`mode-specific semantics <../foundations/concepts/calibrated_interval_semantics>`.
-- **What numerical outcome should I expect?** CE reports a prediction interval in the same units as the outcome. For example, a house value prediction of $300,000 might come with an interval of $260,000 to $350,000.
+:::{grid-item-card} How uncertain is this prediction?
+:class-card: ce-card ce-ic-bars ce-t-teal
 
-### Explanations · What drives the prediction?
+CE reports a range suited to the question you ask.
+:::
 
-**Global explanations** describe patterns across many cases, such as how a model’s average prediction varies with a feature. **Local explanations** focus on one prediction. CE provides two complementary types of local explanation:
+:::{grid-item-card} What drives this prediction?
+:class-card: ce-card ce-ic-search ce-t-amber
 
-- **Factual explanations** show how the observed feature conditions contribute to the calibrated prediction. A signed rule weight compares the observed calibrated output with outputs for substituted feature values, and comes with a range. A weight of +0.20 on a probability scale is 20 percentage points, not a 20% relative increase. Excluding zero from the weight range is not a statistical significance test.
-- **Alternative explanations** show what the calibrated model predicts under a different feature condition and report the associated uncertainty. The changed condition may change, confirm or strengthen a model prediction; it is not evidence of a causal effect.
+CE explains the calibrated prediction, one instance at a time.
+:::
 
-See {doc}`Comparison with other methods <../compare>` for how CE relates to calibration, conformal prediction, and local explanation methods.
+::::
+
+### Calibration: is the probability reliable?
+
+Collect the cases to which a model assigns a probability of about 70%. If the probabilities are calibrated, the event occurs in about 70% of them. CE uses labelled data held out from training to bring the reported probabilities closer to the observed frequencies.
+
+Calibration is not predictive accuracy. A classifier can choose the right class often and still report probabilities that are too high or too low. See {ref}`Calibration is not accuracy <calibration-vs-accuracy>`.
+
+### Uncertainty: how much does the prediction tell us?
+
+A single number hides how much support it has. CE can return a range with the prediction, and the meaning of the range depends on the question:
+
+- **How likely is a class or an event?** CE returns a probability with a lower and an upper value, for example 0.70 with bounds 0.45 and 0.85.
+- **What value should I expect?** CE returns a prediction interval in the units of the target, for example a house value of $300,000 with an interval from $260,000 to $350,000.
+
+These numbers are illustrations, not CE output.
+
+### Explanations: what drives this prediction?
+
+CE provides two kinds of local explanation, each for one instance:
+
+- A **factual explanation** lists conditions that hold for the instance, such as `income > 40,000`. Each condition has a signed weight that shows how it moves the calibrated prediction, together with a range.
+- An **alternative explanation** shows what the calibrated model would predict under a different condition, such as `income < 40,000`.
+
+Both describe how the model responds. Neither shows that changing a feature would change the real outcome.
 
 ## What CE adds to a machine-learning workflow
 
-A supervised prediction workflow fits a model on labelled training data and uses it to predict outcomes for new cases. Calibrated Explanations (CE) uses a separate, held-out labelled dataset to calibrate the model's outputs. The **wrapper** connects CE to a compatible model. CE can fit the estimator through the wrapper or wrap an already fitted estimator without retraining it. Prepare separate training, labelled calibration and independent evaluation data; the data split is a user responsibility. New cases require feature values. See {doc}`The CE workflow <../foundations/concepts/ce_workflow>` for the scientific details.
+A conventional workflow fits a predictive model on labelled training data and uses it to predict new instances. CE keeps that model and adds a calibration step based on separate labelled data.
 
 ```{raw} html
 <figure class="ce-figure" id="qs-workflow-figure">
   <a href="../_static/figures/ce-adds-to-workflow.svg" title="Open the figure at full size">
     <picture>
-      <source media="(max-width: 767px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg" width="360" height="860">
-      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="470" alt="Top row, supervised machine learning: training data is used to train an ML model, which becomes a fitted predictive model; given an instance (test data or a new case, features only) it returns a prediction. Bottom row, Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data and the instance being explained. It returns four things: the calibrated prediction, task-specific uncertainty information (probability bounds for classification and threshold events, or a prediction interval in the target's units for interval regression), a factual explanation and alternative explanations.">
+      <source media="(max-width: 767px)" srcset="../_static/figures/ce-adds-to-workflow-narrow.svg" width="360" height="912">
+      <img src="../_static/figures/ce-adds-to-workflow.svg" width="920" height="512" alt="Top row, supervised machine learning: labelled training data is used to train a model, or an already fitted model is used. The fitted model returns a prediction for the features of a new instance. Bottom row, with Calibrated Explanations: CE uses the same fitted model, without retraining it, together with separate labelled calibration data. Three outputs can be requested: a calibrated prediction with uncertainty that depends on the task, a factual explanation, and alternative explanations. Independent labelled test data is used to evaluate the calibrated outputs.">
     </picture>
   </a>
-  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> The fitted model is used as it is; CE adds a separate labelled calibration set and returns the prediction with task-specific uncertainty, a factual explanation and alternative explanations. Use a separate labelled test set to evaluate the resulting workflow. Notice that the two kinds of uncertainty are drawn differently: probability bounds for binary and event outputs, rescaled bounds for multiclass outputs, or an interval in the target's units.</figcaption>
+  <figcaption><strong>Figure 1. What CE adds to supervised machine learning.</strong> Blue marks the conventional workflow and orange marks what CE adds. The three outputs on the right are requested separately.</figcaption>
 </figure>
 ```
 
-### Supported tasks and prediction modes
+**Each data set has one job.** The proper training set fits the model. The calibration set relates model outputs to known outcomes. The independent test set evaluates the result. New instances need feature values only, because their outcomes are not yet known. You are responsible for keeping these sets apart.
 
-The **task** is what your model predicts: a class or a numerical value. The **mode** determines the question CE answers and how to read the uncertainty it returns. A single fitted regressor can answer either regression question.
+### Two ways to prepare the model
 
-| Task | Mode | Example question | CE output |
-|---|---|---|---|
-| Classification | Binary | How probable is the positive class? | A calibrated class probability with bounds |
-| Classification | Multiclass | How probable is each class of an Iris flower? | Calibrated class probabilities with mode-specific bounds |
-| Regression | Interval | What is the predicted house value, and what range goes with it? | A numerical prediction with a conformal prediction interval in the target’s units |
-| Regression | Probabilistic | How likely is the house value to be at most $300,000? | A calibrated event probability with bounds |
-
-See {ref}`How CE Works <how-ce-works>` for the calibration method, uncertainty interpretation, and assumptions for each mode.
-
-### Core and optional operations
-
-| Operation | Core functionality | Optional examples |
+| Your situation | What you do | What CE does |
 |---|---|---|
-| Prepare and calibrate | Fit or wrap a compatible model, then calibrate on separate labelled data | {doc}`Conditional calibration <../foundations/how-to/conditional_calibration>` |
-| Predict | Obtain a prediction and request mode-specific uncertainty | {doc}`Rejection <../practitioner/advanced/reject-policy>` |
-| Explain | Request factual or alternative explanations | {doc}`Guarded explanations <quickstart_guarded>` |
-| Refine explanations | Inspect the returned rules | Conjunctions and {doc}`alternative filtering <../practitioner/playbooks/ensured-explanations>` |
+| The model is not trained yet | Fit it through the CE wrapper | Passes the proper training set to your model |
+| The model is already trained | Wrap the fitted model | Uses the model as it is, without retraining |
 
-Prediction and explanation can be requested independently after calibration. Optional operations depend on the task, mode and configuration. Interpretation and the final decision policy belong to the user or application. See {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`.
+After calibration, you can request a prediction, a factual explanation or alternative explanations. Each request stands on its own, and none of them requires another one first.
 
-<span id="key-capabilities"></span>
+<span id="supported-tasks-and-prediction-modes"></span>
 
-## CE Software Overview
+### Prediction tasks and modes
 
-This is a user-facing functional view, not an internal component or execution diagram.
+The task is what your model predicts: a class or a number. The mode is the question you ask about it.
 
-| Functional area | What the software provides |
-|---|---|
-| Model interaction and public API | `WrapCalibratedExplainer` is the recommended entry point for using CE with a compatible estimator. |
-| Calibrated prediction and explanation | The lower-level `CalibratedExplainer` maintains the calibrated runtime and supports the operations introduced above. |
-| Result access and visualization | Prediction results and explanation collections can be inspected and, where supported, plotted. Interpretation is a user activity. |
-| Integration and persistence | Use compatible models and pipelines, supported persistence, and structured explanation output for other applications. |
-| Configuration and extensibility | Configure runtime behaviour and use optional plugins and extension interfaces. Companion plugins can be independently installed and versioned. |
+| Task | Mode | Example question | What CE returns |
+|---|---|---|---|
+| Classification | Binary | How probable is the positive class? | A probability with bounds |
+| Classification | Multiclass | How probable is each iris species? | A probability with bounds for each class |
+| Regression | Interval | What value should I expect, and in what range? | A value with a prediction interval |
+| Regression | Probabilistic | How probable is a value of at most 150? | An event probability with bounds |
 
-Explore the {doc}`software architecture <../software/index>` for component responsibilities and interfaces, the {doc}`API reference <../api/index>` for technical contracts, and {doc}`Interpret Results <../foundations/how-to/interpret_explanations>` for interpreting outputs.
+The guarantees differ between modes. {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>` states them for each mode.
+
+<span id="core-and-optional-operations"></span>
+
+### Core and optional capabilities
+
+Calibration, calibrated prediction, factual explanations and alternative explanations are the **core** of CE. **Optional** capabilities extend a particular step. Examples are calibration within groups, rejection of uncertain cases, and filters for alternative explanations.
+
+To study the ideas, continue to {doc}`Understanding CE <../foundations/index>`. To see how the library realizes them, open the {doc}`CE Library Lifecycle <../software/index>`. The {doc}`glossary <../glossary/index>` defines every term used here.
 
 (qs-first-browser-examples)=
-<span id="choose-how-to-try-ce"></span>
 
-## Explore CE
+## Explore and Use CE
 
-Choose either route; both lead to interpreting a first explanation.
+Choose the route that matches what you want to do now.
 
-::::{grid} 1 1 2 2
+::::{grid} 1 1 2 3
 :gutter: 3
+:class-container: ce-grid
 
-:::{grid-item-card} Explore in your browser
-:link: try-in-browser
-:link-type: doc
+:::{grid-item-card} Try CE without installation
+:link: explore-ce-without-coding
+:link-type: ref
+:class-card: ce-card ce-ic-flask ce-t-teal
 
-Follow the guided Diabetes example in Expert Hub, or explore a Decision Lab scenario without installing CE. Decision Lab uses CE Enterprise; do not assume the same guarantees as the open-source library (wording under author review).
+Explore what CE provides through worked examples and interactive demonstrations.
 :::
 
-:::{grid-item-card} Explore in Python
-:link: installation
-:link-type: doc
+:::{grid-item-card} Learn to install and use CE
+:link: learn-ce-in-python
+:link-type: ref
+:class-card: ce-card ce-ic-code ce-t-amber
 
-Install CE and run your first explanation. If CE and the plotting extra (`viz`) are already installed, go directly to the first Python example.
+Set up the Python library and learn its capabilities through guided, runnable tutorials.
+:::
+
+:::{grid-item-card} Adopt and integrate CE
+:link: integrate-ce-workflow
+:link-type: ref
+:class-card: ce-card ce-ic-cube
+
+Bring CE into an existing or new machine-learning workflow.
 :::
 
 ::::
 
-<span id="continue-in-python"></span>
-
-{ref}`Browse browser examples by mode <qs-path-a>` · {doc}`Read a worked example <ce-by-example>` · {ref}`Skip to Python tutorial imports <first-python-imports>`.
-
-After either route, {ref}`interpret your first result <first-result-interpretation-checklist>` and continue to {doc}`CE in Practice <../sections/in-practice>` to apply the workflow to your own data.
-
-
-<span id="read-a-first-result"></span>
-
-## Further reading
-
-- Continue with the {doc}`classification <quickstart_classification>`, {doc}`regression <quickstart_regression>`, or {doc}`guarded explanations <quickstart_guarded>` tutorial. For installation or runtime issues see {doc}`Troubleshooting <troubleshooting>`.
-
-- Use the {doc}`Quick API <quick_api>` for common calls or the {doc}`60-second workflow guide <ce-tasks-and-modes>` to choose a task and mode.
-
-<span id="how-ce-relates-to-other-methods"></span>
-
-- {doc}`CE in Practice <../sections/in-practice>` for task tutorials and applying CE to your own data. Explore {doc}`conditional (Mondrian) calibration <../foundations/how-to/conditional_calibration>` for predefined groups and {doc}`ensured alternatives <../practitioner/playbooks/ensured-explanations>` for filtering alternative rules.
-- {doc}`Integrate CE with scikit-learn pipelines <../foundations/how-to/integrate_with_pipelines>` and use the {doc}`Task API Comparison <../practitioner/task_api_comparison>` to choose an interface.
-
-Guarantees are mode-specific; see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
-
+:::{div} ce-tier
 Entry-point tier: Tier 1.
-
-```{toctree}
-:hidden:
-:maxdepth: 2
-
-Try CE in your browser <try-in-browser>
-Install CE <installation>
-```
+:::

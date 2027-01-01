@@ -10,7 +10,7 @@ explain the same case in depth.*
 
 <span id="quickstart-your-first-calibrated-explanation"></span>
 
-**Practitioner Hub · about 10 minutes · You need: Python 3.10 or later
+**About 10 minutes · You need: Python 3.10 or later
 and CE {doc}`installed <installation>`.** You will train a model, calibrate it and explain one prediction,
 and see what CE returns at each step. The example predicts whether a breast
 tumour sample is *benign* or *malignant*, using scikit-learn's built-in

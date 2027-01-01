@@ -2,11 +2,11 @@
 
 <span id="why-ce-from-a-conventional-to-a-ce-workflow"></span>
 
-For the workflow figure and the two ways to try CE, start with {doc}`QuickStart <index>`.
+For the workflow figure and the two ways to try CE, start with {doc}`Get started <index>`.
 
 A conventional workflow trains and evaluates a predictive model. CE adds
 calibration and explanations of model responses to that workflow. The
-{doc}`What & Why overview <../sections/understand-ce>` introduces CE's scope and
+{doc}`CE: What & Why <../foundations/what-and-why>` introduces CE's scope and
 links to its relationship with other methods. Terms such as *feature*, *label* and *test set*
 are introduced in {doc}`ml-foundations`.
 
@@ -42,7 +42,7 @@ the statistical construction.
 
 <span id="the-ce-workflow"></span>
 
-See {doc}`QuickStart <index>` for the workflow diagram and the roles of the training, calibration and test sets. The {doc}`CE workflow <../foundations/concepts/ce_workflow>` explains how the calibrated output is used to construct explanations.
+See {doc}`Get started <index>` for the workflow diagram and the roles of the training, calibration and test sets. The {doc}`CE workflow <../foundations/concepts/ce_workflow>` explains how the calibrated output is used to construct explanations.
 
 ## What Calibrated Explanations gives you: one example
 

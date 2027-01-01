@@ -1,6 +1,6 @@
 # Tasks, modes and capabilities
 
-For a short introduction and the two onboarding routes, start with {doc}`QuickStart <index>`.
+For a short introduction and the two onboarding routes, start with {doc}`Get started <index>`.
 
 The prediction task and the question being asked determine which CE output
 is meaningful. Classification concerns classes; regression concerns numeric

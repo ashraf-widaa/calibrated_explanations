@@ -327,9 +327,3 @@ For this mode, use the {ref}`Iris example in Expert Hub <expert-hub-iris>`. Afte
 
 Want to run an example in Python? Open {doc}`Install CE <installation>`.
 
-```{toctree}
-:hidden:
-:maxdepth: 1
-
-Read a worked example <ce-by-example>
-```

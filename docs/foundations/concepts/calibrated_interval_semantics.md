@@ -8,9 +8,9 @@ remains under review by the CE authors. The
 {doc}`methods page <calibration_methods>` distinguishes the cited results
 from CE's implementation and from illustrative examples.
 
-New to these ideas? The Quick Start introduces each mode in plain language in
-{doc}`../../get-started/ce-tasks-and-modes` and shows them in use in the
-{doc}`../../get-started/quickstart_walkthrough`.
+New to these ideas? {doc}`Get started <../../get-started/index>` introduces the modes.
+{doc}`../../get-started/ce-tasks-and-modes` describes them in plain language,
+and the {doc}`../../get-started/quickstart_walkthrough` shows them in use.
 
 ## Scope
 

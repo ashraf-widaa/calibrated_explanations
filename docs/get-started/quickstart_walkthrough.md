@@ -708,5 +708,5 @@ qualifications are collected in
 [calibrated interval semantics](../foundations/concepts/calibrated_interval_semantics.md).
 To see how the prediction information is constructed, compare this example
 with [the calibration methods](../foundations/concepts/calibration_methods.md).
-The [integration guide](../sections/software-integration.md) connects the
+The [integration guide](../practitioner/integrate-ce.md) connects the
 same fitted-and-calibrated workflow to use in an application.

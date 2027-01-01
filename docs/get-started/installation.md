@@ -1,5 +1,6 @@
-# Install CE
+# Install and Set Up CE
 
+<span id="install-ce"></span>
 <span id="installation"></span>
 
 Set up CE for the Python walkthrough and check that it imports successfully. If CE and the `viz` extra are already installed, {ref}`start at the tutorial imports <first-python-imports>`.
@@ -107,9 +108,3 @@ uv pip install -e .[dev] -c constraints.txt
 This `uv` command is optional and constraint-based. The project does not treat
 `uv.lock` as an authoritative dependency lockfile.
 
-```{toctree}
-:hidden:
-:maxdepth: 1
-
-First explanation in Python <first-explanation-python>
-```

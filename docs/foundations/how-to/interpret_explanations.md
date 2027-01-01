@@ -273,4 +273,4 @@ Keeping the interpretation workflow front and centre helps people read calibrate
 
 <span id="next-in-get-started"></span>
 
-**Ready to use your own data?** Open {doc}`Apply CE to your own data <../../get-started/apply-to-your-data>`. For more practice with worked examples, follow the {doc}`Practitioner Hub <../../practitioner/index>`.
+**Ready to use your own data?** Open {doc}`Apply CE to your own data <../../get-started/apply-to-your-data>`. For more practice with worked examples, follow the {doc}`Tutorials by Prediction Task and Mode <../../tutorials/index>`.

@@ -1,6 +1,6 @@
 # More concepts
 
-Read these concept guides after {doc}`How CE Works <../../sections/how-ce-works>`.
+Read these concept guides after {doc}`How CE Works <../how-ce-works>`.
 They develop specific scientific concepts rather than repeat the general
 workflow. For research papers and experimental evidence, consult
 {doc}`Theory and literature <../../researcher/advanced/theory_and_literature>`.
@@ -17,7 +17,5 @@ view when moving from a practical example to the implementation references.
 :hidden:
 :maxdepth: 1
 
-guarded_explanations
-probabilistic_regression
 terminology_thresholded_vs_probabilistic_regression
 ```

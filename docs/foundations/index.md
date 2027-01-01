@@ -1,40 +1,46 @@
-# Shared Foundations
+(understanding-ce)=
+# Understanding CE
 
-<span id="ml-and-statistical-foundations"></span>
+<span id="shared-foundations"></span><span id="ml-and-statistical-foundations"></span><span id="essential-foundations"></span><span id="orientation-and-beginner-foundations"></span><span id="scientific-and-statistical-foundations"></span><span id="practical-understanding-and-interpretation"></span><span id="software-architecture-and-reference"></span><span id="project-governance-for-maintainers"></span>
 
-<span id="essential-foundations"></span>
+:::{div} ce-lead
+Learn why a prediction needs more than a score, how Calibrated Explanations (CE) responds to that need, and what its outputs do and do not guarantee.
+:::
 
-Use these guides to understand why CE exists, how it works, and what its outputs mean. Start with {doc}`CE: What & Why <../sections/understand-ce>`, then follow {doc}`How CE Works <../sections/how-ce-works>` as you need more detail.
+::::{grid} 1 1 2 2
+:gutter: 3
+:class-container: ce-grid
 
-## Orientation and beginner foundations
+:::{grid-item-card} CE: What & Why
+:link: what-and-why
+:link-type: doc
+:class-card: ce-card ce-ic-info ce-t-blue
 
-CE uses features to describe a case and a trained model to produce its
-prediction. Training, calibration and evaluation data have different roles;
-{doc}`machine-learning essentials <../get-started/ml-foundations>` introduces
-them. The {doc}`glossary <../glossary/index>` supplies short definitions.
+The gaps CE addresses, what it contributes, where it applies, and how it relates to other methods.
+:::
 
-## Scientific and statistical foundations
+:::{grid-item-card} How CE Works
+:link: how-ce-works
+:link-type: doc
+:class-card: ce-card ce-ic-brain
 
-The statistical meaning of an output depends on its calibration construction.
-{doc}`concepts/calibration_methods` develops Venn–Abers predictors and
-conformal predictive systems. Prediction bounds, target intervals and
-explanation-weight ranges must be distinguished; their assumptions and open
-qualifications are collected in {doc}`concepts/calibrated_interval_semantics`.
+The theory, the calibration and explanation methods, and the assumptions and limits of each mode.
+:::
 
-{doc}`More scientific concepts <concepts/index>` provides further theory.
+::::
 
-## Practical understanding and interpretation
+Start with *What & Why* if CE is new to you. Go straight to *How CE Works* if you want the methods. Both pages assume only basic familiarity with supervised learning; {doc}`Machine learning essentials <../get-started/ml-foundations>` covers that background.
 
-Use the {doc}`interpretation guide <how-to/interpret_explanations>` to read a calibrated prediction, a factual rule, or an alternative in a plot or Python result.
+For short definitions, use the {doc}`glossary <../glossary/index>`. To see how the library realizes the methods, continue to the {doc}`CE Library Lifecycle <../software/index>`.
 
-Browse the {doc}`practical how-to guides <how-to/index>` by objective.
+:::{div} ce-tier
+Entry-point tier: Tier 1.
+:::
 
-## Software architecture and reference
+```{toctree}
+:hidden:
+:maxdepth: 2
 
-Read the {doc}`architecture guide <../software/architecture/index>` to see how CE’s components fit together. Use the {doc}`API Reference <../api/index>` for calls, parameters, and output formats.
-
-## Project governance (for maintainers)
-
-Release, testing and documentation policies are kept separate from the
-scientific explanations: see {doc}`governance/index`, also listed under
-*Project* in the sidebar.
+CE: What & Why <what-and-why>
+How CE Works <how-ce-works>
+```
