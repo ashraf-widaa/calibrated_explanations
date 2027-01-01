@@ -85,3 +85,19 @@ User approved the two-section reader-facing design (CE: What & Why; How CE Works
 | Statistical properties | foundations/concepts/calibrated_interval_semantics.md | Retain as canonical reference; preserve author-review qualifications | Proposed |
 
 Relocate content responsibility, not necessarily physical files: practical how-to and detailed interpretation → Pillar 3; architecture and API → Pillar 2; governance, publications and replication → Pillar 4. Retain contextual links where useful. Reviewer 1 and 3 acceptance criteria remain in reviewer-feedback-traceability.md. Record exact source/destination, implementation commit, preserved URLs/anchors, tests and reviewer evidence as each action is implemented. No official PRs until beta validation.
+
+### PR group 2 — Section 1: CE: What & Why (approved 2027-01-01)
+
+Approved four-card navigation: (1) Motivation and Research Gaps, (2) Scientific Contributions, (3) Scope and Applicability, (4) Comparison with Related Methods. Reuse existing canonical content rather than automatically creating four files; cards 1 and 2 can link to separate anchors in the same page.
+
+| Current beta source | Proposed action | Reason / destination |
+|---|---|---|
+| foundations/index.md | Enhance | Introduce approved navigation |
+| get-started/why-ce.md | Consolidate | Motivation and scientific contributions; calibration versus accuracy, uncertainty, factual and alternative explanations |
+| get-started/ce-tasks-and-modes.md | Reorganize | Conceptual scope and applicability in Pillar 1; technical capability map, API calls and configuration in Pillar 2 |
+| compare.md | Retain and enhance | Consolidate overlapping tables; organize calibration, uncertainty quantification and XAI comparisons; proposed Platt/isotonic additions require source verification and author review |
+| Existing annotated figures, including _static/figures/ce-reading-an-output.svg | Reuse and verify | Preserve reviewer improvements; rerun examples and verify figures against target release |
+| get-started/index.md | Cross-link | Concise onboarding without duplicated scientific detail |
+| Legacy sections/ references and QuickStart terminology | Correct | Link to canonical destinations and approved Get started label |
+
+Keep the educational breast-tumour case as a conceptual illustration, not clinical advice; executable walkthrough belongs in Pillar 3. Preserve mode-specific uncertainty qualifications, distinction between calibration and accuracy, non-causality, data assumptions and author-review caveats. No superiority or stability claims without evidence. Preserve useful URLs and anchors, verify upstream versus beta-only origins, and record actual implementation commits and validation evidence incrementally. Status: design approved; all content changes pending. No official PR created.
