@@ -264,4 +264,4 @@ body:not(:has(#calibrated-explanations-ce)) article table.docutils td { text-ali
 #project-resources > p { margin-left: 0; margin-top: 18px; }
 
 /* Mermaid diagrams: near their natural size and centred, instead of stretched to the page width. */
-article .mermaid svg { display: block; height: auto; margin: 0 auto; max-width: min(100%, 48rem) !important; }
+#furo-main-content pre.mermaid > svg { display: block; height: auto; margin: 0 auto; max-width: min(100%, 44rem) !important; }
