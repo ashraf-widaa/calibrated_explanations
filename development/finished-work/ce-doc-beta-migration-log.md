@@ -516,3 +516,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.3b — Redesigned beta implementation branch created
 
 - User approved new branch `docs/redesigned-beta`, created and verified from `RTD_ReviwersFeedback_Integrtaion` at `92c978fe295766524521b3def912b2a848b284bd`. Continue migration mapping and implementation on new branch only. Preserve previous branch. New independent RTD project pending; no public documentation or RTD settings changed.
+
+## Stage 3.4 — Homepage wording refinement approved (1 January 2027)
+
+- User approved four homepage card descriptions emphasizing what/why/how, software capabilities and component interaction, practical adoption, and project evolution/contribution. Exact wording in IA §BL, commit `a7ba8cc7c4c484061350c97aa220816f78b8b577`. Existing beta software landing page inspected. No public page changes; remaining Batch 1 mapping dispositions and implementation pending.
