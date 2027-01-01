@@ -23,6 +23,19 @@
 - **Move:** change an official path only when there is a clear benefit and link/redirect plan.
 - **Retire:** remove an obsolete page only after content preservation, incoming-link audit and maintainer review.
 
+## Current beta-to-official mapping (working; update incrementally)
+
+| Pillar | Canonical beta location | Official structure used | Disposition |
+|---|---|---|---|
+| Understanding CE | `docs/foundations/index.md`, `docs/foundations/concepts/`, supporting `docs/get-started/why-ce.md` and `docs/compare.md` | `foundations/`, supporting `get-started/` and comparison pages | Enhance and cross-link canonical pages; preserve URLs |
+| CE Library Lifecycle | `docs/software/index.md`, `docs/tasks/`, `docs/api/`, `docs/foundations/how-to/` | `software/`, `tasks/`, `api/`, `foundations/` | Curate lifecycle in software hub; maintain one technical source per topic |
+| CE in Practice | `docs/practitioner/index.md`, `docs/get-started/`, `docs/tutorials/` | `practitioner/`, `get-started/`, `tutorials/` | Preserve browser/Python routes and shared interpretation guide |
+| Project & Contribute | `docs/researcher/index.md`, `docs/contributor/`, `docs/foundations/governance/`, `docs/ROADMAP.md` | `researcher/`, `contributor/`, `foundations/governance/` | Improve existing project/research/contributor hubs; avoid duplicate project pages |
+
+**Current canonical homepage targets:** `foundations/index.md`, `software/index.md`, `practitioner/index.md`, and `researcher/index.md`. These are existing official-aligned paths in the beta fork. Contributor guidance remains canonical under `contributor/` and is linked from Project & Contribute.
+
+**Legacy beta URLs:** `docs/sections/*.md` are being converted to orphaned redirects into canonical pages. They are not a permanent pillar content area and do not imply that official CE should create a `sections/` directory. Preserve established official URLs and anchors in their original canonical pages.
+
 ## Initial crosswalk (provisional; complete during beta implementation)
 
 **Current beta entry points:** `docs/sections/understand-ce.md`, `docs/sections/library-lifecycle.md`, `docs/sections/in-practice.md`, and `docs/sections/project-contribute.md`. These curated landing pages currently link to existing canonical content under the original directories. The homepage at `docs/index.md` points to these four entry points. This is a navigation-level integration pattern; it does not require the official repository to adopt the same physical layout.
