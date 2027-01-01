@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.55 — 1 January 2027 (Contribute to CE approved)
+**Version/date:** 0.3.56 — 1 January 2027 (Cross-pillar ownership approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -787,6 +787,10 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 ## BI. User approval — Homepage Project Resources entry points
 
 **Decision (1 January 2027):** Retain Project Resources as compact reference shortcuts, not a fifth pillar. Four cards: API Reference, Glossary, GitHub Repository (official Moffran upstream), Citing CE (canonical citation page in Pillar 4). Lightweight links: Releases, Changelog, BSD 3-Clause License. Commercial Services separate. Homepage and sidebar hierarchy aligned; no duplicate substantive pages. Existing Project and Contribute shortcuts consolidated into Pillar 4; Plugins into Pillars 2/4 by purpose; Replication Workflow into Pillar 4 section 2; Upgrade Guides into Pillar 3 Operate and Maintain CE; Migration Guides into relevant user/contributor workflow; Tasks and Capabilities into Pillar 2. Existing beta docs/index.md inspected. Preserve existing visual layout, Get started and four pillars. Implementation pending, including Sphinx navigation handling for external and canonical shortcut links. Next gate: integrated architecture review and page-level migration mapping.
+
+## BJ. User approval — Stage 3.2 cross-pillar content ownership
+
+**Decision (1 January 2027):** Approved cross-pillar ownership matrix and consolidation rules: Pillar 1 scientific semantics, Pillar 2 implementation and API, Pillar 3 practical workflows, Pillar 4 research evidence and contributions. Preserve contextual introductions and necessary qualifications without repeating detailed canonical content. Official calibrated_interval_semantics, conditional_calibration, interpret_explanations, plot_with_plotspec, tasks/index and plugins pages inspected. Keep three distinct semantics modes; review conditional sample-size guidance and version-specific PlotSpec statements. Consolidate tasks into Library Overview & Capabilities; plugins by usage versus development; preserve coherent practical interpretation guide. Dispositions: retain, enhance, merge, relocate, split, backup official unused pages, remove agreed beta-only pages. Representative audit only; exhaustive inventory and mapping pending.
 
 ## 1. Purpose and design authority
 
