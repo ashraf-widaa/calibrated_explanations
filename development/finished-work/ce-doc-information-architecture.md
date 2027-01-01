@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.56 — 1 January 2027 (Cross-pillar ownership approved)
+**Version/date:** 0.3.57 — 1 January 2027 (Beta publication strategy approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -791,6 +791,10 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 ## BJ. User approval — Stage 3.2 cross-pillar content ownership
 
 **Decision (1 January 2027):** Approved cross-pillar ownership matrix and consolidation rules: Pillar 1 scientific semantics, Pillar 2 implementation and API, Pillar 3 practical workflows, Pillar 4 research evidence and contributions. Preserve contextual introductions and necessary qualifications without repeating detailed canonical content. Official calibrated_interval_semantics, conditional_calibration, interpret_explanations, plot_with_plotspec, tasks/index and plugins pages inspected. Keep three distinct semantics modes; review conditional sample-size guidance and version-specific PlotSpec statements. Consolidate tasks into Library Overview & Capabilities; plugins by usage versus development; preserve coherent practical interpretation guide. Dispositions: retain, enhance, merge, relocate, split, backup official unused pages, remove agreed beta-only pages. Representative audit only; exhaustive inventory and mapping pending.
+
+## BK. User approval — Inventory baseline and beta publication strategy
+
+**Decision (1 January 2027):** Inventory approved (official 121, beta 157 source files; 35 identical, 86 modified, 36 beta-only; no official source paths missing). Update existing GitHub beta fork, create a NEW independent RTD project for redesigned beta, preserve existing ce-doc-beta reviewer preview, validate integrated documentation and reviewer feedback before later reviewed PRs to official upstream. Supersedes earlier recommendation to reuse existing RTD project. New RTD slug, implementation branch and credentials/access remain to be confirmed at deployment gate. No official PR or deployment authorized at this design stage. Next: page-level migration mapping.
 
 ## 1. Purpose and design authority
 
