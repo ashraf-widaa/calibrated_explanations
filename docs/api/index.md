@@ -1,32 +1,101 @@
+(ce-api-reference)=
 # API Reference
 
-This section contains the API reference for the public classes and methods of the `calibrated_explanations` package.
+:::{div} ce-lead
+The reference describes the public classes, methods and data contracts of `calibrated_explanations`. Signatures and parameters are generated from the source code.
+:::
 
-**Start here:** almost all code uses
-{doc}`WrapCalibratedExplainer <calibrated_explainer>`: wrap a model, `fit`,
-`calibrate`, then predict or explain. The {doc}`Quickstart <../get-started/quickstart>`
-runs the whole lifecycle with real output, and the
-{doc}`Quick API <../get-started/quick_api>` lists the calls by task.
-For inputs, return types and array dimensions across prediction modes, see
-{ref}`Prediction and explanation contracts <ce-api-output-contracts>`.
-When a call fails, {doc}`exceptions` lists what CE raises and why.
-Choose the question in {doc}`../get-started/ce-tasks-and-modes`, then use
-this reference for signatures, parameters and return types.
+## Two principal classes
 
-For short definitions of CE objects, methods and parameters, see the {doc}`Software & Technical Glossary <../glossary/software>`.
+| Class | Role | Use it when |
+|---|---|---|
+| {doc}`WrapCalibratedExplainer <calibrated_explainer>` | Lifecycle interface. Wraps a model, then offers `fit`, `calibrate`, prediction, explanation and persistence. | Almost always. This is the recommended entry point. |
+| {doc}`CalibratedExplainer <calibrated_explainer>` | Calibrated runtime. Needs a fitted model and calibration data when it is created. | You need lower-level control over the runtime. |
+
+The wrapper creates and owns a `CalibratedExplainer` when you call `calibrate()`, and delegates to it from then on. The same runtime is therefore behind both classes, available as `explainer.explainer`.
+
+{doc}`Explainer classes and contracts <calibrated_explainer>` documents both classes, their {ref}`input and return contracts <ce-api-output-contracts>` and the array shapes for each mode.
+
+## Reference sections
+
+::::{grid} 1 1 2 3
+:gutter: 3
+:class-container: ce-grid
+
+:::{grid-item-card} Configuration & Parameters
+:link: ../foundations/concepts/parameter-reference
+:link-type: doc
+:class-card: ce-card ce-ic-scale ce-t-blue
+
+Every parameter, its default and where it applies.
+:::
+
+:::{grid-item-card} Explanation & Result Objects
+:link: ../foundations/reference/api
+:link-type: doc
+:class-card: ce-card ce-ic-bars ce-t-teal
+
+Collections, factual and alternative explanations, and their methods.
+:::
+
+:::{grid-item-card} Data & Serialization Contracts
+:link: serialization
+:link-type: doc
+:class-card: ce-card ce-ic-cube ce-t-amber
+
+JSON export and import, and Explanation Schema v1.
+:::
+
+:::{grid-item-card} Visualization Interfaces
+:link: visualization
+:link-type: doc
+:class-card: ce-card ce-ic-sigma
+
+Plot calls, `PlotSpec` and renderers.
+:::
+
+:::{grid-item-card} Plugin Interfaces
+:link: plugins
+:link-type: doc
+:class-card: ce-card ce-ic-leaf ce-t-pink
+
+Registry, plugin protocols and trust.
+:::
+
+:::{grid-item-card} Exceptions & CLI
+:class-card: ce-card ce-ic-code ce-t-slate
+
+{doc}`Exceptions <exceptions>` raised by CE, and the {doc}`command line <cli>` for plugin management.
+:::
+
+::::
+
+## Shortcuts
+
+| You want to | Page |
+|---|---|
+| See the common calls on one page | {doc}`Quick API <../get-started/quick_api>` |
+| Compare the wrapper with the direct interface | {doc}`Task API comparison <../practitioner/task_api_comparison>` |
+| Look up the name of an object or parameter | {doc}`Software & Technical Glossary <../glossary/software>` |
+| Check version compatibility | {doc}`Versions and compatibility <../software/overview-versions>` |
+| Learn how a result is produced | {doc}`Functional Implementation <../software/functional-implementation/index>` |
+| Follow a complete example | {doc}`Tutorials by Prediction Task and Mode <../tutorials/index>` |
 
 ```{toctree}
+:hidden:
 :maxdepth: 2
 
-calibrated_explainer
-exceptions
-cli
-plugins
-serialization
-visualization
-../foundations/reference/index
-Quick API <../get-started/quick_api>
+Explainer Classes and Contracts <calibrated_explainer>
 Parameter Reference <../foundations/concepts/parameter-reference>
-Output Schema (v1) <../schema_v1>
-Errors & Validation <../foundations/concepts/error_handling>
+Generated Class Reference <../foundations/reference/index>
+Explanation Structures <../foundations/concepts/explanation_structures>
+Serialization <serialization>
+Explanation Schema v1 <../schema_v1>
+Visualization <visualization>
+Plugin Interfaces <plugins>
+Exceptions <exceptions>
+Errors and Validation <../foundations/concepts/error_handling>
+Command Line <cli>
+Quick API <../get-started/quick_api>
+Task API Comparison <../practitioner/task_api_comparison>
 ```

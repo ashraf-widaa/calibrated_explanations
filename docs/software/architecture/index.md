@@ -1,69 +1,36 @@
-# Architecture
+---
+hide-toc: true
+---
 
-`calibrated_explanations` has one calibrated runtime with several execution
-paths and extension points. No single flowchart can represent all of them
-without implying relationships that do not exist.
+(ce-software-architecture)=
+# Software Architecture
 
-This page therefore uses separate architectural views. Each view answers one
-question:
+<span id="architecture"></span>
 
-1. How does a user create and use a calibrated runtime?
-2. Which components own the main runtime responsibilities?
-3. What happens during ordinary prediction and explanation?
-4. What changes when a reject policy is active?
-5. How are plugins and runtime configuration resolved?
-6. Which capabilities are optional or explicitly invoked downstream?
+:::{div} ce-lead
+CE has one calibrated runtime, several execution paths and a set of replaceable implementations. This page shows which component is responsible for what, and which components take part in a given request.
+:::
 
-Solid arrows show calls, delegation, or produced outputs. Dashed arrows show
-configuration, observation, or optional use. A component appearing in an
-ownership diagram does not imply that every runtime call executes it.
+## Architectural overview
 
-## Public lifecycle
+The architecture follows from three design decisions:
 
-This view shows the recommended user-facing lifecycle. It does not show
-internal orchestration.
+- **One public facade.** `WrapCalibratedExplainer` handles the lifecycle, so most code never touches internal components.
+- **One calibrated runtime.** `CalibratedExplainer` owns the calibration data and calibrators. Predictions and explanations therefore use the same calibrated model.
+- **Replaceable implementations.** Calibrators, explanation strategies and plots are selected through a plugin manager. Orchestrators coordinate work without depending on a particular implementation.
 
-```{mermaid}
-flowchart LR
-    MODEL["Predictive learner"]
-    TRAIN["Training data"]
-    CAL["Calibration data"]
+No single diagram can show every path without suggesting relationships that do not exist. The component explorer gives the overview, and the separate views below each answer one question.
 
-    WRAP["WrapCalibratedExplainer<br/>recommended public facade"]
-    RUNTIME["Calibrated runtime"]
+In the diagrams, solid arrows show calls, delegation or produced outputs. Dashed arrows show configuration, observation or optional use.
 
-    PREDICT["predict<br/>predict_proba"]
-    FACTUAL["explain_factual"]
-    ALTERNATIVE["explore_alternatives"]
-    FAST["explain_fast"]
+## Core components and responsibilities
 
-    MODEL --> WRAP
-    TRAIN -->|"fit"| WRAP
-    CAL -->|"calibrate"| WRAP
-    WRAP --> RUNTIME
+Choose an operation to see which components take part in it. Select a component for its responsibility and source file.
 
-    RUNTIME --> PREDICT
-    RUNTIME --> FACTUAL
-    RUNTIME --> ALTERNATIVE
-    RUNTIME --> FAST
+```{ce-explorer} ce_components
 ```
 
-Read the incoming arrows as the learner and data supplied to the public
-wrapper. The `fit` and `calibrate` labels distinguish training from
-calibration. The outgoing branches are methods you can choose after
-calibration; they are not successive stages that every request executes.
-
-`WrapCalibratedExplainer` coordinates the scikit-learn-style lifecycle:
-
-1. `fit(...)` fits the predictive learner.
-2. `calibrate(...)` validates the calibration data and constructs the
-   calibrated runtime.
-3. Prediction and explanation methods delegate to that runtime.
-
-An already fitted learner can be wrapped and calibrated without fitting it
-again.
-
-## Core runtime ownership
+### Core runtime ownership
 
 This view shows component ownership and delegation. It is not an execution
 sequence.
@@ -114,7 +81,89 @@ The three orchestrators are structurally available in the calibrated runtime.
 The reject orchestrator is executed only when a reject operation or a
 non-`NONE` reject policy requires it.
 
-## Ordinary inference
+## Runtime execution paths
+
+### Public lifecycle
+
+This view shows the recommended user-facing lifecycle. It does not show
+internal orchestration.
+
+```{mermaid}
+flowchart LR
+    MODEL["Predictive learner"]
+    TRAIN["Training data"]
+    CAL["Calibration data"]
+
+    WRAP["WrapCalibratedExplainer<br/>recommended public facade"]
+    RUNTIME["Calibrated runtime"]
+
+    PREDICT["predict<br/>predict_proba"]
+    FACTUAL["explain_factual"]
+    ALTERNATIVE["explore_alternatives"]
+    FAST["explain_fast"]
+
+    MODEL --> WRAP
+    TRAIN -->|"fit"| WRAP
+    CAL -->|"calibrate"| WRAP
+    WRAP --> RUNTIME
+
+    RUNTIME --> PREDICT
+    RUNTIME --> FACTUAL
+    RUNTIME --> ALTERNATIVE
+    RUNTIME --> FAST
+```
+
+Read the incoming arrows as the learner and data supplied to the public
+wrapper. The `fit` and `calibrate` labels distinguish training from
+calibration. The outgoing branches are methods you can choose after
+calibration; they are not successive stages that every request executes.
+
+`WrapCalibratedExplainer` coordinates the scikit-learn-style lifecycle:
+
+1. `fit(...)` fits the predictive learner.
+2. `calibrate(...)` validates the calibration data and constructs the
+   calibrated runtime.
+3. Prediction and explanation methods delegate to that runtime.
+
+An already fitted learner can be wrapped and calibrated without fitting it
+again.
+
+### Calibration initialization
+
+This view shows what happens when `calibrate()` creates the runtime. It was prepared from the CE 1.1.2 source.
+
+```{mermaid}
+flowchart TB
+    CALL["calibrate(X_cal, y_cal, ...)"]
+    SNAP["Snapshot of the current state<br/>restored if a later step fails"]
+    VAL["Validate model, arguments and data"]
+    PRE["Apply preprocessing"]
+    COND["Resolve categories<br/>bins, mc or reuse_conditional"]
+    CE["CalibratedExplainer<br/>stores calibration data and metadata"]
+    PM["PluginManager<br/>reads configuration,<br/>creates the three orchestrators"]
+    REG["Interval registry<br/>creates the calibrator"]
+    VA["VennAbers<br/>classification"]
+    IR["IntervalRegressor<br/>regression"]
+    PERF["Cache and parallel executor"]
+    READY["Calibrated wrapper"]
+
+    CALL --> SNAP --> VAL
+    VAL --> COND
+    VAL -. "if configured" .-> PRE
+    PRE -.-> COND
+    COND --> CE --> PM --> REG
+    REG --> VA
+    REG --> IR
+    VA --> READY
+    IR --> READY
+    PERF -. "if enabled" .-> READY
+```
+
+Follow the solid path from top to bottom. The registry creates *one* of the two calibrators, depending on the task. No explanation is created here, and features are not yet divided into ranges. That happens on the first explanation request.
+
+The order of these steps is visible in [`wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/wrap_explainer.py) (`calibrate`) and [`calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/calibrated_explainer.py) (`__init__`). {doc}`Calibration <../functional-implementation/calibration>` explains the stage from the user's side.
+
+### Ordinary inference
 
 This view shows prediction and explanation when no reject policy is active.
 `RejectPolicy.NONE` follows these ordinary paths and does not create a reject
@@ -170,7 +219,8 @@ Ordinary inference does not automatically:
 
 Those are separate paths described below.
 
-## Reject-policy execution
+(reject-policy-execution)=
+### Reject-policy execution
 
 This view applies only when the effective reject policy is not
 `RejectPolicy.NONE`.
@@ -238,7 +288,7 @@ original rows the decision describes.
 
 The reject result separates two concerns.
 
-### Reject decision
+#### Reject decision
 
 The decision describes the complete original input batch. It includes the
 rejected mask and reject diagnostics independently of how the payload is
@@ -247,7 +297,7 @@ filtered.
 In the strict representation, these values are held by
 `RejectDecisionArtifact`.
 
-### Reject payload
+#### Reject payload
 
 The payload is shaped by the selected policy:
 
@@ -267,7 +317,7 @@ merely to populate the reject result.
 In the strict representation, payload information is held by
 `RejectPayloadArtifact`.
 
-### Public result types
+#### Public result types
 
 `RejectResult` is the stable public reject return type for v1.0. It exposes:
 
@@ -291,7 +341,9 @@ The runtime constructs the strict representation and converts it to
 `RejectPolicy.NONE` bypasses this complete path and returns the ordinary
 prediction or explanation result.
 
-## Plugin and configuration resolution
+## Configuration and plugin architecture
+
+<span id="plugin-and-configuration-resolution"></span>
 
 This view shows how implementations are selected. It does not show the
 execution order of prediction or explanation algorithms.
@@ -363,7 +415,11 @@ Plugin selection covers built-in implementations as well as trusted external
 extensions. Trust and deny rules are applied before untrusted plugin code is
 used.
 
-## Optional and downstream capabilities
+{doc}`Configuration & Extensibility <../configuration-extensibility>` explains how to use these settings.
+
+## Supporting services and output boundaries
+
+<span id="optional-and-downstream-capabilities"></span>
 
 Performance services and output transformations are not mandatory stages in
 ordinary inference.
@@ -425,7 +481,8 @@ specification into a concrete figure.
 A reject result is a separate result contract. It is not the outer envelope
 for Explanation Schema v1 and is not a required input to plotting.
 
-## Output contracts
+(output-contracts)=
+### Output contracts
 
 | Invocation                                                      | Primary result                                                              |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -437,7 +494,27 @@ for Explanation Schema v1 and is not a required input to plotting.
 | Explicit explanation serialization                              | Explanation Schema v1 payload                                               |
 | Explicit plotting                                               | `PlotSpec`, optionally followed by a rendered figure                        |
 
-## Architectural invariants
+## Source map and architectural contracts
+
+The links open the source of the documented release, CE 1.1.2.
+
+| Responsibility | Source |
+|---|---|
+| Public facade | [`core/wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/wrap_explainer.py) |
+| Calibrated runtime | [`core/calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/calibrated_explainer.py) |
+| Prediction orchestration | [`core/prediction/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/prediction/orchestrator.py) |
+| Explanation orchestration | [`core/explain/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/explain/orchestrator.py) |
+| Reject orchestration | [`core/reject/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/reject/orchestrator.py) |
+| Calibrators | [`calibration/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/calibration) |
+| Explanation objects | [`explanations/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/explanations) |
+| Plugins and trust | [`plugins/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/plugins) |
+| Configuration | [`core/config_manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/config_manager.py) |
+| Plot specification and rendering | [`viz/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/viz) |
+| Schema | [`schemas/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/schemas) |
+
+Orchestrators, registries and managers are internal. Their names help you read the source, but they are not recommended as a public API. Use the {doc}`API Reference <../../api/index>` for supported interfaces.
+
+### Architectural invariants
 
 The following rules define the intended architecture:
 
@@ -461,10 +538,8 @@ The following rules define the intended architecture:
     logging, telemetry, or result metadata as defined by the relevant
     contract.
 
-## Related documentation
+The accepted design decisions are recorded as [architecture decision records](https://github.com/Moffran/calibrated_explanations/tree/main/development/adrs).
 
-* [Configure runtime behaviour](../../foundations/how-to/configure_runtime.md)
-* [Explanation structures](../../foundations/concepts/explanation_structures.md)
-* [Explanation Schema v1](../../schema_v1.md)
-* [Parameter reference](../../foundations/concepts/parameter-reference.md)
-* [Error handling](../../foundations/concepts/error_handling.md)
+<span id="related-documentation"></span>
+
+**Related:** {doc}`Functional Implementation <../functional-implementation/index>` · {doc}`Explanation Schema v1 <../../schema_v1>` · {doc}`errors and validation <../../foundations/concepts/error_handling>`
