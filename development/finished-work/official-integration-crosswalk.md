@@ -113,3 +113,22 @@ The user confirmed that the previously approved Information Architecture (IA), S
 - **Process rule:** retrieve exact approved IA layout before reviewing each subsequent page; compare current beta and official sources against it; log only genuine gaps, proposed dispositions, actual implementation and validation. Request new approval only for deviations. Previously approved layout is not reopened by default.
 
 Status: correction approved; no public Pillar 1 files changed, no official PR or rendered validation. Next: retrieve approved Pillar 2 layout from IA AA/AB and subsequent controlling refinements before reviewing current pages.
+
+### Approved action taxonomy and Pillar 2 preparation dispositions (2027-01-01)
+
+Use explicit page-level actions in all subsequent reviews and retrospectively normalize earlier crosswalk entries as they are revisited. Retain = unchanged; Enhance = improve in place; Replace = rewrite existing page while preserving useful URL; Merge = consolidate into canonical destination and assess redundant source retirement; Split = redistribute by purpose; Relocate = change navigation or physical location (prefer navigation-only); Create = genuine gap, preferably within existing official directory; Backup = preserve obsolete official source in excluded docs backup after content/dependency review; Remove = delete agreed unnecessary beta-only page after content/dependency review. Actions may be combined. Distinguish page disposition from content transfer. Official removals require a later separate PR; no unnecessary legacy links required. Record source path, origin, current purpose, action, destination, content changes, justification, reviewer feedback, PR group, and verification status. Earlier entries remain historical; normalize without silently changing approved decisions.
+
+#### PR group 3 — Model and Data Preparation (approved action plan)
+
+| Source | Origin | Current purpose | Action | Destination / content changes | Justification / reviewer |
+|---|---|---|---|---|---|
+| docs/get-started/quick_api.md | Official | Compact method map | Enhance + Relocate | API Reference navigation; retain concise calls; transfer detailed preparation explanations to functional page | Avoid duplication; R1/R3 |
+| docs/foundations/how-to/integrate_with_pipelines.md | Official | Practical preprocessing integration | Enhance + Relocate | Pillar 3 navigation; preserve beta array compatibility, positional selectors and proper-training preprocessing corrections | R3 named-column compatibility |
+| docs/get-started/apply-to-your-data.md | Beta-only | Own-data tutorial | Enhance + Relocate | Pillar 3; retain runnable workflow; consolidate general technical preparation explanation in Pillar 2 | R1/R3 |
+| docs/software/architecture/index.md | Beta-only | Architecture and public lifecycle | Split + Enhance | Retain architectural views; transfer general functional preparation detail to functional page | Distinct responsibilities |
+| docs/api/calibrated_explainer.md | Official | Public class/method reference | Retain | Canonical API reference | Avoid duplicated signatures |
+| docs/tasks/classification.md | Official | Classification-specific guidance | Retain | Task-specific content; link general preparation rather than expand repetition | Preserve task scope |
+| docs/foundations/concepts/parameter-reference.md | Official | Parameter definitions | Retain | Canonical parameter reference | Avoid duplicated definitions |
+| Proposed model_and_data_preparation.md | New | Missing coherent technical learning sequence | Create through consolidation | Candidate docs/foundations/concepts/model_and_data_preparation.md; approved IA AC layout | Reuse existing official/beta material; R1/R3 |
+
+All dispositions are approved planning actions, not implemented changes. Exact physical destination remains subject to final mapping and dependency review; no new directory approved. No complete page removal justified at this stage. Verify model compatibility, preprocessing state, named-column limitations, fit/calibration separation and target-release examples; retain reviewer traceability. Next: Calibration. Pillar 2 landing design remains IA AB (one interactive explorer, four onward cards); reconcile official tasks/capabilities manifest with beta-only software landing and architecture content without assuming beta folders must be introduced upstream.
