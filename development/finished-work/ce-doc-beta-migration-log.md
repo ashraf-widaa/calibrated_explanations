@@ -475,3 +475,8 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** User approved CE Project Evolution; Research & Reproducibility; Current State & Future Directions; Contribute to CE. Detailed layouts and source reconciliation pending. PR-REC-02 remains future-only upstream recommendation.
 - **Saved design:** [IA v0.3.49, §BC](ce-doc-information-architecture.md#bc-user-approval--pillar-4-entry-structure), commit `48162639b75fed0390ebd5aa563a939e62878971`. No public pages, runtime, RTD deployment or official PR changed. Next gate: CE Project Evolution.
+
+## Stage 2.8.1 — CE Project Evolution approved and official sources cross-checked (1 January 2027)
+
+- **Decision:** User approved Scientific Evolution and Software Evolution cards. Official main c0e3365 and beta b711c4a trees and relevant source pages inspected. Enhance existing theory/literature and changelog reference content; keep full citations and replication in Section 2, roadmap in Section 3. Original-paper and full release chronology verification, exact physical mapping and implementation pending.
+- **Saved design:** [IA v0.3.50, §BD](ce-doc-information-architecture.md#bd-user-approval--ce-project-evolution-and-official-source-cross-check), commit `a10982fb361bb8afa8417bdc9238903582116838`. No public pages, runtime, RTD deployment or official PR changed. Next gate: Research & Reproducibility.
