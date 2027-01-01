@@ -1,11 +1,10 @@
-# CE Software Architecture & Integration
+# CE Library Lifecycle — Software Architecture & Integration
 
 <span id="software-architecture-integration"></span>
 
 <span id="ce-software-integration"></span>
 
-Understand what the CE package provides, how its components interact, and how
-to integrate it into software. For current functionality and supported modes,
+Understand what the CE library provides, how its components interact, and how to use and integrate them. This is the canonical software home for the CE Library Lifecycle pillar. The lifecycle is a conceptual map of library responsibilities; individual applications need not invoke every stage in a fixed order. For current functionality and supported modes,
 start with {doc}`Tasks and capabilities <../tasks/index>`; for versions and
 compatibility, see {doc}`Software Overview & Versions <overview-versions>`.
 
@@ -76,7 +75,7 @@ contribute a change.
 | Understand the components and execution flow | {doc}`Architecture <architecture/index>` |
 | Write or register a plugin | {doc}`Plugin contract <../contributor/plugin-contract>` and {doc}`extending guides <../contributor/extending/guides/index>` |
 | Configure advanced plugin wiring | {doc}`Advanced plugin wiring <../contributor/extending/plugin-advanced-contract>` |
-| Make a contribution or review development policies | {doc}`Contribute in 4 steps <../contributor/index>`; {doc}`Project & Resources <../sections/project-evolution>` |
+| Make a contribution or review development policies | {doc}`Contribute in 4 steps <../contributor/index>`; {doc}`Project & Contribute <../researcher/index>` |
 
 The statistical meaning of predictions and explanation ranges is mode-specific;
 see {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>`.
