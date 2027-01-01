@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.31 — 1 January 2027 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.32 — 1 January 2027 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -607,6 +607,14 @@ Each suitable example has a short question/objective, setup and inputs, code cel
 Scientific illustrations must be distinguished from actual CE execution and proof: synthetic examples are labelled, formal assumptions and guarantees remain in scientific text, and software cells remain version-matched and verified. Preserve AJ canonical source, dependency, execution, fallback and migration requirements and all existing navigation decisions. No embedded notebook cells in Get Started; no new audience routes. The optional live execution provider remains undecided. No implementation or release upgrade approved here.
 
 **Next review:** Pillar 2 — Output Handling and Integration Interfaces.
+
+## AL. User approval — output handling and stable-release execution requirement
+
+**Decision (1 January 2027):** User agreed to the final functional lifecycle stage and reiterated that code and outputs must be based on the latest stable CE version. Retain the output interfaces overview, explanation serialization/validation, PlotSpec and narrative, state persistence and optional streaming/telemetry, with practical application workflows owned by Pillar 3. Distinguish runtime prediction arrays, exported explanation collection metadata and per-item Explanation Schema v1, visualization specifications and persisted explainer state. Use `batch.to_json()`, `CalibratedExplanations.from_json()` (exported domain collection, not a live explainer), `validate_payload(item)` (full jsonschema validation when installed, minimal structural checks otherwise), and version-supported streaming/narrative/PlotSpec surfaces. Multiclass all-label collections may export an item per instance/class pair. Preserve mode/class/threshold/percentile context; schema structural validation is not scientific validity. State persistence uses schema v3 ADR-031 and requires caller-supplied fitted learner for calibrated state; custom preprocessor/difficulty estimator where required. It stores calibration data; require appropriate data protection. Check conditional restoration/bins, schema boundaries, rule order and version-specific conjunctive payloads, optional statuses and runtime behavior before publishing. Official main c0e336558687d81cee6e24237a1248c4fbaddb28 and beta source checked in prior step; no live execution claim. Reconcile official schema rule-table and order clarifications with older beta text.
+
+**Latest stable requirement:** At 1 January 2027, GitHub latest and PyPI latest identify v1.1.3 (12 December 2026). Current beta package metadata is 1.1.2; do not silently relabel or mix outputs. Latest stable route must use exact verified release, while historical pages keep matching release and development examples identify commit. Every shown real result must come from matching version-pinned execution, not hand-entered data; synthetic illustrations explicitly identified. Release-aware regeneration, weekly scheduled checks and changed-example checks proposed for user review (technical architecture §9.2); cadence not yet approved/implemented. No public page changes, runtime upgrade, RTD deployment or upstream PR.
+
+**Next review:** confirm freshness/automation policy, then remaining Pillar 2 software architecture, configuration/extensibility and API reference.
 
 ## 1. Purpose and design authority
 

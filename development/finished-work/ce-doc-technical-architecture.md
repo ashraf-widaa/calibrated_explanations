@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1.2 — 1 January 2027 (targeted example placement amendment)  
+**Version/date:** 0.1.3 — 1 January 2027 (stable release execution requirement)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -163,3 +163,8 @@ Version-matched execution: verified GitHub latest official release v1.1.3, offic
 ### 9.1 Approved placement refinement (IA §AK)
 
 Apply the shared execution pipeline only where the approved page purpose warrants it: no notebook cells on Home/Get Started; optional scientific experiments and interactive illustrations in Pillar 1; short capability cells in Pillar 2; complete notebooks/labs in Pillar 3; selective research reproduction, tests and extension examples in Pillar 4. Distinguish browser illustrations, verified precomputed outputs and actual live execution. Do not duplicate underlying notebook sources or introduce a new navigation group. No provider, dependency, runtime or deployment changes; implementation and validation still pending.
+
+
+### 9.2 Stable-release output provenance and proposed automation cadence
+
+User required current stable release code/outputs (IA §AL); GitHub release v1.1.3 and PyPI latest v1.1.3 verified 1 January 2027. Do not silently align current beta runtime/package; exact latest-stable version is a separate migration/test step. Proposed for review: detect official stable release (GitHub and PyPI agreement, excluding prerelease/yanked candidates), install exact published package in clean isolated environment with pinned dependencies, verify importlib.metadata version and import location, run all applicable canonical notebooks/cells, regenerate outputs/figures from those runs, validate API/schema/scientific claims and render/compare documentation before promoting. Record package, dependencies, datasets/seeds, source revision, execution date, status and artifact provenance in manifest. Do not present failed/skipped unverified results as current; preserve last verified version-labelled snapshot until passing update. Existing official scheduled workflow runs weekly Monday 03:00 UTC in advisory mode, release notebook gate blocking per ADR-012/notebook policy. Proposed cadence: on new stable release detection, weekly freshness/health check, affected example changes on PR/commit and manual rerun when needed; no scheduling/CI/provider changes authorized by this record. Historical versioned pages stay pinned; no per-page-view server execution; optional user-run cells use matching environment. No claim that official weekly workflow detects new PyPI releases or regenerates beta content today.
