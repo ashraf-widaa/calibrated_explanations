@@ -552,3 +552,10 @@ User clarified that the four-pillar redesign must be implemented within the exis
 - Path-level check: 97 local MyST document references across the changed canonical landing pages and selected technical/onboarding pages resolved; no missing local document targets found. This is not a Sphinx build, external link check, anchor check or runtime verification.
 - Reviewer 1 and Reviewer 3 findings are mapped to canonical pages and evidence requirements. Existing beta content is not labelled target-release verified without new execution. Reviewer 1's full regression walkthrough remains independently unverified; Reviewer 3's named-column pipeline blocker requires a fresh run against the selected target release.
 - No official repository changes, PRs or RTD configuration changes were made.
+
+## Homepage introduction — approved and implemented (1 January 2027)
+
+- User approved improving the homepage introduction while retaining the four cards, Project Resources, and overall layout.
+- Updated only the introductory copy and the sentence beneath the Get started button in `docs/index.md` (commit `c0d44a462d335c2c8e1dba87867d0f56c5ed4f07`). The new introduction starts with the questions CE helps answer, then describes the open-source Python library, compatible supervised models, labelled calibration data, calibrated predictions, task-specific uncertainty and local explanations.
+- Four pillar cards, destinations, Project Resources, Commercial Services, CSS, search and hidden toctree were left unchanged.
+- Re-fetched the committed homepage and confirmed the expected copy and retained navigation are present. Full rendered-site/Sphinx validation remains pending.
