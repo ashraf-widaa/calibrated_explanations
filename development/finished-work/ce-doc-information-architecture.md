@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.53 — 1 January 2027 (Current State & Future Directions approved)
+**Version/date:** 0.3.54 — 1 January 2027 (Contribute to CE approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -779,6 +779,10 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 **Decision (1 January 2027):** Three cards approved: Current State; Research Directions; Roadmap. Current State is concise release/status/experimental functionality overview, not a duplicate of Pillars 1–2 or historical releases. Retain official Research Directions five open questions and distinguish research from release commitments. Retain detailed difficulty-normalized reject research under Research Directions with contextual status link; experimental strategies not promoted to stable public NCF. Additional research directions require research team approval. Roadmap retains authoritative root ROADMAP.md and links to issues, milestones, active and completed plans, ADRs, standards and release procedure; no parallel roadmap.
 
 **Source cross-check:** Official and beta researcher/future_work.md, official ROADMAP.md, researcher/advanced/difficulty_normalized_reject.md, foundations/governance/release_notes.md and beta software/overview-versions.md inspected. Corresponding official software/overview-versions.md returned 404; Current State is proposed consolidation. Historical stability statements remain version-specific. Consolidate relevant beta overview content; retain official roadmap wrapper and research pages; review release notes for Software Evolution. Exact physical dispositions and implementation pending. Next gate: Contribute to CE.
+
+## BH. User approval — Contribute to CE and official source reconciliation
+
+**Decision (1 January 2027):** Four cards approved: Contributing Guidelines; Extending CE; Governance & Support; Community & Research Contributions. Preserve official upstream authority, contributor versus maintainer documentation boundary, canonical contracts, and non-duplication across pillars. Official CONTRIBUTING.md, contributor/index.md, extending/guides/index.md, extending/advanced.md, governance/index.md, development/README.md, notebook_policy.md, agent_skills.md, performance_harness.md, governance/pr_guide.md and test_policy.md inspected. Preserve official make quick, local-checks-task, local-checks-pr, local-checks-full, local-checks-release distinctions; PR template authoritative. Notebook policy belongs to contributor guidance; tutorials in Pillar 3. Generated agent skill catalogue must not be manually edited. Documentation test policy requires corresponding executable example tests; review on moves. Proposed refinement for review: canonical Performance Harness under Contributing Guidelines/testing and verification rather than Extending CE, with contextual link. Retain approved four-card structure; exact physical mapping and beta reconciliation pending. No public page changes authorized. Pillar 4 section-level design approved; next gate whole-IA review and implementation planning.
 
 ## 1. Purpose and design authority
 
