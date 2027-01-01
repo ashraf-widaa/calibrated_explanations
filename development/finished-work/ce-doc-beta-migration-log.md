@@ -571,3 +571,7 @@ User approved explicit retain/enhance/replace/merge/split/relocate/create/backup
 ### Calibration layout refinement — 2027-01-01
 
 Calibration five-section layout approved; IA refinement and proposed crosswalk dispositions recorded. No public page changes or runtime validation. Next Prediction, preserve IA AH.
+
+### Approved implementation principle — 2027-01-01
+
+Official CE documentation is the underlying repository and technical structure; approved IA controls user-facing layout, navigation, content sequence and figures. Implement approved designs using existing official and beta content; enhance, replace, merge, split, relocate or create as justified. Avoid redundant pages, not new pages categorically. Preserve reviewer corrections and verify against target release. Do not reopen approved designs without a genuine issue. Resume Prediction content mapping; physical destinations and retirement decisions remain provisional. No public page changes in this decision.
