@@ -484,3 +484,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Cross-pillar official CE terminology preference (1 January 2027)
 
 - **Decision:** Prefer official CE terminology wherever possible; avoid unnecessary renaming, preserve approved labels unless reviewed, verify scientific and API terms against canonical target-version sources. [IA v0.3.51, §BE](ce-doc-information-architecture.md#be-user-direction--official-ce-terminology-preference), commit `6d864b0461b12f3ea7ec15ea39f4815ebe69f726`. No public documentation changes. Next gate: Research & Reproducibility.
+
+## Stage 2.8.2 — Research & Reproducibility approved (1 January 2027)
+
+- **Decision:** Three cards approved: Theory & Literature, Replication Workflow, Citing Calibrated Explanations. Explicit cross-pillar non-duplication rule: canonical topic ownership and contextual links. Historical study environments remain authoritative in Studies repository. Source mapping and caveats recorded in [IA §BF](ce-doc-information-architecture.md#bf-user-approval--research--reproducibility-and-cross-pillar-non-duplication), commit `56cb4fb2ad9ebc5aea3db6397e4814adb0562422`. No public pages, runtime, RTD deployment or official PR changed. Next gate: Current State & Future Directions.
