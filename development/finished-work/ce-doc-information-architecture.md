@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.32 — 1 January 2027 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.33 — 1 January 2027 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -615,6 +615,14 @@ Scientific illustrations must be distinguished from actual CE execution and proo
 **Latest stable requirement:** At 1 January 2027, GitHub latest and PyPI latest identify v1.1.3 (12 December 2026). Current beta package metadata is 1.1.2; do not silently relabel or mix outputs. Latest stable route must use exact verified release, while historical pages keep matching release and development examples identify commit. Every shown real result must come from matching version-pinned execution, not hand-entered data; synthetic illustrations explicitly identified. Release-aware regeneration, weekly scheduled checks and changed-example checks proposed for user review (technical architecture §9.2); cadence not yet approved/implemented. No public page changes, runtime upgrade, RTD deployment or upstream PR.
 
 **Next review:** confirm freshness/automation policy, then remaining Pillar 2 software architecture, configuration/extensibility and API reference.
+
+## AM. User approval — Pillar 2 software architecture layout
+
+**Decision (1 January 2027):** Approved the software architecture page design: architectural overview, core components/responsibilities, runtime execution paths, configuration/plugin architecture, supporting services/output boundaries, source map and architectural contracts. Preserve six existing official/beta architectural views and architectural invariants, improve reading order and add a dedicated calibration initialization view after source/version checks. The public lifecycle remains owned by Functional Implementation; architecture links to it rather than repeating the tutorial. Add a conceptual interactive component explorer with static accessible fallback and version-matched source links; no notebook execution is necessary for structural views. Selective short cells where an actual public capability benefits; do not promote private methods as public interfaces. Keep detailed configuration/extensibility in its own next route, practical workflows in Pillar 3 and contribution/development in Pillar 4.
+
+**Source evidence:** official main c0e336558687d81cee6e24237a1248c4fbaddb28 and beta b0ae50f1ca275681a35a09f3ce338c69f6850378. Both architecture pages cover lifecycle, ownership, ordinary inference, reject execution, plugin/configuration resolution and optional/downstream services, output contracts/invariants. Beta canonical page docs/software/architecture/index.md; official docs/foundations/concepts/architecture.md. Compared source contents of core/calibrated_explainer.py, plugins/manager.py, core/prediction/orchestrator.py, core/explain/orchestrator.py and core/reject/orchestrator.py; identical between snapshots. WrapCalibratedExplainer is recommended lifecycle facade, CalibratedExplainer lower-level runtime, PluginManager selects implementations and initializes orchestrators; shared state does not imply all orchestrators run for every request. Distinguish structural relationships, execution paths and optional services, rejection only when applicable, explicit output transforms. Proposed conceptual map and source map are not exhaustive dependency diagrams; validate calibration initialization, plugin/config resolution and release-specific contracts, optional capabilities and render/accessibility before publishing. No public page changes, assets, runtime changes, RTD deployment or official PR.
+
+**Next review:** Configuration & Extensibility.
 
 ## 1. Purpose and design authority
 
