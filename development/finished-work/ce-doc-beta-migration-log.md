@@ -488,3 +488,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 2.8.2 — Research & Reproducibility approved (1 January 2027)
 
 - **Decision:** Three cards approved: Theory & Literature, Replication Workflow, Citing Calibrated Explanations. Explicit cross-pillar non-duplication rule: canonical topic ownership and contextual links. Historical study environments remain authoritative in Studies repository. Source mapping and caveats recorded in [IA §BF](ce-doc-information-architecture.md#bf-user-approval--research--reproducibility-and-cross-pillar-non-duplication), commit `56cb4fb2ad9ebc5aea3db6397e4814adb0562422`. No public pages, runtime, RTD deployment or official PR changed. Next gate: Current State & Future Directions.
+
+## Stage 2.8.3 — Current State & Future Directions approved (1 January 2027)
+
+- **Decision:** Current State, Research Directions and Roadmap approved. Preserve distinction between research and release commitments; avoid cross-pillar duplication and parallel roadmap. Official/beta source cross-check and proposed consolidation recorded in [IA §BG](ce-doc-information-architecture.md#bg-user-approval--current-state--future-directions), commit `2e03521f56e13db87e86eabadf071897835d1026`. No public pages, runtime, RTD deployment or official PR changed. Next gate: Contribute to CE.
