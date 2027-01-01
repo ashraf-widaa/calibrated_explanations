@@ -1,4 +1,4 @@
-# Replication workflow
+# Replication Workflow
 
 The
 [Calibrated Explanations Studies](https://github.com/kristinebergs/calibrated-explanations-studies)

@@ -1,36 +1,165 @@
-# Practitioner Hub
+(ce-in-practice)=
+# CE in Practice
 
-Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`QuickStart <../get-started/index>` for the browser and Python routes.
+<span id="practitioner-hub"></span><span id="core-path"></span><span id="optional-tools"></span><span id="install"></span><span id="run-the-worked-examples"></span><span id="apply-the-workflow-to-your-own-data"></span><span id="recipes"></span><span id="use-calibrated-explanations-in-practice"></span><span id="choose-your-route"></span><span id="learn-and-explore-ce"></span><span id="what-do-you-want-to-achieve"></span><span id="applications-and-use-cases"></span><span id="apply-ce-to-your-own-problem"></span>
 
-## 1. Install
+:::{div} ce-lead
+See CE at work, learn it in Python, bring it into your own workflow, and apply it to a practical problem. The four sections build on one another, but you can enter at any of them.
+:::
 
-Use {doc}`Install CE <../get-started/installation>` for supported environments and optional plotting dependencies. If CE is already installed, choose a worked example below.
+(explore-ce-without-coding)=
+## Explore CE Without Coding
 
-## 2. Run the worked examples
+Start here if you want to see what CE returns before you install anything.
 
-Start with {doc}`First explanation in Python <../get-started/first-explanation-python>`.
-Then choose the appropriate example from {doc}`Python tutorials
-<../tutorials/index>`, which holds the complete tutorial sequence.
+::::{grid} 1 1 2 3
+:gutter: 3
+:class-container: ce-grid
 
-<span id="core-path"></span><span id="optional-tools"></span>
+:::{grid-item-card} CE by Example
+:link: ../get-started/ce-by-example
+:link-type: doc
+:class-card: ce-card ce-ic-book ce-t-blue
 
-After generating your first explanation, {doc}`interpret the result <../foundations/how-to/interpret_explanations>` before applying the workflow to your own data.
+Read one real result step by step: the prediction, its uncertainty, a factual rule and an alternative.
+:::
 
-## 3. Apply the workflow to your own data
+:::{grid-item-card} Expert Hub
+:link: qs-expert-lab
+:link-type: ref
+:class-card: ce-card ce-ic-search ce-t-teal
 
-1. {doc}`Apply CE: the practical workflow <../get-started/apply-overview>`:
-   the decisions to make before you write code.
-2. {doc}`Apply CE to your own data <../get-started/apply-to-your-data>`:
-   split, wrap, calibrate, explain, check and save.
-3. {doc}`Evaluate CE on your own data <evaluate_ce>`: check probability calibration and empirical interval coverage on separate test data.
-4. {doc}`Task API comparison <task_api_comparison>`: choose between the
-   wrapper and lower-level calls.
+Choose a data set in your browser, then calibrate, predict, explain and interpret.
+:::
 
-## Recipes
+:::{grid-item-card} Decision Lab
+:link: try-decision-lab
+:link-type: ref
+:class-card: ce-card ce-ic-flag ce-t-amber
 
-For individual tasks, browse the {doc}`How-to guides <../foundations/how-to/index>`.
-They cover interpretation, calibration, visualisation, decision policies and
-deployment. For other audiences and entry points, see {doc}`CE in Practice
-<../sections/in-practice>`.
-Semantics and non-guarantees are documented in
-{doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
+Make simulated decisions with uncertain predictions, then reflect on them.
+:::
+
+::::
+
+*CE by Example* shows recorded CE output. *Expert Hub* calculates results in a web application. *Decision Lab* is a separate teaching experience based on CE Enterprise, so do not assume that its outputs or guarantees match the open-source library.
+
+(learn-ce-in-python)=
+## Learn to Install and Use CE in Python
+
+Work through guided examples that show the code, the real output and how to read it.
+
+::::{grid} 1 1 2 3
+:gutter: 3
+:class-container: ce-grid
+
+:::{grid-item-card} Install and Set Up CE
+:link: ../get-started/installation
+:link-type: doc
+:class-card: ce-card ce-ic-rocket
+
+Environment, installation, optional dependencies and troubleshooting.
+:::
+
+:::{grid-item-card} Tutorials by Prediction Task and Mode
+:link: ../tutorials/index
+:link-type: doc
+:class-card: ce-card ce-ic-code ce-t-blue
+
+Binary classification first, then multiclass, interval regression and probabilistic regression.
+:::
+
+:::{grid-item-card} Explore Optional Capabilities
+:link: ../tutorials/optional-capabilities
+:link-type: doc
+:class-card: ce-card ce-ic-leaf ce-t-teal
+
+Conditional calibration, difficulty, guarded explanations, conjunctions, filters and rejection.
+:::
+
+::::
+
+(integrate-ce-workflow)=
+## Integrate CE into Your Workflow
+
+Move from tutorial data to your own models, data and applications.
+
+::::{grid} 1 1 2 3
+:gutter: 3
+:class-container: ce-grid
+
+:::{grid-item-card} Coming from Other Methods
+:link: ../get-started/coming-from-shap-lime
+:link-type: doc
+:class-card: ce-card ce-ic-scale ce-t-amber
+
+What changes if you already use SHAP, LIME, probability calibration or conformal prediction.
+:::
+
+:::{grid-item-card} Integrate CE with Your Models, Data and Applications
+:link: integrate-ce
+:link-type: doc
+:class-card: ce-card ce-ic-cube
+
+One route from a compatibility check to evaluated results in your application.
+:::
+
+:::{grid-item-card} Operate and Maintain CE
+:link: operate-and-maintain
+:link-type: doc
+:class-card: ce-card ce-ic-bars ce-t-teal
+
+Model updates, recalibration, saved state, runtime settings and versions.
+:::
+
+::::
+
+(practical-cases)=
+## Guides to Using CE in Practical Cases
+
+Choose a guide by your objective, or study a complete example.
+
+::::{grid} 1 1 2 2
+:gutter: 3
+:class-container: ce-grid
+
+:::{grid-item-card} Use Case Adoption Guides
+:link: adoption-guides
+:link-type: doc
+:class-card: ce-card ce-ic-flag ce-t-pink
+
+Interpret and communicate results, evaluate CE, handle groups, explore alternatives and support decisions.
+:::
+
+:::{grid-item-card} Use Case Examples
+:link: use-case-examples
+:link-type: doc
+:class-card: ce-card ce-ic-flask ce-t-teal
+
+Scripts for financial risk, fraud, healthcare, manufacturing and multiclass classification.
+:::
+
+::::
+
+What a range means differs between modes. {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>` is the reference for every guide in this section.
+
+:::{div} ce-tier
+Entry-point tier: Tier 1.
+:::
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+CE by Example <../get-started/ce-by-example>
+Expert Hub and Decision Lab <../get-started/try-in-browser>
+Install and Set Up CE <../get-started/installation>
+Troubleshooting <../get-started/troubleshooting>
+Tutorials by Prediction Task and Mode <../tutorials/index>
+Explore Optional Capabilities <../tutorials/optional-capabilities>
+Coming from Other Methods <../get-started/coming-from-shap-lime>
+Integrate CE with Your Models, Data and Applications <integrate-ce>
+Operate and Maintain CE <operate-and-maintain>
+Use Case Adoption Guides <adoption-guides>
+Use Case Examples <use-case-examples>
+```

@@ -1,4 +1,4 @@
-# Theory & literature
+# Theory & Literature
 
 Use this page for a short account of CE's research contributions and their
 relationship to the software. Use {doc}`../../citing` for complete references

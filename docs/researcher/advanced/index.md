@@ -20,6 +20,5 @@ experiments, or surveying the broader calibrated explanations literature.
 :maxdepth: 1
 :hidden:
 
-theory_and_literature
 difficulty_normalized_reject
 ```

@@ -1,8 +1,13 @@
-# Contribute in 4 steps
+# Contributing Guidelines
 
+<span id="contribute-in-4-steps"></span>
 <span id="contributor-hub"></span><span id="core-path"></span>
 
-Use this guide to set up a development environment, make a change, run the checks, and open a pull request. Consult the [contribution policy](https://github.com/Moffran/calibrated_explanations/blob/main/CONTRIBUTING.md) and the {doc}`pull request guide <../foundations/governance/pr_guide>` for requirements.
+:::{div} ce-lead
+Contribute a change in four steps: set up a development environment, make the change, run the checks and open a pull request.
+:::
+
+ Consult the [contribution policy](https://github.com/Moffran/calibrated_explanations/blob/main/CONTRIBUTING.md) and the {doc}`pull request guide <../foundations/governance/pr_guide>` for requirements.
 
 The authoritative public source, issue tracker, releases, changelog and
 published documentation belong to
@@ -82,7 +87,7 @@ The full checklist is in the {doc}`pull request guide <../foundations/governance
 | Detailed setup, extras and test workflows | [`CONTRIBUTING.md`](https://github.com/Moffran/calibrated_explanations/blob/main/CONTRIBUTING.md) |
 | Pull requests and review | {doc}`Pull request guide <../foundations/governance/pr_guide>` |
 | Documentation and notebooks | {doc}`Notebook policy <notebook_policy>`, {doc}`documentation test policy <../foundations/governance/test_policy>` |
-| Extensions and plugins | {doc}`Plugin contract <plugin-contract>`, {doc}`extending guides <extending/guides/index>`, {doc}`advanced plugin wiring <extending/plugin-advanced-contract>` |
+| Extensions and plugins | {doc}`Plugin contract <plugin-contract>`, {doc}`Extending CE <extending/index>`, {doc}`advanced plugin wiring <extending/plugin-advanced-contract>` |
 | Architecture and execution flow | {doc}`Architecture <../software/architecture/index>` |
 | Performance work | {doc}`Performance harness <performance_harness>` |
 | Governance, releases and support | {doc}`Governance & support <../foundations/governance/index>`, {doc}`release checklist <../foundations/governance/release_checklist>` |
@@ -95,7 +100,6 @@ match {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_in
 :maxdepth: 1
 :hidden:
 
-Advanced Contributor Tooling <extending/advanced>
 Notebook Policy <notebook_policy>
 Performance Harness <performance_harness>
 Reject Policy Usage <reject_policy_usage>
