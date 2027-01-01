@@ -25,7 +25,7 @@ Start with the CE workflow and choose how to explore, learn or integrate CE.
     <span class="ce-section-desc">What is CE, why is it needed, and how does it work? Explore its scientific foundations, methodology and guarantees.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
-  <a class="ce-section-card ce-s4" href="software/index.html">
+  <a class="ce-section-card ce-s4" href="sections/library-lifecycle.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE Library Lifecycle</span>
     <span class="ce-section-desc">What does the CE library provide, how is CE implemented, and how do its components interact? Explore capabilities, architecture, configuration and APIs.</span>
@@ -37,7 +37,7 @@ Start with the CE workflow and choose how to explore, learn or integrate CE.
     <span class="ce-section-desc">How can you explore, learn, apply and integrate CE? Follow interactive examples, Python tutorials and practical guides.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
-  <a class="ce-section-card ce-s2" href="sections/project-evolution.html">
+  <a class="ce-section-card ce-s2" href="sections/project-contribute.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">Project &amp; Contribute</span>
     <span class="ce-section-desc">How has CE evolved, where is it heading, and how can you contribute? Explore research, reproducibility and software development.</span>
@@ -85,9 +85,9 @@ Reference material and authoritative project resources.
 
 Get started <get-started/index>
 Understanding CE <sections/understand-ce>
-CE Library Lifecycle <software/index>
+CE Library Lifecycle <sections/library-lifecycle>
 CE in Practice <sections/in-practice>
-Project & Contribute <sections/project-evolution>
+Project & Contribute <sections/project-contribute>
 ```
 
 ```{toctree}
