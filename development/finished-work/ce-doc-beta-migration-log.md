@@ -470,3 +470,8 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** User approved two cards: Use Case Adoption Guides and Use Case Examples, including objective-driven guidance, scenario-driven examples and canonical ownership boundaries. Four-section Pillar 3 layout review complete; implementation and individual page dispositions remain pending. Preserve scientific qualifications and distinguish illustrative cases from validated deployments. Regulatory consolidation subject to author/legal review.
 - **Saved design:** [IA v0.3.48, §BB](ce-doc-information-architecture.md#bb-user-approval--pillar-3-practical-cases-and-design-completion), commit `17d065f6bb3384043ef7e05b7ec209bd1f776726`. No public pages, runtime, assets, RTD deployment or official PR changed. Next gate: Pillar 4 Project & Contribute entry structure.
+
+## Stage 2.8 — Pillar 4 entry structure approved (1 January 2027)
+
+- **Decision:** User approved CE Project Evolution; Research & Reproducibility; Current State & Future Directions; Contribute to CE. Detailed layouts and source reconciliation pending. PR-REC-02 remains future-only upstream recommendation.
+- **Saved design:** [IA v0.3.49, §BC](ce-doc-information-architecture.md#bc-user-approval--pillar-4-entry-structure), commit `48162639b75fed0390ebd5aa563a939e62878971`. No public pages, runtime, RTD deployment or official PR changed. Next gate: CE Project Evolution.
