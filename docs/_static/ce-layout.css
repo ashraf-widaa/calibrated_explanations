@@ -178,7 +178,7 @@ body:not(:has(#calibrated-explanations-ce)) article table.docutils td { text-ali
 .ce-tier, .ce-meta p:last-child { display: none; }
 
 /* Yes/no tables: centred marks. */
-.ce-matrix table.docutils :is(th, td):not(:first-child, :last-child), .ce-matrix--all table.docutils :is(th, td):last-child { text-align: center !important; }
+.ce-matrix table.docutils :is(th, td):not(:first-child, :last-child), .ce-matrix-all table.docutils :is(th, td):last-child { text-align: center !important; }
 body article .ce-matrix table.docutils.docutils :is(th, td) p { text-align: inherit !important; }
 @media (max-width: 47em) {
   body:not(:has(#calibrated-explanations-ce)) article table.docutils { font-size: 0.8rem; }

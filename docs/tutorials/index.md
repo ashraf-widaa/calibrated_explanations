@@ -12,13 +12,12 @@ Install CE with the `viz` extra first, because most tutorials draw plots. {doc}`
 
 **Question:** How probable is the positive class for this case, and why?
 
-| Tutorial | Choose it if you want |
-|---|---|
-| {doc}`Python walkthrough <../get-started/quickstart_walkthrough>` | The full explanation of every step, with a downloadable notebook (breast-cancer data) |
-| {doc}`First explanation in Python <../get-started/first-explanation-python>` | A guided exercise in 13 steps that continues into both regression modes (Diabetes and housing data) |
-| {doc}`Ten-minute example <../get-started/quickstart>` | The shortest runnable version |
+**Start here:** {doc}`First explanation in Python <../get-started/first-explanation-python>`. It is a guided exercise in 13 steps on the Diabetes data: prepare the data, wrap the model, calibrate, predict, explain, plot and interpret. The last steps show both regression modes on house prices.
 
-You need only one of these. They teach the same workflow at different depths.
+Two other examples teach the same workflow, so you do not need them as well:
+
+- {doc}`Python walkthrough <../get-started/quickstart_walkthrough>`: breast-cancer data, with a downloadable notebook. {doc}`CE by example <../get-started/ce-by-example>` shows the same case without code.
+- {doc}`Ten-minute example <../get-started/quickstart>`: the shortest runnable version.
 
 ## Multiclass classification
 
@@ -59,8 +58,8 @@ The repository contains further [notebooks](https://github.com/Moffran/calibrate
 :hidden:
 :maxdepth: 1
 
-Binary: Python Walkthrough <../get-started/quickstart_walkthrough>
 Binary: First Explanation in Python <../get-started/first-explanation-python>
+Binary: Python Walkthrough <../get-started/quickstart_walkthrough>
 Binary: Ten-Minute Example <../get-started/quickstart>
 Multiclass: Classification Tutorial <../get-started/quickstart_classification>
 Interval and Probabilistic: Regression Tutorial <../get-started/quickstart_regression>

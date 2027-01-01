@@ -10,6 +10,15 @@
       <a href="{{ s.url }}"{% if s.current %} aria-current="true"{% endif %}>{{ s.title }}</a>
       {%- endfor %}
     </nav>
+    <details class="ce-bar-more"><summary>Resources</summary>
+      <nav aria-label="Project resources and commercial services">
+        <a href="{{ pathto('api/index') }}">API Reference</a>
+        <a href="{{ pathto('glossary/index') }}">Glossary</a>
+        <a href="https://github.com/Moffran/calibrated_explanations">GitHub Repository</a>
+        <a href="{{ pathto('citing') }}">Citing CE</a>
+        <a class="ce-bar-ext" href="https://grejna.ai/#kontakt">Commercial services: Grejna AB</a>
+      </nav>
+    </details>
     <form class="ce-bar-search" action="{{ pathto('search') }}" method="get" role="search">
       <input name="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
     </form>

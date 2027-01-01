@@ -26,6 +26,11 @@ operations.
 :::
 ::::
 
+Some terms have more than one name in use. The
+{doc}`terminology guide <../foundations/concepts/terminology_thresholded_vs_probabilistic_regression>`
+explains the preferred name *probabilistic regression* and its alias
+*thresholded regression*.
+
 :::{note}
 The glossary is being built in stages. Entries marked *wording under review*
 or *name under review* are not yet confirmed by the CE authors and may change.

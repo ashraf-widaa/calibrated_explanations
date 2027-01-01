@@ -21,20 +21,32 @@ support: 5 · Inspect | read, refine and present
 output: 6 · Hand over | arrays, JSON or saved state
 ```
 
-| Stage | Main calls | Optional additions |
-|---|---|---|
-| {doc}`1 · Model and Data Preparation <functional-implementation/model-and-data-preparation>` | `fit`, or wrap a fitted model | Preprocessing |
-| {doc}`2 · Calibration <functional-implementation/calibration>` | `calibrate` | Conditional calibration, difficulty estimation, out-of-bag calibration |
-| {doc}`3 · Prediction <functional-implementation/prediction>` | `predict`, `predict_proba` | Uncertainty range, rejection |
-| {doc}`4 · Explanation <functional-implementation/explanation>` | `explain_factual`, `explore_alternatives` | Guarded explanations, all-class explanations |
-| {doc}`5 · Result Inspection and Refinement <functional-implementation/result-inspection-and-refinement>` | `list_rules`, `plot`, `to_narrative` | Conjunctive rules, alternative filters |
-| {doc}`6 · Output Handling and Integration Interfaces <functional-implementation/output-handling-and-integration>` | `to_json`, `save_state` | Streaming export |
+### What each stage does and what you call
+
+| Stage | What it does | You call | You get | Optional |
+|---|---|---|---|---|
+| {doc}`1 · Model and Data Preparation <functional-implementation/model-and-data-preparation>` | Connects your model to CE | `WrapCalibratedExplainer(model)`, then `fit` if the model is not trained yet | A wrapper around a fitted model | Preprocessing |
+| {doc}`2 · Calibration <functional-implementation/calibration>` | Learns how model outputs relate to known outcomes | `calibrate(X_cal, y_cal)` | A calibrated model | Calibration by group, difficulty estimation, out-of-bag calibration |
+| {doc}`3 · Prediction <functional-implementation/prediction>` | Returns the calibrated output for new instances | `predict(X)` or `predict_proba(X)` | A value or probability, with its range on request | Rejection |
+| {doc}`4 · Explanation <functional-implementation/explanation>` | Shows which conditions drive a prediction, and what would change it | `explain_factual(X)` or `explore_alternatives(X)` | One explanation with rules per instance | Guarded and all-class explanations |
+| {doc}`5 · Result Inspection and Refinement <functional-implementation/result-inspection-and-refinement>` | Reads and presents the rules | `list_rules()`, `plot()`, `to_narrative()` | Rules, figures and text | Conjunctive rules, alternative filters |
+| {doc}`6 · Output Handling and Integration Interfaces <functional-implementation/output-handling-and-integration>` | Passes results to other software | `to_json()`, `save_state(path)` | A JSON payload or saved state | Streaming export |
 
 Configuration, plugins, caching, parallel execution and telemetry apply at every stage. See {doc}`Configuration & Extensibility <configuration-extensibility>`.
 
+### Which prediction call answers your question
+
+| Your question | Mode | You call | Method behind it |
+|---|---|---|---|
+| How probable is each class? | Binary or multiclass classification | `predict_proba(X, uq_interval=True)` | Venn–Abers |
+| What value should I expect, and in what range? | Interval regression | `predict(X, uq_interval=True)` | Conformal predictive system (CPS) |
+| How probable is a value of at most `t`? | Probabilistic regression | `predict_proba(X, threshold=t, uq_interval=True)` | CPS and Venn–Abers |
+
+One calibrated regressor answers both regression questions. {doc}`How CE Works <../foundations/how-ce-works>` explains the methods.
+
 ### Capabilities by prediction mode
 
-:::{div} ce-matrix ce-matrix--all
+:::{div} ce-matrix ce-matrix-all
 | Capability | Binary | Multiclass | Interval regression | Probabilistic regression |
 |---|---|---|---|---|
 | Calibrated prediction with a range | ● | ● | ● | ● |
@@ -46,7 +58,7 @@ Configuration, plugins, caching, parallel execution and telemetry apply at every
 | Explanations for every class | – | ● | – | – |
 :::
 
-Probabilistic regression uses the same calibrated regressor as interval regression. You select it by passing a `threshold` to the call. This table describes CE 1.1.2.
+The tables on this page describe CE 1.1.2.
 
 <span id="integrate-ce"></span><span id="extend-ce"></span>
 
@@ -90,23 +102,19 @@ Classes, methods, result objects, data contracts, exceptions and the command lin
 
 ::::
 
-## Find the page for your task
+## Look something up
 
-| I want to… | Page |
+| You want to | Page |
 |---|---|
-| See the main calls on one page | {doc}`Quick API <../get-started/quick_api>` |
+| See the common calls on one page | {doc}`Quick API <../get-started/quick_api>` |
 | Check a parameter and its default | {doc}`Parameter reference <../foundations/concepts/parameter-reference>` |
-| Fit CE into a scikit-learn pipeline | {doc}`Integrate with pipelines <../foundations/how-to/integrate_with_pipelines>` |
-| Pass CE output to another application | {doc}`Consume CE output <../integrate/consume-output>` |
 | Read or validate the JSON output | {doc}`Explanation Schema v1 <../schema_v1>` |
-| Run CE from the command line | {doc}`CLI reference <../api/cli>` |
-| Configure runtime behaviour | {doc}`Runtime configuration <../foundations/how-to/configure_runtime>` and {doc}`safe defaults <../foundations/how-to/safe-defaults>` |
-| Find, write or register a plugin | {doc}`Plugin catalog <../plugins>` and {doc}`plugin contract <../contributor/plugin-contract>` |
-| Handle errors | {doc}`Errors and validation <../foundations/concepts/error_handling>` and {doc}`troubleshooting <../get-started/troubleshooting>` |
-| Check versions, or upgrade | {doc}`Versions and compatibility <overview-versions>` and {doc}`upgrade guide <../upgrade/index>` |
+| Understand an error | {doc}`Errors and validation <../foundations/concepts/error_handling>` |
 | Know what a range means | {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>` |
+| Check versions and compatibility | {doc}`Versions and compatibility <overview-versions>` |
 | Look up a term | {doc}`Software & Technical Glossary <../glossary/software>` |
-| See an example for each task | {doc}`Tasks and capabilities <../tasks/index>` |
+
+To apply these capabilities to your own work, go to {doc}`CE in Practice <../practitioner/index>`.
 
 :::{div} ce-tier
 Entry-point tier: Tier 1.

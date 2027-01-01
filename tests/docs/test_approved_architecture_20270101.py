@@ -205,6 +205,15 @@ def test_library_pages_use_static_figures_only() -> None:
     assert not (DOCS / "_static/ce-explorer.js").exists()
 
 
+def test_lookup_content_stays_in_its_approved_home() -> None:
+    """Get started has no calls; each prediction call is listed once in the library overview."""
+    assert "predict_proba(" not in read("get-started/index.md")
+    for call in ("predict_proba(X, uq", "predict(X, uq", "threshold=t"):
+        assert call in read("software/index.md")
+    for label in ("API Reference", "Glossary", "GitHub Repository", "Citing CE", "Grejna AB"):
+        assert label in read("_templates/ce-bar.html")
+
+
 def test_page_frame_has_one_top_bar_and_no_right_column() -> None:
     page = read("_templates/page.html")
     assert 'include "ce-bar.html"' in page

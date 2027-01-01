@@ -141,16 +141,6 @@ Scripts for financial risk, fraud, healthcare, manufacturing and multiclass clas
 
 ::::
 
-### Find a guide by goal
-
-| Goal | Guides |
-|---|---|
-| Interpret and present | {doc}`Interpret explanations <../foundations/how-to/interpret_explanations>`, {doc}`plots <../foundations/how-to/plot_with_plotspec>`, {doc}`narratives <../foundations/how-to/to_narrative>`, {doc}`export <../foundations/how-to/export_explanations>` |
-| Calibrate and evaluate | {doc}`Apply CE to your own data <../get-started/apply-to-your-data>`, {doc}`evaluate CE <evaluate_ce>`, {doc}`calibrate by group <playbooks/mondrian-calibration>`, {doc}`normalization <advanced/normalization-guide>` |
-| Support decisions | {doc}`Reject policies <advanced/reject-policy>`, {doc}`ensured explanations <playbooks/ensured-explanations>` |
-| Deploy and operate | {doc}`Pipelines <../foundations/how-to/integrate_with_pipelines>`, {doc}`safe defaults <../foundations/how-to/safe-defaults>`, {doc}`performance <../foundations/how-to/tune_runtime_performance>`, {doc}`telemetry <../foundations/how-to/configure_telemetry>` |
-| Review regulation | {doc}`EU AI Act context <playbooks/eu-ai-act-compliance>` |
-
 What a range means differs between modes. {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>` is the reference for every guide in this section.
 
 :::{div} ce-tier

@@ -2,7 +2,7 @@
 # API Reference
 
 :::{div} ce-lead
-The reference describes the public classes, methods and data contracts of `calibrated_explanations`. Signatures and parameters are generated from the source code.
+An API (application programming interface) is the set of classes and methods that your Python code calls. This reference gives the exact names, parameters and results of the CE library. Signatures are generated from the source code.
 :::
 
 ## Two principal classes
@@ -14,7 +14,18 @@ The reference describes the public classes, methods and data contracts of `calib
 
 The wrapper creates and owns a `CalibratedExplainer` when you call `calibrate()`, and delegates to it from then on. The same runtime is therefore behind both classes, available as `explainer.explainer`.
 
-{doc}`Explainer classes and contracts <calibrated_explainer>` documents both classes, their {ref}`input and return contracts <ce-api-output-contracts>` and the array shapes for each mode.
+```python
+from calibrated_explanations import CalibratedExplainer, WrapCalibratedExplainer
+
+# Lifecycle interface: wrap, calibrate, then predict or explain
+explainer = WrapCalibratedExplainer(fitted_model)
+explainer.calibrate(X_cal, y_cal)
+
+# Direct interface: calibration happens when the object is created
+explainer = CalibratedExplainer(fitted_model, X_cal, y_cal, mode="classification")
+```
+
+You need only one of them. {doc}`Explainer classes and contracts <calibrated_explainer>` documents both classes, their {ref}`input and return contracts <ce-api-output-contracts>` and the array shapes for each mode.
 
 ## Reference sections
 
@@ -27,7 +38,7 @@ The wrapper creates and owns a `CalibratedExplainer` when you call `calibrate()`
 :link-type: doc
 :class-card: ce-card ce-ic-scale ce-t-blue
 
-Every parameter, its default and where it applies.
+How do I control CE? Every parameter, its default and where it applies.
 :::
 
 :::{grid-item-card} Explanation & Result Objects
@@ -35,7 +46,7 @@ Every parameter, its default and where it applies.
 :link-type: doc
 :class-card: ce-card ce-ic-bars ce-t-teal
 
-Collections, factual and alternative explanations, and their methods.
+What do I get back? Collections, factual and alternative explanations, and their methods.
 :::
 
 :::{grid-item-card} Data & Serialization Contracts
@@ -43,7 +54,7 @@ Collections, factual and alternative explanations, and their methods.
 :link-type: doc
 :class-card: ce-card ce-ic-cube ce-t-amber
 
-JSON export and import, and Explanation Schema v1.
+How do I exchange or store results? JSON export and import, and Explanation Schema v1.
 :::
 
 :::{grid-item-card} Visualization Interfaces
@@ -51,7 +62,7 @@ JSON export and import, and Explanation Schema v1.
 :link-type: doc
 :class-card: ce-card ce-ic-sigma
 
-Plot calls, `PlotSpec` and renderers.
+How do I display results? Plot calls, `PlotSpec` and renderers.
 :::
 
 :::{grid-item-card} Plugin Interfaces
@@ -59,13 +70,13 @@ Plot calls, `PlotSpec` and renderers.
 :link-type: doc
 :class-card: ce-card ce-ic-leaf ce-t-pink
 
-Registry, plugin protocols and trust.
+How can CE be extended? Registry, plugin protocols and trust.
 :::
 
 :::{grid-item-card} Exceptions & CLI
 :class-card: ce-card ce-ic-code ce-t-slate
 
-{doc}`Exceptions <exceptions>` raised by CE, and the {doc}`command line <cli>` for plugin management.
+What went wrong? {doc}`Exceptions <exceptions>` raised by CE, and the {doc}`command line <cli>` for plugin management.
 :::
 
 ::::

@@ -23,6 +23,14 @@
       });
     }
 
+    const more = document.querySelector(".ce-bar-more");
+    if (more) {
+      document.addEventListener("click", (event) => { if (!more.contains(event.target)) more.open = false; });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && more.open) { more.open = false; more.querySelector("summary").focus(); }
+      });
+    }
+
     const menu = document.querySelector(".ce-otp");
     if (!menu) return;
     const now = menu.querySelector(".ce-otp-now");

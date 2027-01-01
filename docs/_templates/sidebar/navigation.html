@@ -13,4 +13,6 @@
   {%- if rest %}{{ marker | safe }}{{ rest.split(">", 1)[0] | safe }}>
     <li class="toctree-l1"><a class="reference internal" href="{{ pathto('api/index') }}">API Reference</a></li>
   {{ rest.split(">", 1)[1] | safe }}{% endif %}
+  <p class="caption" role="heading"><span class="caption-text">Commercial Services</span></p>
+  <ul><li class="toctree-l1"><a class="reference external" href="https://grejna.ai/#kontakt">Contact Grejna AB</a></li></ul>
 </nav>

@@ -106,14 +106,12 @@ After calibration, you can request a prediction, a factual explanation or altern
 
 The task is what your model predicts: a class or a number. The mode is the question you ask about it.
 
-| Mode | Example question | What CE returns | Call |
+| Task | Mode | Example question | What CE returns |
 |---|---|---|---|
-| Binary classification | How probable is the positive class? | A probability with bounds | `predict_proba(X, uq_interval=True)` |
-| Multiclass classification | How probable is each iris species? | A probability with bounds for each class | `predict_proba(X, uq_interval=True)` |
-| Interval regression | What value should I expect, and in what range? | A value with a prediction interval | `predict(X, uq_interval=True)` |
-| Probabilistic regression | How probable is a value of at most 150? | An event probability with bounds | `predict_proba(X, threshold=150, uq_interval=True)` |
-
-Every mode explains with `explain_factual(X)` and `explore_alternatives(X)`. Pass the same `threshold` for probabilistic regression.
+| Classification | Binary | How probable is the positive class? | A probability with bounds |
+| Classification | Multiclass | How probable is each iris species? | A probability with bounds for each class |
+| Regression | Interval | What value should I expect, and in what range? | A value with a prediction interval |
+| Regression | Probabilistic | How probable is a value of at most 150? | An event probability with bounds |
 
 The guarantees differ between modes. {doc}`Calibrated interval semantics <../foundations/concepts/calibrated_interval_semantics>` states them for each mode.
 

@@ -636,3 +636,16 @@ Unresolved: public preview, CE-author confirmation of the open scientific statem
 - **Navigation (assistant proposal, open to review):** main sections in one top bar; left column lists the current section only; no right column, "On this page" stays under the top bar; one menu drawer below 63em.
 - **Content restored from the current beta:** task-to-page table, reading order for Understanding CE, guides by goal, and the call for each prediction mode.
 - **Not restored:** `build_narrative_spec` and related text. That API is in the current beta's development source but not in CE 1.1.2.
+
+## Reconciliation with the design conversation (1 January 2027)
+
+The user supplied the full design conversation (Pillar 1 to Pillar 3, Section 3) and asked for it to be followed. Later approvals in this record (names and card wording in BL, BI) still take precedence.
+
+- **Get started:** calls removed again. The page stays conceptual, as approved.
+- **CE Library Lifecycle:** each stage now states what it does, the call, the result and the options. Prediction calls by mode are listed once, here.
+- **CE in Practice:** the extra goal table was removed. Use Case Adoption Guides is the single home of goal-based guidance.
+- **Tutorials:** the Diabetes example is the recommended first tutorial. The two breast-cancer examples are complementary.
+- **API Reference:** concept first, then the two explainer classes side by side in code (run with CE 1.1.2).
+- **Glossary:** links to the terminology guide.
+- **Top bar and menu:** a Resources menu mirrors the homepage's Project Resources and Commercial Services.
+- **Superseded:** the interactive explorers approved in M, N and AM, by the user's review of the public preview.
