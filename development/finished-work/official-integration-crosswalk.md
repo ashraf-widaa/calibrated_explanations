@@ -25,6 +25,8 @@
 
 ## Initial crosswalk (provisional; complete during beta implementation)
 
+**Current beta entry points:** `docs/sections/understand-ce.md`, `docs/sections/library-lifecycle.md`, `docs/sections/in-practice.md`, and `docs/sections/project-contribute.md`. These curated landing pages currently link to existing canonical content under the original directories. The homepage at `docs/index.md` points to these four entry points. This is a navigation-level integration pattern; it does not require the official repository to adopt the same physical layout.
+
 | Reader-facing pillar / beta area | Existing official source candidates | Preferred integration treatment | Status |
 |---|---|---|---|
 | Homepage and four-pillar entry points | `docs/index.md`, official root toctrees | Enhance homepage/navigation; preserve official build and theme | Proposed |
