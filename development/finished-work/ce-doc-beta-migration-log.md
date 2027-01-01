@@ -496,3 +496,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 2.8.4 — Contribute to CE approved (1 January 2027)
 
 - **Decision:** Four cards approved; official contributor and governance sources cross-checked. Preserve generated catalogue, canonical policies, verification levels and documentation tests. Performance Harness relocation is proposed refinement, not separately approved. [IA §BH](ce-doc-information-architecture.md#bh-user-approval--contribute-to-ce-and-official-source-reconciliation), commit `920c359f22fcb035338b06d62c9e0003acb2cde1`. Pillar 4 section-level design complete. No public pages, runtime, RTD deployment or official PR changed. Next gate: whole-IA review and implementation planning.
+
+## Stage 2.9 — Homepage Project Resources approved (1 January 2027)
+
+- Four reference cards and lightweight release/changelog/license links approved; commercial services separate; canonical destinations, no fifth pillar. [IA §BI](ce-doc-information-architecture.md#bi-user-approval--homepage-project-resources-entry-points), commit `3ce289b123c76d3740d1bec36f91631b9cd86a96`. No public pages changed. Next: integrated architecture review and page-level mapping.
