@@ -480,3 +480,7 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** User approved Scientific Evolution and Software Evolution cards. Official main c0e3365 and beta b711c4a trees and relevant source pages inspected. Enhance existing theory/literature and changelog reference content; keep full citations and replication in Section 2, roadmap in Section 3. Original-paper and full release chronology verification, exact physical mapping and implementation pending.
 - **Saved design:** [IA v0.3.50, §BD](ce-doc-information-architecture.md#bd-user-approval--ce-project-evolution-and-official-source-cross-check), commit `a10982fb361bb8afa8417bdc9238903582116838`. No public pages, runtime, RTD deployment or official PR changed. Next gate: Research & Reproducibility.
+
+## Cross-pillar official CE terminology preference (1 January 2027)
+
+- **Decision:** Prefer official CE terminology wherever possible; avoid unnecessary renaming, preserve approved labels unless reviewed, verify scientific and API terms against canonical target-version sources. [IA v0.3.51, §BE](ce-doc-information-architecture.md#be-user-direction--official-ce-terminology-preference), commit `6d864b0461b12f3ea7ec15ea39f4815ebe69f726`. No public documentation changes. Next gate: Research & Reproducibility.
