@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1.6 — 1 January 2027 (current stable and MLOSS-target alignment)  
+**Version/date:** 0.1.7 — 1 January 2027 (proposed excluded official-source backup area)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -194,3 +194,10 @@ No public docs, figure/screenshot, CI, package version, deployment or RTD settin
 ### 9.5 Current stable baseline and MLOSS-target alignment (PR-REC-03 refinement)
 
 For current documentation reconciliation use released v1.1.3 as the current verified stable reference, not official main's 1.1.4-dev or existing beta's 1.1.2. Do not label outputs as 1.1.3 without a matching execution. The existing beta remains pinned until controlled migration. The MLOSS working target discussed previously is v1.2.0; no official GitHub release found at that tag as at 1 January 2027, and final target requires manuscript/maintainer confirmation. When the exact MLOSS release is ready, run the PR-REC-03 comprehensive refresh and compare manuscript version, package release, source commit, documentation version, examples, results, figures, external app provenance and API reference. If documentation must describe development functionality before release, explicitly label it as development and keep it separate from stable guarantees and verified outputs. No runtime, asset, CI, RTD or manuscript change in this amendment.
+
+## 10. Official-origin legacy documentation backup area (IA §AX)
+
+User requires retaining legacy/unused official-origin pages in a backup folder within beta docs/ rather than deleting them. Proposed folder `docs/_backup/official/` mirrors original paths below docs/; one inventory/manifest records original path, official source commit/blob (and beta pre-move commit), destination, rationale, extracted/merged canonical content, links/anchor disposition, approval and restoration instructions. Archive is a source snapshot, not a second active documentation tree; Git history remains the underlying audit record. Do not copy entire official tree or runtime assets without specific need. Beta-only retirement remains governed by AW.
+
+Reviewed beta docs/conf.py at 520cea6: existing exclude_patterns covers _build, _shared/**, improvement paths and conditional improvement/**; no universal _backup exclusion is present. When implementing, explicitly exclude directory and descendants (e.g. _backup and _backup/**) in every Sphinx build configuration, including RTD and maintainer opt-in paths; remove archived entries from active toctrees, generated reference/navigation/search and asset publication paths, check for active include/download references, add narrow compatibility redirects where justified and verify archived pages are absent from HTML/search/sitemap build products. Keep legitimate original official content accessible through Git or recovery manifest, not new public sidebar. Review exact folder convention, asset dependencies, Sphinx exclusion behavior, existing legacy compatibility pages and source mapping; confirm strict build, link/anchor checks, no orphan warnings or duplicate labels. No changes to docs/conf.py or actual archival moves yet; upstream PR disposition subject to maintainer review, with no official source changes.
+

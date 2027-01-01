@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.43 — 1 January 2027 (agreed beta-only page retirement rule)
+**Version/date:** 0.3.44 — 1 January 2027 (official-origin legacy documentation backup rule)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -727,6 +727,10 @@ This is a design/quality requirement and planned reconciliation workflow, not ev
 **Decision (1 January 2027):** User approved a guiding rule for the redesigned beta: beta-only pages with no counterpart in the official CE documentation may be removed where review demonstrates that they no longer provide useful, distinct content in the new design and the user and agent agree on the disposition. Preserve useful knowledge and reviewer improvements, not historical page structure, redundant navigation or links for their own sake.
 
 For proposed removal: confirm beta-only status against verified official tree and equivalent/renamed content; identify information unique to the page, inbound links (including references/anchors and known external links), navigation/build dependencies and reviewer-feedback traceability; propose keep, merge, relocate or retire with rationale and canonical destination if applicable; obtain specific agreement on page disposition before removal. Transfer useful material and necessary qualifications, update relevant internal references and toctrees, retain compatibility redirects/anchors only where justified or required by documented standards/commitments, and log any deliberate URL/anchor retirement and future PR implications. Do not retain obsolete pages merely as visible navigation or duplicate legacy links. Verify strict build and relevant links after implementation. Existing official pages are not covered by this beta-only removal rule; structural changes affecting official content remain separately reviewed. No permission to delete unspecified pages now or modify upstream. PR-CONF-01/02, PR-REC-01/02/03 and prior reviewer/semantic requirements remain open/unchanged.
+
+## AX. User direction — retain retired official documentation in a beta backup area
+
+**Decision (1 January 2027):** User requested moving legacy/unused pages originating from official documentation, when not retained as active content in the redesigned beta, to backup folders inside docs/ on the beta branch. Distinguish from §AW beta-only retirement: official-origin content is preserved in source for comparison/recovery and future PR review, not deleted or maintained as redundant rendered pages. Only archive after page-by-page review identifies lack of active purpose, agrees content disposition, verifies active links/dependencies and records any compatibility obligations. Preserve useful material in canonical pages first; do not archive official pages merely because their names are old or they are not in the primary navigation. Proposed technical realization docs/_backup/official/<original relative path>, with inventory and deliberate build exclusion (TA §10). No official GitHub change. No specific page move or active Sphinx configuration change is authorized by this design record; exact archive paths and retention reviewed during technical structure implementation.
 
 ## 1. Purpose and design authority
 
