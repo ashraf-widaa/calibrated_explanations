@@ -460,3 +460,8 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** User explicitly confirmed future PR-REC-04 and requested continuation. Record user-directed merger of first workflow with mode tutorials as working high-level Section 2 design (installation/setup, four mode tutorials with notebook-style execution, optional capability links); primary example mapping and individual source disposition remain proposed rather than deletion approval. No public page changes, assets, runtime, RTD deployment or official PR.
 - **Saved design:** [IA v0.3.46, §AZ](ce-doc-information-architecture.md#az-pillar-3-python-tutorial-consolidation-checkpoint-and-pr-rec-04-approval). Next: Integrate CE into Your Workflow.
+
+## Stage 2.7.3 — Integration route three-card design approved (1 January 2027)
+
+- **Decision:** User approved Coming from Other Methods; Integrate CE with Your Models, Data and Applications (merged own-data and application/pipeline routes); Operate and Maintain CE. Preserve one coherent integration storyline, reuse official/beta implementation sources and link to Pillar 2 for canonical contracts and to practical guidance for interpretation/evaluation. No automatic monitoring or operational guarantee claims. Individual source dispositions and physical mapping remain open.
+- **Saved design:** [IA v0.3.47, §BA](ce-doc-information-architecture.md#ba-user-approval--pillar-3-integration-route-consolidation). No public page changes, assets, runtime, RTD deployment or official PR. Next gate: Guides to Using CE in Practical Cases.
