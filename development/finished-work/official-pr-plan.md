@@ -8,6 +8,23 @@
 
 The beta defines the desired reader experience and content improvements. Official PRs are reconstructed against the current official repository; they are not wholesale copies of the beta tree. Preserve official Sphinx infrastructure and canonical content unless a specific change is justified.
 
+## Integration approach — use the official directory structure
+
+The beta uses the official CE directory architecture as its physical baseline. The four homepage pillars route into canonical homes: `foundations/` (Understanding CE), `software/` (CE Library Lifecycle), `practitioner/` (CE in Practice), and `researcher/` plus `contributor/` (Project & Contribute). `sections/` is not a permanent pillar directory; its beta URLs are retained as orphaned redirect stubs to canonical pages. Existing official paths and anchors are preserved wherever possible. Consolidate overlapping content into one canonical page and use cross-links rather than duplicate full explanations.
+
+## Incremental PR plan (update as beta changes)
+
+| Sequence | PR group | Current beta preparation | Future official integration |
+|---|---|---|---|
+| 1 | Homepage and navigation | Four cards route to existing official-aligned directory indexes | Focused homepage/toctree update; preserve official homepage resources and audience hubs |
+| 2 | Understanding CE | `foundations/index.md` and `foundations/concepts/` own motivation, workflow, calibration and semantics | Enhance canonical foundations pages; link supporting `get-started/`, comparison and task pages; do not duplicate |
+| 3 | CE Library Lifecycle | `software/index.md`, `tasks/`, `api/`, `foundations/how-to/` and architecture pages own software content | Consolidate genuine overlap; preserve API generation and contracts |
+| 4 | CE in Practice | `get-started/`, `practitioner/`, `tutorials/` and how-to pages own runnable workflows | Improve onboarding/tutorials and maintain shared interpretation page |
+| 5 | Project & Contribute | `researcher/`, `contributor/`, governance and roadmap own project content | Improve existing hubs without duplicate project overview |
+| 6 | Compatibility and cleanup | `sections/` legacy aliases redirect to canonical destinations; unused-page dispositions recorded | Preserve official URLs/anchors; remove only after crosswalk, incoming-link audit and maintainer agreement |
+
+PR groups may be split into smaller independently reviewable changes. Each change must update the crosswalk and reviewer register. The PR plan is incremental: new work is assigned to the relevant group rather than accumulating in one final omnibus PR.
+
 ## Proposed PR sequence
 
 | PR group | Scope | Entry condition |
