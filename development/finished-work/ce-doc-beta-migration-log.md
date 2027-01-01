@@ -387,3 +387,8 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** Preserve existing six architecture views and invariants, add conceptual overview, interactive component explorer/static fallback, dedicated calibration initialization view and source map, with progressive detail and contextual links, not duplicated functional tutorials. Selective code only for supported public interfaces. Official/beta static architecture and five core source files compared; version-specific tests and exact initialization mapping pending.
 - **Saved design:** [IA v0.3.33, §AM](ce-doc-information-architecture.md#am-user-approval--pillar-2-software-architecture-layout). No public page changes, assets, runtime changes, RTD deployment or official PR. Next gate: Configuration & Extensibility.
+
+## Stage 2.6.2 — Configuration & Extensibility and Pillar 2 overview approved (1 January 2027)
+
+- **Decision:** Preserve approved Pillar 2 homepage/interactive lifecycle map and four onward routes. Approve Configuration & Extensibility six-topic design, separating exact reference, practical workflows and plugin contribution. Note scoped precedence exception for CE_CACHE/CE_PARALLEL, immutable process configuration snapshot, explicit enabled parallel strategy, opt-in performance and trusted compatible plugins; validate against released version. Logical hierarchy does not mandate file-per-heading. API Reference detailed grouping still pending.
+- **Saved design:** [IA v0.3.34, §AN](ce-doc-information-architecture.md#an-user-approval--configuration--extensibility-and-pillar-2-homepagehierarchy). No public documentation, runtime, RTD deployment or official PR. Next gate: API Reference.
