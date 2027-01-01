@@ -524,3 +524,8 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.4 Batch 2 — Approved; initial implementation
 
 - Homepage four cards and root navigation updated in `2a36576`; Understanding CE landing in `cfd46e7`; How CE Works sequence in `b0e0bcf`. Source readback verified. Existing content retained, no deletions. Remaining deep consolidation, orphan/link audit, sidebar customization checks, example tests, Sphinx build and independent RTD deployment pending. No upstream changes.
+
+## Stage 3.4 — Beta-first completion and later official integration
+
+- User confirmed that the redesigned beta should be completed first; official integration and PRs happen later. The beta is the reference design, not a folder tree to copy wholesale. Future changes will be mapped onto the official structure and submitted as focused PRs with source mapping, reviewer traceability and validation evidence. IA §BN commit `14733cf624548ef8fe2d46f941197ab93f4f226a`.
+- Added control records: [official integration crosswalk](official-integration-crosswalk.md) (`a099614`), [official PR plan](official-pr-plan.md) (`7fb374e`), [reviewer feedback traceability](reviewer-feedback-traceability.md) (`08c47e8`), and [integration validation plan](official-integration-validation.md) (`a089ebb`). These are planning frameworks, not completed audits. No official repository or RTD project changed; no PR submitted.
