@@ -504,3 +504,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.2 — Cross-pillar ownership approved (1 January 2027)
 
 - Representative official source audit and canonical ownership rules approved; IA §BJ commit `5e1cb97a0c5987fa9420ef9145d3b78a992a4f7d`. Next: complete official/beta inventory. No public pages changed.
+
+## Stage 3.3 — Documentation inventory approved (1 January 2027)
+
+- Official snapshot `c0e336558687d81cee6e24237a1248c4fbaddb28`: 121 Markdown/RST/notebook files; beta snapshot `24a555dc54baa2fac6b088c2c4b74f44e3024159`: 157, including 35 identical, 86 modified and 36 beta-only paths; no official source paths missing. Both trees untruncated. User approved inventory baseline. Content-level dispositions pending. Hosting recommendation: existing fork and existing RTD project; separate implementation branch proposed, not authorized or created. No public pages or RTD settings changed.
