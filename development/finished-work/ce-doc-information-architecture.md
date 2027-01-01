@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.37 — 1 January 2027 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.38 — 1 January 2027 (future PR audience hub consolidation recommendation; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -658,6 +658,20 @@ Scientific illustrations must be distinguished from actual CE execution and proo
 **Pillar 2 user-facing design is approved:** Library Overview & Capabilities (interactive map); all six Functional Implementation stages; Software Architecture; Configuration & Extensibility; API Reference. Sections AA–AQ record refinements, corrections and evidence; later approved sections supersede conflicting historical proposals. The user may still refine design subsequently. This closes the user-facing design review of Pillar 2, not the technical documentation structure, implementation, full reviewer/STD-004 acceptance, release alignment, or RTD publication. PR-CONF-01/02 and PR-REC-01 remain open; no public documentation, runtime/CI, RTD deployment or official PR changes.
 
 **Next review:** Pillar 3 — Using & Integrating CE entry page (working proposal already discussed; review before saving its detailed layout).
+
+## AR. Future PR recommendation — audience hub consolidation (PR-REC-02)
+
+**Disposition (1 January 2027):** User approved recording consolidation of all three existing audience hubs into their respective pillars as a recommendation for future official documentation PR review, not a current beta implementation instruction. **OPEN — proposed for maintainer review.**
+
+| Existing audience hub | Proposed canonical location | Activity and contextual links |
+|---|---|---|
+| Practitioner Hub | Pillar 3 — CE in Practice: Using & Integrating CE | One practical entry point for trying CE, learning the Python workflow, adopting and integrating CE; shared interpretation, evaluation, how-to and application resources. Link to Pillar 1 for scientific meaning and Pillar 2 for capabilities/API. |
+| Researcher Hub | Pillar 4 — CE Evolution & Contribution (research and reproducibility) | Publications, scientific evolution, replication, open research questions and scientific contribution; contextual links to Pillar 1 for methods/semantics and Pillar 3 for practical experiments. |
+| Contributor Hub | Pillar 4 — CE Evolution & Contribution (contributing to CE) | Contribution workflow, development, documentation, testing and governance; contextual links to Pillar 2 for architecture, plugin interfaces and technical reference. |
+
+Retain the audience identities and discoverability without parallel content hierarchies. Preserve useful content and existing public URLs/anchors through a reviewed compatibility strategy, and provide context-driven links to one canonical page per topic. Keep Expert Hub and Decision Lab distinct interactive learning resources, not audience hubs; retain companion limitations and provenance. The approved Get Started three exploration choices continue to link to practical destinations without direct audience links. Do not infer approval of a particular title, redirect mechanism, physical folder rename, Pillar 3 detailed layout or Pillar 4 detailed layout from this recommendation.
+
+Before any future upstream integration, audit STD-004 audience-first ordering, hub accessibility, semantics pointers and tier requirements; test representative newcomer, practitioner, researcher and engineer/contributor journeys, legacy URLs/anchors and strict documentation builds. Resolve existing PR-CONF-02 with maintainers or obtain an explicit exception if required; PR-CONF-01 and PR-REC-01 remain independent and open. No policy change, hub removal, page or navigation migration, runtime, release, RTD deployment or official PR is authorized by this entry.
 
 ## 1. Purpose and design authority
 
