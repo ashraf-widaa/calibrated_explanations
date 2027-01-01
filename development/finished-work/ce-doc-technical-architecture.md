@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1.5 — 1 January 2027 (future target-release comprehensive evidence refresh)  
+**Version/date:** 0.1.6 — 1 January 2027 (current stable and MLOSS-target alignment)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -189,4 +189,8 @@ References for future implementation review: [RTD versions](https://docs.readthe
 - Recheck Expert Hub and Decision Lab live workflows and capture current screenshots only when deployed product/backend version is verifiable and appropriate. CE Enterprise is a distinct companion product; report its own version and date, not the OSS release. If a browser deployment cannot be aligned to or verified against the target, keep an accurately dated and qualified capture or defer the screenshot, never fabricate or relabel. Review annotations, units, mode-specific semantics, alternative/guard/reject behavior and accessibility.
 - Validate links, anchors, strict Sphinx build, generated API references, tests, rendered visuals, output consistency, reviewer feedback and STD-004. Produce an evidence manifest of source/asset/version/run status and residual exceptions; do not promote failures or unverified outputs as current. Preserve historic release snapshots, beta URL and official PR review boundary.
 
-No public docs, figure/screenshot, CI, package version, deployment or RTD setting changes authorized by this decision. Latest GitHub stable observed v1.1.3 is not a target-version selection. Initial live Expert Hub About page exposed an installed library version check but did not yet provide a verified deployed version during inspection; no version claim or screenshot refresh is made. 
+No public docs, figure/screenshot, CI, package version, deployment or RTD setting changes authorized by this decision. Latest GitHub stable observed v1.1.3 is not a target-version selection. Initial live Expert Hub About page exposed an installed library version check but did not yet provide a verified deployed version during inspection; no version claim or screenshot refresh is made.
+
+### 9.5 Current stable baseline and MLOSS-target alignment (PR-REC-03 refinement)
+
+For current documentation reconciliation use released v1.1.3 as the current verified stable reference, not official main's 1.1.4-dev or existing beta's 1.1.2. Do not label outputs as 1.1.3 without a matching execution. The existing beta remains pinned until controlled migration. The MLOSS working target discussed previously is v1.2.0; no official GitHub release found at that tag as at 1 January 2027, and final target requires manuscript/maintainer confirmation. When the exact MLOSS release is ready, run the PR-REC-03 comprehensive refresh and compare manuscript version, package release, source commit, documentation version, examples, results, figures, external app provenance and API reference. If documentation must describe development functionality before release, explicitly label it as development and keep it separate from stable guarantees and verified outputs. No runtime, asset, CI, RTD or manuscript change in this amendment.
