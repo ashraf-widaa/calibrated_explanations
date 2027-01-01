@@ -508,3 +508,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.3 — Documentation inventory approved (1 January 2027)
 
 - Official snapshot `c0e336558687d81cee6e24237a1248c4fbaddb28`: 121 Markdown/RST/notebook files; beta snapshot `24a555dc54baa2fac6b088c2c4b74f44e3024159`: 157, including 35 identical, 86 modified and 36 beta-only paths; no official source paths missing. Both trees untruncated. User approved inventory baseline. Content-level dispositions pending. Hosting recommendation: existing fork and existing RTD project; separate implementation branch proposed, not authorized or created. No public pages or RTD settings changed.
+
+## Stage 3.3a — Independent RTD beta publication strategy approved
+
+- Update existing GitHub beta fork; create new RTD project before official PRs; preserve existing reviewer RTD preview. Include reviewer feedback traceability in integrated validation. Supersedes prior RTD reuse recommendation. IA §BK commit `0f1dc7de1c0e5e229d79358836a6b72809032ceb`. No RTD project created yet. Next: Stage 3.4 page mapping.
