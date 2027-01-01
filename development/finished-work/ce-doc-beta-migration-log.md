@@ -529,3 +529,12 @@ This register records beta design decisions requiring confirmation before a futu
 
 - User confirmed that the redesigned beta should be completed first; official integration and PRs happen later. The beta is the reference design, not a folder tree to copy wholesale. Future changes will be mapped onto the official structure and submitted as focused PRs with source mapping, reviewer traceability and validation evidence. IA §BN commit `14733cf624548ef8fe2d46f941197ab93f4f226a`.
 - Added control records: [official integration crosswalk](official-integration-crosswalk.md) (`a099614`), [official PR plan](official-pr-plan.md) (`7fb374e`), [reviewer feedback traceability](reviewer-feedback-traceability.md) (`08c47e8`), and [integration validation plan](official-integration-validation.md) (`a089ebb`). These are planning frameworks, not completed audits. No official repository or RTD project changed; no PR submitted.
+
+## Pillar entry points — implemented on redesigned beta branch
+
+- Added `docs/sections/library-lifecycle.md` as the curated Pillar 2 landing page, linking to existing canonical software, task, API, configuration and architecture documentation (commit `4189b93`).
+- Added `docs/sections/project-contribute.md` as the curated Pillar 4 landing page, linking to existing research, reproducibility, roadmap, contributor and governance content (commit `cecbcdaf`).
+- Updated homepage cards and hidden root toctree to route Pillars 2 and 4 to the new entry pages (commit `5717f0f`). Pillar 1 and Pillar 3 entry points remain `sections/understand-ce.md` and `sections/in-practice.md`.
+- Updated integration crosswalk with the implemented entry-point pattern (commit `be51a69`) and IA status/version (commit `6750e1c`).
+- Checked 79 MyST `{doc}` references across the four pillar entry pages: no missing local document targets detected by path-level check. This is not a Sphinx build or a full linkcheck. Sphinx build, external links, sidebar rendering, figure and notebook execution remain pending.
+- No official repository changes, PRs or RTD deployment were made.
