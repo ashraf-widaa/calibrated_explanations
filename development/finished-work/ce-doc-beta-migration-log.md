@@ -520,3 +520,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.4 — Homepage wording refinement approved (1 January 2027)
 
 - User approved four homepage card descriptions emphasizing what/why/how, software capabilities and component interaction, practical adoption, and project evolution/contribution. Exact wording in IA §BL, commit `a7ba8cc7c4c484061350c97aa220816f78b8b577`. Existing beta software landing page inspected. No public page changes; remaining Batch 1 mapping dispositions and implementation pending.
+
+## Stage 3.4 Batch 2 — Approved; initial implementation
+
+- Homepage four cards and root navigation updated in `2a36576`; Understanding CE landing in `cfd46e7`; How CE Works sequence in `b0e0bcf`. Source readback verified. Existing content retained, no deletions. Remaining deep consolidation, orphan/link audit, sidebar customization checks, example tests, Sphinx build and independent RTD deployment pending. No upstream changes.
