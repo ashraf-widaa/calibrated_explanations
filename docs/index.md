@@ -19,25 +19,25 @@ Start with the CE workflow and choose how to explore, learn or integrate CE.
 ## Learn Calibrated Explanations
 
 <nav class="ce-sections" aria-label="Documentation sections">
-  <a class="ce-section-card ce-s1" href="sections/understand-ce.html">
+  <a class="ce-section-card ce-s1" href="foundations/index.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">Understanding CE</span>
     <span class="ce-section-desc">What is CE, why is it needed, and how does it work? Explore its scientific foundations, methodology and guarantees.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
-  <a class="ce-section-card ce-s4" href="sections/library-lifecycle.html">
+  <a class="ce-section-card ce-s4" href="software/index.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE Library Lifecycle</span>
     <span class="ce-section-desc">What does the CE library provide, how is CE implemented, and how do its components interact? Explore capabilities, architecture, configuration and APIs.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
-  <a class="ce-section-card ce-s3" href="sections/in-practice.html">
+  <a class="ce-section-card ce-s3" href="practitioner/index.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE in Practice</span>
     <span class="ce-section-desc">How can you explore, learn, apply and integrate CE? Follow interactive examples, Python tutorials and practical guides.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
-  <a class="ce-section-card ce-s2" href="sections/project-contribute.html">
+  <a class="ce-section-card ce-s2" href="researcher/index.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">Project &amp; Contribute</span>
     <span class="ce-section-desc">How has CE evolved, where is it heading, and how can you contribute? Explore research, reproducibility and software development.</span>
@@ -84,10 +84,10 @@ Reference material and authoritative project resources.
 :maxdepth: 1
 
 Get started <get-started/index>
-Understanding CE <sections/understand-ce>
-CE Library Lifecycle <sections/library-lifecycle>
-CE in Practice <sections/in-practice>
-Project & Contribute <sections/project-contribute>
+Understanding CE <foundations/index>
+CE Library Lifecycle <software/index>
+CE in Practice <practitioner/index>
+Project & Contribute <researcher/index>
 ```
 
 ```{toctree}
