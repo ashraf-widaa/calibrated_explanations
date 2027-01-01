@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.58 — 1 January 2027 (Homepage reader expectations approved)
+**Version/date:** 0.3.59 — 1 January 2027 (Batch 2 approved; initial implementation)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -808,6 +808,10 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 | Project & Contribute | How has CE evolved, where is it heading, and how can you contribute? Explore research, reproducibility and software development. |
 
 Pillar 2 wording draws on existing beta `docs/software/index.md` and retains five approved areas: Library Overview & Capabilities; Functional Implementation; Software Architecture; Configuration & Extensibility; API Reference. Practical integration primarily belongs to Pillar 3. This is a wording refinement, not a structural change. Implementation pending. Active branch: `docs/redesigned-beta`.
+
+## BM. User approval — Batch 2 Understanding CE migration
+
+Approved 1 January 2027: consolidate CE: What & Why (motivation, contributions, scope, comparison) and How CE Works (theoretical foundations, methodology, calibration, factual/alternative explanations, advanced methods, statistical properties). Preserve canonical semantics, author-review qualifications and scientific sources. Redistribute technical concepts to Pillar 2, practical guides to Pillar 3 and research evidence to Pillar 4. Consolidate overlapping terminology in glossary; retire redundant navigation only after link checks and backup official-origin unused files. Initial implementation on docs/redesigned-beta: homepage `2a36576`, Understanding CE `cfd46e7`, How CE Works `b0e0bcf`. Detailed content consolidation, physical retirement, sidebar reconciliation, tests and RTD build pending.
 
 ## 1. Purpose and design authority
 
