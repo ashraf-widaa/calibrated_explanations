@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.54 — 1 January 2027 (Contribute to CE approved)
+**Version/date:** 0.3.55 — 1 January 2027 (Contribute to CE approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -783,6 +783,10 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 ## BH. User approval — Contribute to CE and official source reconciliation
 
 **Decision (1 January 2027):** Four cards approved: Contributing Guidelines; Extending CE; Governance & Support; Community & Research Contributions. Preserve official upstream authority, contributor versus maintainer documentation boundary, canonical contracts, and non-duplication across pillars. Official CONTRIBUTING.md, contributor/index.md, extending/guides/index.md, extending/advanced.md, governance/index.md, development/README.md, notebook_policy.md, agent_skills.md, performance_harness.md, governance/pr_guide.md and test_policy.md inspected. Preserve official make quick, local-checks-task, local-checks-pr, local-checks-full, local-checks-release distinctions; PR template authoritative. Notebook policy belongs to contributor guidance; tutorials in Pillar 3. Generated agent skill catalogue must not be manually edited. Documentation test policy requires corresponding executable example tests; review on moves. Proposed refinement for review: canonical Performance Harness under Contributing Guidelines/testing and verification rather than Extending CE, with contextual link. Retain approved four-card structure; exact physical mapping and beta reconciliation pending. No public page changes authorized. Pillar 4 section-level design approved; next gate whole-IA review and implementation planning.
+
+## BI. User approval — Homepage Project Resources entry points
+
+**Decision (1 January 2027):** Retain Project Resources as compact reference shortcuts, not a fifth pillar. Four cards: API Reference, Glossary, GitHub Repository (official Moffran upstream), Citing CE (canonical citation page in Pillar 4). Lightweight links: Releases, Changelog, BSD 3-Clause License. Commercial Services separate. Homepage and sidebar hierarchy aligned; no duplicate substantive pages. Existing Project and Contribute shortcuts consolidated into Pillar 4; Plugins into Pillars 2/4 by purpose; Replication Workflow into Pillar 4 section 2; Upgrade Guides into Pillar 3 Operate and Maintain CE; Migration Guides into relevant user/contributor workflow; Tasks and Capabilities into Pillar 2. Existing beta docs/index.md inspected. Preserve existing visual layout, Get started and four pillars. Implementation pending, including Sphinx navigation handling for external and canonical shortcut links. Next gate: integrated architecture review and page-level migration mapping.
 
 ## 1. Purpose and design authority
 
