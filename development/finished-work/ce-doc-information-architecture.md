@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.51 — 1 January 2027 (official terminology preference)
+**Version/date:** 0.3.52 — 1 January 2027 (Research & Reproducibility approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -767,6 +767,12 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 ## BE. User direction — official CE terminology preference
 
 **Decision (1 January 2027):** Across all pillars, prefer established official CE documentation terminology wherever possible, including page labels, scientific concepts, capabilities and software interfaces. Improve navigation and readability without unnecessary renaming. Where a new label improves information architecture, retain canonical technical terminology within content and explain the mapping; do not silently change approved labels or reproduce inaccurate/outdated claims. Resolve terminology against the target-version documentation, public API and canonical semantics. Record material terminology conflicts for review. Applies to subsequent design and implementation; no public changes authorized.
+
+## BF. User approval — Research & Reproducibility and cross-pillar non-duplication
+
+**Decision (1 January 2027):** User approved Section 2 three cards: Theory & Literature; Replication Workflow; Citing Calibrated Explanations, with explicit instruction to avoid repetition in other pillars. One canonical location per substantive topic; use brief contextual introductions and targeted links, not repeated explanations. Pillar 1 owns theory/semantics/guarantees, Pillar 2 implementation/API, Pillar 3 tutorials/adoption, Pillar 4 history, research evidence, replication, citations and future directions. Within Pillar 4 avoid repeating historical narrative or bibliography across cards.
+
+**Source mapping:** Official and beta researcher/index.md, researcher/advanced/index.md, researcher/replication/index.md and citing.md inspected. Repurpose researcher landing, retain and reorganize theory_and_literature.md by contribution, retain replication workflow and canonical citing.md. Consolidate advanced index; review difficulty_normalized_reject.md for theory versus open questions; future_work.md belongs in Section 3. Studies repository (kristinebergs/calibrated-explanations-studies) authoritative for historical versions, environments, datasets, commands and results. Do not upgrade historical replication experiments automatically or equate code availability with successful reproduction. Distinguish published research from supported runtime capabilities. Study availability based on official citing.md, not experiment execution. Exact physical dispositions and implementation pending. Next gate: Current State & Future Directions.
 
 ## 1. Purpose and design authority
 
