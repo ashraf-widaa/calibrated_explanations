@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
-**Status:** Four-pillar architecture and homepage wording approved. Redesigned beta implementation in progress on `docs/redesigned-beta`; official integration and PRs deferred until beta validation.  
-**Version/date:** 0.3.61 — 1 January 2027 (Pillar entry points implemented)
+**Status:** Four-pillar reader architecture approved. Beta now uses the existing official-aligned canonical directories (`foundations/`, `software/`, `practitioner/`, `researcher/`, `contributor/`); `sections/` is redirect-only for beta URL compatibility. Official integration and PRs remain deferred until beta validation.
+**Version/date:** 0.3.62 — 1 January 2027 (Canonical directory correction and reviewer traceability)
 **Scope:** Redesigned beta branch `docs/redesigned-beta`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -816,6 +816,10 @@ Approved 1 January 2027: consolidate CE: What & Why (motivation, contributions, 
 ## BN. User decision — Complete redesigned beta first; defer official integration
 
 **Decision (1 January 2027):** Complete the redesigned beta on `docs/redesigned-beta` before official integration or PR work. The beta is the reference design for the four-pillar reader experience and improved content. At the later integration stage, map each improvement onto the current official CE documentation structure; do not copy the beta folder tree wholesale or assume physical moves are required. Preserve official Sphinx/API infrastructure and canonical pages where useful. Integrate progressively through focused PRs: navigation/entry points, scientific content, software documentation, practical guides, project/contributor content, and cleanup. Each PR must have source mapping, reviewer traceability and validation evidence. The official integration crosswalk, PR plan, reviewer-feedback register and validation checklist are maintained in `development/finished-work/`. No official PRs or upstream changes are part of the current beta implementation.
+
+## BO. User decision — Pillars mapped into official canonical directory structure
+
+**Decision (1 January 2027):** The four pillars are reader-facing entry points, not a requirement for four new physical folders. Complete the beta using the existing official CE documentation directories and canonical pages: Understanding CE → `foundations/`; CE Library Lifecycle → `software/` with `tasks/`, `api/` and relevant `foundations/`; CE in Practice → `practitioner/` with `get-started/` and `tutorials/`; Project & Contribute → `researcher/` with `contributor/` and governance references. Consolidate overlapping content into canonical pages, cross-link rather than duplicate, and preserve useful official URLs/anchors. Keep the beta's former `sections/` URLs as orphaned redirects only; do not make `sections/` a permanent content architecture. Update the integration crosswalk and PR plan incrementally as changes are made. Reviewer 1 (Ghulam) and Reviewer 3 (Sonal Jacob) findings remain acceptance criteria and must be traced to canonical pages and evidence; do not claim target-release verification without execution. Official PRs and integration happen only after the redesigned beta is completed and validated.
 
 ## 1. Purpose and design authority
 
