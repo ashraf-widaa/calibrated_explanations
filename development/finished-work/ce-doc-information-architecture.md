@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.50 — 1 January 2027 (CE Project Evolution approved)
+**Version/date:** 0.3.51 — 1 January 2027 (official terminology preference)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -763,6 +763,10 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 **Decision (1 January 2027):** User approved Section 1 two-card layout (Scientific Evolution; Software Evolution) and requested official source cross-check. Scientific card covers research origins, initial contributions, methodological evolution and publication-supported milestones; software card covers origins, library development, significant releases and engineering evolution. Connect the journeys without duplicating Pillars 1–3, full publications/replication (Section 2), current status/roadmap (Section 3), or contribution guidance (Section 4).
 
 **Source evidence:** Official main c0e3365 and beta b711c4a recursive trees; official researcher/index.md, researcher/advanced/theory_and_literature.md, appendices/changelog_links.md, README.md, CHANGELOG.md, CITATION.cff, docs/ROADMAP.md; beta sections/project-evolution.md inspected. Existing beta two cards link to theory/literature and changelog references; enhance and consolidate these sources rather than duplicate. Selected scientific milestones per official literature: 2023 foundations, 2024 binary/multiclass/conditional/ensured research, 2025 regression; verify original papers, chronology and publication status before implementation. Full bibliography/citations/funding and replication resources canonical in Section 2. Software milestones sourced from release history/changelog; v1.1.3 dated 2026-12-12 recorded in official changelog and citation metadata. Do not copy entire changelog or treat unreleased work as released. PR-REC-03 target refresh remains open. Exact physical dispositions, archival, historical fact checks and implementation remain pending. Next gate: Research & Reproducibility.
+
+## BE. User direction — official CE terminology preference
+
+**Decision (1 January 2027):** Across all pillars, prefer established official CE documentation terminology wherever possible, including page labels, scientific concepts, capabilities and software interfaces. Improve navigation and readability without unnecessary renaming. Where a new label improves information architecture, retain canonical technical terminology within content and explain the mapping; do not silently change approved labels or reproduce inaccurate/outdated claims. Resolve terminology against the target-version documentation, public API and canonical semantics. Record material terminology conflicts for review. Applies to subsequent design and implementation; no public changes authorized.
 
 ## 1. Purpose and design authority
 
