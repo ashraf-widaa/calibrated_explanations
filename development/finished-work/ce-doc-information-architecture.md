@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.57 — 1 January 2027 (Beta publication strategy approved)
+**Version/date:** 0.3.58 — 1 January 2027 (Homepage reader expectations approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -795,6 +795,19 @@ Reuse existing examples/use_cases scripts for financial risk (probabilistic regr
 ## BK. User approval — Inventory baseline and beta publication strategy
 
 **Decision (1 January 2027):** Inventory approved (official 121, beta 157 source files; 35 identical, 86 modified, 36 beta-only; no official source paths missing). Update existing GitHub beta fork, create a NEW independent RTD project for redesigned beta, preserve existing ce-doc-beta reviewer preview, validate integrated documentation and reviewer feedback before later reviewed PRs to official upstream. Supersedes earlier recommendation to reuse existing RTD project. New RTD slug, implementation branch and credentials/access remain to be confirmed at deployment gate. No official PR or deployment authorized at this design stage. Next: page-level migration mapping.
+
+## BL. User approval — Homepage reader expectations
+
+**Decision (1 January 2027):** Approved final homepage card wording, preserving the four-pillar architecture and existing beta visual layout.
+
+| Card title | Description |
+|---|---|
+| Understanding CE | What is CE, why is it needed, and how does it work? Explore its scientific foundations, methodology and guarantees. |
+| CE Library Lifecycle | What does the CE library provide, how is CE implemented, and how do its components interact? Explore capabilities, architecture, configuration and APIs. |
+| CE in Practice | How can you explore, learn, apply and integrate CE? Follow interactive examples, Python tutorials and practical guides. |
+| Project & Contribute | How has CE evolved, where is it heading, and how can you contribute? Explore research, reproducibility and software development. |
+
+Pillar 2 wording draws on existing beta `docs/software/index.md` and retains five approved areas: Library Overview & Capabilities; Functional Implementation; Software Architecture; Configuration & Extensibility; API Reference. Practical integration primarily belongs to Pillar 3. This is a wording refinement, not a structural change. Implementation pending. Active branch: `docs/redesigned-beta`.
 
 ## 1. Purpose and design authority
 
