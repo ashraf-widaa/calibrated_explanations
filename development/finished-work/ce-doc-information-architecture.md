@@ -928,3 +928,7 @@ Orientation landing pages are navigation devices, not a fifth Diátaxis content 
 | IA-08 | CE scope | Separate commercial services and companion limitations, no unverified applicability/deployment/causal claims | Homepage separation and lab qualifications observed; author confirmation pending. |
 
 For a changed page record audience, pillar, primary content type, tier, canonical owner, local links, reviewer issue/disposition, verification and status. Review all seven STD-004 criteria independently before any PR. Record exceptions and evidence in the migration log; no official compliance or maintainer approval is implied.
+
+### Calibration layout refinement — 2027-01-01
+
+User approved refinement of Calibration (AE/AF/AG): five continuous sections: (1) purpose/prerequisites and scientific link; (2) core public call, implementation flow and resulting wrapper/runtime state; (3) calibration mechanisms by underlying task and prediction mode; (4) optional conditional and difficulty capabilities; (5) advanced OOB, recalibration and state management. Link detailed persistence to Output Handling and Integration. No separate interactive calibration explorer; canonical explorer on Pillar 2 landing. Prediction and Explanation independently accessible after calibration. No navigation change; conceptual diagrams and target-release verification pending.
