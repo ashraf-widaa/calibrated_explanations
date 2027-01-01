@@ -134,7 +134,11 @@ The suite had 56 failures on the baseline. It now has 104 in 499 tests: 55 of th
 
 ## Public preview
 
-Not published yet. `https://ce-redesigned-beta.readthedocs.io/en/docs-approved-architecture-beta/` returned "404 Documentation version not found" on 1 January 2027, because the version has to be activated by a signed-in project owner. Activating it adds a version and leaves `latest` unchanged.
+Published on 1 January 2027 in the existing Read the Docs project `ce-redesigned-beta`, as the separate version `docs-approved-architecture-beta`. The `latest` version still builds from `docs/redesigned-beta`.
+
+- URL: <https://ce-redesigned-beta.readthedocs.io/en/docs-approved-architecture-beta/>
+- First build: #37129846, succeeded in 1 min 29 s from commit `459e817f`.
+- Checked live: homepage, *How CE Works* including formulas, the lifecycle explorer page, and the architecture page with its diagrams.
 
 ## Not done
 
