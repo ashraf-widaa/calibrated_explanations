@@ -455,3 +455,8 @@ This register records beta design decisions requiring confirmation before a futu
 
 - **Decision:** User requested a separate PR later (not now) proposing removal of agreed unused official-origin pages backed up in beta. Status **OPEN — future official maintainer review**. Individual dispositions, consolidation evidence, original and current upstream paths, canonical replacements, compatibility/standards and strict build checks required. Do not automatically merge beta backup folder upstream or delete existing material merely because archived. No PR submitted, no pages moved/deleted.
 - **Saved design:** [IA v0.3.45, §AY](ce-doc-information-architecture.md#ay-future-pr-recommendation--retire-unused-official-documentation-pages-pr-rec-04), [TA v0.1.8, §10.1](ce-doc-technical-architecture.md#101-future-pr-recommendation-pr-rec-04--reviewed-upstream-retirement-of-archived-official-pages). Other PR recommendations remain open.
+
+## Stage 2.7.2 — Python tutorial consolidation checkpoint and PR-REC-04 confirmation (1 January 2027)
+
+- **Decision:** User explicitly confirmed future PR-REC-04 and requested continuation. Record user-directed merger of first workflow with mode tutorials as working high-level Section 2 design (installation/setup, four mode tutorials with notebook-style execution, optional capability links); primary example mapping and individual source disposition remain proposed rather than deletion approval. No public page changes, assets, runtime, RTD deployment or official PR.
+- **Saved design:** [IA v0.3.46, §AZ](ce-doc-information-architecture.md#az-pillar-3-python-tutorial-consolidation-checkpoint-and-pr-rec-04-approval). Next: Integrate CE into Your Workflow.
