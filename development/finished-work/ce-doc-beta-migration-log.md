@@ -492,3 +492,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 2.8.3 — Current State & Future Directions approved (1 January 2027)
 
 - **Decision:** Current State, Research Directions and Roadmap approved. Preserve distinction between research and release commitments; avoid cross-pillar duplication and parallel roadmap. Official/beta source cross-check and proposed consolidation recorded in [IA §BG](ce-doc-information-architecture.md#bg-user-approval--current-state--future-directions), commit `2e03521f56e13db87e86eabadf071897835d1026`. No public pages, runtime, RTD deployment or official PR changed. Next gate: Contribute to CE.
+
+## Stage 2.8.4 — Contribute to CE approved (1 January 2027)
+
+- **Decision:** Four cards approved; official contributor and governance sources cross-checked. Preserve generated catalogue, canonical policies, verification levels and documentation tests. Performance Harness relocation is proposed refinement, not separately approved. [IA §BH](ce-doc-information-architecture.md#bh-user-approval--contribute-to-ce-and-official-source-reconciliation), commit `920c359f22fcb035338b06d62c9e0003acb2cde1`. Pillar 4 section-level design complete. No public pages, runtime, RTD deployment or official PR changed. Next gate: whole-IA review and implementation planning.
