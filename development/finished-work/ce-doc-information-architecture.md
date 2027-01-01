@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.30 — 31 December 2026 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
+**Version/date:** 0.3.31 — 1 January 2027 (Stage 2.1 review amendment; Stage 1 v0.2 approved with narrow homepage exception; prior design retained)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -590,6 +590,23 @@ Each suitable example has a short question/objective, setup and inputs, code cel
 **Existing evidence and technical adoption:** Official and beta trees already contain `notebooks/` (quickstarts, core classification/regression, advanced conditional/reject/narrative and developer plugins/internals, paper-based examples), `docs/contributor/notebook_policy.md`, `scripts/docs/run_notebooks.py`, and `nbsphinx` configuration. Official ADR-012 governs example build/release gates; ADR-010 governs extras. Both conf files disable nbsphinx execution on RTD and linkcheck; build-time rendering is distinct from live interactive execution. Beta additionally has `scripts/docs/build_quickstart_walkthrough.py`, which executes canonical cells with nbclient and generates the walkthrough, code-free companion, images and downloadable notebook. Reuse/adapt this verified source pattern after auditing version and generation provenance. See companion technical architecture §9. Preserve notebook contribution policy, seeded headless runs, light data, optional dependencies, explicit skip/failure reporting. No provider, hosting, dependencies, runtime, public page or official policy changes authorized by this design approval.
 
 **Next review:** Output Handling and Integration Interfaces, with the notebook-style pattern applied. 
+
+## AK. User approval — targeted placement of notebook-style examples and scientific illustrations
+
+**Decision (1 January 2027):** Refine AJ: executable examples are available across pillars where useful, not a uniform page format. Adopt the following distribution as the controlling presentation decision.
+
+| Route | Primary presentation | Executable examples |
+|---|---|---|
+| Homepage | Concise introduction and navigation | None |
+| Get Started | Conceptual orientation, static workflow and simple illustrations; three approved exploration routes to Pillar 3 | No embedded notebook cells; link to practical experiences |
+| Pillar 1 — Scientific Foundations | Academic explanation, mathematical formulation, static/interactive scientific illustrations | Selective optional experiments when they add conceptual value; link to Pillar 2 for software calls and Pillar 4 for research reproduction |
+| Pillar 2 — CE Library Capabilities & Architecture | Progressive software explanation and short capability-oriented executable cells with genuine outputs | Strongly recommended for suitable capabilities; do not force code into orientation or reference pages |
+| Pillar 3 — Using & Integrating CE | Complete guided tutorials, executable notebooks and interactive labs | Primary execution-oriented route |
+| Pillar 4 — CE Evolution & Contribution | Evolution, current state, contribution routes | Selective reproducible research, tests and software extension examples |
+
+Scientific illustrations must be distinguished from actual CE execution and proof: synthetic examples are labelled, formal assumptions and guarantees remain in scientific text, and software cells remain version-matched and verified. Preserve AJ canonical source, dependency, execution, fallback and migration requirements and all existing navigation decisions. No embedded notebook cells in Get Started; no new audience routes. The optional live execution provider remains undecided. No implementation or release upgrade approved here.
+
+**Next review:** Pillar 2 — Output Handling and Integration Interfaces.
 
 ## 1. Purpose and design authority
 

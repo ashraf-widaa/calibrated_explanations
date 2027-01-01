@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1.1 — 31 December 2026 (notebook delivery amendment)  
+**Version/date:** 0.1.2 — 1 January 2027 (targeted example placement amendment)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -158,3 +158,8 @@ Proposed pipeline: canonical notebook/cells + explicit dependency and CE version
 Official `docs/contributor/notebook_policy.md` governs `notebooks/`: headless execution, fixed seeds, light data loading (≤5 s), [notebooks,viz] extras, default 30 s/cell and 300 s/notebook driver ceilings; ADR-012 separately specifies example runtime and advisory mainline vs blocking release gates. Respect both, do not redefine them. Reuse `scripts/docs/run_notebooks.py` structured status/skip report, with separate validation for generated snippets outside its scope; do not count skipped notebooks as passes. RTD and linkcheck disable nbsphinx execution in both checked conf.py files; do not infer real-time execution from rendered cells. Beta walkthrough generator uses nbclient and generates paired page and notebook from executed cells; validate its versions and outputs before reuse.
 
 Version-matched execution: verified GitHub latest official release v1.1.3, official main 1.1.4-dev, beta pyproject 1.1.2 as at 31 December 2026. Preserve historical version builds and pin released dependency/environment per docs release; development content identifies commit and version. Latest-stable route updates only after version alignment, regression/CI execution and published-output verification; separate upgrade review required. No package upgrade, RTD deployment or provider implementation in this amendment. TA-07 remains open; extend its evidence with per-example source/version, run status, generated artifact hashes or equivalent traceability, and rendered fallback/execution check.
+
+
+### 9.1 Approved placement refinement (IA §AK)
+
+Apply the shared execution pipeline only where the approved page purpose warrants it: no notebook cells on Home/Get Started; optional scientific experiments and interactive illustrations in Pillar 1; short capability cells in Pillar 2; complete notebooks/labs in Pillar 3; selective research reproduction, tests and extension examples in Pillar 4. Distinguish browser illustrations, verified precomputed outputs and actual live execution. Do not duplicate underlying notebook sources or introduce a new navigation group. No provider, dependency, runtime or deployment changes; implementation and validation still pending.
