@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.48 — 1 January 2027 (Pillar 3 practical cases approved)
+**Version/date:** 0.3.49 — 1 January 2027 (Pillar 4 entry structure approved)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -753,6 +753,10 @@ Merged card: assess model/data/task/input compatibility; prepare data roles and 
 Adoption guide objectives: interpret and communicate results; evaluate CE on own data; handle heterogeneous populations (Mondrian); explore and filter alternatives (ensured/ranking); make uncertainty-aware decisions (application policies and built-in rejection distinguished); support transparency and governance. Use problem → CE contribution → eligible capabilities → notebook-style implementation → interpretation/evaluation → limitations and contextual links. Consolidate official/beta interpret_explanations.md, evaluate_ce.md (useful beta addition), conditional_calibration.md and mondrian-calibration.md, ensured-explanations.md and decision-policies.md; retain reject-policy technical contracts in Pillar 2. Regulatory playbook consolidation remains subject to author/legal review; no compliance claims.
 
 Reuse existing examples/use_cases scripts for financial risk (probabilistic regression), fraud (binary), healthcare benchmark (binary), manufacturing quality (interval regression), Iris (multiclass; shared with mode tutorial). Distinguish synthetic/benchmark examples from validated deployments; minimal_quickstart.py belongs in Section 2. Preserve reviewer scientific qualifications, no causal intervention or guaranteed decision claims. Exact file mapping, source retirement/archive, API reconciliation and execution remain pending under DR-13b/AW/AX/PR-REC-03. No public page changes, assets, runtime, RTD deployment or official PR. Next gate: Pillar 4 Project & Contribute entry structure.
+
+## BC. User approval — Pillar 4 entry structure
+
+**Decision (1 January 2027):** User approved four sections for Project & Contribute: CE Project Evolution; Research & Reproducibility; Current State & Future Directions; Contribute to CE. Distinguish historical scientific/software milestones, published research and reproducibility resources, current status and prospective directions, and contribution pathways. Detailed layouts and official/beta source consolidation remain in review. Researcher and Contributor Hub consolidation remains future recommendation PR-REC-02 for upstream review. No implementation, release or roadmap commitments implied. Next gate: CE Project Evolution.
 
 ## 1. Purpose and design authority
 
