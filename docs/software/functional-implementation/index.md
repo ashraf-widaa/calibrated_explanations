@@ -8,15 +8,6 @@ Six stages describe how CE produces a result. Each page explains what the stage 
 ```{ce-stages}
 ```
 
-```{ce-flow}
-:caption: The lifecycle as software state. Prediction and explanation both start from the calibrated runtime, and neither requires the other.
-model: 1 · Prepare | a fitted model inside the wrapper
-core: 2 · Calibrate | the wrapper gains a calibrated runtime
-core: 3 · Predict | calibrated output and uncertainty || core: 4 · Explain | factual or alternative rules
-support: 5 · Inspect | read, refine and present
-output: 6 · Hand over | arrays, JSON or saved state
-```
-
 | Stage | It answers | You end with |
 |---|---|---|
 | {doc}`1 · Model and Data Preparation <model-and-data-preparation>` | Is my model usable, and is my data divided correctly? | A wrapper around a fitted model |

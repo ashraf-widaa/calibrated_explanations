@@ -1,0 +1,24 @@
+{#- One top bar for every page and screen size. Sections come from the sidebar tree. -#}
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+<header class="ce-bar">
+  <div class="ce-bar-in">
+    <button class="ce-bar-btn ce-bar-menu" type="button" aria-controls="ce-drawer" aria-expanded="false" aria-label="Open the menu"><span class="ce-i ce-i-menu" aria-hidden="true"></span></button>
+    <label class="ce-bar-btn ce-bar-menu-nojs" for="__navigation" aria-label="Menu"><span class="ce-i ce-i-menu" aria-hidden="true"></span></label>
+    <a class="ce-bar-brand" href="{{ pathto(root_doc) }}"><span class="ce-bar-mark" aria-hidden="true">CE</span><span class="ce-bar-name">Calibrated Explanations</span> <span class="ce-bar-ver">v{{ release }}</span></a>
+    <nav class="ce-bar-tabs" aria-label="Main sections">
+      {%- for s in ce_sections or [] %}
+      <a href="{{ s.url }}"{% if s.current %} aria-current="true"{% endif %}>{{ s.title }}</a>
+      {%- endfor %}
+    </nav>
+    <form class="ce-bar-search" action="{{ pathto('search') }}" method="get" role="search">
+      <input name="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+    </form>
+    <a class="ce-bar-btn ce-bar-find" href="{{ pathto('search') }}" aria-label="Search"><span class="ce-i ce-i-find" aria-hidden="true"></span></a>
+    <button class="ce-bar-btn theme-toggle" type="button" aria-label="Toggle light, dark or automatic colour theme">
+      <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+      <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+      <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+      <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+    </button>
+  </div>
+</header>

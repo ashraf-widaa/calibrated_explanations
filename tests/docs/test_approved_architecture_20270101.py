@@ -198,23 +198,18 @@ def test_workflow_figures_have_one_home() -> None:
         ] == expected
 
 
-@pytest.mark.parametrize("name", ["ce_capabilities", "ce_components"])
-def test_explorer_inventory_is_consistent(name) -> None:
-    data = json.loads((DOCS / "_data" / f"{name}.json").read_text(encoding="utf-8"))
-    groups = {g["id"] for g in data["groups"]}
-    categories = {c["id"] for c in data["categories"]}
-    options = {o["id"] for s in data["selectors"] for o in s["options"]}
-    ids = [item["id"] for item in data["items"]]
-    assert len(ids) == len(set(ids))
-    for item in data["items"]:
-        assert item["group"] in groups
-        assert item["category"] in categories
-        assert item["purpose"] and item["links"]
-        for rule in item.get("when", []):
-            assert set(rule.split("|")) <= options
-        for value in item.values():
-            if isinstance(value, dict):
-                assert set(value) == {"binary", "multiclass", "interval", "probabilistic"}
+def test_library_pages_use_static_figures_only() -> None:
+    for page in DOCS.rglob("*.md"):
+        assert "ce-explorer" not in page.read_text(encoding="utf-8")
+    assert "{ce-flow}" in read("software/index.md")
+    assert not (DOCS / "_static/ce-explorer.js").exists()
+
+
+def test_page_frame_has_one_top_bar_and_no_right_column() -> None:
+    page = read("_templates/page.html")
+    assert 'include "ce-bar.html"' in page
+    assert "{% block right_sidebar %}{% endblock %}" in page
+    assert 'aria-label="Main sections"' in read("_templates/ce-bar.html")
 
 
 def test_archived_pages_are_never_built() -> None:

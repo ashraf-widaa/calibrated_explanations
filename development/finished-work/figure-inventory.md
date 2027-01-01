@@ -7,9 +7,9 @@ Status on 1 January 2027, branch `docs/approved-architecture-beta`. Each figure 
 | Introductory workflow | `ce-adds-to-workflow` (wide, narrow) | Get started | Conceptual SVG, edited by hand | Refined: independent test data and both preparation routes added, output numbering removed, text overlap fixed |
 | Scientific concepts | `ce-in-ml-workflow` (wide, narrow) | How CE Works; The CE workflow | Conceptual SVG | Retained. Shown on both pages: as the overview and as the basis of the detailed walkthrough. |
 | Scientific concepts | `ce-output-types` | Calibrated interval semantics | SVG with recorded CE output | Retained; linked from How CE Works |
-| Capabilities | Lifecycle explorer | CE Library Lifecycle | Generated from `docs/_data/ce_capabilities.json` | New |
+| Capabilities | Lifecycle figure with stage and mode tables | CE Library Lifecycle | `ce-flow` directive and tables, no interaction | Replaces the interactive explorer |
 | Capabilities | `ce-capability-map` (wide, narrow) | Tasks, modes and capabilities | SVG from `scripts/docs/build_capability_map.py` | Retained; candidate for retirement now that the explorer exists |
-| Software architecture | Component explorer | Software Architecture | Generated from `docs/_data/ce_components.json` | New |
+| Software architecture | Component-by-operation table | Software Architecture | Markdown table | Replaces the interactive explorer |
 | Software architecture | Seven Mermaid views | Software Architecture | Inline source | Six retained; calibration initialization added |
 | Functional implementation | Seven flow figures | Functional Implementation pages | Inline `ce-flow` source | New |
 | Prediction and explanation outputs | `ce-reading-an-output` | Why Calibrated Explanations | SVG with recorded CE output | Retained; move to the interpretation guide proposed |

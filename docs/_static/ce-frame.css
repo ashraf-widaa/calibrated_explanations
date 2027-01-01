@@ -1,0 +1,107 @@
+/* Page frame for every page.
+   Top bar: main sections, search, theme. Left: pages of the current section only.
+   No right column: "On this page" is a menu that stays under the top bar.
+   Below 63em the sections and pages move into one menu drawer. */
+:root { --fr-bar: 3.5rem; --fr-otp: 2.6rem; --fr-side: 16rem; }
+html { scroll-padding-top: calc(var(--fr-bar) + var(--fr-otp)); }
+.mobile-header, .toc-drawer, .toc-overlay, .content-icon-container, #calibrated-explanations-ce .ce-topbar { display: none !important; }
+.ce-bar ~ .skip-to-content { display: none; }
+
+/* Furo gives body a fixed 100% height, which would end the sticky area after one screen. */
+body { height: auto; min-height: 100%; }
+.back-to-top { display: none !important; } /* the top bar is always in view */
+article :is(h1, h2, h3, h4):target, article section:target > :is(h1, h2, h3, h4), article span:target ~ :is(h1, h2, h3, h4) { background: none !important; }
+
+body .content { box-sizing: border-box; overflow: visible; }
+article :is(h1, h2, h3, h4, dt), .ce-crumbs li { overflow-wrap: anywhere; }
+ /* Furo's small-screen overflow would stop "On this page" from staying in view */
+article :target, article section, article :is(h1, h2, h3, h4) { scroll-margin-top: 0 !important; }
+
+/* Top bar */
+.ce-bar { background: var(--color-background-primary); border-bottom: 1px solid var(--cl-line); position: sticky; top: 0; z-index: 30; }
+.ce-bar.scrolled { box-shadow: none; }
+.ce-bar-in { align-items: center; box-sizing: border-box; display: flex; gap: 0.5rem; height: var(--fr-bar); margin: 0 auto; max-width: 80rem; padding: 0 1rem; }
+.ce-bar a { text-decoration: none; }
+.ce-bar-brand, .ce-bar-brand:visited { align-items: center; color: var(--cl-text); display: flex; flex: none; font-size: 0.95rem; font-weight: 650; gap: 0.55rem; }
+.ce-bar-mark { align-items: center; background: #6d28d9; border-radius: 7px; color: #fff; display: inline-flex; font-size: 0.78rem; font-weight: 700; height: 1.9rem; justify-content: center; width: 1.9rem; }
+.ce-bar-ver { color: var(--cl-muted); font-size: 0.75rem; font-weight: 400; }
+.ce-bar-tabs { align-self: stretch; display: none; flex: 1 1 auto; justify-content: center; }
+.ce-bar-tabs a, .ce-bar-tabs a:visited { align-items: center; border-bottom: 2px solid transparent; border-top: 2px solid transparent; color: var(--cl-muted); display: flex; font-size: 0.875rem; padding: 0 0.7rem; white-space: nowrap; }
+.ce-bar-tabs a:hover { color: var(--cl-text); }
+.ce-bar-tabs a[aria-current] { border-bottom-color: var(--cl-accent); color: var(--cl-accent); font-weight: 600; }
+.ce-bar-search { display: none; flex: 0 1 12rem; min-width: 7rem; }
+.ce-bar-search input { background: var(--cl-soft); border: 1px solid var(--cl-line); border-radius: 8px; box-sizing: border-box; color: var(--cl-text); font: inherit; font-size: 0.85rem; height: 2.1rem; padding: 0 0.7rem; width: 100%; }
+.ce-bar-btn { align-items: center; background: none; border: 0; border-radius: 8px; color: var(--cl-text); cursor: pointer; display: inline-flex; flex: none; height: 2.75rem; justify-content: center; padding: 0; width: 2.75rem; }
+.ce-bar-btn:hover { background: var(--cl-soft); }
+.ce-bar-btn svg { height: 1.25rem; width: 1.25rem; }
+.ce-bar-find { margin-left: auto; }
+.ce-bar-menu-nojs, .no-js button.ce-bar-menu { display: none; } .no-js .ce-bar-menu-nojs { display: inline-flex; }
+.ce-i { background: currentColor; height: 1.35rem; width: 1.35rem; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ce-i-find { --m: var(--ce-i-search); }
+.ce-i-menu { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E"); }
+.ce-bar :is(a, button, input):focus-visible, .ce-otp :is(a, summary):focus-visible, .sidebar-tree a:focus-visible { outline: 3px solid var(--cl-blue); outline-offset: -2px; }
+
+/* On this page */
+.ce-otp, .ce-otp.ce-otp { background: var(--color-background-primary); border: 0; border-bottom: 1px solid var(--cl-line); border-radius: 0; box-shadow: none; margin: 0 0 1.4rem; padding: 0; position: sticky; top: var(--fr-bar); z-index: 15; }
+.ce-otp > summary { align-items: center; background: none; color: var(--cl-muted); cursor: pointer; display: flex; font-size: 0.84rem; font-weight: 400; gap: 0.6rem; list-style: none; margin: 0; min-height: var(--fr-otp); padding: 0; }
+.ce-otp > summary::-webkit-details-marker, .ce-otp > summary::before { content: none; display: none; }
+.ce-otp > summary::after { background: currentColor; content: ""; flex: none; height: 0.9rem; margin-left: auto; transform: rotate(90deg); width: 0.9rem; -webkit-mask: var(--ce-i-chevron) center / contain no-repeat; mask: var(--ce-i-chevron) center / contain no-repeat; }
+.ce-otp[open] > summary::after { transform: rotate(-90deg); }
+.ce-otp-label { color: var(--cl-text); flex: none; font-weight: 600; }
+.ce-otp-now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ce-otp > nav { background: var(--color-background-primary); border: 1px solid var(--cl-line); border-radius: 0 0 10px 10px; box-shadow: 0 12px 28px rgba(20, 26, 46, 0.14); box-sizing: border-box; left: 0; max-height: min(65vh, 30rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem; position: absolute; right: 0; top: 100%; }
+.ce-otp ul { list-style: none; margin: 0; padding: 0; } .ce-otp ul ul { padding-left: 1rem; } .ce-otp li { margin: 0; }
+.ce-otp li a, .ce-otp li a:visited { border-radius: 6px; color: var(--cl-text); display: block; font-size: 0.87rem; line-height: 1.4; padding: 0.4rem 0.6rem; text-decoration: none; }
+.ce-otp ul ul a, .ce-otp ul ul a:visited { color: var(--cl-muted); }
+.ce-otp li a:hover { background: var(--cl-soft); } .ce-otp li a[aria-current] { color: var(--cl-accent); font-weight: 600; }
+
+/* Menu tree, shared by the left column and the drawer */
+.sidebar-tree .reference, .sidebar-tree .reference:visited { border: 0; border-radius: 7px; box-shadow: none; color: var(--cl-muted); line-height: 1.35; }
+.sidebar-tree .reference:hover { background: var(--cl-soft); color: var(--cl-text); }
+.sidebar-tree .current-page > .reference, .sidebar-tree li.current-page > a.reference:visited { background: color-mix(in srgb, var(--cl-accent) 11%, transparent); border: 0; box-shadow: none; color: var(--cl-accent); font-weight: 600; }
+.sidebar-tree .toctree-l1 > .reference { color: var(--cl-text); font-weight: 600; }
+
+@media (min-width: 63em) {
+  button.ce-bar-menu, .ce-bar-menu-nojs, .no-js .ce-bar-menu-nojs, .ce-bar-find { display: none; }
+  .ce-bar-tabs { display: flex; } .ce-bar-search { display: block; }
+  .ce-bar-in { padding: 0 1.5rem; }
+  body .page { box-sizing: border-box; margin: 0 auto; max-width: 80rem; padding: 0 1.5rem; }
+  body .sidebar-drawer { background: none; border: 0; box-sizing: border-box; display: block; flex: none; height: calc(100vh - var(--fr-bar)); left: auto; min-width: var(--fr-side); position: sticky; top: var(--fr-bar); width: var(--fr-side); z-index: 1; }
+  body .sidebar-container, body:has(#calibrated-explanations-ce) .sidebar-container { box-sizing: border-box; height: 100%; width: 100%; }
+  body .sidebar-sticky { height: 100%; position: static; }
+  body .sidebar-brand, body .sidebar-search-container { display: none !important; }
+  body .sidebar-scroll { padding: 1.4rem 0.75rem 2rem 0; }
+  /* The top bar lists the sections, so this column lists the pages of the current one. */
+  .sidebar-tree .caption, .sidebar-tree .toctree-l1:not(.current), .sidebar-tree .toctree-l1 > label { display: none; }
+  .sidebar-tree .toctree-l1.current > ul { display: block !important; margin-top: 0.25rem; }
+  .sidebar-tree .toctree-l1 > .reference { font-size: 0.92rem; padding: 0.4rem 0.6rem; }
+  .sidebar-tree .toctree-l2 .reference { font-size: 0.85rem; padding: 0.36rem 1.9rem 0.36rem 0.6rem; }
+  .sidebar-tree ul ul { margin-left: 0.6rem; } .sidebar-tree .toctree-l1 > ul { margin-left: 0; }
+  body:not(:has(.sidebar-tree .toctree-l1.current > ul)) .sidebar-drawer { display: none; }
+  body .main { flex: 1 1 auto; justify-content: flex-start; min-width: 0; }
+  body .main > .content, body:not(:has(#calibrated-explanations-ce)) .main > .content { box-sizing: border-box; flex: 1 1 auto; margin: 0; max-width: none; min-width: 0; padding: 0 0 0 2.25rem; width: auto; }
+  body:not(:has(.sidebar-tree .toctree-l1.current > ul)) .main > .content { margin: 0 auto; max-width: 60rem; padding: 0; }
+  body:has(#calibrated-explanations-ce) .main { margin-left: 0; }
+  body:has(#calibrated-explanations-ce) .main > .content { max-width: none; padding: 0; }
+  body:has(#calibrated-explanations-ce) .announcement { border-radius: 0; border-width: 0 0 1px; margin: 0; max-width: none; }
+}
+@media (min-width: 63em) and (max-width: 76em) { .ce-bar-name, .ce-bar-ver { display: none; } .ce-bar-tabs a { padding: 0 0.55rem; } }
+
+body:has(#calibrated-explanations-ce) .announcement { justify-content: center; }
+body .sidebar-tree .toctree-l1.current:not(.current-page) > a.reference, body .sidebar-tree .current > a.reference { background: none; border: 0; box-shadow: none; }
+body .sidebar-tree li.current-page > a.reference.reference { background: color-mix(in srgb, var(--cl-accent) 11%, transparent) !important; color: var(--cl-accent) !important; }
+
+/* Phone and tablet: one drawer with everything; large touch targets. */
+@media (max-width: calc(63em - 0.02px)) {
+  html { scroll-padding-top: calc(var(--fr-bar) + var(--fr-otp)); }
+  html.ce-menu-open { overflow: hidden; }
+  body .sidebar-drawer { width: min(20rem, 88vw); left: calc(-1 * min(20rem, 88vw)); }
+  #__navigation:checked ~ .page .sidebar-drawer { left: 0; }
+  body .sidebar-container { width: 100%; }
+  .sidebar-tree .reference, .sidebar-tree .reference:visited { font-size: 0.95rem; padding-bottom: 0.65rem; padding-top: 0.65rem; }
+  .sidebar-tree .toctree-l1 > label, .sidebar-tree label { height: 2.75rem; width: 2.75rem; }
+  .ce-otp li a { padding-bottom: 0.65rem; padding-top: 0.65rem; }
+  .ce-bar-in { gap: 0.25rem; padding: 0 0.5rem; }
+}
+@media (max-width: 30em) { .ce-bar-ver { display: none; } .ce-bar-brand { flex: 0 1 auto; gap: 0.4rem; min-width: 0; } .ce-bar-name { font-size: 0.88rem; line-height: 1.15; } .ce-bar-mark { flex: none; } }
+@media print { .ce-bar, .ce-otp { display: none; } }

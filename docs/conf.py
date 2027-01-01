@@ -235,8 +235,8 @@ if (
 
 # Homepage styles
 html_static_path = ["_static"]
-html_css_files = ["ce-home.css", "ce-docs.css", "ce-layout.css"]
-html_js_files = [("ce-explorer.js", {"defer": "defer"})]
+html_css_files = ["ce-home.css", "ce-docs.css", "ce-layout.css", "ce-frame.css"]
+html_js_files = [("ce-frame.js", {"defer": "defer"})]
 
 # HTML title
 html_title = f"{project} v{release}"

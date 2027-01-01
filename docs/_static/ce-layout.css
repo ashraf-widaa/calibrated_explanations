@@ -1,6 +1,6 @@
 /* Shared layout for the redesigned documentation pages (the homepage keeps ce-home.css).
    1 tokens · 2 page frame · 3 text rhythm · 4 cards · 5 flow figures
-   6 stage navigator · 7 explorers · 8 tables and code · 9 small screens */
+   6 stage navigator · 7 tables and code · 8 small screens; the page frame is in ce-frame.css */
 
 /* 1. Tokens ------------------------------------------------------------- */
 :root {
@@ -46,32 +46,8 @@ body:not(:has(#calibrated-explanations-ce)) .announcement-content {
 }
 body:not(:has(#calibrated-explanations-ce)) .announcement-content a { color: inherit; }
 
-.sidebar-tree .caption { margin-top: 1.25rem; }
-
-@media (min-width: 63em) {
-  body:not(:has(#calibrated-explanations-ce)) .sidebar-drawer { min-width: 17rem; width: 17rem; }
-  body:not(:has(#calibrated-explanations-ce)) .sidebar-container { width: 17rem; }
-  body:not(:has(#calibrated-explanations-ce)) .sidebar-brand {
-    align-items: center; display: flex; flex-direction: row; gap: 0.65rem; margin: 0.75rem 0 0.25rem;
-  }
-  body:not(:has(#calibrated-explanations-ce)) .sidebar-brand::before {
-    align-items: center; background: linear-gradient(135deg, #8b5cf6, #5b21b6); border-radius: 8px;
-    color: #fff; content: "CE"; display: flex; flex: none; font-size: 13px; font-weight: 700;
-    height: 32px; justify-content: center; width: 32px;
-  }
-  body:not(:has(#calibrated-explanations-ce)) .sidebar-brand-text { font-size: 0.9rem; font-weight: 600; line-height: 1.25; text-align: left; }
-  body:not(:has(#calibrated-explanations-ce)) .main { justify-content: center; }
-}
-@media (min-width: 82em) {
-  body:not(:has(#calibrated-explanations-ce)):not(:has([data-ce-explorer])) .content { padding: 0 2.5rem; width: 52rem; }
-  body:has([data-ce-explorer]) .content { padding: 0 2.5rem; }
-}
-/* Pages that carry a wide explorer have no right-hand contents column. */
-body:has([data-ce-explorer]) .content { max-width: 76rem; width: 100%; }
-body:has([data-ce-explorer]) .toc-drawer.no-toc { display: none; }
-
 .ce-crumbs ol {
-  display: flex; flex-wrap: wrap; font-size: 0.8rem; gap: 0.15rem 0; list-style: none; margin: 0 4.5rem 0.4rem 0; padding: 0;
+  display: flex; flex-wrap: wrap; font-size: 0.8rem; gap: 0.15rem 0; list-style: none; margin: 0 0 0.4rem; padding: 0;
 }
 .ce-crumbs li { color: var(--cl-muted); margin: 0; }
 #furo-main-content > .ce-crumbs { padding-top: 0.9rem; }
@@ -155,71 +131,7 @@ article .ce-tier p { color: var(--cl-muted); font-size: 0.8rem; margin-top: 2.5r
 .ce-stages li[aria-current] a { background: color-mix(in srgb, var(--cl-accent) 10%, transparent); box-shadow: inset 0 3px var(--cl-accent); color: var(--cl-text); font-weight: 650; }
 .ce-stages li[aria-current] span { background: #6d28d9; border-color: #6d28d9; color: #fff; }
 
-/* 7. Explorers ---------------------------------------------------------- */
-.ce-x { border: 1px solid var(--cl-line); border-radius: 14px; margin: 1.3rem 0 2rem; overflow: clip; }
-.ce-x-controls { background: var(--cl-soft); border-bottom: 1px solid var(--cl-line); display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; padding: 0.95rem 1.1rem; }
-.ce-x fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; min-width: 0; padding: 0; }
-.ce-x legend { color: var(--cl-muted); font-size: 0.76rem; font-weight: 650; margin-bottom: 0.35rem; padding: 0; }
-.ce-x fieldset label { cursor: pointer; display: inline-flex; position: relative; }
-.ce-x fieldset input { height: 100%; inset: 0; margin: 0; opacity: 0; position: absolute; width: 100%; cursor: pointer; }
-.ce-x fieldset span { background: var(--cl-card); border: 1px solid var(--cl-line); border-radius: 999px; color: var(--cl-text); font-size: 0.82rem; line-height: 1.3; padding: 0.32rem 0.8rem; }
-.ce-x fieldset input:checked + span { background: #6d28d9; border-color: #6d28d9; color: #fff; }
-.ce-x fieldset input:focus-visible + span { outline: 3px solid var(--cl-blue); outline-offset: 2px; }
-.ce-x-legend { display: flex; flex-wrap: wrap; font-size: 0.78rem; color: var(--cl-muted); gap: 0.3rem 1.2rem; list-style: none; margin: 0; padding: 0.7rem 1.1rem 0; }
-.ce-x-legend li { align-items: center; display: inline-flex; gap: 0.45rem; margin: 0; }
-.ce-key { border: 1.5px solid var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); border-radius: 4px; display: inline-block; height: 0.85rem; width: 1.15rem; }
-.ce-key-off { --k: var(--cl-slate); opacity: 0.35; background: none; }
-.ce-c-core { --k: var(--cl-ce); } .ce-c-optional { --k: var(--cl-ce); } .ce-c-support { --k: var(--cl-slate); } .ce-c-data { --k: var(--cl-blue); }
-.ce-key.ce-c-optional, .ce-x-node.ce-c-optional { border-style: dashed; } .ce-key.ce-c-support, .ce-x-node.ce-c-support { border-style: dotted; }
-.ce-x-body { align-items: stretch; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-.ce-x-map { align-content: start; display: grid; gap: 1.15rem 0.8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.9rem 1.1rem 1.2rem; }
-.ce-x-group { background: var(--cl-soft); border: 1px solid var(--cl-line); border-radius: 10px; grid-column: 1 / -1; padding: 0.65rem 0.75rem 0.75rem; position: relative; }
-.ce-x-group--half { grid-column: auto; }
-.ce-x-group--cross { background: none; border-style: dashed; }
-.ce-x-group:not(:first-child):not(.ce-x-group--cross)::before {
-  background: var(--cl-slate); content: ""; height: 0.9rem; left: calc(50% - 0.45rem); position: absolute; top: -1.07rem; transform: rotate(90deg); width: 0.9rem;
-  -webkit-mask: var(--ce-i-arrow) center / contain no-repeat; mask: var(--ce-i-arrow) center / contain no-repeat;
-}
-.ce-x p.ce-x-title { align-items: center; color: var(--cl-text); display: flex; font-size: 0.86rem; font-weight: 650; gap: 0.45rem; line-height: 1.3; margin: 0; }
-.ce-x-title a { color: inherit; text-decoration: none; } .ce-x-title a:hover { text-decoration: underline; }
-.ce-x-n { align-items: center; background: var(--cl-slate); border-radius: 50%; color: var(--cl-card); display: inline-flex; flex: none; font-size: 0.7rem; height: 1.25rem; justify-content: center; width: 1.25rem; }
-.ce-x p.ce-x-note { color: var(--cl-muted); font-size: 0.76rem; line-height: 1.4; margin: 0.2rem 0 0; }
-.ce-x-nodes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
-.ce-x a.ce-x-node { background: color-mix(in srgb, var(--k) var(--cl-tint), var(--cl-card)); border-color: color-mix(in srgb, var(--k) 60%, transparent); border-radius: 8px; border-width: 1.5px; border-style: solid; color: var(--cl-text); flex: 1 1 auto; font-size: 0.8rem; line-height: 1.3; padding: 0.4rem 0.6rem; text-align: center; text-decoration: none; }
-.ce-key.ce-c-optional { background: none; }
-.ce-x a.ce-x-node.ce-c-optional { background: none; border-style: dashed; } .ce-x a.ce-x-node.ce-c-support { border-style: dotted; }
-.ce-x a.ce-x-node:hover { border-color: var(--k); }
-.ce-x a.ce-x-node:focus-visible { outline: 3px solid var(--cl-blue); outline-offset: 2px; }
-.ce-x a.ce-x-node.is-off { background: none; color: var(--cl-muted); opacity: 0.5; text-decoration: line-through; text-decoration-thickness: 1px; }
-.ce-x a.ce-x-node.is-selected { background: var(--k); border-color: var(--k); border-style: solid; color: var(--cl-card); font-weight: 600; opacity: 1; }
-.ce-x-map { border-right: 1px solid var(--cl-line); }
-.ce-x--live .ce-x-panel { align-self: start; position: sticky; top: 0.5rem; }
-.ce-x-panel { background: var(--cl-card); padding: 1rem 1.15rem 1.2rem; scroll-margin-top: 4rem; }
-.ce-x-panel p.ce-x-panel-label { color: var(--cl-muted); font-size: 0.76rem; font-weight: 650; margin: 0 0 0.3rem; }
-.ce-x article, .ce-x-detail { font-size: 0.86rem; }
-.ce-x .ce-x-detail { background: none; border: 0; border-bottom: 1px solid var(--cl-line); border-radius: 0; margin: 0; padding: 0; }
-.ce-x .ce-x-detail > summary { align-items: center; background: none; cursor: pointer; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; padding: 0.55rem 0; }
-.ce-x-name { color: var(--cl-text); font-size: 0.95rem; font-weight: 650; }
-.ce-badge { border: 1px solid color-mix(in srgb, var(--k) 60%, transparent); background: color-mix(in srgb, var(--k) 12%, transparent); border-radius: 999px; color: var(--cl-text); font-size: 0.7rem; font-weight: 600; padding: 0.1rem 0.55rem; }
-.ce-x--live .ce-x-detail { border-bottom: 0; }
-.ce-x--live .ce-x-detail[hidden] { display: none; }
-.ce-x--live .ce-x-detail > summary { cursor: default; list-style: none; padding: 0 0 0.3rem; pointer-events: none; }
-.ce-x--live .ce-x-detail > summary::-webkit-details-marker, .ce-x--live .ce-x-detail > summary::before, .ce-x--live .ce-x-detail > summary::after { content: none; display: none; }
-.ce-x--live .ce-x-name { font-size: 1.1rem; }
-.ce-x-detail p.ce-x-purpose { line-height: 1.55; margin: 0.2rem 0 0.7rem; }
-.ce-x-detail dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); margin: 0; }
-article .ce-x-detail dl dt, article .ce-x-detail dl dd { border-top: 1px solid var(--cl-line); line-height: 1.5; margin: 0; padding: 0.42rem 0; }
-article .ce-x-detail dl dt { color: var(--cl-muted); font-size: 0.77rem; font-weight: 600; padding: 0.42rem 0.6rem 0.42rem 0; }
-.ce-x-detail dd ul { list-style: none; margin: 0; padding: 0; } .ce-x-detail dd li { margin: 0 0 0.15rem; }
-.ce-x-detail code { font-size: 0.86em; overflow-wrap: anywhere; white-space: normal; }
-.ce-x--live dd li[data-when] { display: none; } .ce-x--live dd li.is-pick { display: list-item; list-style: none; }
-.ce-x-links { border-top: 1px solid var(--cl-line); list-style: none; margin: 0; padding: 0.6rem 0 0; }
-.ce-x-links li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); margin: 0 0 0.2rem; }
-.ce-x-links span { color: var(--cl-muted); font-size: 0.77rem; font-weight: 600; }
-.ce-x p.ce-x-foot { background: var(--cl-soft); border-top: 1px solid var(--cl-line); color: var(--cl-muted); font-size: 0.78rem; line-height: 1.5; margin: 0; padding: 0.65rem 1.1rem; }
-.ce-x:not(.ce-x--live) .ce-x-controls, .ce-x:not(.ce-x--live) .ce-x-offkey { display: none; }
-
-/* 8. Tables and code ---------------------------------------------------- */
+/* 7. Tables and code ---------------------------------------------------- */
 body:not([data-theme="dark"]) .highlight { background: var(--cl-soft); }
 article .mermaid { overflow-x: auto; }
 body:not(:has(#calibrated-explanations-ce)) article table.docutils { border: 1px solid var(--cl-line); border-radius: 10px; border-spacing: 0; box-shadow: none; display: table; font-size: 0.87rem; margin-left: 0; width: 100%; overflow: hidden; border-collapse: separate; }
@@ -238,11 +150,8 @@ body:not(:has(#calibrated-explanations-ce)) article table.docutils td { text-ali
 .ce-cell > .highlight-text .highlight { background: transparent; }
 .ce-cell pre { font-size: 0.79rem; line-height: 1.5; }
 
-/* 9. Small screens ------------------------------------------------------ */
+/* 8. Small screens ------------------------------------------------------ */
 @media (max-width: 62em) {
-  .ce-x-body { grid-template-columns: minmax(0, 1fr); }
-  .ce-x-map { border-right: 0; }
-  .ce-x-panel, .ce-x--live .ce-x-panel { border-top: 1px solid var(--cl-line); position: static; }
   .ce-crumbs ol { margin-right: 0; margin-top: 0.8rem; }
 }
 @media (max-width: 47em) {
@@ -253,10 +162,9 @@ body:not(:has(#calibrated-explanations-ce)) article table.docutils td { text-ali
   body:not(:has(#calibrated-explanations-ce)) article h1 { font-size: 1.7rem; }
   body:not(:has(#calibrated-explanations-ce)) article h2 { font-size: 1.28rem; }
   .ce-facts table.docutils td:first-child { width: 6.5rem; }
-  .ce-x-group--half { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .sd-card.ce-card { transition: none; } }
-@media print { .ce-x-controls, .ce-stages, .ce-crumbs { display: none; } }
+@media print { .ce-stages, .ce-crumbs { display: none; } }
 
 /* Homepage cards: tone-coloured top edge in place of the uniform red outline. */
 #learn-calibrated-explanations .ce-section-card, body[data-theme="dark"] #learn-calibrated-explanations .ce-section-card { border: 1px solid var(--ce-border); border-top: 3px solid var(--ce-tone); }
@@ -265,3 +173,17 @@ body:not(:has(#calibrated-explanations-ce)) article table.docutils td { text-ali
 
 /* Mermaid diagrams: near their natural size and centred, instead of stretched to the page width. */
 #furo-main-content pre.mermaid > svg { display: block; height: auto; margin: 0 auto; max-width: min(100%, 44rem) !important; }
+
+/* Internal reader-tier label: required in the source by STD-004, not useful to readers. */
+.ce-tier, .ce-meta p:last-child { display: none; }
+
+/* Yes/no tables: centred marks. */
+.ce-matrix table.docutils :is(th, td):not(:first-child, :last-child), .ce-matrix--all table.docutils :is(th, td):last-child { text-align: center !important; }
+body article .ce-matrix table.docutils.docutils :is(th, td) p { text-align: inherit !important; }
+@media (max-width: 47em) {
+  body:not(:has(#calibrated-explanations-ce)) article table.docutils { font-size: 0.8rem; }
+  body:not(:has(#calibrated-explanations-ce)) article table.docutils :is(th, td) { padding: 0.5rem 0.45rem; }
+  body:not(:has(#calibrated-explanations-ce)) article .ce-matrix table.docutils th { font-size: 0.68rem; }
+  body:not(:has(#calibrated-explanations-ce)) article .ce-matrix table.docutils :is(th, td) { padding: 0.5rem 0.25rem; }
+  article table.docutils code { overflow-wrap: anywhere; white-space: normal; }
+}

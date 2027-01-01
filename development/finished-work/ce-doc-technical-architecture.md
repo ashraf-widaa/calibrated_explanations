@@ -209,10 +209,8 @@ The beta archive is a review staging and recovery mechanism, not a proposed perm
 
 | Element | Location | Notes |
 |---|---|---|
-| Capability inventory | `docs/_data/ce_capabilities.json` | Single source for the lifecycle explorer. States the CE version and check date. |
-| Component inventory | `docs/_data/ce_components.json` | Single source for the component explorer |
-| Directives `ce-flow`, `ce-stages`, `ce-explorer` | `docs/_ext/ce_layout.py` | Write static HTML at build time. An unknown link target is a build warning, so it fails under `-W`. |
-| Explorer selection | `docs/_static/ce-explorer.js` | Enhancement only. Without JavaScript all entries are expandable. |
+| Directives `ce-flow`, `ce-stages` | `docs/_ext/ce_layout.py` | Write static HTML at build time. An unknown link target is a build warning, so it fails under `-W`. |
+| Page frame | `docs/_templates/ce-bar.html`, `docs/_static/ce-frame.css`, `docs/_static/ce-frame.js` | Top bar with the main sections, left list of the current section only, and the "On this page" menu. Menus work without JavaScript. |
 | Shared layout | `docs/_static/ce-layout.css` | Homepage styles remain in `ce-home.css` |
 | Breadcrumb, sidebar shortcut | `docs/_templates/` | API Reference has one toctree parent (`software/index`) and a template shortcut under Project Resources |
 | Executable cells | `scripts/docs/run_stage_examples.py` | Runs the stage pages and *Explore Optional Capabilities*, and compares or records outputs |

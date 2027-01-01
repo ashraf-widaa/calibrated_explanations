@@ -628,3 +628,11 @@ Observed while running CE 1.1.2. None was changed in the library.
 5. Multiclass bounds above 1 with default normalization were reproduced (SR-13, still open).
 
 Unresolved: public preview, CE-author confirmation of the open scientific statements, and the release refresh (PR-REC-03).
+
+## User review of the public preview (1 January 2027)
+
+- **User feedback:** The interactive figures in CE Library Lifecycle are not wanted. The left and right bars are not wanted in their current form. Browsing must be easy on every device. Cross-check the content with the current beta (`docs/two-path-fixes-20261127`, commit `cad1c79`).
+- **Decision:** This supersedes the explorer approval (Stage 2.1, IA sections M and N). Both explorers are replaced by a static figure and tables.
+- **Navigation (assistant proposal, open to review):** main sections in one top bar; left column lists the current section only; no right column, "On this page" stays under the top bar; one menu drawer below 63em.
+- **Content restored from the current beta:** task-to-page table, reading order for Understanding CE, guides by goal, and the call for each prediction mode.
+- **Not restored:** `build_narrative_spec` and related text. That API is in the current beta's development source but not in CE 1.1.2.

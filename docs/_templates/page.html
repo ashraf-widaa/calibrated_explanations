@@ -1,5 +1,8 @@
 {% extends "!page.html" %}
 {#- Breadcrumb above each page below the homepage; the trail follows the sidebar. -#}
+{#- The top bar replaces Furo's mobile header; "On this page" sits in the text, so there is no right column. -#}
+{% block body %}{% include "ce-bar.html" %}{{ super() }}{% endblock %}
+{% block right_sidebar %}{% endblock %}
 {% block content %}
 {%- if pagename != root_doc and pagename not in ("search", "genindex", "py-modindex") %}
 <nav class="ce-crumbs" aria-label="Breadcrumb">

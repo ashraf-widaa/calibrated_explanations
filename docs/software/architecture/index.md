@@ -1,7 +1,3 @@
----
-hide-toc: true
----
-
 (ce-software-architecture)=
 # Software Architecture
 
@@ -19,16 +15,33 @@ The architecture follows from three design decisions:
 - **One calibrated runtime.** `CalibratedExplainer` owns the calibration data and calibrators. Predictions and explanations therefore use the same calibrated model.
 - **Replaceable implementations.** Calibrators, explanation strategies and plots are selected through a plugin manager. Orchestrators coordinate work without depending on a particular implementation.
 
-No single diagram can show every path without suggesting relationships that do not exist. The component explorer gives the overview, and the separate views below each answer one question.
+No single diagram can show every path without suggesting relationships that do not exist. The table below gives the overview, and each later view answers one question.
 
 In the diagrams, solid arrows show calls, delegation or produced outputs. Dashed arrows show configuration, observation or optional use.
 
 ## Core components and responsibilities
 
-Choose an operation to see which components take part in it. Select a component for its responsibility and source file.
+Read a column to see which components take part in an operation (●).
 
-```{ce-explorer} ce_components
-```
+:::{div} ce-matrix
+| Component | Calibrate | Predict | Explain | Reject | Plot | Export | Source |
+|---|---|---|---|---|---|---|---|
+| `WrapCalibratedExplainer` | ● | ● | ● | ● | ● | ● | [`core/wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/wrap_explainer.py) |
+| `CalibratedExplainer` | ● | ● | ● | ● | – | – | [`core/calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/calibrated_explainer.py) |
+| `PluginManager` | ● | ● | ● | ● | ● | – | [`plugins/manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plugins/manager.py) |
+| `PredictionOrchestrator` | ● | ● | ● | ● | – | – | [`core/prediction/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/prediction/orchestrator.py) |
+| `ExplanationOrchestrator` | – | – | ● | – | – | – | [`core/explain/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/explain/orchestrator.py) |
+| `RejectOrchestrator` | – | – | – | ● | – | – | [`core/reject/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/reject/orchestrator.py) |
+| `VennAbers` | ● | ● | ● | ● | – | – | [`calibration/venn_abers.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/calibration/venn_abers.py) |
+| `IntervalRegressor` | ● | ● | ● | ● | – | – | [`calibration/interval_regressor.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/calibration/interval_regressor.py) |
+| Explanation plugins | – | – | ● | – | – | – | [`plugins/builtins.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plugins/builtins.py) |
+| Plot builder and renderer | – | – | – | – | ● | – | [`plotting.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plotting.py) |
+| `ConfigManager` | ● | ● | ● | ● | ● | – | [`core/config_manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/config_manager.py) |
+| Cache and parallel executor | ● | ● | ● | – | – | – | {doc}`Runtime and performance controls <../configuration-extensibility>` |
+| Serialization and schema | – | – | – | – | – | ● | [`serialization.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/serialization.py) |
+:::
+
+Of the two calibrators, `VennAbers` serves classification and `IntervalRegressor` serves regression; only one of them runs. Caching and parallel execution are off by default. The rows describe CE 1.1.2.
 
 ### Core runtime ownership
 
