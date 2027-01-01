@@ -559,3 +559,7 @@ User clarified that the four-pillar redesign must be implemented within the exis
 - Updated only the introductory copy and the sentence beneath the Get started button in `docs/index.md` (commit `c0d44a462d335c2c8e1dba87867d0f56c5ed4f07`). The new introduction starts with the questions CE helps answer, then describes the open-source Python library, compatible supervised models, labelled calibration data, calibrated predictions, task-specific uncertainty and local explanations.
 - Four pillar cards, destinations, Project Resources, Commercial Services, CSS, search and hidden toctree were left unchanged.
 - Re-fetched the committed homepage and confirmed the expected copy and retained navigation are present. Full rendered-site/Sphinx validation remains pending.
+
+## Approved IA layout reconciliation (2027-01-01)
+
+User approved restoring the controlling IA Sections X–Z for Pillar 1. What & Why has four continuous content sections (three compact motivation cards only); How CE Works has six continuous content sections, not a navigation-card grid. Preserve approved figure allocation and canonical semantics. Corrective PR crosswalk entry committed as `f7f46e558fe636a11088e4c6c4d90a9cef0c9063`; it supersedes conflicting recent card-layout proposals. Future page reviews must retrieve the exact approved IA and identify genuine gaps before proposing changes. No public page changes or RTD validation in this step. Next review Pillar 2 against its approved IA.
