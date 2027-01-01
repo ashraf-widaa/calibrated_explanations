@@ -563,3 +563,7 @@ User clarified that the four-pillar redesign must be implemented within the exis
 ## Approved IA layout reconciliation (2027-01-01)
 
 User approved restoring the controlling IA Sections X–Z for Pillar 1. What & Why has four continuous content sections (three compact motivation cards only); How CE Works has six continuous content sections, not a navigation-card grid. Preserve approved figure allocation and canonical semantics. Corrective PR crosswalk entry committed as `f7f46e558fe636a11088e4c6c4d90a9cef0c9063`; it supersedes conflicting recent card-layout proposals. Future page reviews must retrieve the exact approved IA and identify genuine gaps before proposing changes. No public page changes or RTD validation in this step. Next review Pillar 2 against its approved IA.
+
+## Migration action taxonomy and preparation review (2027-01-01)
+
+User approved explicit retain/enhance/replace/merge/split/relocate/create/backup/remove classifications and structured crosswalk fields. Model and Data Preparation dispositions recorded in crosswalk commit `e3022b33363e8504d27b11d8fbc5c8bb9c2fadb7`. Existing official pages retained or enhanced; no removal justified; new consolidated page candidate within foundations/concepts subject to final mapping. Retrospective normalization of earlier entries remains pending. No public page changes, runtime tests or official PR. Next: Calibration.
