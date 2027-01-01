@@ -66,3 +66,22 @@ Before an official PR is prepared, each page-level row must include:
 - validation evidence and integration status.
 
 Do not mark a row complete based on filename similarity alone. Inspect the content in both repositories.
+
+## PR group 2 — Understanding CE: approved landing-page design and proposed actions (2027-01-01)
+
+User approved the two-section reader-facing design (CE: What & Why; How CE Works) and requested that proposed actions be retained for future PRs. All paths below are relative to docs/. These are planned dispositions, not completed migrations. Official source existence and target paths must be verified against upstream before PR creation; beta-only sources are not assumed to exist upstream.
+
+| Content | Current beta source | Proposed action | Status |
+|---|---|---|---|
+| Pillar landing | foundations/index.md | Redesign in place; preserve useful anchors | Approved design; pending implementation |
+| Motivation and research gaps | get-started/why-ce.md | Enhance and consolidate; correct legacy sections link and QuickStart terminology | Proposed |
+| Scope and applicability | get-started/ce-tasks-and-modes.md | Reuse relevant scientific content; keep technical capability details in Pillar 2 | Proposed |
+| Related methods | compare.md | Retain and enhance | Proposed |
+| Theoretical foundations | get-started/ml-foundations.md | Reuse; avoid duplicate explanations | Proposed |
+| CE methodology | foundations/concepts/ce_workflow.md | Enhance | Proposed |
+| Calibration methods | foundations/concepts/calibration_methods.md | Enhance | Proposed |
+| Explanation methodology | foundations/concepts/alternatives.md | Review and consolidate factual/alternative theory | Proposed |
+| Advanced scientific methods | Existing scientific concept pages | Organize after individual source review | Proposed |
+| Statistical properties | foundations/concepts/calibrated_interval_semantics.md | Retain as canonical reference; preserve author-review qualifications | Proposed |
+
+Relocate content responsibility, not necessarily physical files: practical how-to and detailed interpretation → Pillar 3; architecture and API → Pillar 2; governance, publications and replication → Pillar 4. Retain contextual links where useful. Reviewer 1 and 3 acceptance criteria remain in reviewer-feedback-traceability.md. Record exact source/destination, implementation commit, preserved URLs/anchors, tests and reviewer evidence as each action is implemented. No official PRs until beta validation.
