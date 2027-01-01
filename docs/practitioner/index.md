@@ -1,6 +1,6 @@
-# Practitioner Hub
+# CE in Practice — Practitioner Hub
 
-Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`QuickStart <../get-started/index>` for the browser and Python routes.
+Choose a Python example for your task, interpret its outputs, then apply and evaluate CE on your own data. New to CE? Open {doc}`Get started <../get-started/index>` and choose the browser or Python route. The browser and Python paths should both lead to the shared interpretation guide after the first result.
 
 ## 1. Install
 
@@ -30,7 +30,6 @@ After generating your first explanation, {doc}`interpret the result <../foundati
 
 For individual tasks, browse the {doc}`How-to guides <../foundations/how-to/index>`.
 They cover interpretation, calibration, visualisation, decision policies and
-deployment. For other audiences and entry points, see {doc}`CE in Practice
-<../sections/in-practice>`.
+deployment. This hub is the canonical practical entry point for CE in Practice. For scientific foundations, see {doc}`Understanding CE <../foundations/index>`; for software architecture and interfaces, see {doc}`CE Library Lifecycle <../software/index>`.
 Semantics and non-guarantees are documented in
 {doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
