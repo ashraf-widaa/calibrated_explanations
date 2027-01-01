@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.44 — 1 January 2027 (official-origin legacy documentation backup rule)
+**Version/date:** 0.3.45 — 1 January 2027 (future PR recommendation for official legacy page retirement)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -731,6 +731,10 @@ For proposed removal: confirm beta-only status against verified official tree an
 ## AX. User direction — retain retired official documentation in a beta backup area
 
 **Decision (1 January 2027):** User requested moving legacy/unused pages originating from official documentation, when not retained as active content in the redesigned beta, to backup folders inside docs/ on the beta branch. Distinguish from §AW beta-only retirement: official-origin content is preserved in source for comparison/recovery and future PR review, not deleted or maintained as redundant rendered pages. Only archive after page-by-page review identifies lack of active purpose, agrees content disposition, verifies active links/dependencies and records any compatibility obligations. Preserve useful material in canonical pages first; do not archive official pages merely because their names are old or they are not in the primary navigation. Proposed technical realization docs/_backup/official/<original relative path>, with inventory and deliberate build exclusion (TA §10). No official GitHub change. No specific page move or active Sphinx configuration change is authorized by this design record; exact archive paths and retention reviewed during technical structure implementation.
+
+## AY. Future PR recommendation — retire unused official documentation pages (PR-REC-04)
+
+**Decision (1 January 2027):** User requested a separate future upstream PR to propose removal of unused official-origin documentation pages that have been agreed, consolidated as necessary and archived in beta under §AX. Status **OPEN — future PR, pending reviewed page inventory and official maintainer approval**. The beta backup is temporary evidence/recovery material; it should not automatically be merged into the official documentation. For each candidate, record original official path/revision, reason, replacement/canonical owner, retained reviewer improvements, inbound links/anchors, compatibility obligations and build/reader evidence. Reconcile against then-current upstream before proposing removals, require review of any externally referenced URLs and standards impact, retain Git history and appropriate redirect strategy. Do not remove a page merely because it was archived in beta or omitted from navigation. No PR creation, official repository action, backup movement or page deletion now. Distinct from PR-REC-02 hub consolidation and other open PR recommendations.
 
 ## 1. Purpose and design authority
 

@@ -1,7 +1,7 @@
 # CE beta documentation technical architecture
 
 **Status:** Working design baseline, implementation partial; proposed destinations are not completed migrations.  
-**Version/date:** 0.1.7 — 1 January 2027 (proposed excluded official-source backup area)  
+**Version/date:** 0.1.8 — 1 January 2027 (future PR retirement review for archived official pages)  
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; documentation source and delivery system, not CE runtime architecture or a new engineering standard.  
 **Companion:** [Information architecture](ce-doc-information-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -201,3 +201,6 @@ User requires retaining legacy/unused official-origin pages in a backup folder w
 
 Reviewed beta docs/conf.py at 520cea6: existing exclude_patterns covers _build, _shared/**, improvement paths and conditional improvement/**; no universal _backup exclusion is present. When implementing, explicitly exclude directory and descendants (e.g. _backup and _backup/**) in every Sphinx build configuration, including RTD and maintainer opt-in paths; remove archived entries from active toctrees, generated reference/navigation/search and asset publication paths, check for active include/download references, add narrow compatibility redirects where justified and verify archived pages are absent from HTML/search/sitemap build products. Keep legitimate original official content accessible through Git or recovery manifest, not new public sidebar. Review exact folder convention, asset dependencies, Sphinx exclusion behavior, existing legacy compatibility pages and source mapping; confirm strict build, link/anchor checks, no orphan warnings or duplicate labels. No changes to docs/conf.py or actual archival moves yet; upstream PR disposition subject to maintainer review, with no official source changes.
 
+### 10.1 Future PR recommendation PR-REC-04 — reviewed upstream retirement of archived official pages
+
+The beta archive is a review staging and recovery mechanism, not a proposed permanent upstream backup tree. Following agreed consolidation, prepare a separate future PR proposing removal of individually justified unused official-origin pages; attach the archive manifest, original/upstream source comparison, canonical replacements, redirect/anchor plan, link and strict build results, reviewer traceability and standards review. Recheck upstream head at the actual PR stage; preserve currently required resources and seek maintainer approval before upstream removal. Do not create the PR, delete any official or beta page, or change configuration in this recommendation stage.
