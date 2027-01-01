@@ -567,3 +567,7 @@ User approved restoring the controlling IA Sections X–Z for Pillar 1. What & W
 ## Migration action taxonomy and preparation review (2027-01-01)
 
 User approved explicit retain/enhance/replace/merge/split/relocate/create/backup/remove classifications and structured crosswalk fields. Model and Data Preparation dispositions recorded in crosswalk commit `e3022b33363e8504d27b11d8fbc5c8bb9c2fadb7`. Existing official pages retained or enhanced; no removal justified; new consolidated page candidate within foundations/concepts subject to final mapping. Retrospective normalization of earlier entries remains pending. No public page changes, runtime tests or official PR. Next: Calibration.
+
+### Calibration layout refinement — 2027-01-01
+
+Calibration five-section layout approved; IA refinement and proposed crosswalk dispositions recorded. No public page changes or runtime validation. Next Prediction, preserve IA AH.
