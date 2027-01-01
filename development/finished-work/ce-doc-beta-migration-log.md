@@ -512,3 +512,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 3.3a — Independent RTD beta publication strategy approved
 
 - Update existing GitHub beta fork; create new RTD project before official PRs; preserve existing reviewer RTD preview. Include reviewer feedback traceability in integrated validation. Supersedes prior RTD reuse recommendation. IA §BK commit `0f1dc7de1c0e5e229d79358836a6b72809032ceb`. No RTD project created yet. Next: Stage 3.4 page mapping.
+
+## Stage 3.3b — Redesigned beta implementation branch created
+
+- User approved new branch `docs/redesigned-beta`, created and verified from `RTD_ReviwersFeedback_Integrtaion` at `92c978fe295766524521b3def912b2a848b284bd`. Continue migration mapping and implementation on new branch only. Preserve previous branch. New independent RTD project pending; no public documentation or RTD settings changed.
