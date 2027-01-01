@@ -500,3 +500,7 @@ This register records beta design decisions requiring confirmation before a futu
 ## Stage 2.9 — Homepage Project Resources approved (1 January 2027)
 
 - Four reference cards and lightweight release/changelog/license links approved; commercial services separate; canonical destinations, no fifth pillar. [IA §BI](ce-doc-information-architecture.md#bi-user-approval--homepage-project-resources-entry-points), commit `3ce289b123c76d3740d1bec36f91631b9cd86a96`. No public pages changed. Next: integrated architecture review and page-level mapping.
+
+## Stage 3.2 — Cross-pillar ownership approved (1 January 2027)
+
+- Representative official source audit and canonical ownership rules approved; IA §BJ commit `5e1cb97a0c5987fa9420ef9145d3b78a992a4f7d`. Next: complete official/beta inventory. No public pages changed.
