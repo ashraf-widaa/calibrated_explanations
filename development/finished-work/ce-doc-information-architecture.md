@@ -1,7 +1,7 @@
 # CE beta documentation information architecture
 
 **Status:** Stage 1 requirements approved; Stage 2.1 root navigation and Stage 2.2 homepage working design approved; deeper layouts remain in review. Prior working design retained below; implementation partial.  
-**Version/date:** 0.3.42 — 1 January 2027 (current stable baseline and planned MLOSS target)
+**Version/date:** 0.3.43 — 1 January 2027 (agreed beta-only page retirement rule)
 **Scope:** Reviewer beta branch `RTD_ReviwersFeedback_Integrtaion`; not an official CE standard or approved release plan.  
 **Companion:** [Technical architecture](ce-doc-technical-architecture.md) · [Migration log](ce-doc-beta-migration-log.md).
 
@@ -721,6 +721,12 @@ This is a design/quality requirement and planned reconciliation workflow, not ev
 ## AV. Version alignment — current stable baseline and MLOSS target
 
 **Decision (1 January 2027):** User requested updating documentation with the current CE version while targeting alignment with the version intended for the MLOSS journal submission. Use official current stable **v1.1.3** as the present content/API verification baseline (GitHub release 12 December 2026, checked 1 January 2027); official main at c0e3365 declares 1.1.4-dev and beta at dc22615 declares 1.1.2. The previously discussed MLOSS manuscript target is **v1.2.0 (planned, subject to confirmation with the manuscript/maintainers)**; official GitHub release lookup for v1.2.0 returned 404 at this check. Do not equate development, present beta, current stable and final MLOSS target. Check changes against stable source/version while designing/reconciling current documentation; only claim outputs verified after execution with that version. Existing beta remains version-labelled 1.1.2 until explicit version-alignment migration and tests. Do not silently change the beta runtime or relabel historical outputs. PR-REC-03 remains the comprehensive target-version refresh of all code/results/figures/screenshots after the final MLOSS target is released/confirmed; PR-REC-01 remains separate ongoing release synchronization. If target differs from planned v1.2.0, record confirmed exact release and align documentation, manuscript version declaration and evidence consistently. No regeneration, runtime upgrade, manuscript edit, upstream PR or deployment in this decision.
+
+## AW. User approval — retire redundant beta-only pages by agreement (DR-13b refinement)
+
+**Decision (1 January 2027):** User approved a guiding rule for the redesigned beta: beta-only pages with no counterpart in the official CE documentation may be removed where review demonstrates that they no longer provide useful, distinct content in the new design and the user and agent agree on the disposition. Preserve useful knowledge and reviewer improvements, not historical page structure, redundant navigation or links for their own sake.
+
+For proposed removal: confirm beta-only status against verified official tree and equivalent/renamed content; identify information unique to the page, inbound links (including references/anchors and known external links), navigation/build dependencies and reviewer-feedback traceability; propose keep, merge, relocate or retire with rationale and canonical destination if applicable; obtain specific agreement on page disposition before removal. Transfer useful material and necessary qualifications, update relevant internal references and toctrees, retain compatibility redirects/anchors only where justified or required by documented standards/commitments, and log any deliberate URL/anchor retirement and future PR implications. Do not retain obsolete pages merely as visible navigation or duplicate legacy links. Verify strict build and relevant links after implementation. Existing official pages are not covered by this beta-only removal rule; structural changes affecting official content remain separately reviewed. No permission to delete unspecified pages now or modify upstream. PR-CONF-01/02, PR-REC-01/02/03 and prior reviewer/semantic requirements remain open/unchanged.
 
 ## 1. Purpose and design authority
 

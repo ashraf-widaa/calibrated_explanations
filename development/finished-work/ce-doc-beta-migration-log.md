@@ -440,3 +440,8 @@ This register records beta design decisions requiring confirmation before a futu
 ## Explicit approval — current stable and MLOSS version alignment (1 January 2027)
 
 - User explicitly approved IA v0.3.42 §AV and TA v0.1.6 §9.5, recorded in commit `032979c32c57bb8959258e945cdf899cebc0b1cf`: current v1.1.3 stable reference and final comprehensive PR-REC-03 refresh against the confirmed MLOSS target (previously planned v1.2.0, not yet a verified release). Current beta version and historical outputs remain unchanged pending controlled migration and verification. No package upgrade, regenerated artifacts, manuscript changes, RTD deployment or official PR authorized by this approval. Continue detailed Pillar 3 review.
+
+## DR-13b refinement — agreed retirement of redundant beta-only pages (1 January 2027)
+
+- **Decision:** User approved removing beta-only pages absent from official CE documentation when both agree that the page lacks distinct useful purpose in the new beta. Preserve useful knowledge and reviewer improvements, not redundant historical structure/navigation. Confirm official comparison, content disposition, dependencies and necessary URL/anchor compatibility; propose and agree specific retirements before implementation; log intentional URL changes and verify build/links. No blanket requirement to keep legacy pages or unnecessary navigation, no blanket deletion authorization and no upstream changes.
+- **Saved design:** [IA v0.3.43, §AW](ce-doc-information-architecture.md#aw-user-approval--retire-redundant-beta-only-pages-by-agreement-dr-13b-refinement). No public page changes or deletions in this checkpoint.
