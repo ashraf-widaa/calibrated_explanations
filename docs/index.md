@@ -5,64 +5,58 @@
 Calibrated Explanations (CE) is an open-source Python library that brings calibration, predictive uncertainty quantification and local explanations into a unified software framework. It works with compatible supervised machine-learning models and provides interfaces for prediction, explanation, visualization and integration into applications.
 
 ::::{container} ce-hero-actions
-:::{button-ref} get-started/try-in-browser
+:::{button-ref} get-started/index
 :ref-type: doc
 :color: primary
-Quick Start
+Get started
 :::
 ::::
 
-**Quick Start:** learn the CE workflow and read your first explanation. No installation needed. The full path, from the definition to your own data, is in {doc}`Get started <get-started/index>`.
+Start with the CE workflow and choose how to explore, learn or integrate CE.
 
 <span id="explore-the-documentation"></span>
 
 ## Learn Calibrated Explanations
 
 <nav class="ce-sections" aria-label="Documentation sections">
-  <a class="ce-section-card ce-s1" href="sections/understand-ce.html#ce-what-why">
+  <a class="ce-section-card ce-s1" href="sections/understand-ce.html">
     <span class="ce-tile" aria-hidden="true"></span>
-    <span class="ce-section-title">CE: What &amp; Why</span>
-    <span class="ce-section-desc">What problem does CE address, and when is it useful?</span>
-    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
-  </a>
-  <a class="ce-section-card ce-s2" href="sections/how-ce-works.html">
-    <span class="ce-tile" aria-hidden="true"></span>
-    <span class="ce-section-title">How CE Works</span>
-    <span class="ce-section-desc">How does the workflow produce calibrated outputs and explanations, and what assumptions matter?</span>
+    <span class="ce-section-title">Understanding CE</span>
+    <span class="ce-section-desc">What is CE, why is it needed, and how does it work? Explore its scientific foundations, methodology and guarantees.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
   <a class="ce-section-card ce-s4" href="software/index.html">
     <span class="ce-tile" aria-hidden="true"></span>
-    <span class="ce-section-title">CE Software Architecture &amp; Integration</span>
-    <span class="ce-section-desc">What does the CE package provide, and how can I integrate or extend it?</span>
+    <span class="ce-section-title">CE Library Lifecycle</span>
+    <span class="ce-section-desc">What does the CE library provide, how is CE implemented, and how do its components interact? Explore capabilities, architecture, configuration and APIs.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
   <a class="ce-section-card ce-s3" href="sections/in-practice.html">
     <span class="ce-tile" aria-hidden="true"></span>
     <span class="ce-section-title">CE in Practice</span>
-    <span class="ce-section-desc">Who can use CE, for what purpose, and how can I try it or apply it to my data?</span>
+    <span class="ce-section-desc">How can you explore, learn, apply and integrate CE? Follow interactive examples, Python tutorials and practical guides.</span>
+    <span class="ce-section-explore" aria-hidden="true">Explore section</span>
+  </a>
+  <a class="ce-section-card ce-s2" href="sections/project-evolution.html">
+    <span class="ce-tile" aria-hidden="true"></span>
+    <span class="ce-section-title">Project &amp; Contribute</span>
+    <span class="ce-section-desc">How has CE evolved, where is it heading, and how can you contribute? Explore research, reproducibility and software development.</span>
     <span class="ce-section-explore" aria-hidden="true">Explore section</span>
   </a>
 </nav>
 
-Guarantees are mode-specific. See {doc}`Calibrated interval semantics <foundations/concepts/calibrated_interval_semantics>`.
+## Project Resources
 
-Direct links: {doc}`Practitioner Hub <practitioner/index>` · {doc}`Research <researcher/index>` · {doc}`Contribute <contributor/index>` · {doc}`ML and statistical foundations <foundations/index>`.
-
-Core references: {doc}`Tasks and capabilities <tasks/index>` · {doc}`API Reference <api/index>`.
-
-## Project & Resources
-
-The project, how to contribute, the terms and the source code.
+Reference material and authoritative project resources.
 
 <nav class="ce-foot" aria-label="Project and resources">
-  <a class="ce-foot-item" href="sections/project-evolution.html">
+  <a class="ce-foot-item" href="api/index.html">
     <span class="ce-foot-icon" style="--ce-i: var(--ce-i-flag)" aria-hidden="true"></span>
-    <span><span class="ce-foot-title">Project</span><span class="ce-foot-sub">Research, development journey, roadmap, open questions, governance, license and support.</span></span>
+    <span><span class="ce-foot-title">API Reference</span><span class="ce-foot-sub">Classes, methods, parameters and output contracts.</span></span>
   </a>
-  <a class="ce-foot-item" href="contributor/index.html">
+  <a class="ce-foot-item" href="citing.html">
     <span class="ce-foot-icon" style="--ce-i: var(--ce-i-code)" aria-hidden="true"></span>
-    <span><span class="ce-foot-title">Contribute</span><span class="ce-foot-sub">Contribute in 4 steps: set up, change, check, open a pull request.</span></span>
+    <span><span class="ce-foot-title">Citing CE</span><span class="ce-foot-sub">Publications and software citations.</span></span>
   </a>
   <a class="ce-foot-item" href="glossary/index.html">
     <span class="ce-foot-icon" style="--ce-i: var(--ce-i-book)" aria-hidden="true"></span>
@@ -74,7 +68,7 @@ The project, how to contribute, the terms and the source code.
   </a>
 </nav>
 
-{doc}`Plugins <plugins>` · {doc}`Replication workflow <researcher/replication/index>` · {doc}`Upgrade guides <upgrade/index>` · {doc}`Migration guides <migration/index>` · [BSD 3-Clause License](https://github.com/Moffran/calibrated_explanations/blob/main/LICENSE)
+[Releases](https://github.com/Moffran/calibrated_explanations/releases) · [Changelog](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md) · [BSD 3-Clause License](https://github.com/Moffran/calibrated_explanations/blob/main/LICENSE)
 
 ## Commercial Services
 
@@ -88,52 +82,22 @@ The project, how to contribute, the terms and the source code.
 ```{toctree}
 :hidden:
 :maxdepth: 1
-:caption: Start here
 
 Get started <get-started/index>
-Practitioner Hub <practitioner/index>
-Research and Reproducibility <researcher/index>
-Contributor hub <contributor/index>
-```
-
-```{toctree}
-:hidden:
-:maxdepth: 1
-:caption: Learn Calibrated Explanations
-
-CE: What & Why <sections/understand-ce>
-How CE Works <sections/how-ce-works>
-CE Software Architecture & Integration <software/index>
+Understanding CE <sections/understand-ce>
+CE Library Lifecycle <software/index>
 CE in Practice <sections/in-practice>
+Project & Contribute <sections/project-evolution>
 ```
 
 ```{toctree}
 :hidden:
 :maxdepth: 1
-:caption: Core references
+:caption: Project Resources
 
-Shared Foundations <foundations/index>
-tasks/index
-api/index
-```
-
-```{toctree}
-:hidden:
-:maxdepth: 1
-:caption: Companion projects
-
-plugins
-```
-
-```{toctree}
-:hidden:
-:maxdepth: 1
-:caption: Migration and project docs
-
-sections/project-evolution
-migration/index
-upgrade/index
-appendices/rtd_tier_map
+API Reference <api/index>
+Glossary <glossary/index>
+Citing CE <citing>
 ```
 
 :::{container} ce-meta
