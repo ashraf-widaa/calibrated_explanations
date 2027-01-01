@@ -932,3 +932,7 @@ For a changed page record audience, pillar, primary content type, tier, canonica
 ### Calibration layout refinement — 2027-01-01
 
 User approved refinement of Calibration (AE/AF/AG): five continuous sections: (1) purpose/prerequisites and scientific link; (2) core public call, implementation flow and resulting wrapper/runtime state; (3) calibration mechanisms by underlying task and prediction mode; (4) optional conditional and difficulty capabilities; (5) advanced OOB, recalibration and state management. Link detailed persistence to Output Handling and Integration. No separate interactive calibration explorer; canonical explorer on Pillar 2 landing. Prediction and Explanation independently accessible after calibration. No navigation change; conceptual diagrams and target-release verification pending.
+
+### Approved implementation principle — 2027-01-01
+
+Official CE documentation is the underlying repository and technical structure; approved IA controls user-facing layout, navigation, content sequence and figures. Implement approved designs using existing official and beta content; enhance, replace, merge, split, relocate or create as justified. Avoid redundant pages, not new pages categorically. Preserve reviewer corrections and verify against target release. Do not reopen approved designs without a genuine issue. Resume Prediction content mapping; physical destinations and retirement decisions remain provisional. No public page changes in this decision.
