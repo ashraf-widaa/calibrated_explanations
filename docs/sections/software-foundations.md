@@ -2,10 +2,12 @@
 orphan: true
 ---
 
-# Software Foundations
+# Legacy documentation route
 
-Understand what the CE library provides, how to install it and how it is built.
+<span id="software-foundations"></span>
 
-- {doc}`Software Overview & Versions <../software/overview-versions>`
-- {doc}`Installation & Configuration <../get-started/installation>`
-- {doc}`Internal Software Architecture <../software/architecture/index>`
+This beta route is retained for URL compatibility. The canonical documentation is now {doc}`here <../software/index>`.
+
+```{raw} html
+<script>window.location.replace("../software/index.html" + window.location.search + window.location.hash);</script>
+```
