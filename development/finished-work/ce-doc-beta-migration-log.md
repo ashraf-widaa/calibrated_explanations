@@ -538,3 +538,17 @@ This register records beta design decisions requiring confirmation before a futu
 - Updated integration crosswalk with the implemented entry-point pattern (commit `be51a69`) and IA status/version (commit `6750e1c`).
 - Checked 79 MyST `{doc}` references across the four pillar entry pages: no missing local document targets detected by path-level check. This is not a Sphinx build or a full linkcheck. Sphinx build, external links, sidebar rendering, figure and notebook execution remain pending.
 - No official repository changes, PRs or RTD deployment were made.
+
+## Correct physical structure — canonical official-aligned directories (1 January 2027)
+
+User clarified that the four-pillar redesign must be implemented within the existing official CE documentation structure, not in a new permanent `docs/sections/` content area. Corrected the beta accordingly:
+
+- Homepage cards now target existing canonical paths: `foundations/index.md`, `software/index.md`, `practitioner/index.md`, `researcher/index.md` (commit `01cb18c`).
+- Enhanced those four official-aligned landing pages as the four reader-facing pillars (commits `5375465`, `eab1d0c`, `77a818c`, `48f7343`). Contributor instructions remain canonical in `contributor/` and are linked from Project & Contribute.
+- Updated `foundations/concepts/index.md` to remove its dependency on the non-official sections route (commit `48317df`).
+- Updated pipeline integration guidance for named-column DataFrame pipelines and the configured `ExplainerConfig` path (commit `962c4bc`); Quick API now explicitly distinguishes labelled fit/calibration data from unlabelled prediction/explanation inputs (commit `bdb6bd0`).
+- Converted the 12 files under `docs/sections/` into orphaned legacy redirects to canonical official-aligned pages, rather than retaining them as a parallel content structure. This preserves current beta entry URLs; canonical official-origin paths remain unchanged (redirect commits recorded in branch history).
+- Updated future PR plan and integration crosswalk (commits `a962eae`, `fa68ae0`) and expanded Reviewer 1/Reviewer 3 traceability (commit `b9fa371`).
+- Path-level check: 98 local MyST document references across the changed canonical landing pages and selected technical/onboarding pages resolved; no missing local document targets found. This is not a Sphinx build, external link check, anchor check or runtime verification.
+- Reviewer 1 and Reviewer 3 findings are mapped to canonical pages and evidence requirements. Existing beta content is not labelled target-release verified without new execution. Reviewer 1's full regression walkthrough remains independently unverified; Reviewer 3's named-column pipeline blocker requires a fresh run against the selected target release.
+- No official repository changes, PRs or RTD configuration changes were made.
