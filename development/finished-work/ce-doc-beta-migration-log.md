@@ -657,3 +657,10 @@ The user supplied the full design conversation (Pillar 1 to Pillar 3, Section 3)
 - **Evidence:** the Python blocks of 69 pages and six use-case scripts ran against both tags. The printed output was identical. Blocks that are fragments and need context from the reader were not executed. The two 1.1.3 corrections (#277 and #281) were confirmed by running them. `filter_features()` still raises `TypeError` in 1.1.3.
 - **Not repeated:** Expert Hub and Decision Lab screenshots, and the repository notebooks. They stay under PR-REC-03 for the MLOSS target version.
 - **Supersedes:** the section-only left list and the removed right column of 1 January 2027.
+
+## Get started and side trips (2 January 2027)
+
+- **User direction:** open Get started with what CE adds to the workflow, with the former "What does CE provide?" merged into it in short form. A link to an explanation in another pillar is a temporary visit: the left sidebar keeps showing the main page, the right one shows the sections of the visited page and the way back.
+- **Get started:** two sections instead of three. This supersedes the three-section layout in the information architecture (section 3.1). Old anchors are kept.
+- **Side trips:** `docs/_static/ce-trail.js`. Starts only from a link in the text to another section. Cards, sidebar, top bar, breadcrumb and previous/next links are ordinary navigation. State is kept per browser tab and nothing is sent anywhere. Without JavaScript, links work as usual.
+- **Correction:** the right sidebar now also lists subsections.

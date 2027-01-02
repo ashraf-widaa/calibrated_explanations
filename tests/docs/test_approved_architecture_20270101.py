@@ -171,9 +171,8 @@ def test_sections_hold_exactly_the_approved_cards(page, section, cards) -> None:
     assert CARD.findall(sections(page)[section]) == cards
 
 
-def test_get_started_has_three_sections_and_how_ce_works_has_six() -> None:
+def test_get_started_opens_with_the_workflow_and_how_ce_works_has_six() -> None:
     assert list(sections("get-started/index.md")) == [
-        "What does CE provide?",
         "What CE adds to a machine-learning workflow",
         "Explore and Use CE",
     ]
@@ -212,6 +211,21 @@ def test_lookup_content_stays_in_its_approved_home() -> None:
         assert call in read("software/index.md")
     for label in ("API Reference", "Glossary", "GitHub Repository", "Citing CE", "Grejna AB"):
         assert label in read("_templates/ce-bar.html")
+
+
+def test_right_column_lists_sections_and_subsections() -> None:
+    import sys
+
+    sys.path.insert(0, str(DOCS / "_ext"))
+    from ce_layout import _on_this_page
+
+    toc = (
+        '<ul><li><a href="#">Page</a><ul><li><a href="#a">A</a><ul><li><a href="#b">B</a>'
+        '<ul><li><a href="#c">C</a></li></ul></li></ul></li></ul></li></ul>'
+    )
+    _, column = _on_this_page(toc, "Page")
+    assert 'href="#a"' in column and 'href="#b"' in column
+    assert 'href="#c"' not in column
 
 
 def test_page_frame_shows_where_the_reader_is() -> None:

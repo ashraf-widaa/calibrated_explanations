@@ -124,8 +124,35 @@ body .sidebar-tree li.current-page > a.reference.reference { background: color-m
   article .ce-otp.ce-otp { display: none; }
   html { scroll-padding-top: calc(var(--fr-bar) + 0.75rem); }
   body .toc-drawer { background: none; border: 0; box-sizing: border-box; display: block; flex: none; height: calc(100vh - var(--fr-bar)); min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.6rem 0 2rem 1.75rem; position: sticky; right: auto; top: var(--fr-bar); visibility: visible; width: calc(var(--fr-toc) + 1.75rem); }
-  body:not(:has(.ce-toc)) .toc-drawer { display: none; }
+  body:not(:has(.ce-toc, .ce-trail)) .toc-drawer { display: none; }
 }
+
+/* Side trip: the left column marks the main page, the right column shows the way back. */
+html.ce-trip body .sidebar-tree li.current-page > a.reference.reference { background: none !important; color: var(--cl-muted) !important; font-weight: 400; }
+html.ce-trip body .sidebar-tree .toctree-l1.current:not(.ce-main-section) { box-shadow: none; }
+html.ce-trip body .sidebar-tree .toctree-l1.current:not(.ce-main-section) > a.reference.reference { color: var(--cl-text) !important; font-weight: 600; }
+html.ce-trip body .sidebar-tree .toctree-l1 .current > a.reference.reference { color: var(--cl-muted) !important; font-weight: 400; }
+html.ce-trip body .sidebar-tree .ce-main-section { box-shadow: inset 2px 0 0 var(--cl-accent); }
+html.ce-trip body .sidebar-tree .ce-main-page > a.reference.reference { background: color-mix(in srgb, var(--cl-accent) 11%, transparent) !important; color: var(--cl-accent) !important; font-weight: 650; }
+html.ce-trip .ce-bar-tabs a[aria-current]:not(.ce-main-tab) { border-bottom-color: transparent; color: var(--cl-muted); font-weight: 400; }
+html.ce-trip .ce-bar-tabs a.ce-main-tab { border-bottom-color: var(--cl-accent); color: var(--cl-accent); font-weight: 600; }
+.ce-trail { border: 1px solid color-mix(in srgb, var(--cl-accent) 35%, var(--cl-line)); border-radius: 10px; font-size: 0.82rem; margin-bottom: 1.4rem; padding: 0.7rem 0.75rem; }
+.ce-trail-back, .ce-trail-back:visited, .ce-trail-pill, .ce-trail-pill:visited { background: #6d28d9; border-radius: 8px; color: #fff; display: block; font-weight: 600; line-height: 1.35; padding: 0.5rem 0.7rem; text-decoration: none; }
+.ce-trail-back::before, .ce-trail-pill::before { content: "\2190\00a0"; }
+.ce-trail-back:hover, .ce-trail-pill:hover { background: #5b21b6; color: #fff; }
+.ce-trail p { color: var(--cl-muted); font-size: 0.74rem; font-weight: 600; margin: 0.75rem 0 0.2rem; }
+.ce-trail ol { border-left: 2px solid var(--cl-line); list-style: none; margin: 0 0 0.6rem 0.2rem; padding: 0; }
+.ce-trail li { line-height: 1.35; margin: 0; padding: 0.25rem 0 0.25rem 0.65rem; }
+.ce-trail li a, .ce-trail li a:visited { color: var(--cl-accent); text-decoration: none; } .ce-trail li a:hover { text-decoration: underline; }
+.ce-trail li span { color: var(--cl-text); font-weight: 600; }
+.ce-trail small { color: var(--cl-muted); display: block; font-size: 0.72rem; }
+.ce-trail button { background: none; border: 0; color: var(--cl-muted); cursor: pointer; font: inherit; font-size: 0.78rem; padding: 0; text-decoration: underline; }
+.ce-trail button:hover { color: var(--cl-text); }
+.ce-trail-pill { bottom: 1rem; box-shadow: 0 6px 20px rgba(20, 26, 46, 0.28); font-size: 0.88rem; left: 1rem; max-width: calc(100vw - 2rem); padding: 0.7rem 1rem; position: fixed; z-index: 20; }
+.ce-trail :is(a, button):focus-visible, .ce-trail-pill:focus-visible { outline: 3px solid var(--cl-blue); outline-offset: 2px; }
+article a.ce-was-here { background: color-mix(in srgb, var(--cl-accent) 16%, transparent); border-radius: 4px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--cl-accent) 16%, transparent); }
+@media (min-width: 80em) { .ce-trail-pill { display: none; } }
+@media print { .ce-trail-pill { display: none; } }
 
 /* Phone and tablet: one drawer with everything; large touch targets. */
 @media (max-width: calc(63em - 0.02px)) {

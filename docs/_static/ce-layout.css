@@ -113,9 +113,9 @@ article .ce-tier p { color: var(--cl-muted); font-size: 0.8rem; margin-top: 2.5r
   background: color-mix(in srgb, var(--k) var(--cl-tint), var(--cl-card)); border: 1px solid color-mix(in srgb, var(--k) 45%, transparent);
   border-radius: 9px; display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; padding: 0.6rem 0.7rem;
 }
-.ce-node strong { color: var(--cl-text); font-size: 0.85rem; line-height: 1.3; overflow-wrap: anywhere; }
+.ce-node strong { color: var(--cl-text); font-size: 0.85rem; line-height: 1.3; overflow-wrap: break-word; }
 .ce-node span { color: var(--cl-muted); font-size: 0.76rem; line-height: 1.4; margin-top: 0.2rem; overflow-wrap: break-word; }
-.ce-node code { background: none; border: 0; color: inherit; font-size: 0.95em; overflow-wrap: anywhere; padding: 0; white-space: normal; }
+.ce-node code { background: none; border: 0; color: inherit; font-size: 0.92em; overflow-wrap: break-word; padding: 0; white-space: normal; }
 .ce-k-data { --k: var(--cl-blue); } .ce-k-model { --k: var(--cl-slate); } .ce-k-core { --k: var(--cl-ce); }
 .ce-k-output { --k: var(--cl-teal); } .ce-k-optional { --k: var(--cl-ce); background: none; border-style: dashed; } .ce-k-support { --k: var(--cl-slate); border-style: dotted; border-width: 1.5px; }
 .ce-flowfig figcaption, .ce-figure figcaption { color: var(--cl-muted); font-size: 0.84rem; line-height: 1.5; margin-top: 0.7rem; text-align: left; }

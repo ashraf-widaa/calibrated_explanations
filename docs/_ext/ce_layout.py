@@ -11,6 +11,7 @@ closing behaviour and the name of the section being read.
 
 from __future__ import annotations
 
+import re
 from html import escape
 
 from bs4 import BeautifulSoup
@@ -38,9 +39,12 @@ class CePlaceholder(nodes.General, nodes.Element):
 
 
 def _inline(text: str) -> str:
-    """Escape text and turn `code` into <code>."""
+    """Escape text and turn `code` into <code>. Long class names may break between words."""
     parts = escape(text, quote=False).split("`")
-    return "".join(f"<code>{p}</code>" if i % 2 else p for i, p in enumerate(parts))
+    return "".join(
+        "<code>" + re.sub("(?<=[a-z])(?=[A-Z])", "<wbr>", p) + "</code>" if i % 2 else p
+        for i, p in enumerate(parts)
+    )
 
 
 class CeFlow(SphinxDirective):
@@ -131,7 +135,7 @@ def _on_this_page(toc_html: str, title: str) -> tuple[str, str]:
     sections = first.find("ul", recursive=False) if first else None
     if sections is None:
         return "", ""
-    for deep in sections.select("ul ul"):
+    for deep in sections.select(":scope > li > ul > li > ul"):
         deep.decompose()
     links = f'<a class="ce-page-title" href="#">{title}</a>{sections}'
     return (
