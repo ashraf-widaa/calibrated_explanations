@@ -513,129 +513,9 @@ body:has(#calibrated-explanations-ce) .announcement-content a:focus-visible {
   color: var(--ce-link);
 }
 
-/* Desktop shell: fixed narrow sidebar, header, and full-width content. */
+/* Desktop shell: the sidebar and page frame are shared with every page (ce-frame.css). */
 @media (min-width: 63em) {
-  body:has(#calibrated-explanations-ce) .sidebar-drawer {
-    height: 100vh;
-    justify-content: flex-start;
-    left: 0;
-    min-width: var(--ce-sidebar);
-    position: fixed;
-    top: 0;
-    width: var(--ce-sidebar);
-    z-index: 20;
-  }
 
-  body:has(#calibrated-explanations-ce) .sidebar-container {
-    width: 100%;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-sticky {
-    height: 100vh;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-search-container {
-    display: none;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-brand {
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    height: var(--ce-header);
-    margin: 0;
-    padding: 0 16px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-brand::before {
-    align-items: center;
-    background: linear-gradient(135deg, #8b5cf6, #5b21b6);
-    border-radius: 9px;
-    color: #ffffff;
-    content: "CE";
-    display: flex;
-    flex: none;
-    font-size: 15px;
-    font-weight: 700;
-    height: 38px;
-    justify-content: center;
-    width: 38px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-brand-text {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.25;
-    text-align: left;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-brand-text::after {
-    color: var(--ce-muted);
-    content: "Documentation";
-    display: block;
-    font-size: 12px;
-    font-weight: 400;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-scroll {
-    padding-top: 4px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree {
-    font-size: 13.5px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree .reference {
-    padding-bottom: 5px;
-    padding-top: 5px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree .toctree-l2 .reference {
-    font-size: 12.5px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption {
-    align-items: center;
-    color: var(--color-foreground-primary);
-    display: flex;
-    font-size: 13px;
-    font-weight: 500;
-    gap: 9px;
-    margin-top: 10px;
-    text-transform: none;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption::before {
-    background: var(--ce-muted);
-    content: "";
-    flex: none;
-    height: 16px;
-    -webkit-mask: var(--ce-mask) center / contain no-repeat;
-    mask: var(--ce-mask) center / contain no-repeat;
-    width: 16px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(1) { --ce-mask: var(--ce-i-cube); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(2) { --ce-mask: var(--ce-i-sigma); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(3) { --ce-mask: var(--ce-i-bars); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(4) { --ce-mask: var(--ce-i-code); color: var(--ce-accent); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(5) { --ce-mask: var(--ce-i-leaf); }
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption:nth-of-type(6) { --ce-mask: var(--ce-i-book); }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree .current-page > .reference {
-    background: linear-gradient(90deg, #7c3aed, #6d28d9);
-    border-radius: 8px;
-    color: #ffffff;
-  }
-
-  body:has(#calibrated-explanations-ce) .announcement {
-    margin: var(--ce-header) 40px 0 calc(var(--ce-sidebar) + 40px);
-  }
-
-  body:has(#calibrated-explanations-ce) .main {
-    margin-left: var(--ce-sidebar);
-  }
 
   body:has(#calibrated-explanations-ce) .view-this-page {
     display: none;
@@ -900,10 +780,6 @@ body:has(#calibrated-explanations-ce) .announcement-content {
 }
 
 @media (min-width: 63em) {
-  body:has(#calibrated-explanations-ce) .announcement {
-    margin: var(--ce-header) 32px 0 calc(var(--ce-sidebar) + 32px);
-    max-width: 1256px;
-  }
 
   body:has(#calibrated-explanations-ce) .content {
     max-width: 1320px;
@@ -912,31 +788,6 @@ body:has(#calibrated-explanations-ce) .announcement-content {
 
   body:has(#calibrated-explanations-ce) .content-icon-container {
     top: 18px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-brand::before {
-    border-radius: 8px;
-    font-size: 13px;
-    height: 32px;
-    width: 32px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-brand-text {
-    font-size: 14px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree {
-    font-size: 13px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree .reference {
-    padding-bottom: 4px;
-    padding-top: 4px;
-  }
-
-  body:has(#calibrated-explanations-ce) .sidebar-tree p.caption {
-    font-size: 12.5px;
-    margin-top: 8px;
   }
 
   #calibrated-explanations-ce .ce-hero::after {

@@ -186,6 +186,6 @@ Rejection is available for classification and for probabilistic regression. Inte
 
 - The ranges describe behaviour over many cases. They do not guarantee one case. {doc}`Calibrated interval semantics <../../foundations/concepts/calibrated_interval_semantics>` gives the statement for each mode.
 - Probabilities for different thresholds are calibrated separately, so they need not increase steadily with the threshold.
-- CE 1.1.2 can invert the probability of a threshold event that holds for every calibration case used. Release 1.1.3 corrects this.
+- Releases before 1.1.3 could invert the probability of a threshold event that held for every calibration case used. Recalculate such results with 1.1.3.
 
 **Related:** {doc}`tutorials by mode <../../tutorials/index>` · {doc}`evaluate CE on your own data <../../practitioner/evaluate_ce>`

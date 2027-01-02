@@ -19,7 +19,7 @@ Six stages describe how CE produces a result. Each page explains what the stage 
 
 ## About the examples
 
-The code cells on these pages use small data sets that ship with scikit-learn, so you can run them without a download. The outputs were produced by executing the cells with CE 1.1.2 and scikit-learn 1.10.0 on 1 January 2027. Other versions can give different numbers.
+The code cells on these pages use small data sets that ship with scikit-learn, so you can run them without a download. The outputs were produced by executing the cells with CE 1.1.3 and scikit-learn 1.10.0 on 2 January 2027. Other versions can give different numbers.
 
 Each page repeats the short setup it needs. For complete guided workflows, use the {doc}`tutorials <../../tutorials/index>`.
 

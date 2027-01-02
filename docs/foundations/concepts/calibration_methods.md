@@ -342,7 +342,7 @@ statistical interpretation depends on exchangeability and the calibration protoc
 `(low, high)`. CE uses a split conformal predictive system from the `crepes` package
 (`calibration/interval_regressor.py`). `predict(x)` returns the CPS median, which can
 differ from the model's own prediction. A one-sided request (`-np.inf` or `np.inf`)
-leaves one side open; CE 1.1.2 returns `-inf` or `inf` for that side. Treat the
+leaves one side open; CE 1.1.3 returns `-inf` or `inf` for that side. Treat the
 side as open, as explained in {doc}`../../tasks/regression`.
 :::
 

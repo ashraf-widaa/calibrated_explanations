@@ -184,7 +184,7 @@ for each task.
 This table is for looking things up, not for reading straight through. Each
 row is something CE can do; each column is a task or mode; each cell records
 what was checked for a CE 1.1.0 development version by running the call on a
-fresh explainer with public datasets; these pages document release 1.1.2. "Runs" means the call completes and returns the
+fresh explainer with public datasets; these pages document release 1.1.3. "Runs" means the call completes and returns the
 documented object type; it is not a statistical validation.
 
 Columns: binary and multiclass classification; interval and probabilistic

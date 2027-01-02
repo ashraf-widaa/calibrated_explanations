@@ -129,7 +129,7 @@ An explanation refers to features by position. The columns must therefore have t
 
 - **Arrays are the common representation.** CE passes NumPy arrays to your model, even if you supply a pandas DataFrame.
 - **Pipelines that select columns by name can fail.** The names are lost in the array. Use positional selectors, or let CE apply the preprocessing through `ExplainerConfig`.
-- **Names are labels for reading.** Pass `feature_names` to `calibrate()`. In CE 1.1.2, the column names of a DataFrame are not adopted automatically.
+- **Names are labels for reading.** Pass `feature_names` to `calibrate()`. In CE 1.1.3, the column names of a DataFrame are not adopted automatically.
 - **Preprocessing is fitted on the proper training set only.** Fitting a scaler on all data leaks information into calibration and evaluation.
 
 {doc}`Integrate with scikit-learn pipelines <../../foundations/how-to/integrate_with_pipelines>` shows how to test a fitted pipeline and how to configure a preprocessor.

@@ -13,7 +13,7 @@ Optional capabilities change one step of the core workflow. Learn that workflow 
 | Focus on alternatives that change the prediction | {ref}`Alternative filters <opt-alternative-filters>` | All |
 | Send unclear cases to review | {ref}`Rejection <opt-rejection>` | Classification, probabilistic regression |
 
-The outputs below were produced with CE 1.1.2. Open the setup to run the cells yourself.
+The outputs below were produced with CE 1.1.3. Open the setup to run the cells yourself.
 
 :::::{dropdown} Setup for the cells on this page
 ```python

@@ -121,20 +121,24 @@ def _resolve(app, doctree, docname):
         node.replace_self(nodes.raw("", html, format="html"))
 
 
-def _on_this_page(toc_html: str) -> str:
-    """Build a two-level contents menu from Sphinx's page contents."""
+def _on_this_page(toc_html: str, title: str) -> tuple[str, str]:
+    """Return the contents menu for narrow screens and the right column for wide ones.
+
+    Both start with the page title and list every section and subsection.
+    """
     root = BeautifulSoup(toc_html or "", "html.parser").find("ul")
     first = root.find("li", recursive=False) if root else None
     sections = first.find("ul", recursive=False) if first else None
-    if sections is None or len(sections.find_all("li", recursive=False)) < 2:
-        return ""
-    for section in sections.find_all("li", recursive=False):
-        for sub in section.select("ul ul"):
-            sub.decompose()
+    if sections is None:
+        return "", ""
+    for deep in sections.select("ul ul"):
+        deep.decompose()
+    links = f'<a class="ce-page-title" href="#">{title}</a>{sections}'
     return (
         '<details class="ce-otp"><summary><span class="ce-otp-label">On this page</span>'
         '<span class="ce-otp-now" aria-hidden="true"></span></summary>'
-        f'<nav aria-label="On this page">{sections}</nav></details>'
+        f'<nav aria-label="On this page">{links}</nav></details>',
+        f'<nav class="ce-toc" aria-label="On this page"><p>On this page</p>{links}</nav>',
     )
 
 
@@ -153,7 +157,8 @@ def _page_frame(app, pagename, templatename, context, doctree):
         if "external" not in item.a.get("class", []) and not item.find_previous("p", "caption")
     ]
     if pagename != app.config.root_doc and context.get("body"):
-        menu = _on_this_page(context.get("toc", ""))
+        menu, column = _on_this_page(context.get("toc", ""), context.get("title", ""))
+        context["ce_toc"] = column
         if menu:
             context["body"] = context["body"].replace("</h1>", f"</h1>{menu}", 1)
 

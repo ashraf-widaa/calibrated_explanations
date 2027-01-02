@@ -25,8 +25,8 @@ output: 2026 | Stable 1.x releases
 | [v0.11.0](https://github.com/Moffran/calibrated_explanations/releases/tag/v0.11.0) | March 2026 | Added guarded explanations, safe state persistence and all-class explanations |
 | [v1.0.0](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.0.0) | July 2026 | Declared the public API, plugin trust model and visualization contract stable |
 | [v1.1.0](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.0) | December 2026 | Added narrative context to exported explanations and public rule ranking |
-| [v1.1.2](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.2) | 4 December 2026 | Corrected out-of-bag calibration. **These pages document this release.** |
-| [v1.1.3](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.3) | 12 December 2026 | Corrected certain threshold events and incomplete multiclass calibration data. Latest stable release on 1 January 2027. |
+| [v1.1.2](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.2) | 4 December 2026 | Corrected out-of-bag calibration. |
+| [v1.1.3](https://github.com/Moffran/calibrated_explanations/releases/tag/v1.1.3) | 12 December 2026 | Corrected certain threshold events and incomplete multiclass calibration data. Latest stable release on 2 January 2027. **These pages document this release.** |
 
 This is a selection. The [changelog](https://github.com/Moffran/calibrated_explanations/blob/main/CHANGELOG.md) is the complete record, and the {doc}`release references <../appendices/changelog_links>` link to related notes.
 

@@ -24,7 +24,7 @@ Two other examples teach the same workflow, so you do not need them as well:
 **Question:** How probable is each class, and why was this one predicted?
 
 - {doc}`Classification tutorial <../get-started/quickstart_classification>` uses the Iris data and explains how to read bounds for several classes.
-- [Glass notebook](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/notebooks/core_demos/demo_multiclass_glass.ipynb) is a second example with six classes.
+- [Glass notebook](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/notebooks/core_demos/demo_multiclass_glass.ipynb) is a second example with six classes.
 
 ## Interval regression
 
@@ -44,9 +44,9 @@ A single calibrated regressor serves both regression modes, so one tutorial cove
 
 ## Versions and outputs
 
-These pages document CE 1.1.2. The outputs shown were first verified with CE 1.0.2 and a 1.1.0 development version, and the documentation tests were run again with 1.1.2. Follow the version note on each tutorial when you compare results, because other versions can give different numbers.
+These pages document CE 1.1.3. The outputs shown were first verified with CE 1.0.2 and a 1.1.0 development version. The examples were run again with CE 1.1.3 on 2 January 2027 and printed the same results as with 1.1.2. Follow the version note on each tutorial when you compare results, because other versions can give different numbers.
 
-The repository contains further [notebooks](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/notebooks). Read the Docs displays recorded outputs and does not run code. To execute a notebook, download it.
+The repository contains further [notebooks](https://github.com/Moffran/calibrated_explanations/tree/v1.1.3/notebooks). Read the Docs displays recorded outputs and does not run code. To execute a notebook, download it.
 
 ## After a tutorial
 

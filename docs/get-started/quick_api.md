@@ -13,7 +13,7 @@ Full signatures are in the {doc}`API reference <../api/index>`.
 :::{div} ce-table-compact
 | Question | Answer |
 |---|---|
-| How do I install it? | `pip install calibrated-explanations==1.1.2` (Python 3.10 or later). Plotting needs the `viz` extra: `pip install "calibrated-explanations[viz]==1.1.2"`. Details and other extras: {doc}`installation`. |
+| How do I install it? | `pip install calibrated-explanations==1.1.3` (Python 3.10 or later). Plotting needs the `viz` extra: `pip install "calibrated-explanations[viz]==1.1.3"`. Details and other extras: {doc}`installation`. |
 | What do I import? | `from calibrated_explanations import WrapCalibratedExplainer` |
 | Which model? | Use a scikit-learn-style classifier with `predict_proba` or a regressor with `predict`. If CE will train it, provide `fit` as well. A directly wrapped estimator must accept two-dimensional NumPy arrays. See {doc}`the pipeline guide <../foundations/how-to/integrate_with_pipelines>` for preprocessing. |
 | Which data? | Fit on labelled training data and calibrate using separate labelled data. Pass feature rows alone to predict or explain new cases. Keep a separate labelled test set when evaluating performance. |
@@ -212,4 +212,4 @@ p, (plo, phi) = explainer.predict_proba(X_sample, uq_interval=True, threshold=12
 
 Verified with CE 1.0.2 and a 1.1.0 development version on 2026-11-16; the
 example's printed output is checked by the documentation tests, re-run against
-CE 1.1.2 on 2026-12-10.
+CE 1.1.3 on 2027-01-02.

@@ -58,7 +58,7 @@ One calibrated regressor answers both regression questions. {doc}`How CE Works <
 | Explanations for every class | – | ● | – | – |
 :::
 
-The tables on this page describe CE 1.1.2.
+The tables on this page describe CE 1.1.3.
 
 <span id="integrate-ce"></span><span id="extend-ce"></span>
 

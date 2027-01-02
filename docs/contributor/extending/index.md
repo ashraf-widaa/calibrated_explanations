@@ -25,7 +25,7 @@ output: Publish | with its own version
 ## Build the plugin
 
 1. **Read the contract.** The {doc}`plugin contract <../plugin-contract>` defines the interfaces, metadata and validation rules, with working examples.
-2. **Study a built-in plugin.** [`plugins/builtins.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plugins/builtins.py) implements the defaults through the same mechanism.
+2. **Study a built-in plugin.** [`plugins/builtins.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/plugins/builtins.py) implements the defaults through the same mechanism.
 3. **Declare what you support.** List modes, tasks and the schema version, so that CE can reject an unsupported request.
 4. **Test the meaning as well as the format.** Check that bounds are ordered and that the explained quantity is correct in each mode.
 5. **Document the limits.** State which assumptions your method needs.

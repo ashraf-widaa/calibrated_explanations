@@ -31,29 +31,63 @@
       });
     }
 
+    // Show the current page in the left column when the list is long.
+    const here = document.querySelector(".sidebar-tree .current-page > a");
+    const list = document.querySelector(".sidebar-scroll");
+    if (here && list) {
+      const offset = here.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (offset > list.clientHeight - 60) list.scrollTop += offset - list.clientHeight / 3;
+    }
+
     const menu = document.querySelector(".ce-otp");
-    if (!menu) return;
+    const column = document.querySelector(".ce-toc");
+    if (!menu || !column) return;
+    const summary = menu.querySelector("summary");
     const now = menu.querySelector(".ce-otp-now");
-    const entries = [...menu.querySelectorAll("a[href^='#']")]
-      .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    const scroller = column.closest(".toc-drawer");
+    const title = column.querySelector(".ce-page-title").textContent;
+    // Each entry holds the same link in the menu and in the right column.
+    const columnLinks = column.querySelectorAll("a");
+    const entries = [...menu.querySelectorAll("nav a")]
+      .map((link, i) => ({
+        links: [link, columnLinks[i]],
+        target: link.hash ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : document.body,
+      }))
       .filter((entry) => entry.target);
+
     menu.addEventListener("click", (event) => { if (event.target.closest("a")) menu.open = false; });
     document.addEventListener("click", (event) => { if (!menu.contains(event.target)) menu.open = false; });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+      if (event.key === "Escape" && menu.open) { menu.open = false; summary.focus(); }
     });
+
     let waiting = false;
+    let last = null;
     const update = () => {
       waiting = false;
-      const line = menu.querySelector("summary").getBoundingClientRect().bottom + 80;
-      const current = entries.filter((entry) => entry.target.getBoundingClientRect().top <= line).pop();
-      entries.forEach((entry) => entry.link.removeAttribute("aria-current"));
-      if (current) current.link.setAttribute("aria-current", "location");
-      now.textContent = current ? current.link.textContent : "";
+      const bar = document.querySelector(".ce-bar").getBoundingClientRect().bottom;
+      const line = bar + (menu.offsetParent ? summary.offsetHeight : 0) + 90;
+      const atEnd = window.scrollY > 0
+        && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = entries.filter((entry) => entry.target === document.body
+        || entry.target.getBoundingClientRect().top <= line);
+      // The last sections can be too short to reach the top, so the end of the page marks the last one.
+      const current = atEnd ? entries[entries.length - 1] : passed[passed.length - 1];
+      if (current === last) return;
+      if (last) last.links.forEach((link) => link.removeAttribute("aria-current"));
+      current.links.forEach((link) => link.setAttribute("aria-current", "location"));
+      last = current;
+      now.textContent = current === entries[0] ? title : current.links[0].textContent;
+      const link = current.links[1];
+      if (link.offsetTop < scroller.scrollTop + 40 || link.offsetTop > scroller.scrollTop + scroller.clientHeight - 60) {
+        scroller.scrollTop = link.offsetTop - scroller.clientHeight / 2;
+      }
     };
-    window.addEventListener("scroll", () => {
+    const schedule = () => {
       if (!waiting) { waiting = true; requestAnimationFrame(update); }
-    }, { passive: true });
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     update();
   });
 })();

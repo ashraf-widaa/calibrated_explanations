@@ -153,11 +153,11 @@ Different widths do not show that the intervals are better. Check coverage on in
 
 **Version-specific behaviour.**
 
-| Situation | CE 1.1.2 (documented here) | CE 1.1.3 |
+| Situation | CE 1.1.2 and earlier | CE 1.1.3 (documented here) |
 |---|---|---|
 | A class is missing from multiclass calibration data | No error, and probabilities can end up in the wrong column | `ValidationError` names the missing classes |
 | A threshold event holds for every calibration case used | The probability can be inverted | Corrected |
 
-Use 1.1.3 or later if either situation can occur in your data.
+If you used an earlier release in either situation, upgrade and calculate the results again.
 
 **Related:** {doc}`component view of calibration <../architecture/index>` · {doc}`parameter reference <../../foundations/concepts/parameter-reference>`

@@ -8,7 +8,7 @@ yet chosen a mode, start with {doc}`ce-tasks-and-modes`.
 ## Prerequisites
 
 ```bash
-pip install "calibrated-explanations[viz]==1.1.2" scikit-learn
+pip install "calibrated-explanations[viz]==1.1.3" scikit-learn
 ```
 
 The `viz` extra installs Matplotlib, which the plotting step below needs. You

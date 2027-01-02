@@ -73,7 +73,7 @@ including how the calibration works. The same case without code is
 Install the packages once:
 
 ```bash
-pip install calibrated-explanations==1.1.2 scikit-learn matplotlib
+pip install calibrated-explanations==1.1.3 scikit-learn matplotlib
 ```
 """)
 

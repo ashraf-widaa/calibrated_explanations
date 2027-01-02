@@ -142,7 +142,7 @@ linkcheck_ignore = [
     r"https://raw.githubusercontent.com/Moffran/calibrated_explanations/main/\.claude/.*",
     # GitHub-hosted notebook files sometimes hit rate limits during CI linkcheck
     # runs; ignore repo-hosted notebooks to avoid transient failures.
-    r"https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/notebooks/.*",
+    r"https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/notebooks/.*",
     r"https://raw.githubusercontent.com/Moffran/calibrated_explanations/main/notebooks/.*",
     # Maintainer-only development paths may not be present on the public default
     # branch at every release checkpoint. Suppress them in linkcheck so genuine

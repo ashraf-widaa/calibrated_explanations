@@ -18,12 +18,12 @@ def _text(rel: str) -> str:
 
 
 def test_one_sided_intervals_identify_source_revision_and_open_side() -> None:
-    """CE 1.1.2 returns an infinite endpoint for the open side of a one-sided interval."""
+    """CE 1.1.3 returns an infinite endpoint for the open side of a one-sided interval."""
     regression = _text("tasks/regression.md")
-    assert "In CE 1.1.2 the open side is returned as `-inf`" in regression
+    assert "In CE 1.1.3 the open side is returned as `-inf`" in regression
     assert "treat that\nside of the interval as open" in regression
     methods = _text("foundations/concepts/calibration_methods.md")
-    assert "CE 1.1.2 returns `-inf` or `inf`" in methods
+    assert "CE 1.1.3 returns `-inf` or `inf`" in methods
     assert "Treat the" in methods
     assert "from v1.1.0" not in methods
 

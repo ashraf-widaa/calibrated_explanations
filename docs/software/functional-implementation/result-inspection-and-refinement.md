@@ -172,7 +172,7 @@ Actual plots, with guidance on reading them, are in {ref}`Read explanation plots
 
 ## Limitations
 
-- **Known defect.** In CE 1.1.2, `filter_features()` raised a `TypeError` in every prediction mode when these pages were checked. To leave out features, pass `features_to_ignore` to the explanation call, or select records from `list_rules()`.
+- **Known defect.** In CE 1.1.3, `filter_features()` raises a `TypeError` in every prediction mode. To leave out features, pass `features_to_ignore` to the explanation call, or select records from `list_rules()`.
 - Refinement does not add evidence. It selects or combines what the calibrated model already returned.
 - A filtered list can hide relevant alternatives. Report the filter together with the result.
 

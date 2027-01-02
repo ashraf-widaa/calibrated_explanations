@@ -6,11 +6,11 @@ These scripts from the CE repository show complete workflows in different applic
 
 | Example | Mode | Data | What to look for |
 |---|---|---|---|
-| [Financial risk assessment](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/examples/use_cases/financial_risk_assessment.py) | Probabilistic regression | Synthetic | Event probabilities for one threshold and for a range of values |
-| [Fraud detection](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/examples/use_cases/fraud_detection.py) | Binary classification | Synthetic | A calibrated probability with its bounds |
-| [Healthcare benchmark](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/examples/use_cases/healthcare_diagnosis.py) | Binary classification | Public benchmark (breast cancer) | Factual rules together with alternatives |
-| [Manufacturing quality](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/examples/use_cases/manufacturing_quality.py) | Interval regression | Synthetic | A value with an interval in target units |
-| [Iris, all classes](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/examples/use_cases/iris_multiclass_all_classes.py) | Multiclass classification | Public benchmark (Iris) | Explanations for every class (experimental) |
+| [Financial risk assessment](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/examples/use_cases/financial_risk_assessment.py) | Probabilistic regression | Synthetic | Event probabilities for one threshold and for a range of values |
+| [Fraud detection](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/examples/use_cases/fraud_detection.py) | Binary classification | Synthetic | A calibrated probability with its bounds |
+| [Healthcare benchmark](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/examples/use_cases/healthcare_diagnosis.py) | Binary classification | Public benchmark (breast cancer) | Factual rules together with alternatives |
+| [Manufacturing quality](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/examples/use_cases/manufacturing_quality.py) | Interval regression | Synthetic | A value with an interval in target units |
+| [Iris, all classes](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/examples/use_cases/iris_multiclass_all_classes.py) | Multiclass classification | Public benchmark (Iris) | Explanations for every class (experimental) |
 
 ## Run an example
 
@@ -20,7 +20,7 @@ Each script uses data from scikit-learn or generates its own, so no download is 
 python fraud_detection.py
 ```
 
-Most scripts print JSON with the prediction, its range and a table of rules. All five ran without errors with CE 1.1.2 on 1 January 2027.
+Most scripts print JSON with the prediction, its range and a table of rules. All five ran without errors with CE 1.1.3 on 2 January 2027.
 
 ## Read the results with care
 

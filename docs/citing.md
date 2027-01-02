@@ -445,8 +445,8 @@ To cite this software, use the following BibTeX entry:
   title   = {Calibrated Explanations},
   license = {BSD-3-Clause},
   url     = {https://github.com/Moffran/calibrated_explanations},
-  version = {v1.0.2},
-  month   = {October},
+  version = {v1.1.3},
+  month   = {December},
   year    = {2026}
 }
 ```

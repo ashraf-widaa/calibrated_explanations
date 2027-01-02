@@ -214,10 +214,11 @@ def test_lookup_content_stays_in_its_approved_home() -> None:
         assert label in read("_templates/ce-bar.html")
 
 
-def test_page_frame_has_one_top_bar_and_no_right_column() -> None:
+def test_page_frame_shows_where_the_reader_is() -> None:
     page = read("_templates/page.html")
     assert 'include "ce-bar.html"' in page
-    assert "{% block right_sidebar %}{% endblock %}" in page
+    assert "{{ ce_toc" in page  # right column: page title and sections
+    assert "ce-page-title" in read("_ext/ce_layout.py")
     assert 'aria-label="Main sections"' in read("_templates/ce-bar.html")
 
 

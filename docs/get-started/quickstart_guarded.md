@@ -12,7 +12,7 @@ uses binary classification.
 ## Prerequisites
 
 ```bash
-pip install "calibrated-explanations[viz]==1.1.2" scikit-learn
+pip install "calibrated-explanations[viz]==1.1.3" scikit-learn
 ```
 
 The `viz` extra installs Matplotlib for the plots on this page. You need a

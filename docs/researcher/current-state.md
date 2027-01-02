@@ -1,13 +1,12 @@
 # Current State
 
 :::{div} ce-lead
-This page separates what the library supports today from what is experimental, scientifically open or only planned. It describes the position on 1 January 2027.
+This page separates what the library supports today from what is experimental, scientifically open or only planned. It describes the position on 2 January 2027.
 :::
 
 | Version | Status |
 |---|---|
-| 1.1.2 | Documented on these pages |
-| 1.1.3 | Latest stable release (12 December 2026) |
+| 1.1.3 | Latest stable release (12 December 2026), documented on these pages |
 | Development version | On the `main` branch, not released |
 
 ## Released functionality
@@ -41,7 +40,7 @@ Some statements about CE outputs await confirmation by the CE authors. Examples 
 
 | Limitation | Alternative |
 |---|---|
-| `filter_features()` raised a `TypeError` in every mode when checked with 1.1.2 | Pass `features_to_ignore` to the explanation call |
+| `filter_features()` raises a `TypeError` in every mode (checked with 1.1.3) | Pass `features_to_ignore` to the explanation call |
 | Interval regression does not support rejection without a threshold | Use probabilistic regression, or a rule based on the interval |
 | Names of DataFrame columns are not adopted at calibration | Pass `feature_names` to `calibrate()` |
 | Saved state does not include the model | Store the fitted model separately |

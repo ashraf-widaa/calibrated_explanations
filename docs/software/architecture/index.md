@@ -26,22 +26,22 @@ Read a column to see which components take part in an operation (●).
 :::{div} ce-matrix
 | Component | Calibrate | Predict | Explain | Reject | Plot | Export | Source |
 |---|---|---|---|---|---|---|---|
-| `WrapCalibratedExplainer` | ● | ● | ● | ● | ● | ● | [`core/wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/wrap_explainer.py) |
-| `CalibratedExplainer` | ● | ● | ● | ● | – | – | [`core/calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/calibrated_explainer.py) |
-| `PluginManager` | ● | ● | ● | ● | ● | – | [`plugins/manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plugins/manager.py) |
-| `PredictionOrchestrator` | ● | ● | ● | ● | – | – | [`core/prediction/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/prediction/orchestrator.py) |
-| `ExplanationOrchestrator` | – | – | ● | – | – | – | [`core/explain/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/explain/orchestrator.py) |
-| `RejectOrchestrator` | – | – | – | ● | – | – | [`core/reject/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/reject/orchestrator.py) |
-| `VennAbers` | ● | ● | ● | ● | – | – | [`calibration/venn_abers.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/calibration/venn_abers.py) |
-| `IntervalRegressor` | ● | ● | ● | ● | – | – | [`calibration/interval_regressor.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/calibration/interval_regressor.py) |
-| Explanation plugins | – | – | ● | – | – | – | [`plugins/builtins.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plugins/builtins.py) |
-| Plot builder and renderer | – | – | – | – | ● | – | [`plotting.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/plotting.py) |
-| `ConfigManager` | ● | ● | ● | ● | ● | – | [`core/config_manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/config_manager.py) |
+| `WrapCalibratedExplainer` | ● | ● | ● | ● | ● | ● | [`core/wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/wrap_explainer.py) |
+| `CalibratedExplainer` | ● | ● | ● | ● | – | – | [`core/calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/calibrated_explainer.py) |
+| `PluginManager` | ● | ● | ● | ● | ● | – | [`plugins/manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/plugins/manager.py) |
+| `PredictionOrchestrator` | ● | ● | ● | ● | – | – | [`core/prediction/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/prediction/orchestrator.py) |
+| `ExplanationOrchestrator` | – | – | ● | – | – | – | [`core/explain/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/explain/orchestrator.py) |
+| `RejectOrchestrator` | – | – | – | ● | – | – | [`core/reject/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/reject/orchestrator.py) |
+| `VennAbers` | ● | ● | ● | ● | – | – | [`calibration/venn_abers.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/calibration/venn_abers.py) |
+| `IntervalRegressor` | ● | ● | ● | ● | – | – | [`calibration/interval_regressor.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/calibration/interval_regressor.py) |
+| Explanation plugins | – | – | ● | – | – | – | [`plugins/builtins.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/plugins/builtins.py) |
+| Plot builder and renderer | – | – | – | – | ● | – | [`plotting.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/plotting.py) |
+| `ConfigManager` | ● | ● | ● | ● | ● | – | [`core/config_manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/config_manager.py) |
 | Cache and parallel executor | ● | ● | ● | – | – | – | {doc}`Runtime and performance controls <../configuration-extensibility>` |
-| Serialization and schema | – | – | – | – | – | ● | [`serialization.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/serialization.py) |
+| Serialization and schema | – | – | – | – | – | ● | [`serialization.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/serialization.py) |
 :::
 
-Of the two calibrators, `VennAbers` serves classification and `IntervalRegressor` serves regression; only one of them runs. Caching and parallel execution are off by default. The rows describe CE 1.1.2.
+Of the two calibrators, `VennAbers` serves classification and `IntervalRegressor` serves regression; only one of them runs. Caching and parallel execution are off by default. The rows describe CE 1.1.3.
 
 ### Core runtime ownership
 
@@ -143,7 +143,7 @@ again.
 
 ### Calibration initialization
 
-This view shows what happens when `calibrate()` creates the runtime. It was prepared from the CE 1.1.2 source.
+This view shows what happens when `calibrate()` creates the runtime. It was prepared from the CE 1.1.3 source.
 
 ```{mermaid}
 flowchart TB
@@ -174,7 +174,7 @@ flowchart TB
 
 Follow the solid path from top to bottom. The registry creates *one* of the two calibrators, depending on the task. No explanation is created here, and features are not yet divided into ranges. That happens on the first explanation request.
 
-The order of these steps is visible in [`wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/wrap_explainer.py) (`calibrate`) and [`calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/calibrated_explainer.py) (`__init__`). {doc}`Calibration <../functional-implementation/calibration>` explains the stage from the user's side.
+The order of these steps is visible in [`wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/wrap_explainer.py) (`calibrate`) and [`calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/calibrated_explainer.py) (`__init__`). {doc}`Calibration <../functional-implementation/calibration>` explains the stage from the user's side.
 
 ### Ordinary inference
 
@@ -509,21 +509,21 @@ for Explanation Schema v1 and is not a required input to plotting.
 
 ## Source map and architectural contracts
 
-The links open the source of the documented release, CE 1.1.2.
+The links open the source of the documented release, CE 1.1.3.
 
 | Responsibility | Source |
 |---|---|
-| Public facade | [`core/wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/wrap_explainer.py) |
-| Calibrated runtime | [`core/calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/calibrated_explainer.py) |
-| Prediction orchestration | [`core/prediction/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/prediction/orchestrator.py) |
-| Explanation orchestration | [`core/explain/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/explain/orchestrator.py) |
-| Reject orchestration | [`core/reject/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/reject/orchestrator.py) |
-| Calibrators | [`calibration/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/calibration) |
-| Explanation objects | [`explanations/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/explanations) |
-| Plugins and trust | [`plugins/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/plugins) |
-| Configuration | [`core/config_manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/src/calibrated_explanations/core/config_manager.py) |
-| Plot specification and rendering | [`viz/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/viz) |
-| Schema | [`schemas/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.2/src/calibrated_explanations/schemas) |
+| Public facade | [`core/wrap_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/wrap_explainer.py) |
+| Calibrated runtime | [`core/calibrated_explainer.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/calibrated_explainer.py) |
+| Prediction orchestration | [`core/prediction/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/prediction/orchestrator.py) |
+| Explanation orchestration | [`core/explain/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/explain/orchestrator.py) |
+| Reject orchestration | [`core/reject/orchestrator.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/reject/orchestrator.py) |
+| Calibrators | [`calibration/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.3/src/calibrated_explanations/calibration) |
+| Explanation objects | [`explanations/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.3/src/calibrated_explanations/explanations) |
+| Plugins and trust | [`plugins/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.3/src/calibrated_explanations/plugins) |
+| Configuration | [`core/config_manager.py`](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/src/calibrated_explanations/core/config_manager.py) |
+| Plot specification and rendering | [`viz/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.3/src/calibrated_explanations/viz) |
+| Schema | [`schemas/`](https://github.com/Moffran/calibrated_explanations/tree/v1.1.3/src/calibrated_explanations/schemas) |
 
 Orchestrators, registries and managers are internal. Their names help you read the source, but they are not recommended as a public API. Use the {doc}`API Reference <../../api/index>` for supported interfaces.
 

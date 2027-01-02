@@ -56,10 +56,10 @@ def test_api_overview_links_rendered_signatures_instead_of_broken_autodoc() -> N
 
 def test_software_versions_page_states_release_and_python() -> None:
     text = (ROOT / "docs" / "software" / "overview-versions.md").read_text(encoding="utf-8")
-    assert "**Documentation baseline:** CE 1.1.2" in text
+    assert "**Documentation baseline:** CE 1.1.3" in text
     assert "**Published releases:**" in text
     assert "https://github.com/Moffran/calibrated_explanations/releases" in text
-    assert "**Latest release:** 1.1.2" not in text
+    assert "**Latest release:** 1.1.3" not in text
     assert "**Python:** 3.10 or later" in text
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'requires-python = ">=3.10"' in pyproject

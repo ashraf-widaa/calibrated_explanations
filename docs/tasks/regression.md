@@ -34,7 +34,7 @@ The `low_high_percentiles` parameter (tuple `(low, high)`) governs the CPS inter
 * One-sided: `(-np.inf, 95)` or `(5, np.inf)`.
 
 For a one-sided interval, the open side is not a calibrated bound: treat that
-side of the interval as open. In CE 1.1.2 the open side is returned as `-inf`
+side of the interval as open. In CE 1.1.3 the open side is returned as `-inf`
 or `inf`. JSON export encodes infinities as the strings `"-inf"` and `"inf"`;
 plots may still clip them to the observed target range for display (see the
 release notes for issue #237).
@@ -85,6 +85,6 @@ explanation = explainer.explain_factual(
 
 ## Go further
 
-- Executable demo: [demo_regression.ipynb](https://github.com/Moffran/calibrated_explanations/blob/v1.1.2/notebooks/core_demos/demo_regression.ipynb) (ran without errors with CE 1.1.0.dev0, this Beta's source, on 2026-11-16)
+- Executable demo: [demo_regression.ipynb](https://github.com/Moffran/calibrated_explanations/blob/v1.1.3/notebooks/core_demos/demo_regression.ipynb) (ran without errors with CE 1.1.0.dev0, this Beta's source, on 2026-11-16)
 - Full signatures: {doc}`WrapCalibratedExplainer API reference <../_autosummary/calibrated_explanations.core.WrapCalibratedExplainer>`
 - Check CE on your own data: {doc}`../practitioner/evaluate_ce`

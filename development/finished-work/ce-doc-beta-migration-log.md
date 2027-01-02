@@ -649,3 +649,11 @@ The user supplied the full design conversation (Pillar 1 to Pillar 3, Section 3)
 - **Glossary:** links to the terminology guide.
 - **Top bar and menu:** a Resources menu mirrors the homepage's Project Resources and Commercial Services.
 - **Superseded:** the interactive explorers approved in M, N and AM, by the user's review of the public preview.
+
+## CE 1.1.3 and visible position in both sidebars (2 January 2027)
+
+- **User direction:** use the latest CE version, 1.1.3, and show both sidebars. The left one marks the current page among the homepage entries. The right one shows the page title and all sections, and marks the section being read.
+- **Version:** the branch now holds the released 1.1.3 source and release files, taken unchanged from the official tag `v1.1.3`.
+- **Evidence:** the Python blocks of 69 pages and six use-case scripts ran against both tags. The printed output was identical. Blocks that are fragments and need context from the reader were not executed. The two 1.1.3 corrections (#277 and #281) were confirmed by running them. `filter_features()` still raises `TypeError` in 1.1.3.
+- **Not repeated:** Expert Hub and Decision Lab screenshots, and the repository notebooks. They stay under PR-REC-03 for the MLOSS target version.
+- **Supersedes:** the section-only left list and the removed right column of 1 January 2027.

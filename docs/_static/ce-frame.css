@@ -1,10 +1,13 @@
 /* Page frame for every page.
-   Top bar: main sections, search, theme. Left: pages of the current section only.
-   No right column: "On this page" is a menu that stays under the top bar.
-   Below 63em the sections and pages move into one menu drawer. */
-:root { --fr-bar: 3.5rem; --fr-otp: 2.6rem; --fr-side: 16rem; }
+   Top bar: main sections, search, theme.
+   Left column: every entry of the homepage, with the current section open and the
+   current page marked. Right column: title and sections of the page, with the
+   section being read marked.
+   Below 80em the right column becomes the "On this page" menu under the title.
+   Below 63em the left column becomes a menu drawer. */
+:root { --fr-bar: 3.5rem; --fr-otp: 2.6rem; --fr-side: 16rem; --fr-toc: 14rem; }
 html { scroll-padding-top: calc(var(--fr-bar) + var(--fr-otp)); }
-.mobile-header, .toc-drawer, .toc-overlay, .content-icon-container, #calibrated-explanations-ce .ce-topbar { display: none !important; }
+.mobile-header, .toc-overlay, .content-icon-container, #calibrated-explanations-ce .ce-topbar { display: none !important; }
 .ce-bar ~ .skip-to-content { display: none; }
 
 /* Furo gives body a fixed 100% height, which would end the sticky area after one screen. */
@@ -20,7 +23,7 @@ article :target, article section, article :is(h1, h2, h3, h4) { scroll-margin-to
 /* Top bar */
 .ce-bar { background: var(--color-background-primary); border-bottom: 1px solid var(--cl-line); position: sticky; top: 0; z-index: 30; }
 .ce-bar.scrolled { box-shadow: none; }
-.ce-bar-in { align-items: center; box-sizing: border-box; display: flex; gap: 0.5rem; height: var(--fr-bar); margin: 0 auto; max-width: 80rem; padding: 0 1rem; }
+.ce-bar-in { align-items: center; box-sizing: border-box; display: flex; gap: 0.5rem; height: var(--fr-bar); margin: 0 auto; max-width: 96rem; padding: 0 1rem; }
 .ce-bar a { text-decoration: none; }
 .ce-bar-brand, .ce-bar-brand:visited { align-items: center; color: var(--cl-text); display: flex; flex: none; font-size: 0.95rem; font-weight: 650; gap: 0.55rem; }
 .ce-bar-mark { align-items: center; background: #6d28d9; border-radius: 7px; color: #fff; display: inline-flex; font-size: 0.78rem; font-weight: 700; height: 1.9rem; justify-content: center; width: 1.9rem; }
@@ -63,6 +66,21 @@ article :target, article section, article :is(h1, h2, h3, h4) { scroll-margin-to
 .ce-otp ul ul a, .ce-otp ul ul a:visited { color: var(--cl-muted); }
 .ce-otp li a:hover { background: var(--cl-soft); } .ce-otp li a[aria-current] { color: var(--cl-accent); font-weight: 600; }
 
+.ce-page-title, .ce-page-title:visited { border-radius: 6px; color: var(--cl-text); display: block; font-size: 0.87rem; font-weight: 650; line-height: 1.35; padding: 0.4rem 0.6rem; text-decoration: none; }
+.ce-page-title[aria-current] { color: var(--cl-accent); }
+.toc-drawer { display: none; }
+
+/* Right column */
+.ce-toc p { color: var(--cl-muted); font-size: 0.74rem; font-weight: 600; margin: 0 0 0.35rem; padding-left: 0.85rem; }
+.ce-toc ul { border: 0; list-style: none; margin: 0; padding: 0; }
+.ce-toc li { margin: 0; }
+.ce-toc a, .ce-toc a:visited { border-left: 2px solid var(--cl-line); border-radius: 0; color: var(--cl-muted); display: block; font-size: 0.82rem; line-height: 1.35; padding: 0.28rem 0.5rem 0.28rem 0.75rem; text-decoration: none; }
+.ce-toc ul ul a { font-size: 0.78rem; padding-left: 1.5rem; }
+.ce-toc .ce-page-title { color: var(--cl-text); font-size: 0.86rem; font-weight: 650; padding-bottom: 0.4rem; }
+.ce-toc a:hover { color: var(--cl-text); }
+.ce-toc a[aria-current], .ce-toc .ce-page-title[aria-current] { background: color-mix(in srgb, var(--cl-accent) 9%, transparent); border-left-color: var(--cl-accent); color: var(--cl-accent); font-weight: 600; }
+.ce-toc a:focus-visible { outline: 3px solid var(--cl-blue); outline-offset: -2px; }
+
 /* Menu tree, shared by the left column and the drawer */
 .sidebar-tree .reference, .sidebar-tree .reference:visited { border: 0; border-radius: 7px; box-shadow: none; color: var(--cl-muted); line-height: 1.35; }
 .sidebar-tree .reference:hover { background: var(--cl-soft); color: var(--cl-text); }
@@ -73,31 +91,41 @@ article :target, article section, article :is(h1, h2, h3, h4) { scroll-margin-to
   button.ce-bar-menu, .ce-bar-menu-nojs, .no-js .ce-bar-menu-nojs, .ce-bar-find { display: none; }
   .ce-bar-tabs { display: flex; } .ce-bar-search, .ce-bar-more { display: block; }
   .ce-bar-in { padding: 0 1.5rem; }
-  body .page { box-sizing: border-box; margin: 0 auto; max-width: 80rem; padding: 0 1.5rem; }
+  body .page { box-sizing: border-box; margin: 0 auto; max-width: 96rem; padding: 0 1.5rem; }
   body .sidebar-drawer { background: none; border: 0; box-sizing: border-box; display: block; flex: none; height: calc(100vh - var(--fr-bar)); left: auto; min-width: var(--fr-side); position: sticky; top: var(--fr-bar); width: var(--fr-side); z-index: 1; }
   body .sidebar-container, body:has(#calibrated-explanations-ce) .sidebar-container { box-sizing: border-box; height: 100%; width: 100%; }
   body .sidebar-sticky { height: 100%; position: static; }
   body .sidebar-brand, body .sidebar-search-container { display: none !important; }
   body .sidebar-scroll { padding: 1.4rem 0.75rem 2rem 0; }
-  /* The top bar lists the sections, so this column lists the pages of the current one. */
-  .sidebar-tree .caption, .sidebar-tree .toctree-l1:not(.current), .sidebar-tree .toctree-l1 > label { display: none; }
-  .sidebar-tree .toctree-l1.current > ul { display: block !important; margin-top: 0.25rem; }
-  .sidebar-tree .toctree-l1 > .reference { font-size: 0.92rem; padding: 0.4rem 0.6rem; }
+  body .sidebar-drawer { border-right: 1px solid var(--cl-line); }
+  .sidebar-tree .caption { color: var(--cl-muted); font-size: 0.74rem; margin: 1.1rem 0 0.25rem; padding: 0 0.6rem; text-transform: none; }
+  .sidebar-tree .toctree-l1 > .reference { font-size: 0.89rem; padding: 0.42rem 1.9rem 0.42rem 0.6rem; }
   .sidebar-tree .toctree-l2 .reference { font-size: 0.85rem; padding: 0.36rem 1.9rem 0.36rem 0.6rem; }
   .sidebar-tree ul ul { margin-left: 0.6rem; } .sidebar-tree .toctree-l1 > ul { margin-left: 0; }
-  body:not(:has(.sidebar-tree .toctree-l1.current > ul)) .sidebar-drawer { display: none; }
   body .main { flex: 1 1 auto; justify-content: flex-start; min-width: 0; }
   body .main > .content, body:not(:has(#calibrated-explanations-ce)) .main > .content { box-sizing: border-box; flex: 1 1 auto; margin: 0; max-width: none; min-width: 0; padding: 0 0 0 2.25rem; width: auto; }
-  body:not(:has(.sidebar-tree .toctree-l1.current > ul)) .main > .content { margin: 0 auto; max-width: 60rem; padding: 0; }
   body:has(#calibrated-explanations-ce) .main { margin-left: 0; }
-  body:has(#calibrated-explanations-ce) .main > .content { max-width: none; padding: 0; }
+  body:has(#calibrated-explanations-ce) .main > .content { max-width: none; padding: 0 0 0 2.25rem; }
   body:has(#calibrated-explanations-ce) .announcement { border-radius: 0; border-width: 0 0 1px; margin: 0; max-width: none; }
 }
 @media (min-width: 63em) and (max-width: 76em) { .ce-bar-name, .ce-bar-ver { display: none; } .ce-bar-tabs a, .ce-bar-more > summary { font-size: 0.84rem; padding: 0 0.45rem; } .ce-bar-in { gap: 0.3rem; } }
 
 body:has(#calibrated-explanations-ce) .announcement { justify-content: center; }
-body .sidebar-tree .toctree-l1.current:not(.current-page) > a.reference, body .sidebar-tree .current > a.reference { background: none; border: 0; box-shadow: none; }
+body .sidebar-tree .current > a.reference.reference { border: 0 !important; box-shadow: none !important; }
+body .sidebar-tree .current:not(.current-page) > a.reference.reference { background: none !important; }
+/* You are here: section (bar and accent), parent pages (bold), page (filled). */
+body .sidebar-tree .toctree-l1.current { box-shadow: inset 2px 0 0 var(--cl-accent); }
+body .sidebar-tree .toctree-l1.current > a.reference { color: var(--cl-accent); font-weight: 650; }
+body .sidebar-tree .toctree-l1 .current:not(.current-page) > a.reference { color: var(--cl-text); font-weight: 600; }
 body .sidebar-tree li.current-page > a.reference.reference { background: color-mix(in srgb, var(--cl-accent) 11%, transparent) !important; color: var(--cl-accent) !important; }
+
+/* Wide screens: three columns. */
+@media (min-width: 80em) {
+  article .ce-otp.ce-otp { display: none; }
+  html { scroll-padding-top: calc(var(--fr-bar) + 0.75rem); }
+  body .toc-drawer { background: none; border: 0; box-sizing: border-box; display: block; flex: none; height: calc(100vh - var(--fr-bar)); min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.6rem 0 2rem 1.75rem; position: sticky; right: auto; top: var(--fr-bar); visibility: visible; width: calc(var(--fr-toc) + 1.75rem); }
+  body:not(:has(.ce-toc)) .toc-drawer { display: none; }
+}
 
 /* Phone and tablet: one drawer with everything; large touch targets. */
 @media (max-width: calc(63em - 0.02px)) {
